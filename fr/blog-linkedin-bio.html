@@ -207,7 +207,7 @@
                     </a>
                 </div>
                 <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                   <button id="themeToggle" onclick="toggleTheme()" aria-label="Switch theme" title="Toggle Light/Mode sombre" class="h-8 sm:h-10 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 text-[10px] sm:text-xs font-bold transition-all hover:opacity-80" style="background: var(--chip-bg); color: var(--chip-text);">
+                   <button id="themeToggle" onclick="toggleTheme()" aria-label="Changer de thème" title="Basculer entre les modes clair et sombre" class="h-8 sm:h-10 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 text-[10px] sm:text-xs font-bold transition-all hover:opacity-80" style="background: var(--chip-bg); color: var(--chip-text);">
     <span id="themeIcon" aria-hidden="true">🌙</span>
     <span id="themeText" class="hidden sm:block">Mode sombre</span>
 </button>
@@ -231,7 +231,7 @@
 
     <main class="max-w-3xl mx-auto px-4 py-10 w-full flex-grow">
         
-        <nav class="text-xs font-semibold mb-6 flex items-center gap-1 muted" aria-label="Breadcrumb">
+        <nav class="text-xs font-semibold mb-6 flex items-center gap-1 muted" aria-label="Fil d’Ariane">
             <a href="/fr/" class="hover:text-indigo-500">Accueil</a><span>/</span>
             <a href="/fr/blog.html" class="hover:text-indigo-500">Blog</a><span>/</span>
             <span style="color: var(--text); font-weight: 700;">Bio LinkedIn</span>
@@ -426,7 +426,7 @@
                 <h3 id="modalTitle" class="text-lg sm:text-xl font-black" style="color: var(--text);">Partagez vos commentaires</h3>
                 <p class="text-xs muted mt-0.5">20 secondes suffisent • Aucune inscription requise</p>
             </div>
-            <button type="button" onclick="closeFeedbackModal()" aria-label="Fermer la fenêtre" title="Close" class="mtx-modal-close">✕</button>
+            <button type="button" onclick="closeFeedbackModal()" aria-label="Fermer la fenêtre" title="Fermer" class="mtx-modal-close">✕</button>
         </div>
 
         <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
@@ -563,13 +563,13 @@
                     text.textContent = 'Mode sombre';
                 } else {
                     icon.textContent = '☀️';
-                    text.textContent = 'Light Mode';
+                    text.textContent = 'Mode clair';
                 }
             }
             
             var btn = document.getElementById('themeToggle');
             if (btn) {
-                btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+                btn.setAttribute('aria-label', theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre');
                 btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
             }
         }
