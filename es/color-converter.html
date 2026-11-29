@@ -649,7 +649,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
         // Populate Dropdown
         var opt = document.createElement('option');
         opt.value = "";
-        opt.textContent = "-- Select a Color --";
+        opt.textContent = "-- Selecciona un color --";
         colorDropdown.appendChild(opt);
 
         cssColors.forEach(function(colorName) {
@@ -670,9 +670,9 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             }
 
             if (!CSS.supports('color', val.trim())) {
-                hexOut.textContent = 'Invalid';
+                hexOut.textContent = 'No válido';
                 hexOut.style.color = '#F87171';
-                rgbOut.textContent = 'Invalid';
+                rgbOut.textContent = 'No válido';
                 rgbOut.style.color = '#F87171';
                 previewBox.style.backgroundColor = 'transparent';
                 previewBox.style.borderColor = '#F87171';
@@ -744,7 +744,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             var original = btn.innerHTML;
             
             navigator.clipboard.writeText(text).then(function() {
-                btn.textContent = '✅ Copied!';
+                btn.textContent = '✅ ¡Copiado!';
                 setTimeout(function() { btn.innerHTML = original; }, 1500);
             });
         }
