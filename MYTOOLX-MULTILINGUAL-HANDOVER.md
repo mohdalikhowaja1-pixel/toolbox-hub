@@ -995,3 +995,20 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 
 ### Email protection
 - The validation workflow remains manual-only during QA to prevent every content commit from generating another automatic failed-run email.
+
+
+## Shared language-switcher accessibility QA — 2026-11-29
+
+- Audited representative Spanish and French home, Grammar Checker, CV Maker and Prompt Studio pages.
+- Confirmed these sampled pages declare the correct document language, self-referencing canonical URL, reciprocal English/Spanish/French hreflang URLs, and root-relative shared `/styles.css`, `/lang-switcher.css` and `/lang-switcher.js` assets.
+- Reviewed the shared language-switcher implementation. The visible language names were already localized, but its button accessible name was hard-coded in English on all language versions.
+- Updated `lang-switcher.js` to provide localized accessible labels: English "Change language", Spanish "Cambiar idioma", French "Changer de langue".
+- Post-update source verification: PASS — localized labels and current-language binding are present.
+- Change commit: `f320dd2a7aebdcbc81f9db48e4e3f424246ef928`.
+- This source-level verification does not replace keyboard/screen-reader testing in a browser.
+
+### Next
+1. Continue route-by-route validation of all 112 localized pages for shared asset paths, language declarations, canonical and hreflang tags.
+2. Test the language switcher in browser at desktop and mobile sizes, including keyboard operation and theme compatibility.
+3. Continue checking dynamic JavaScript UI messages, placeholders, FAQ content and localized internal links.
+4. Run the full static validator and JSON-LD checks before restoring any automatic workflow triggers.
