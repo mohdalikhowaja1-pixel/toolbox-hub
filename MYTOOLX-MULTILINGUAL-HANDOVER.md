@@ -899,3 +899,9 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 
 ### Next action
 - Continue exact English/Spanish/French comparison for the remaining CV and Grammar Guide content, then audit social image alt text across localized page families and log any source-level fixes.
+
+
+### Follow-up correction — 2026-11-29
+- A post-commit check found that the first exact replacement attempt had not changed the two French CV example sentences (the source markup differed from the expected markup). Corrected the actual paragraph in `fr/blog-cv-guide.html` in commit `a3aa987b4d0836c677e9d0270425eab59e7ce68c`.
+- Re-fetched the French CV guide after this correction; the French “Faible/Fort” examples and localized next-guide link are now confirmed present: PASS.
+- This correction supersedes the earlier handover note that said all four files’ localized phrases were verified in the first check. The first check was not fully passing; the missing French example correction is now recorded here.
