@@ -544,7 +544,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 return;
             }
             out.style.color = 'var(--text)';
-            out.textContent = "Analyzing text...";
+            out.textContent = "Analizando el texto...";
 
             // 1. Prefer paragraph blocks; for a single paragraph, summarize by sentence.
             var paragraphs = text.split(/\n\s*\n/).map(function(p) { return p.trim(); }).filter(Boolean);
@@ -629,7 +629,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
         function clearSummary() {
             document.getElementById('sumInput').value = '';
-            document.getElementById('sumOutput').textContent = 'Your summary will appear here...';
+            document.getElementById('sumOutput').textContent = 'El resumen aparecerá aquí...';
             document.getElementById('sumOutput').style.color = 'var(--text)';
         }
         window.clearSummary = clearSummary;
