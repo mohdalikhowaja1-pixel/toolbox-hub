@@ -711,7 +711,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 input.setAttribute('aria-invalid', 'true');
                 input.classList.add('border-red-400');
                 input.focus();
-                out.textContent = 'Please enter your role or main skill first, e.g., Web Developer, React, Node.js, 5 years';
+                out.textContent = 'Veuillez d’abord saisir votre poste ou compétence principale, par ex. développeur web, React, Node.js, 5 ans';
                 out.classList.add('panel-error');
                 hasResult = false;
                 return;
@@ -734,7 +734,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 hasResult = true;
             } catch (e) {
                 console.error(e);
-                out.textContent = 'Something went wrong. Please check your input and try again.';
+                out.textContent = 'Une erreur s’est produite. Vérifiez les informations saisies et réessayez.';
                 out.classList.add('panel-error');
                 hasResult = false;
             }
@@ -758,7 +758,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             var txt = out.textContent;
             var original = copyBtn.innerHTML;
             navigator.clipboard.writeText(txt).then(function() {
-                copyBtn.textContent = '✅ Copied!';
+                copyBtn.textContent = '✅ Copié !';
                 setTimeout(function() { copyBtn.innerHTML = original; }, 1500);
             });
         }
@@ -766,7 +766,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
 
         function clearBioGen() {
             input.value = '';
-            out.textContent = 'Waiting for input...';
+            out.textContent = 'En attente des informations...';
             out.classList.remove('panel-error');
             hasResult = false;
             input.focus();
