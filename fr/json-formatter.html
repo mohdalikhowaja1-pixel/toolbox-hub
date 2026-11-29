@@ -646,7 +646,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 outEl.classList.remove('panel-error');
                 hasResult = true;
             } catch (e) {
-                outEl.textContent = "Invalid JSON: " + e.message;
+                outEl.textContent = "JSON invalide : " + e.message;
                 outEl.classList.add('panel-error');
                 hasResult = false;
             }
@@ -661,7 +661,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         // Auto-format on type for live feedback
         inputEl.addEventListener('input', function() {
             if (inputEl.value.trim() === '') {
-                outEl.textContent = 'Formatted result will appear here...';
+                outEl.textContent = 'Le résultat mis en forme apparaîtra ici...';
                 outEl.classList.remove('panel-error');
                 hasResult = false;
             } else {
@@ -675,7 +675,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             
             var original = copyBtn.innerHTML;
             navigator.clipboard.writeText(txt).then(function() {
-                copyBtn.textContent = '✅ Copied!';
+                copyBtn.textContent = '✅ Copié !';
                 setTimeout(function() { copyBtn.innerHTML = original; }, 1500);
             });
         }
@@ -683,7 +683,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
 
         function clearJSON() {
             inputEl.value = '';
-            outEl.textContent = 'Formatted result will appear here...';
+            outEl.textContent = 'Le résultat mis en forme apparaîtra ici...';
             outEl.classList.remove('panel-error');
             hasResult = false;
         }
