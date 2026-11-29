@@ -687,11 +687,11 @@
                     Pulsa Iniciar para jugar
                 </div>
 
-                <div id="optionsGrid" class="options-grid" role="group" aria-label="Answer options"></div>
+                <div id="optionsGrid" class="options-grid" role="group" aria-label="Opciones de respuesta"></div>
 
                 <div id="timingBar" class="timing-bar"></div>
 
-                <div id="fastPop" class="fast-pop">⚡ FAST</div>
+                <div id="fastPop" class="fast-pop">⚡ RÁPIDO</div>
                 <div id="feedbackFlash" class="feedback-flash"></div>
 
                 <!-- GREEN GO FLASH -->
@@ -773,17 +773,17 @@
                     <a href="/es/fee-calculator.html" class="related-card block rounded-2xl p-4">
                         <div class="text-2xl mb-1">💳</div>
                         <div class="font-bold text-sm" style="color: var(--text);">Calculadora de comisiones</div>
-                        <div class="text-xs muted">Stripe &amp; PayPal Fees</div>
+                        <div class="text-xs muted">Comisiones de Stripe y PayPal</div>
                     </a>
                     <a href="/es/sip-calculator.html" class="related-card block rounded-2xl p-4">
                         <div class="text-2xl mb-1">📈</div>
                         <div class="font-bold text-sm" style="color: var(--text);">Calculadora SIP</div>
-                        <div class="text-xs muted">Mutual Fund Return</div>
+                        <div class="text-xs muted">Rendimiento de fondos de inversión</div>
                     </a>
                     <a href="/es/typing-test.html" class="related-card block rounded-2xl p-4">
                         <div class="text-2xl mb-1">⌨️</div>
                         <div class="font-bold text-sm" style="color: var(--text);">Prueba de velocidad de escritura</div>
-                        <div class="text-xs muted">3D WPM &amp; Precisión</div>
+                        <div class="text-xs muted">WPM en 3D y precisión</div>
                     </a>
                 </div>
             </div>
@@ -993,7 +993,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 <button id="modalShareBtn" onclick="shareScore()" class="btn-3d btn-chip flex-1 py-3 text-sm">🔗 Compartir</button>
             </div>
 
-            <p class="share-cta-line">🔥 Challenge your friends and colleagues to beat this score.</p>
+            <p class="share-cta-line">🔥 Reta a tus amigos y compañeros a superar esta puntuación.</p>
             <button id="copyChallengeBtn" onclick="copyChallengeLink()" class="copy-challenge-btn">📋 Copiar enlace del reto</button>
         </div>
     </div>
@@ -1133,8 +1133,8 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
         var FAST_ANSWER_MS = 2000;
         var COUNTDOWN_STEP_MS = 1000;
         var GO_HOLD_MS = 400;
-        var COUNTDOWN_HINTS = ['Prepárate…', 'Focus…', 'Last second…'];
-        var TIER_NAMES   = ['', 'Warmup', 'Standard', 'Pro', 'Elite', 'Master'];
+        var COUNTDOWN_HINTS = ['Prepárate…', 'Concéntrate…', 'Último segundo…'];
+        var TIER_NAMES   = ['', 'Calentamiento', 'Estándar', 'Pro', 'Élite', 'Maestro'];
         var FAMILY_NAMES = {
             add: 'Quick Sum',
             pct: 'Percentage',
@@ -1526,7 +1526,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 if (t > state.topTier) state.topTier = t;
             }
             tierChip.className = 'tier-chip tier-' + state.currentTier;
-            tierChip.textContent = 'Tier ' + state.currentTier + ' · ' + TIER_NAMES[state.currentTier];
+            tierChip.textContent = 'Nivel ' + state.currentTier + ' · ' + TIER_NAMES[state.currentTier];
         }
 
         /* =========================================================
@@ -1546,7 +1546,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             state.currentFamily = q.family;
             state.answerLocked = false;
 
-            familyLabel.textContent = FAMILY_NAMES[q.family] || 'Math';
+            familyLabel.textContent = FAMILY_NAMES[q.family] || 'Cálculo';
             questionText.textContent = q.text;
             questionText.classList.remove('fade-in');
             void questionText.offsetWidth;
@@ -1712,9 +1712,9 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
         }
 
         function showGo() {
-            countdownNumber.textContent = 'GO!';
+            countdownNumber.textContent = '¡YA!';
             countdownNumber.className = 'countdown-number go';
-            countdownHint.textContent = 'GO!';
+            countdownHint.textContent = '¡YA!';
             countdownHalo.classList.add('go-halo');
 
             // Green flash
