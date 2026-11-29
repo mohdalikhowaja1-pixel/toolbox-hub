@@ -641,7 +641,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             if (a.type === 'howto') {
                 s = a.subject; var S = titleCase(s);
                 return { title: 'Cómo ' + S + ': guía paso a paso', alts: [S + ' para principiantes: guía práctica', 'Cómo ' + S + ' (errores frecuentes y soluciones)'], secs: [
-                    sec('Introduction', [], ['Name the problem the reader has and what they will be able to do after reading.', 'Say who this guide is for and roughly how long it takes.']),
+                    sec('Introducción', [], ['Describe el problema del lector y lo que podrá hacer después de leer la guía.', 'Explica a quién va dirigida la guía y cuánto tiempo requiere aproximadamente.']),
                     sec('Qué necesitas antes de empezar', ['Requisitos y herramientas', 'Tiempo y coste'], ['Incluye únicamente elementos que hayas verificado.']),
                     sec('Paso a paso: cómo ' + s, ['Paso 1: primera acción', 'Paso 2: siguiente acción', 'Paso 3: siguiente acción', 'Paso 4: comprueba el resultado'], ['En cada paso, explica qué hacer, por qué es importante y qué error frecuente conviene evitar.']),
                     sec('Solución de problemas y errores frecuentes', [], ['Enumera los problemas que pueden encontrar los lectores y explica cómo resolverlos.']),
@@ -652,32 +652,32 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             if (a.type === 'compare') {
                 var A = titleCase(a.a), B = titleCase(a.b);
                 return { title: A + ' vs ' + B + ': diferencias clave y cómo elegir', alts: [A + ' o ' + B + '?: comparación práctica', 'Cómo elegir entre ' + A + ' y ' + B], secs: [
-                    sec('Introduction', [], ['Say who is choosing between these two and what decision they face.', 'State your verdict in one sentence, or promise it at the end.']),
+                    sec('Introducción', [], ['Explica quién está eligiendo entre estas dos opciones y qué decisión debe tomar.', 'Presenta tu veredicto en una frase o adelanta que lo darás al final.']),
                     sec('Comparación rápida', [], ['Una tabla breve con los criterios más importantes, una fila por cada criterio.']),
                     sec('Qué es ' + a.a + '?', ['Descripción general', 'Ventajas', 'Limitaciones']),
                     sec('Qué es ' + a.b + '?', ['Descripción general', 'Ventajas', 'Limitaciones']),
                     sec('Diferencias clave', ['Coste', 'Facilidad de uso', 'Funciones', 'Soporte y comunidad'], ['Utiliza únicamente criterios pertinentes para esta comparación y respalda las afirmaciones con fuentes.']),
                     sec('¿Cuál deberías elegir?', ['Elige ' + a.a + ' si...', 'Elige ' + a.b + ' si...'], ['Relaciona cada opción con un tipo concreto de lector o caso de uso.']),
                     faq,
-                    sec('Conclusion', [], ['Repite el veredicto e indica el siguiente paso.'])] };
+                    sec('Conclusión', [], ['Repite el veredicto e indica el siguiente paso.'])] };
             }
             if (a.type === 'list') {
                 var count = a.count || 5;
-                var secs = [sec('Introduction', [], ['Explica a quién va dirigida la lista.', 'Explica con honestidad cómo seleccionaste los elementos: si los probaste, investigaste o comparaste información publicada.']),
+                var secs = [sec('Introducción', [], ['Explica a quién va dirigida la lista.', 'Explica con honestidad cómo seleccionaste los elementos: si los probaste, investigaste o comparaste información publicada.']),
                     sec('Resumen rápido', [], ['Una tabla breve con las opciones y una frase sobre para qué destaca cada una.'])];
                 for (i = 1; i <= count; i++) secs.push(sec(i + '. Pick ' + i, ['Qué es', 'Ideal para', 'Ventajas e inconvenientes', 'Precio (comprueba el precio actual antes de publicar)']));
-                secs.push(sec('Cómo elegir', [], ['Los dos o tres factores más importantes para ' + a.subject + '.']), faq, sec('Conclusion', [], ['Reafirma tu opción principal y explica a quién le conviene.']));
+                secs.push(sec('Cómo elegir', [], ['Los dos o tres factores más importantes para ' + a.subject + '.']), faq, sec('Conclusión', [], ['Reafirma tu opción principal y explica a quién le conviene.']));
                 
-                return { title: (a.count ? a.count + ' Best ' : 'Top ') + titleCase(a.subject) + (a.count ? ': Compared and Explained' : ': How to Choose'), alts: ['Best ' + titleCase(a.subject) + ': How to Choose the Right One', T + ' (Tested and Compared)'], secs: secs };
+                return { title: (a.count ? a.count + ' mejores ' : 'Los mejores ') + titleCase(a.subject) + (a.count ? ': comparación y explicación' : ': cómo elegir'), alts: ['Los mejores ' + titleCase(a.subject) + ': cómo elegir el adecuado', T + ' (probado y comparado)'], secs: secs };
             }
             if (a.type === 'review') {
                 var R = titleCase(a.subject);
-                return { title: R + ' Review: Features, Pros, Cons and Verdict', alts: [R + ': Is It Worth It?', R + ' Review: Who It Is Best For'], secs: [
+                return { title: 'Reseña de ' + R + ': funciones, ventajas, desventajas y veredicto', alts: [R + ': ¿vale la pena?', 'Reseña de ' + R + ': para quién es más adecuado'], secs: [
                     sec('Resumen y veredicto', [], ['Presenta primero un veredicto breve y después desarrolla los detalles.']),
                     sec('Qué es ' + a.subject + '?', [], ['Un párrafo breve que explique qué es y quién lo desarrolla.']),
                     sec('Características principales', [], ['Incluye únicamente funciones que hayas probado o confirmado en fuentes oficiales.']),
                     sec('Experiencia práctica', ['Cómo lo probaste', 'Qué funcionó', 'Qué no funcionó'], ['Incluye esta sección solo si realmente lo utilizaste.']),
-                    sec('Ventajas e inconvenientes', ['Pros', 'Cons']),
+                    sec('Ventajas e inconvenientes', ['Ventajas', 'Desventajas']),
                     sec('Precios', [], ['Comprueba el precio actual en el sitio oficial antes de publicar.']),
                     sec('Alternativas', [], ['Presenta dos o tres alternativas e indica cuándo conviene más cada una.']),
                     sec('¿Para quién es?', []),
@@ -686,16 +686,16 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             }
             if (a.type === 'explainer') {
                 var q = titleCase(a.subject) + '?';
-                return { title: q, alts: [titleCase(a.subject) + ': A Clear Explanation', titleCase(a.subject) + ': Everything You Need to Know'], secs: [
+                return { title: q, alts: [titleCase(a.subject) + ': explicación clara', titleCase(a.subject) + ': todo lo que necesitas saber'], secs: [
                     sec('Respuesta breve', [], ['Responde directamente a la pregunta en 40 a 60 palabras antes de añadir otros detalles.']),
                     sec('Explicación detallada', ['Contexto', 'Cómo funciona o por qué sucede', 'Qué significa para el lector'], ['Divide la respuesta en partes lógicas y fáciles de seguir.']),
                     sec('Ejemplos', [], ['Incluye uno o dos ejemplos reales y concretos.']),
                     sec('Ideas equivocadas frecuentes', [], ['Aclara los conceptos que los lectores suelen interpretar mal.']),
                     sec('Preguntas relacionadas', [], ['Responde las preguntas adicionales que probablemente se hará el lector.']),
-                    sec('Conclusion', [], ['Repite la respuesta y recomienda qué consultar a continuación.'])] };
+                    sec('Conclusión', [], ['Repite la respuesta y recomienda qué consultar a continuación.'])] };
             }
             return { title: T + ': guía práctica', alts: ['Qué debes saber sobre ' + T, T + ' explicado: conceptos clave y pasos prácticos'], secs: [
-                sec('Introduction', [], ['Presenta el problema o la pregunta central del tema.', 'Explica qué aprenderá el lector y a quién va dirigido el artículo.']),
+                sec('Introducción', [], ['Presenta el problema o la pregunta central del tema.', 'Explica qué aprenderá el lector y a quién va dirigido el artículo.']),
                 sec('Qué es ' + topic + '?', ['Definición en palabras sencillas', 'Por qué es importante para el lector'], ['Justifica su importancia con una fuente o con tu propia experiencia.']),
                 sec('Conceptos clave', ['Concepto 1', 'Concepto 2', 'Concepto 3'], ['Utiliza un H3 para cada idea principal e incluye una explicación breve y un ejemplo.']),
                 sec('Cómo empezar', ['Paso 1', 'Paso 2', 'Paso 3'], ['Acciones concretas en el orden adecuado.']),
@@ -725,8 +725,8 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 lines.push('H1: ' + p.title, '(Títulos alternativos: ' + p.alts.join(' | ') + ')', '');
 
                 p.secs.forEach(function (s) {
-                    var isIntro = s.h2 === 'Introduction';
-                    lines.push('H2: ' + (isIntro ? 'Introduction' : (++n) + '. ' + s.h2));
+                    var isIntro = s.h2 === 'Introducción';
+                    lines.push('H2: ' + (isIntro ? 'Introducción' : (++n) + '. ' + s.h2));
                     s.h3.forEach(function (h) { lines.push('  H3: ' + h); });
                     s.notes.forEach(function (x) { lines.push('  - ' + x); });
                     lines.push('');
