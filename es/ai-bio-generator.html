@@ -711,7 +711,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 input.setAttribute('aria-invalid', 'true');
                 input.classList.add('border-red-400');
                 input.focus();
-                out.textContent = 'Please enter your role or main skill first, e.g., Web Developer, React, Node.js, 5 years';
+                out.textContent = 'Introduce primero tu puesto o habilidad principal, p. ej., desarrollador web, React, Node.js, 5 años';
                 out.classList.add('panel-error');
                 hasResult = false;
                 return;
@@ -734,7 +734,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 hasResult = true;
             } catch (e) {
                 console.error(e);
-                out.textContent = 'Something went wrong. Please check your input and try again.';
+                out.textContent = 'Algo salió mal. Comprueba los datos introducidos e inténtalo de nuevo.';
                 out.classList.add('panel-error');
                 hasResult = false;
             }
@@ -758,7 +758,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             var txt = out.textContent;
             var original = copyBtn.innerHTML;
             navigator.clipboard.writeText(txt).then(function() {
-                copyBtn.textContent = '✅ Copied!';
+                copyBtn.textContent = '✅ ¡Copiado!';
                 setTimeout(function() { copyBtn.innerHTML = original; }, 1500);
             });
         }
@@ -766,7 +766,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
         function clearBioGen() {
             input.value = '';
-            out.textContent = 'Waiting for input...';
+            out.textContent = 'Esperando los datos de entrada...';
             out.classList.remove('panel-error');
             hasResult = false;
             input.focus();
