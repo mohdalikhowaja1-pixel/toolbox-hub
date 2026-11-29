@@ -660,7 +660,7 @@
                 <div class="hud-tile tile-indigo">
                     <span id="scoreDisplay" class="num">0</span>
                     <span class="label">Score</span>
-                    <span id="newBestBadge" class="hud-newbest hidden">🏆 NEW BEST</span>
+                    <span id="newBestBadge" class="hud-newbest hidden">🏆 NOUVEAU RECORD</span>
                 </div>
                 <div class="hud-tile tile-red">
                     <span id="timerDisplay" class="num">30</span>
@@ -687,11 +687,11 @@
                     Appuyez sur Démarrer pour jouer
                 </div>
 
-                <div id="optionsGrid" class="options-grid" role="group" aria-label="Answer options"></div>
+                <div id="optionsGrid" class="options-grid" role="group" aria-label="Options de réponse"></div>
 
                 <div id="timingBar" class="timing-bar"></div>
 
-                <div id="fastPop" class="fast-pop">⚡ FAST</div>
+                <div id="fastPop" class="fast-pop">⚡ RAPIDE</div>
                 <div id="feedbackFlash" class="feedback-flash"></div>
 
                 <!-- GREEN GO FLASH -->
@@ -768,17 +768,17 @@
 <a href="/fr/wordstorm.html" class="related-card block rounded-2xl p-4">
         <div class="text-2xl mb-1">🌪️</div>
         <div class="font-bold text-sm" style="color: var(--text);">WordStorm</div>
-        <div class="text-xs muted">Typing & Puzzle Game</div>
+        <div class="text-xs muted">Jeu de frappe et de réflexion</div>
     </a>
                     <a href="/fr/fee-calculator.html" class="related-card block rounded-2xl p-4">
                         <div class="text-2xl mb-1">💳</div>
                         <div class="font-bold text-sm" style="color: var(--text);">Calculateur de frais</div>
-                        <div class="text-xs muted">Stripe &amp; PayPal Fees</div>
+                        <div class="text-xs muted">Frais Stripe et PayPal</div>
                     </a>
                     <a href="/fr/sip-calculator.html" class="related-card block rounded-2xl p-4">
                         <div class="text-2xl mb-1">📈</div>
                         <div class="font-bold text-sm" style="color: var(--text);">Calculateur SIP</div>
-                        <div class="text-xs muted">Mutual Fund Return</div>
+                        <div class="text-xs muted">Rendement des fonds communs de placement</div>
                     </a>
                     <a href="/fr/typing-test.html" class="related-card block rounded-2xl p-4">
                         <div class="text-2xl mb-1">⌨️</div>
@@ -993,7 +993,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 <button id="modalShareBtn" onclick="shareScore()" class="btn-3d btn-chip flex-1 py-3 text-sm">🔗 Partager</button>
             </div>
 
-            <p class="share-cta-line">🔥 Challenge your friends and colleagues to beat this score.</p>
+            <p class="share-cta-line">🔥 Défiez vos amis et collègues pour battre ce score.</p>
             <button id="copyChallengeBtn" onclick="copyChallengeLink()" class="copy-challenge-btn">📋 Copier le lien du défi</button>
         </div>
     </div>
@@ -1133,18 +1133,18 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         var FAST_ANSWER_MS = 2000;
         var COUNTDOWN_STEP_MS = 1000;
         var GO_HOLD_MS = 400;
-        var COUNTDOWN_HINTS = ['Préparez-vous…', 'Focus…', 'Last second…'];
-        var TIER_NAMES   = ['', 'Warmup', 'Standard', 'Pro', 'Elite', 'Master'];
+        var COUNTDOWN_HINTS = ['Préparez-vous…', 'Concentrez-vous…', 'Dernière seconde…'];
+        var TIER_NAMES   = ['', 'Échauffement', 'Standard', 'Pro', 'Élite', 'Maître'];
         var FAMILY_NAMES = {
-            add: 'Quick Sum',
-            pct: 'Percentage',
-            fin: 'Discount',
+            add: 'Addition rapide',
+            pct: 'Pourcentage',
+            fin: 'Remise',
             price: 'Total',
-            rev: 'Reverse %',
+            rev: 'Pourcentage inversé',
             comm: 'Commission',
-            split: 'Split Bill',
-            tax: 'Tax',
-            multi: 'Multi-Step'
+            split: 'Partage de l’addition',
+            tax: 'Taxe',
+            multi: 'Étapes multiples'
         };
         var OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -1526,7 +1526,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 if (t > state.topTier) state.topTier = t;
             }
             tierChip.className = 'tier-chip tier-' + state.currentTier;
-            tierChip.textContent = 'Tier ' + state.currentTier + ' · ' + TIER_NAMES[state.currentTier];
+            tierChip.textContent = 'Niveau ' + state.currentTier + ' · ' + TIER_NAMES[state.currentTier];
         }
 
         /* =========================================================
@@ -1712,9 +1712,9 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         }
 
         function showGo() {
-            countdownNumber.textContent = 'GO!';
+            countdownNumber.textContent = 'PARTEZ !';
             countdownNumber.className = 'countdown-number go';
-            countdownHint.textContent = 'GO!';
+            countdownHint.textContent = 'PARTEZ !';
             countdownHalo.classList.add('go-halo');
 
             // Green flash
