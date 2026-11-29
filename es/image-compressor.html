@@ -256,7 +256,7 @@
             
             <div class="flex items-center justify-between gap-3 flex-wrap mb-4 pb-4 border-b" style="border-color: var(--card-border);">
                 <h1 class="text-xl sm:text-2xl font-black flex items-center gap-2" style="color: var(--text);">
-                    🖼️ Compresor de imágenes — Compress Without Losing Quality
+                    🖼️ Compresor de imágenes — Comprime sin perder calidad
                 </h1>
                 <button onclick="clearImage()" class="btn-3d btn-chip px-3.5 py-2 text-xs font-bold">Borrar</button>
             </div>
@@ -685,7 +685,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
         function handleFile(file) {
             if (!file.type.match('image.*')) {
-                alert('Please select an image file.');
+                alert('Selecciona un archivo de imagen.');
                 return;
             }
             if (file.size > 10 * 1024 * 1024) {
@@ -706,13 +706,13 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             var reader = new FileReader();
             reader.onerror = function() {
                 currentFile = null;
-                alert('The selected image could not be read. Please try another file.');
+                alert('No se pudo leer la imagen seleccionada. Prueba con otro archivo.');
             };
             reader.onload = function(e) {
                 var img = new Image();
                 img.onerror = function() {
                     currentFile = null;
-                    alert('The selected image could not be decoded. Please try a supported image file.');
+                    alert('No se pudo decodificar la imagen seleccionada. Prueba con un formato compatible.');
                 };
                 img.onload = function() {
                     resizeWidth.placeholder = 'Original: ' + img.width + 'px';
@@ -733,7 +733,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             var widthText = resizeWidth.value.trim();
             var targetWidth = widthText === '' ? 0 : Number(widthText);
             if (widthText !== '' && (!Number.isInteger(targetWidth) || targetWidth < 1 || targetWidth > 10000)) {
-                alert('Please enter a valid resize width between 1 and 10,000 pixels.');
+                alert('Introduce un ancho válido entre 1 y 10 000 píxeles.');
                 resizeWidth.focus();
                 return;
             }
@@ -742,14 +742,14 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             compressBtn.disabled = true;
 
             function failProcessing(message) {
-                compressBtn.textContent = '⚡ Compress Image';
+                compressBtn.textContent = '⚡ Comprimir imagen';
                 compressBtn.disabled = false;
                 alert(message);
             }
 
             var reader = new FileReader();
             reader.onerror = function() {
-                failProcessing('The selected image could not be read. Please try another file.');
+                failProcessing('No se pudo leer la imagen seleccionada. Prueba con otro archivo.');
             };
             reader.onload = function(e) {
                 var img = new Image();
@@ -791,7 +791,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                             resultPanel.classList.remove('hidden');
                             downloadBtn.classList.remove('hidden');
                             compressBtn.classList.add('hidden');
-                            compressBtn.textContent = '⚡ Compress Image';
+                            compressBtn.textContent = '⚡ Comprimir imagen';
                             compressBtn.disabled = false;
                         }, 'image/jpeg', quality);
                     } catch (error) {
