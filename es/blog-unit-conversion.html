@@ -202,7 +202,7 @@
                     </a>
                 </div>
                 <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                   <button id="themeToggle" onclick="toggleTheme()" aria-label="Switch theme" title="Toggle Light/Modo oscuro" class="h-8 sm:h-10 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 text-[10px] sm:text-xs font-bold transition-all hover:opacity-80" style="background: var(--chip-bg); color: var(--chip-text);">
+                   <button id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar tema" title="Alternar modo claro u oscuro" class="h-8 sm:h-10 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 text-[10px] sm:text-xs font-bold transition-all hover:opacity-80" style="background: var(--chip-bg); color: var(--chip-text);">
     <span id="themeIcon" aria-hidden="true">🌙</span>
     <span id="themeText" class="hidden sm:block">Modo oscuro</span>
 </button>
@@ -226,7 +226,7 @@
 
     <main class="max-w-3xl mx-auto px-4 py-10 w-full flex-grow">
         
-        <nav class="text-xs font-semibold mb-6 flex items-center gap-1 muted" aria-label="Breadcrumb">
+        <nav class="text-xs font-semibold mb-6 flex items-center gap-1 muted" aria-label="Ruta de navegación">
             <a href="/es/" class="hover:text-indigo-500">Inicio</a><span>/</span>
             <a href="/es/blog.html" class="hover:text-indigo-500">Blog</a><span>/</span>
             <span style="color: var(--text); font-weight: 700;">Conversión de unidades</span>
@@ -420,7 +420,7 @@
                 <h3 id="modalTitle" class="text-lg sm:text-xl font-black" style="color: var(--text);">Comparte tus comentarios</h3>
                 <p class="text-xs muted mt-0.5">Solo te llevará 20 segundos • No necesitas registrarte</p>
             </div>
-            <button type="button" onclick="closeFeedbackModal()" aria-label="Cerrar ventana" title="Close" class="mtx-modal-close">✕</button>
+            <button type="button" onclick="closeFeedbackModal()" aria-label="Cerrar ventana" title="Cerrar" class="mtx-modal-close">✕</button>
         </div>
 
         <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
@@ -557,13 +557,13 @@
                     text.textContent = 'Modo oscuro';
                 } else {
                     icon.textContent = '☀️';
-                    text.textContent = 'Light Mode';
+                    text.textContent = 'Modo claro';
                 }
             }
             
             var btn = document.getElementById('themeToggle');
             if (btn) {
-                btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+                btn.setAttribute('aria-label', theme === 'dark' ? 'Cambiar al modo claro' : 'Cambiar al modo oscuro');
                 btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
             }
         }
