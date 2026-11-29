@@ -375,7 +375,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. Todos los derechos reservados.</p>
-                <p>Many tools process data in your browser; some features use external services. See our Política de privacidad for details.</p>
+                <p>Muchas herramientas procesan los datos en tu navegador; algunas funciones utilizan servicios externos. Consulta nuestra Política de privacidad para obtener más información.</p>
             </div>
         </div>
     </footer>
@@ -411,7 +411,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                                 <option value="word-scramble">Palabras desordenadas (Games)</option>
                                 <option value="math-sprint">Math Sprint (Juegos)</option>
                             </optgroup>
-                            <optgroup label="🧰 Free Utilities &amp; AI">
+                            <optgroup label="🧰 Herramientas gratuitas e IA">
                                 <option value="cv-maker">Creador de CV en vivo (Herramientas gratuitas)</option>
                                 <option value="image-compressor">Compresor de imágenes (Herramientas gratuitas)</option>
                                 <option value="grammar-checker">Corrector gramatical (Herramientas gratuitas)</option>
@@ -483,7 +483,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
                 <div>
                     <label for="commentText" id="commentLabel" class="block text-xs font-bold uppercase tracking-wider muted mb-1">3. Tu comentario *</label>
-                    <textarea id="commentText" name="commentText" required rows="3" maxlength="400" placeholder="Write a quick note about your experience..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-medium"></textarea>
+                    <textarea id="commentText" name="commentText" required rows="3" maxlength="400" placeholder="Cuéntanos brevemente tu experiencia..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-medium"></textarea>
                 </div>
 
                 <p class="text-[11px] muted leading-relaxed">
@@ -569,14 +569,14 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 ratingGroup.classList.add("hidden");
                 titleGroup.classList.remove("hidden");
                 commentLabel.textContent = "Detailed Suggestion Description *";
-                modalTitle.textContent = "Suggest a New Tool or Feature";
+                modalTitle.textContent = "Sugerir una nueva herramienta o función";
             } else {
                 targetPageGroup.classList.remove("hidden");
                 suggestionCategoryGroup.classList.add("hidden");
                 ratingGroup.classList.remove("hidden");
                 titleGroup.classList.add("hidden");
                 commentLabel.textContent = "Written Comment *";
-                modalTitle.textContent = "Share Your Feedback";
+                modalTitle.textContent = "Comparte tu opinión";
             }
         }
 
@@ -648,7 +648,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 payload.suggestionCategory = document.getElementById("suggestionCategory").value;
                 payload.suggestionTitle = document.getElementById("suggestionTitle").value.trim();
                 if (!payload.suggestionTitle || !commentText) {
-                    errorBox.textContent = "Please fill out all required suggestion fields.";
+                    errorBox.textContent = "Completa todos los campos obligatorios de la sugerencia.";
                     errorBox.classList.remove("hidden");
                     return;
                 }
@@ -658,7 +658,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 payload.starRating = document.getElementById("starRating").value;
                 payload.pageUrl = pageSelect.value + ".html";
                 if (!commentText) {
-                    errorBox.textContent = "Please enter your written review.";
+                    errorBox.textContent = "Escribe tu reseña, por favor.";
                     errorBox.classList.remove("hidden");
                     return;
                 }
@@ -676,7 +676,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 const result = await response.json();
 
                 if (result.status === "success") {
-                    successBox.textContent = "🎉 Thank you! Your submission is pending moderation.";
+                    successBox.textContent = "🎉 ¡Gracias! Tu envío está pendiente de revisión.";
                     successBox.classList.remove("hidden");
                     document.getElementById("communityForm").reset();
                     setTimeout(() => { 
