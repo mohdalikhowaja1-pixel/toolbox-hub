@@ -539,7 +539,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             var out = document.getElementById('sumOutput');
             
             if (text.length < 150) {
-                out.textContent = "Please enter a longer text (at least 150 characters) to summarize.";
+                out.textContent = "Veuillez saisir un texte plus long (au moins 150 caractères) à résumer.";
                 out.style.color = '#EF4444';
                 return;
             }
@@ -556,7 +556,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             }
 
             if (paragraphs.length < 2) {
-                out.textContent = "Please enter at least two sentences or separate your text into paragraphs.";
+                out.textContent = "Veuillez saisir au moins deux phrases ou séparer votre texte en paragraphes.";
                 return;
             }
 
@@ -621,7 +621,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             var btn = document.getElementById('copyBtn');
             var orig = btn.innerHTML;
             navigator.clipboard.writeText(txt).then(function() {
-                btn.textContent = '✅ Copied!';
+                btn.textContent = '✅ Copié !';
                 setTimeout(function() { btn.innerHTML = orig; }, 1500);
             });
         }
