@@ -852,63 +852,63 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
         const notImg = ['writing', 'coding', 'business', 'marketing', 'research', 'education', 'youtube'], img = ['image'], cod = ['coding'];
         const ratioCheck = (val, all) => {
             if (!val || parseRatio(val)) return '';
-            if (all.tool === 'midjourney' || /^\d+\s*[:x\u00D7]?\s*\d*$/.test(val) || /\d\s*[:x\u00D7]\s*\d/.test(val)) return 'Use width:height with numbers above 0, for example 16:9, 1:1 or 3:2.';
+            if (all.tool === 'midjourney' || /^\d+\s*[:x\u00D7]?\s*\d*$/.test(val) || /\d\s*[:x\u00D7]\s*\d/.test(val)) return 'Usa ancho:alto con números mayores que 0, por ejemplo 16:9, 1:1 o 3:2.';
             return '';
         };
         const TOOLS = {
-            prompt: { src: 'Estudio de prompts', btn: '⚡ Generate prompt', gen: genPrompt, f: [
+            prompt: { src: 'Estudio de prompts', btn: '⚡ Generar prompt', gen: genPrompt, f: [
                 { id: 'type', l: 'Tipo de tarea', t: 'sel', o: [['writing', 'Redacción'], ['coding', 'Programación'], ['business', 'Negocios'], ['marketing', 'Marketing'], ['research', 'Investigación'], ['education', 'Educación'], ['image', 'Generación de imágenes'], ['youtube', 'Contenido para YouTube']] },
                 { id: 'tool', l: 'Aplicación de IA de destino', t: 'sel', o: [['any', 'Cualquier asistente de chat'], ['chatgpt', 'ChatGPT'], ['gemini', 'Gemini'], ['claude', 'Claude'], ['copilot', 'GitHub Copilot'], ['midjourney', 'Midjourney'], ['dalle', 'DALL·E / otro generador de imágenes']] },
                 { id: 'task', l: '¿Qué necesitas? (para imágenes: el tema)', t: 'area', req: 1, w: 1, max: 2000, ph: 'Ej.: redactar una propuesta para una pequeña empresa que necesita una web nueva', h: 'Describe con precisión el resultado que buscas.' },
-                { id: 'role', l: 'Role (opcional)', ph: 'Ej.: redactor publicitario sénior', show: ['type', notImg] },
-                { id: 'tone', l: 'Tone (opcional)', ph: 'Ej.: claro y persuasivo', show: ['type', notImg] },
-                { id: 'env', l: 'Lenguaje, framework y entorno', ph: 'e.g. React 18, Node 20', show: ['type', cod] },
+                { id: 'role', l: 'Rol (opcional)', ph: 'Ej.: redactor publicitario sénior', show: ['type', notImg] },
+                { id: 'tone', l: 'Tono (opcional)', ph: 'Ej.: claro y persuasivo', show: ['type', notImg] },
+                { id: 'env', l: 'Lenguaje, framework y entorno', ph: 'p. ej., React 18, Node 20', show: ['type', cod] },
                 { id: 'behavior', l: 'Comportamiento esperado', t: 'area', w: 1, max: 1500, ph: '¿Qué debe ocurrir cuando funcione correctamente?', show: ['type', cod] },
                 { id: 'code', l: 'Código existente o mensaje de error', t: 'area', w: 1, max: 4000, ph: 'Pega el código o el error exacto', show: ['type', cod] },
-                { id: 'style', l: 'Estilo visual', ph: 'e.g. watercolor, cinematic photo', show: ['type', img] },
-                { id: 'setting', l: 'Entorno / escenario', ph: 'e.g. misty coastline at dawn', show: ['type', img] },
-                { id: 'composition', l: 'Composición / encuadre', ph: 'e.g. wide shot, rule of thirds', show: ['type', img] },
-                { id: 'lighting', l: 'Iluminación', ph: 'e.g. soft golden light', show: ['type', img] },
-                { id: 'ratio', l: 'Relación de aspecto', ph: 'e.g. 16:9, 1:1 or 3:2', show: ['type', img], validate: ratioCheck },
-                { id: 'exclude', l: 'Elementos que se deben excluir', ph: 'e.g. text, watermark', show: ['type', img] },
-                { id: 'audience', l: 'Público', opt: 1, ph: 'e.g. Non-technical business owners', show: ['type', notImg] },
-                { id: 'format', l: 'Formato de salida', opt: 1, ph: 'e.g. Bullet list, table, email', show: ['type', notImg] },
+                { id: 'style', l: 'Estilo visual', ph: 'p. ej., acuarela, fotografía cinematográfica', show: ['type', img] },
+                { id: 'setting', l: 'Entorno / escenario', ph: 'p. ej., costa con niebla al amanecer', show: ['type', img] },
+                { id: 'composition', l: 'Composición / encuadre', ph: 'p. ej., plano general, regla de los tercios', show: ['type', img] },
+                { id: 'lighting', l: 'Iluminación', ph: 'p. ej., luz dorada suave', show: ['type', img] },
+                { id: 'ratio', l: 'Relación de aspecto', ph: 'p. ej., 16:9, 1:1 o 3:2', show: ['type', img], validate: ratioCheck },
+                { id: 'exclude', l: 'Elementos que se deben excluir', ph: 'p. ej., texto, marca de agua', show: ['type', img] },
+                { id: 'audience', l: 'Público', opt: 1, ph: 'p. ej., propietarios de pequeñas empresas sin conocimientos técnicos', show: ['type', notImg] },
+                { id: 'format', l: 'Formato de salida', opt: 1, ph: 'p. ej., lista con viñetas, tabla, correo electrónico', show: ['type', notImg] },
                 { id: 'length', l: 'Extensión', opt: 1, t: 'sel', o: [['', 'Automático'], ['Short', 'Corto'], ['Medium', 'Medio'], ['Detailed', 'Detallado']], show: ['type', notImg] },
-                { id: 'language', l: 'Idioma de respuesta', opt: 1, ph: 'e.g. English', show: ['type', notImg] },
+                { id: 'language', l: 'Idioma de respuesta', opt: 1, ph: 'p. ej., español, inglés o francés', show: ['type', notImg] },
                 { id: 'context', l: 'Antecedentes y contexto', opt: 1, t: 'area', w: 1, max: 2000, ph: 'Situación, objetivos y qué se ha intentado', show: ['type', notImg] },
                 { id: 'requirements', l: 'Debe incluir (un elemento por línea)', opt: 1, t: 'area', w: 1, max: 1500, show: ['type', notImg] },
                 { id: 'avoid', l: 'Elementos que se deben evitar (uno por línea)', opt: 1, t: 'area', w: 1, max: 1500, show: ['type', notImg] },
                 { id: 'examples', l: 'Ejemplos o material de referencia', opt: 1, t: 'area', w: 1, max: 2500, show: ['type', notImg] },
-                { id: 'success', l: 'Criterios de éxito', opt: 1, w: 1, ph: 'e.g. The client could approve it without edits', show: ['type', notImg] }] },
-            social: { src: 'Generador de publicaciones para redes', btn: '📱 Generate post', gen: genSocial, f: [
+                { id: 'success', l: 'Criterios de éxito', opt: 1, w: 1, ph: 'p. ej., el cliente puede aprobarlo sin cambios', show: ['type', notImg] }] },
+            social: { src: 'Generador de publicaciones para redes', btn: '📱 Generar publicación', gen: genSocial, f: [
                 { id: 'platform', l: 'Plataforma', t: 'sel', o: [['linkedin', 'Publicación de LinkedIn'], ['twitter', 'X / Twitter'], ['instagram', 'Texto para Instagram Reel']] },
                 { id: 'xformat', l: 'Formato de X', t: 'sel', o: [['single', 'Publicación individual'], ['thread', 'Hilo']], show: ['platform', ['twitter']] },
-                { id: 'topic', l: 'Tema o anuncio', req: 1, w: 1, max: 200, ph: 'e.g. fast websites for small businesses', h: 'Una frase breve funciona mejor.' },
+                { id: 'topic', l: 'Tema o anuncio', req: 1, w: 1, max: 200, ph: 'p. ej., sitios web rápidos para pequeñas empresas', h: 'Una frase breve funciona mejor.' },
                 { id: 'objective', l: 'Objetivo', t: 'sel', o: [['educate', 'Informar'], ['promote', 'Promocionar un servicio'], ['engage', 'Iniciar un debate'], ['announce', 'Hacer un anuncio']] },
-                { id: 'tone', l: 'Tone', t: 'sel', o: [['professional', 'Profesional'], ['friendly', 'Cercano'], ['bold', 'Enérgico y directo'], ['educational', 'Didáctico']] },
+                { id: 'tone', l: 'Tono', t: 'sel', o: [['professional', 'Profesional'], ['friendly', 'Cercano'], ['bold', 'Enérgico y directo'], ['educational', 'Didáctico']] },
                 { id: 'points', l: 'Puntos clave (uno por línea)', t: 'area', w: 1, max: 1200, ph: 'Beneficios reales o datos que quieres incluir', h: 'La publicación solo utiliza la información que escribas aquí.' },
-                { id: 'audience', l: 'Público objetivo', ph: 'e.g. small business owners' },
-                { id: 'niche', l: 'Nicho o servicio', ph: 'e.g. Web development' },
+                { id: 'audience', l: 'Público objetivo', ph: 'p. ej., propietarios de pequeñas empresas' },
+                { id: 'niche', l: 'Nicho o servicio', ph: 'p. ej., desarrollo web' },
                 { id: 'length', l: 'Extensión', t: 'sel', o: [['short', 'Corto'], ['medium', 'Medio'], ['long', 'Largo']] },
                 { id: 'cta', l: 'Llamada a la acción', ph: 'Déjalo vacío para usar una opción predeterminada adecuada al objetivo' },
-                { id: 'keywords', l: 'Palabras clave (separadas por comas)', opt: 1, ph: 'speed, SEO, design', h: 'Se utilizan para crear hashtags si no introduces los tuyos.' },
-                { id: 'hashtags', l: 'Tus hashtags', opt: 1, ph: '#webdev #smallbusiness' }] },
-            youtube: { src: 'Optimizador de metadatos de YouTube', btn: '▶️ Generate metadata', gen: genYoutube, f: [
-                { id: 'topic', l: 'Tema del vídeo', req: 1, w: 1, max: 200, ph: 'e.g. How to get freelance clients' },
+                { id: 'keywords', l: 'Palabras clave (separadas por comas)', opt: 1, ph: 'velocidad, SEO, diseño', h: 'Se utilizan para crear hashtags si no introduces los tuyos.' },
+                { id: 'hashtags', l: 'Tus hashtags', opt: 1, ph: '#desarrolloweb #pequeñasempresas' }] },
+            youtube: { src: 'Optimizador de metadatos de YouTube', btn: '▶️ Generar metadatos', gen: genYoutube, f: [
+                { id: 'topic', l: 'Tema del vídeo', req: 1, w: 1, max: 200, ph: 'p. ej., cómo conseguir clientes freelance' },
                 { id: 'vformat', l: 'Formato del vídeo', t: 'sel', o: [['tutorial', 'Tutorial'], ['guide', 'Guía'], ['listicle', 'Consejos / lista'], ['review', 'Reseña'], ['explainer', 'Explicación'], ['case', 'Demostración paso a paso']] },
-                { id: 'ctone', l: 'Tone', t: 'sel', o: [['Educational', 'Didáctico'], ['Professional', 'Profesional'], ['Casual', 'Informal'], ['Entertaining', 'Entretenido']] },
-                { id: 'keyword', l: 'Palabra clave principal', ph: 'e.g. freelance clients', h: 'Se utiliza de forma natural, sin forzarla en cada sección.' },
-                { id: 'benefit', l: 'Qué obtendrán los espectadores', ph: 'e.g. find your first three clients' },
-                { id: 'details', l: 'Contenido del vídeo (uno por línea)', t: 'area', w: 1, max: 2000, ph: 'Topics, or timestamped lines like "0:00 Intro"', h: 'Los capítulos solo se crean a partir de las marcas de tiempo que proporciones: el primero en 0:00, al menos tres, en orden y separados por un mínimo de 10 segundos.' },
-                { id: 'audience', l: 'Público objetivo', ph: 'e.g. new freelancers' },
-                { id: 'niche', l: 'Temática del canal', ph: 'e.g. Freelancing' },
-                { id: 'supporting', l: 'Palabras clave relacionadas (separadas por comas)', opt: 1, w: 1, ph: 'freelancing tips, client outreach' },
+                { id: 'ctone', l: 'Tono', t: 'sel', o: [['Educational', 'Didáctico'], ['Professional', 'Profesional'], ['Casual', 'Informal'], ['Entertaining', 'Entretenido']] },
+                { id: 'keyword', l: 'Palabra clave principal', ph: 'p. ej., clientes freelance', h: 'Se utiliza de forma natural, sin forzarla en cada sección.' },
+                { id: 'benefit', l: 'Qué obtendrán los espectadores', ph: 'p. ej., conseguir tus tres primeros clientes' },
+                { id: 'details', l: 'Contenido del vídeo (uno por línea)', t: 'area', w: 1, max: 2000, ph: 'Temas o líneas con marcas de tiempo como "0:00 Introducción"', h: 'Los capítulos solo se crean a partir de las marcas de tiempo que proporciones: el primero en 0:00, al menos tres, en orden y separados por un mínimo de 10 segundos.' },
+                { id: 'audience', l: 'Público objetivo', ph: 'p. ej., nuevos freelancers' },
+                { id: 'niche', l: 'Temática del canal', ph: 'p. ej., trabajo freelance' },
+                { id: 'supporting', l: 'Palabras clave relacionadas (separadas por comas)', opt: 1, w: 1, ph: 'consejos para freelancers, contacto con clientes' },
                 { id: 'cta', l: 'Llamada a la acción', opt: 1, w: 1, ph: 'Déjalo vacío para usar la opción predeterminada' }] }
         };
 
         /* ---------- UI LOGIC ---------- */
         const $ = id => document.getElementById(id), out = $('studioOutput'), status = $('outStatus'), copyBtn = $('copyBtn'), selBtn = $('selBtn');
-        const EMPTY = 'Your result will appear here. Fill in a tool above and press Generate.';
+        const EMPTY = 'El resultado aparecerá aquí. Completa una herramienta y pulsa Generar.';
         const keys = Object.keys(TOOLS), state = {};
         let current = 'prompt';
 
@@ -1061,7 +1061,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                     const row = document.createElement('div'); row.className = 'flex gap-3 items-start py-2 border-t border-slate-700/50';
                     const tx = document.createElement('span'); tx.className = 'flex-1 break-words text-slate-200'; tx.textContent = r.text;
                     const mt = document.createElement('span'); mt.className = 'text-xs text-slate-400 shrink-0 pt-1'; mt.textContent = r.meta;
-                    row.append(tx, mt, copyButton(r.text, 'Title ' + (i + 1))); box.appendChild(row);
+                    row.append(tx, mt, copyButton(r.text, 'Título ' + (i + 1))); box.appendChild(row);
                 });
                 else { const b = document.createElement('div'); b.className = 'sec-b text-slate-200'; b.textContent = sec.text; box.appendChild(b); }
                 out.appendChild(box);
