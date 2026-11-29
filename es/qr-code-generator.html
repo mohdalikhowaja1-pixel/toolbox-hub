@@ -638,7 +638,7 @@ MyToolX offers free browser-based tools for writers, freelancers and developers.
             var val = qrInput.value.trim();
             
             if (!val) {
-                qrContainer.innerHTML = '<div class="qr-placeholder w-[220px] h-[220px] rounded-xl flex items-center justify-center text-sm font-semibold">Enter text to preview</div>';
+                qrContainer.innerHTML = '<div class="qr-placeholder w-[220px] h-[220px] rounded-xl flex items-center justify-center text-sm font-semibold">Introduce texto para ver la vista previa</div>';
                 qrObj = null;
                 downloadBtn.style.opacity = '0.5';
                 shareBtn.style.opacity = '0.5';
@@ -649,7 +649,7 @@ MyToolX offers free browser-based tools for writers, freelancers and developers.
             shareBtn.style.opacity = '1';
 
             if (typeof QRCode === 'undefined') {
-                qrContainer.textContent = 'QR code library could not be loaded. Please check your connection and reload this page.';
+                qrContainer.textContent = 'No se pudo cargar la biblioteca de códigos QR. Comprueba tu conexión y vuelve a cargar la página.';
                 qrObj = null;
                 downloadBtn.disabled = true;
                 return;
@@ -679,7 +679,7 @@ MyToolX offers free browser-based tools for writers, freelancers and developers.
             if (!val) return;
 
             if (typeof QRCode === 'undefined') {
-                showToast('QR code library is unavailable. Please reload the page.');
+                showToast('La biblioteca de códigos QR no está disponible. Vuelve a cargar la página.');
                 return;
             }
             var tempDiv = document.createElement('div');
@@ -727,7 +727,7 @@ MyToolX offers free browser-based tools for writers, freelancers and developers.
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(val).then(function() {
-                    showToast("Link or text copied to clipboard!");
+                    showToast("¡Enlace o texto copiado al portapapeles!");
                 }).catch(function() {
                     window.prompt('Copy this link or text:', val);
                 });
