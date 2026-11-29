@@ -651,7 +651,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
         function updateBase64() {
             var raw = inputEl.value;
             if (!raw) {
-                outEl.textContent = 'Result will appear here...';
+                outEl.textContent = 'El resultado aparecerá aquí...';
                 outEl.style.color = '';
                 return;
             }
@@ -680,8 +680,8 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 outEl.style.color = '#34D399';
             } catch (error) {
                 outEl.textContent = error.message === 'Enter a valid Base64 string.' || error.name === 'InvalidCharacterError' || error.name === 'TypeError'
-                    ? 'Invalid Base64 input. Check the characters and padding, then try again.'
-                    : (error.message || 'Unable to convert this input.');
+                    ? 'Entrada Base64 no válida. Comprueba los caracteres y el relleno e inténtalo de nuevo.'
+                    : (error.message || 'No se puede convertir esta entrada.');
                 outEl.style.color = '#F87171';
             }
         }
@@ -693,11 +693,11 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
         function copyOutputText() {
             var txt = outEl.textContent;
-            if (!txt || txt === 'Result will appear here...') return;
+            if (!txt || txt === 'El resultado aparecerá aquí...') return;
             
             var original = copyBtn.innerHTML;
             navigator.clipboard.writeText(txt).then(function() {
-                copyBtn.textContent = '✅ Copied!';
+                copyBtn.textContent = '✅ ¡Copiado!';
                 setTimeout(function() { copyBtn.innerHTML = original; }, 1500);
             });
         }
@@ -705,7 +705,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
         function clearBase64() {
             inputEl.value = '';
-            outEl.textContent = 'Result will appear here...';
+            outEl.textContent = 'El resultado aparecerá aquí...';
             outEl.style.color = '';
         }
         window.clearBase64 = clearBase64;
