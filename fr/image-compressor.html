@@ -689,7 +689,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 return;
             }
             if (file.size > 10 * 1024 * 1024) {
-                alert('File is too large. Max 10MB.');
+                alert('Le fichier dépasse la taille maximale de 10 Mo.');
                 return;
             }
             
@@ -715,7 +715,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                     alert('L’image sélectionnée n’a pas pu être décodée. Veuillez utiliser un format compatible.');
                 };
                 img.onload = function() {
-                    resizeWidth.placeholder = 'Original: ' + img.width + 'px';
+                    resizeWidth.placeholder = 'Largeur d’origine : ' + img.width + 'px';
                     if (!resizeWidth.value) resizeWidth.value = img.width;
 
                     document.getElementById('origSize').textContent = (file.size / 1024).toFixed(1) + ' KB';
@@ -738,7 +738,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 return;
             }
 
-            compressBtn.textContent = 'Processing...';
+            compressBtn.textContent = 'Traitement en cours...';
             compressBtn.disabled = true;
 
             function failProcessing(message) {
@@ -754,13 +754,13 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             reader.onload = function(e) {
                 var img = new Image();
                 img.onerror = function() {
-                    failProcessing('The image could not be decoded. Please try a supported JPG, PNG or WebP file.');
+                    failProcessing('Impossible de décoder l’image. Veuillez utiliser un fichier JPG, PNG ou WebP compatible.');
                 };
                 img.onload = function() {
                     try {
                         var canvas = document.createElement('canvas');
                         var ctx = canvas.getContext('2d');
-                        if (!ctx) throw new Error('Canvas is unavailable in this browser.');
+                        if (!ctx) throw new Error('Canvas n’est pas disponible dans ce navigateur.');
 
                         var width = targetWidth || img.width;
                         var height = Math.max(1, Math.round((width / img.width) * img.height));
@@ -773,7 +773,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                         var quality = Number(qualitySlider.value) / 100;
                         canvas.toBlob(function(blob) {
                             if (!blob) {
-                                failProcessing('Image compression failed. Please try a different image or browser.');
+                                failProcessing('Échec de la compression. Veuillez essayer une autre image ou un autre navigateur.');
                                 return;
                             }
 
@@ -796,7 +796,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                         }, 'image/jpeg', quality);
                     } catch (error) {
                         console.error('Image compression failed:', error);
-                        failProcessing(error.message || 'Image compression failed. Please try again.');
+                        failProcessing(error.message || 'Échec de la compression. Veuillez réessayer.');
                     }
                 };
                 img.src = e.target.result;
