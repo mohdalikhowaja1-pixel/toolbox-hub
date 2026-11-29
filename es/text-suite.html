@@ -706,7 +706,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             caseInputEl.value = val;
             
             if (!silent && copyCaseBtn) {
-                copyCaseBtn.textContent = '✅ Converted!';
+                copyCaseBtn.textContent = '✅ ¡Convertido!';
                 setTimeout(function() { copyCaseBtn.innerHTML = '📋 Copiar'; }, 1500);
             }
         }
@@ -716,7 +716,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             if (!caseInputEl.value) return;
             var original = copyCaseBtn.innerHTML;
             navigator.clipboard.writeText(caseInputEl.value).then(function() {
-                copyCaseBtn.textContent = '✅ Copied!';
+                copyCaseBtn.textContent = '✅ ¡Copiado!';
                 setTimeout(function() { copyCaseBtn.innerHTML = original; }, 1500);
             });
         }
