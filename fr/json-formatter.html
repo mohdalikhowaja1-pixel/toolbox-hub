@@ -281,7 +281,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Formateur JSON pour développeurs, validateur de syntaxe et minificateur</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    JavaScript Object Notation (JSON) is the universal lightweight data-interchange format across REST APIs, GraphQL responses, microservices, cloud backend configurations, and NoSQL databases. The MyToolX Formateur JSON &amp; Validator provides instant pretty-print indentation, real-time RFC 8259 syntax checking, and single-click minification for complex API payloads directly inside your browser—with zero server uploads or tracking.
+                    JavaScript Object Notation (JSON) est un format universel et léger d’échange de données utilisé dans les API REST, les réponses GraphQL, les microservices, les configurations de backend cloud et les bases de données NoSQL. Le formateur et validateur JSON de MyToolX propose une mise en forme avec indentation, une vérification de la syntaxe selon la norme RFC 8259 en temps réel et une minification en un clic des charges utiles API complexes, directement dans votre navigateur, sans envoi de données vers un serveur ni suivi.
                 </p>
             </div>
 
@@ -305,8 +305,8 @@
                 <h2 class="text-lg font-bold">Comment formater, valider ou minifier du JSON</h2>
                 <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm muted leading-relaxed">
                     <li><strong>Coller du JSON brut :</strong> Collez la réponse de votre API, votre fichier de configuration ou votre chaîne JSON dans le champ ci-dessus : le formatage automatique commence immédiatement.</li>
-                    <li><strong>Formater ou minifier :</strong> Cliquez sur <em>Beautify JSON</em> pour obtenir un code lisible et indenté, ou sur <em>Minify JSON</em> pour supprimer les espaces et obtenir une chaîne compacte sur une seule ligne.</li>
-                    <li><strong>Valider et copier :</strong> En cas d’erreur de syntaxe, le message exact du parseur s’affiche en rouge. Une fois le JSON valide, cliquez sur <em>Copy Output</em> pour copier le JSON propre.</li>
+                    <li><strong>Formater ou minifier :</strong> Cliquez sur <em>Formater JSON</em> pour obtenir un code lisible et indenté, ou sur <em>Minifier JSON</em> pour supprimer les espaces et obtenir une chaîne compacte sur une seule ligne.</li>
+                    <li><strong>Valider et copier :</strong> En cas d’erreur de syntaxe, le message exact du parseur s’affiche en rouge. Une fois le JSON valide, cliquez sur <em>Copier le résultat</em> pour copier le JSON propre.</li>
                 </ol>
             </div>
 
@@ -490,7 +490,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             <!-- Bottom Copyright Bar -->
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. Tous droits réservés.</p>
-                <p>Many tools process your content in your browser; selected features use external services. See our Politique de confidentialité for details.</p>
+                <p>De nombreux outils traitent votre contenu dans votre navigateur ; certaines fonctionnalités utilisent des services externes. Consultez notre Politique de confidentialité pour en savoir plus.</p>
             </div>
         </div>
     </footer>
@@ -725,14 +725,14 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 ratingGroup.classList.add("hidden");
                 titleGroup.classList.remove("hidden");
                 commentLabel.textContent = "Detailed Suggestion Description *";
-                modalTitle.textContent = "Suggest a New Tool or Feature";
+                modalTitle.textContent = "Suggérer un nouvel outil ou une fonctionnalité";
             } else {
                 targetPageGroup.classList.remove("hidden");
                 suggestionCategoryGroup.classList.add("hidden");
                 ratingGroup.classList.remove("hidden");
                 titleGroup.classList.add("hidden");
                 commentLabel.textContent = "Written Comment *";
-                modalTitle.textContent = "Share Your Feedback";
+                modalTitle.textContent = "Partagez votre avis";
             }
         }
 
