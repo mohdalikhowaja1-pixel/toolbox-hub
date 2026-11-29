@@ -641,7 +641,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             if (a.type === 'howto') {
                 s = a.subject; var S = titleCase(s);
                 return { title: 'Comment ' + S + ' : guide étape par étape', alts: [S + ' pour débutants : guide pratique', 'Comment ' + S + ' (erreurs courantes et solutions)'], secs: [
-                    sec('Introduction', [], ['Name the problem the reader has and what they will be able to do after reading.', 'Say who this guide is for and roughly how long it takes.']),
+                    sec('Introduction', [], ['Décrivez le problème du lecteur et ce qu’il pourra faire après avoir lu le guide.', 'Précisez à qui s’adresse ce guide et combien de temps il faut prévoir.']),
                     sec('Ce dont vous avez besoin avant de commencer', ['Prérequis et outils', 'Temps et coût'], ['Ne listez que les éléments que vous avez vérifiés.']),
                     sec('Étapes : comment ' + s, ['Étape 1 : première action', 'Étape 2 : action suivante', 'Étape 3 : action suivante', 'Étape 4 : vérifier le résultat'], ['Pour chaque étape, indiquez quoi faire, pourquoi c’est important et quelle erreur fréquente éviter.']),
                     sec('Dépannage et erreurs courantes', [], ['Listez les problèmes que les lecteurs risquent de rencontrer et expliquez comment les résoudre.']),
@@ -652,7 +652,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             if (a.type === 'compare') {
                 var A = titleCase(a.a), B = titleCase(a.b);
                 return { title: A + ' vs ' + B + ' : différences clés et comment choisir', alts: [A + ' ou ' + B + ' ? Comparaison pratique', 'Choisir entre ' + A + ' et ' + B], secs: [
-                    sec('Introduction', [], ['Say who is choosing between these two and what decision they face.', 'State your verdict in one sentence, or promise it at the end.']),
+                    sec('Introduction', [], ['Expliquez qui doit choisir entre ces deux options et quelle décision cette personne doit prendre.', 'Donnez votre verdict en une phrase ou annoncez-le à la fin.']),
                     sec('Comparaison rapide', [], ['Un tableau synthétique présentant les critères les plus importants, avec une ligne par critère.']),
                     sec('Qu’est-ce que ' + a.a + ' ?', ['Présentation', 'Points forts', 'Limites']),
                     sec('Qu’est-ce que ' + a.b + ' ?', ['Présentation', 'Points forts', 'Limites']),
@@ -668,16 +668,16 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 for (i = 1; i <= count; i++) secs.push(sec(i + '. Pick ' + i, ['De quoi il s’agit', 'Idéal pour', 'Avantages et inconvénients', 'Prix (vérifiez le tarif actuel avant publication)']));
                 secs.push(sec('Comment choisir', [], ['Les deux ou trois critères les plus importants pour ' + a.subject + '.']), faq, sec('Conclusion', [], ['Rappelez votre meilleur choix et précisez à qui il convient.']));
                 
-                return { title: (a.count ? a.count + ' Best ' : 'Top ') + titleCase(a.subject) + (a.count ? ': Compared and Explained' : ': How to Choose'), alts: ['Best ' + titleCase(a.subject) + ': How to Choose the Right One', T + ' (Tested and Compared)'], secs: secs };
+                return { title: (a.count ? a.count + ' meilleurs ' : 'Les meilleurs ') + titleCase(a.subject) + (a.count ? ' : comparaison et explications' : ' : comment choisir'), alts: ['Les meilleurs ' + titleCase(a.subject) + ' : comment choisir le bon', T + ' (testé et comparé)'], secs: secs };
             }
             if (a.type === 'review') {
                 var R = titleCase(a.subject);
-                return { title: R + ' Review: Features, Pros, Cons and Verdict', alts: [R + ': Is It Worth It?', R + ' Review: Who It Is Best For'], secs: [
+                return { title: 'Avis sur ' + R + ' : fonctionnalités, avantages, inconvénients et verdict', alts: [R + ' : est-ce que cela en vaut la peine ?', 'Avis sur ' + R + ' : à qui convient-il le mieux'], secs: [
                     sec('Résumé et verdict', [], ['Présentez d’abord un verdict bref, puis développez les détails ci-dessous.']),
                     sec('Qu’est-ce que ' + a.subject + ' ?', [], ['Un court paragraphe expliquant de quoi il s’agit et qui le propose.']),
                     sec('Fonctionnalités clés', [], ['Ne mentionnez que les fonctionnalités que vous avez testées ou confirmées à partir de sources officielles.']),
                     sec('Expérience pratique', ['Méthode de test', 'Ce qui a fonctionné', 'Ce qui n’a pas fonctionné'], ['N’incluez cette section que si vous avez réellement utilisé le produit.']),
-                    sec('Avantages et inconvénients', ['Pros', 'Cons']),
+                    sec('Avantages et inconvénients', ['Avantages', 'Inconvénients']),
                     sec('Tarification', [], ['Vérifiez le prix actuel sur le site officiel avant publication.']),
                     sec('Alternatives', [], ['Présentez deux ou trois alternatives et précisez dans quels cas chacune convient mieux.']),
                     sec('À qui s’adresse-t-il ?', []),
@@ -686,7 +686,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             }
             if (a.type === 'explainer') {
                 var q = titleCase(a.subject) + '?';
-                return { title: q, alts: [titleCase(a.subject) + ': A Clear Explanation', titleCase(a.subject) + ': Everything You Need to Know'], secs: [
+                return { title: q, alts: [titleCase(a.subject) + ' : explication claire', titleCase(a.subject) + ' : tout ce qu’il faut savoir'], secs: [
                     sec('Réponse courte', [], ['Répondez directement à la question en 40 à 60 mots avant d’aborder les détails.']),
                     sec('Explication détaillée', ['Contexte', 'Fonctionnement ou raisons du phénomène', 'Ce que cela signifie pour le lecteur'], ['Décomposez la réponse en parties logiques et faciles à suivre.']),
                     sec('Exemples', [], ['Un ou deux exemples concrets et réels.']),
