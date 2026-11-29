@@ -1012,3 +1012,15 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 2. Test the language switcher in browser at desktop and mobile sizes, including keyboard operation and theme compatibility.
 3. Continue checking dynamic JavaScript UI messages, placeholders, FAQ content and localized internal links.
 4. Run the full static validator and JSON-LD checks before restoring any automatic workflow triggers.
+
+
+## Repository scope and exclusion audit — 2026-11-29
+
+- Reconfirmed development branch head before this audit: `d41c24b1ec8b2e451dfce2a6540e588007f98ce5`.
+- Git tree contains 210 tracked files, including 174 HTML files: 62 at repository root, 56 under `es/`, and 56 under `fr/`.
+- The sitemap intentionally covers 168 public language pages (56 per language). Six additional root-level HTML files are not in the sitemap: five purchase/thank-you utility pages and one Google site-verification file.
+- Inspected the five thank-you pages (`thank-budget.html`, `thank-you-ai.html`, `thank-you-contract.html`, `thank-you-cv.html`, `thank-you-excel.html`): each declares `noindex, nofollow`. Their exclusion from the public multilingual sitemap is appropriate based on their current purpose.
+- The Google verification file `google029c471afb34e549.html` is a 53-byte verification token file, not a content page; it is appropriately outside the multilingual sitemap.
+- Re-fetched `.github/workflows/multilingual-validation.yml`: it is configured with `workflow_dispatch` only, so normal pushes do not trigger this workflow. Keep this protection until a successful full validation run is confirmed.
+- Re-fetched `scripts/validate-multilingual.js` and confirmed its intended scope is the 168 sitemap pages plus 24 blog article triplets, including local-target, JavaScript syntax, canonical, hreflang, and Article/Breadcrumb JSON-LD checks. The script has NOT yet been executed successfully against this checkpoint.
+- This was a repository/source audit only. No live HTTP, browser, mobile, visual, or runtime test was performed. No code changes, merge, or deployment were made in this audit.
