@@ -773,7 +773,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             var txt = out.textContent;
             var original = copyBtn.innerHTML;
             navigator.clipboard.writeText(txt).then(function() {
-                copyBtn.textContent = '✅ Copied!';
+                copyBtn.textContent = '✅ Copié !';
                 setTimeout(function() { copyBtn.innerHTML = original; }, 1500);
             });
         }
@@ -781,7 +781,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
 
         function clearOutline() {
             input.value = '';
-            out.textContent = 'Waiting for input...';
+            out.textContent = 'En attente de votre saisie...';
             out.classList.remove('panel-error');
             hasResult = false;
             input.focus();
