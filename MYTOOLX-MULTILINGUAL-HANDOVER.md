@@ -1176,3 +1176,10 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 
 - Latest confirmed development commit before this handover update: `a4c9037672c8d9afc8f995fae23cffb18a41246f` — localized French homepage feedback placeholder. The Spanish homepage equivalent immediately precedes it.
 
+## Final targeted regression checkpoint — 2026-11-29
+- A final exact-string scan covered the 110 sitemap-listed localized HTML pages plus both localized homepages.
+- The homepages initially retained the shared English feedback suggestion placeholder “e.g. PDF Merger or Invoice Generator”; corrected both `es/index.html` and `fr/index.html` to their localized examples.
+- Repeated the exact-string scan after this correction. No remaining occurrences were found for the targeted English search controls, modal close tooltips, timer/tool-type labels, community/contact placeholders, dark-mode label assignment, shared feedback placeholder or the previously corrected dynamic Image Compressor, Text Summarizer, Password Generator, WordStorm, Math Sprint and Prompt Studio interface strings.
+- Latest confirmed development commit before this handover update: `a4c9037672c8d9afc8f995fae23cffb18a41246f` — French homepage feedback suggestion placeholder. The Spanish homepage correction is the immediately preceding commit.
+- This completes the targeted source-level language/UI string correction pass described above. It does not certify every paragraph as native-speaker reviewed, and it does not replace full script execution, browser/runtime testing or live HTTP testing.
+
