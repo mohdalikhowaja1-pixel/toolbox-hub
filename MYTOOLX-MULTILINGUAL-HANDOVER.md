@@ -1150,3 +1150,29 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Continue reviewing localized visible text and accessibility strings in a single consolidated pass. Do not repeat already completed scans unless a change makes a targeted regression check necessary.
 - User's future backlink/promotion instruction remains active: after technical audit and launch approval, teach and help execute a practical, safe backlink and promotion workflow. User plans to consider one month of OpenSEO (quoted as USD 8) at that stage. No purchase or paid-credit use without explicit approval.
 
+## Accessibility attributes and form-control language sweep — 2026-11-29
+
+### Findings corrected
+- Spanish and French homepage search UI: localized the search placeholder, search aria-label, clear-search aria-label and premium-bundle browse aria-label. Also localized the shared homepage feedback suggestion placeholder.
+- Spanish and French Math Sprint: localized the timer-duration accessibility label.
+- Spanish and French Text Suite: localized the tool-type accessibility label and both text-entry placeholders.
+- Spanish and French Community pages: localized the review-search placeholder.
+- Spanish and French Contact pages: localized the feedback/bug-report and message-entry placeholders.
+- Replaced English modal close tooltips `title="Close"` with `Cerrar` in the affected Spanish pages and `Fermer` in the affected French pages, including app, blog and About pages.
+- Kept established French SEO wording such as “premium” where it is used naturally as a common product/market term; the English UI labels and instructions were the items corrected.
+
+### Post-fix exact-string regression check
+- Re-scanned all 56 Spanish and 56 French sitemap page files, plus `es/index.html` and `fr/index.html`.
+- Confirmed none of the targeted old strings remain: English modal-close tooltip, homepage search placeholder/labels, Math Sprint timer label, Text Suite tool-type label/placeholders, community review placeholder, contact form placeholders, dark-mode UI assignment, generic English feedback placeholder, and the selected untranslated Prompt Studio/WordStorm/Image Compressor strings.
+- This was a targeted exact-string regression scan, not a claim that every English word in every page is an error. Product names, technical terms, code identifiers, brand wording and intentionally English generated content need context-based review.
+
+## Updated resume point — after accessibility sweep
+1. Continue review of visible page copy and dynamic UI output, especially Prompt Studio generated output labels, guidance, and whether Social Media / YouTube output language should follow the localized page. Do not alter generator algorithms without a clear behavior-preserving plan and validation.
+2. Recheck any text-only changes that also affect internal placeholder comparisons, form values or generated filenames. The Text Summarizer placeholder guard has already been synchronized with its localized empty-state text.
+3. Run the full Node validator against the exact current branch head when an authorized execution path is available. Current GitHub integration is read-only for workflow dispatch; the workflow remains manual-only and should not be changed to push-triggered.
+4. Browser/runtime testing remains outstanding: Spanish/French pages, language switching, dark/light theme, all tool interactions, feedback forms, mailto links, responsive layout, keyboard behavior, console/network errors and live HTTP status.
+5. Do not merge or deploy. Keep all changes on `multilingual-expansion` until the user explicitly approves the release.
+6. Once the technical audit and launch approval are complete, move to the planned one-month OpenSEO phase and provide step-by-step backlink education, safe prospecting, outreach and website promotion. No subscription purchase or paid-credit use without explicit user approval.
+
+- Latest confirmed development commit before this handover update: `a4c9037672c8d9afc8f995fae23cffb18a41246f` — localized French homepage feedback placeholder. The Spanish homepage equivalent immediately precedes it.
+
