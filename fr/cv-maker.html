@@ -1204,7 +1204,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
 
             var html = '';
             for (var i = 0; i < total; i++) {
-                html += '<section class="cv-paper cv-page layout-modern" data-page="' + (i + 1) + '" aria-label="Page ' + (i + 1) + ' of ' + total + '">' +
+                html += '<section class="cv-paper cv-page layout-modern" data-page="' + (i + 1) + '" aria-label="Page ' + (i + 1) + ' sur ' + total + '">' +
                     '<div class="modern-sidebar">' + renderAtoms(sidePages[i] || []) + '</div>' +
                     '<div class="modern-main">' + renderAtoms(mainPages[i] || []) + '</div></section>';
             }
@@ -1426,7 +1426,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                         textarea.value = res.text;
                         lastFix = { node: textarea, prev: original };
                         scheduleUpdate();
-                        showToast(' ' + res.changed + ' ligne(s) améliorée(s).'; // + (res.changed === 1 ? ' ligne.' : ' lignes.'), false, true);
+                        showToast(res.changed + (res.changed === 1 ? ' ligne améliorée.' : ' lignes améliorées.'), false, true);
                         finish('✅ Corrigé !');
                     }
                 } catch (err) {
