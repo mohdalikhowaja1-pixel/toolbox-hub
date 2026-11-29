@@ -638,7 +638,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             var val = qrInput.value.trim();
             
             if (!val) {
-                qrContainer.innerHTML = '<div class="qr-placeholder w-[220px] h-[220px] rounded-xl flex items-center justify-center text-sm font-semibold">Enter text to preview</div>';
+                qrContainer.innerHTML = '<div class="qr-placeholder w-[220px] h-[220px] rounded-xl flex items-center justify-center text-sm font-semibold">Saisissez du texte pour afficher l’aperçu</div>';
                 qrObj = null;
                 downloadBtn.style.opacity = '0.5';
                 shareBtn.style.opacity = '0.5';
@@ -649,7 +649,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             shareBtn.style.opacity = '1';
 
             if (typeof QRCode === 'undefined') {
-                qrContainer.textContent = 'QR code library could not be loaded. Please check your connection and reload this page.';
+                qrContainer.textContent = 'La bibliothèque de codes QR n’a pas pu être chargée. Vérifiez votre connexion et rechargez cette page.';
                 qrObj = null;
                 downloadBtn.disabled = true;
                 return;
@@ -679,7 +679,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             if (!val) return;
 
             if (typeof QRCode === 'undefined') {
-                showToast('QR code library is unavailable. Please reload the page.');
+                showToast('La bibliothèque de codes QR est indisponible. Veuillez recharger la page.');
                 return;
             }
             var tempDiv = document.createElement('div');
@@ -727,7 +727,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(val).then(function() {
-                    showToast("Link or text copied to clipboard!");
+                    showToast("Lien ou texte copié dans le presse-papiers !");
                 }).catch(function() {
                     window.prompt('Copy this link or text:', val);
                 });
