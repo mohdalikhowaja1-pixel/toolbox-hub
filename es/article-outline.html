@@ -773,7 +773,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             var txt = out.textContent;
             var original = copyBtn.innerHTML;
             navigator.clipboard.writeText(txt).then(function() {
-                copyBtn.textContent = '✅ Copied!';
+                copyBtn.textContent = '✅ ¡Copiado!';
                 setTimeout(function() { copyBtn.innerHTML = original; }, 1500);
             });
         }
@@ -781,7 +781,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
         function clearOutline() {
             input.value = '';
-            out.textContent = 'Waiting for input...';
+            out.textContent = 'Esperando el texto de entrada...';
             out.classList.remove('panel-error');
             hasResult = false;
             input.focus();
