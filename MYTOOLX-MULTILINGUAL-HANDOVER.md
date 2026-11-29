@@ -1069,3 +1069,15 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Additional French sitewide metadata/feedback copy commits appeared after this batch; the branch was rechecked and those commits were present at the time of the next handover refresh.
 - Validation limits: this batch used source inspection and JSON parsing only. It did not run the full repository validator or browser tests. The latest visible Actions failures still relate to older commits; there is no successful Actions run for the current branch head.
 - No production branch changes, merge, or deployment were made.
+
+
+## Full localized internal HTML navigation audit — 2026-11-29
+
+- Rechecked current development head before this audit: `46946b8f1b3b2c2b996beda2af12d6f077456ae4`.
+- Fetched and inspected all 112 localized HTML files (56 Spanish + 56 French) in batches.
+- Checked each page's HTML `href` and `src` attributes for same-origin root-level HTML links where a matching localized counterpart exists. This specifically catches navigation that would unexpectedly send Spanish/French visitors back to an English page.
+- Result: no such root-level English HTML navigation targets were found in the 112-page scan. Shared root-level assets (stylesheets, manifest, icons, language-switcher files) and external links were not treated as translation-navigation defects.
+- The recent commit `46946b8f1b3b2c2b996beda2af12d6f077456ae4` also corrected Spanish AI Bio Generator navigation and related/footer links to remain under `/es/`; the current source was included in the scan.
+- Sitemap verification was independently repeated against the current branch: 168 unique URLs, exactly 56 each for en/es/fr, each URL has the four expected reciprocal hreflang links (en/es/fr/x-default), and all 168 sitemap page paths exist in the tracked tree. No sitemap consistency errors were found.
+- This is a static source audit only. It does not prove external/live HTTP responses, browser routing, or dynamically generated navigation strings. Live website pages remain inaccessible through the current web-checking environment.
+- No source page was changed in this audit. No merge, deployment, or production branch modification was performed.
