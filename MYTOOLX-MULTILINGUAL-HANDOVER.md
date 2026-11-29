@@ -932,3 +932,40 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 2. Obtain a complete validation run when repository execution/Actions dispatch is available; inspect the result before restoring `push`/`pull_request` triggers.
 3. Re-enable automatic validation only after it passes, then verify the resulting run is green.
 4. Continue the remaining language QA and update this handover with each meaningful batch.
+
+
+## Social image metadata and targeted translation QA — 2026-11-29
+
+### Branch checkpoint
+- Verified active branch: `multilingual-expansion`.
+- Content changes in this batch are on the development branch only. No merge or deployment.
+- Latest content checkpoint before this handover update: `510ae9f564c196e1cc3bc2664d2985c9c4d7f246`.
+
+### Spanish and French social image alt audit
+- Audited Open Graph and Twitter image alt descriptions across all 56 Spanish and all 56 French HTML pages.
+- Corrected remaining English or mixed-language social image descriptions in Spanish and French for AI Bio Generator, Article Outline, Base64 Tool and Base64 guide, LinkedIn Bio guide, Text Suite guide, Color Converter, Community, Image Compressor, JSON Formatter, Loan EMI calculator, Love Calculator, Password Generator, Prompt Studio, QR Code Generator, SIP Calculator, Typing Test, Unit Converter and Reaction Time pages.
+- Added missing Open Graph/Twitter image alt descriptions to English, Spanish and French Giveaway, Math Sprint and WordStorm pages where the paired pages lacked these descriptions.
+- Fixed malformed Spanish Loan EMI alt text and polished Spanish/French Reaction Time, WordStorm and related tool image descriptions.
+- Rechecked the audited page source for the corrected values after updates where feasible.
+
+### Targeted content QA
+- Re-read English, Spanish and French CV Guide and Grammar Guide paragraphs and headings.
+- Spanish CV Guide content is present and coherently translated; the French CV example sentences in the French CV Guide are confirmed correct.
+- The previously reported French sentence in `es/blog-grammar-guide.html` was not present in the fetched current source. This exact user-reported issue remains marked as not reproduced rather than falsely claiming it was located.
+- Found a French heading accidentally left in `es/wordstorm.html` ("Étape par étape (ordinateur)") and corrected it to Spanish ("Paso a paso (ordenador)") in commit `510ae9f564c196e1cc3bc2664d2985c9c4d7f246`.
+- Corrected stale English Open Graph/Twitter titles and descriptions on Spanish/French Math Sprint and WordStorm pages. Replaced mixed-language 80% accuracy phrases with fully localized text.
+- Spanish/French localized social metadata for those game pages is now consistent with their localized page titles and descriptions.
+
+### Validation status and limitations
+- Automatic workflow remains manual-only to prevent repeated failure emails during ongoing QA.
+- Targeted source checks are passing for the previously reported identifier triplets and the reviewed metadata/content fixes.
+- Full repository validation still needs an actual full run. Do not restore automatic `push`/`pull_request` triggers until that run passes.
+- Browser/runtime testing, all-page visual review, language-switcher checks on every route, responsive/mobile checks, console/network checks, accessibility checks, and final SEO/canonical/hreflang live checks remain outstanding.
+- No merge, production deployment, or publishing-source change was performed.
+
+### Next steps
+1. Run the full static validator and sitemap/JSON-LD checks when workflow dispatch or a reliable repository execution environment is available; inspect every result.
+2. Continue systematic page-by-page Spanish/French translation QA beyond social metadata, especially visible tool UI, FAQs, footer, and mixed-language leftovers.
+3. Recheck all localized social image alt tags and the corrected WordStorm/Math Sprint metadata.
+4. Continue runtime/accessibility/SEO checks and update this handover with the verified results.
+5. Keep workflow automatic triggers paused until the full validation passes, then restore them and confirm a green run before considering release.
