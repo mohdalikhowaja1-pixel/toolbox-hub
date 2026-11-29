@@ -376,13 +376,13 @@
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
                     <a href="/fr/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← Tous les outils</a>
-                    <a href="/fr/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/fr/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="Accueil MyToolX">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
                 </div>
                 <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                    <button id="themeToggle" onclick="toggleTheme()" aria-label="Switch theme" title="Toggle Light/Mode sombre" class="h-8 sm:h-10 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 text-[10px] sm:text-xs font-bold transition-all hover:opacity-80" style="background: var(--chip-bg); color: var(--chip-text);">
+                    <button id="themeToggle" onclick="toggleTheme()" aria-label="Changer de thème" title="Basculer entre les modes clair et sombre" class="h-8 sm:h-10 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 text-[10px] sm:text-xs font-bold transition-all hover:opacity-80" style="background: var(--chip-bg); color: var(--chip-text);">
                         <span id="themeIcon" aria-hidden="true">🌙</span>
                         <span id="themeText" class="hidden sm:block">Mode sombre</span>
                     </button>
@@ -409,7 +409,7 @@
 
     <main class="max-w-7xl mx-auto px-4 py-8 w-full flex-grow">
 
-        <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
+        <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Fil d’Ariane">
             <a href="/fr/" class="hover:text-indigo-500">Accueil</a><span>/</span><a href="/fr/blog-cv-guide.html" class="hover:text-indigo-500">Guides</a><span>/</span><span style="color: var(--text); font-weight: 700;">Créateur de CV</span>
         </nav>
 
@@ -425,8 +425,8 @@
                 <div class="flex gap-2 items-center flex-wrap">
                     <a href="#cvPreviewCol" class="cv-jump btn-3d btn-chip px-3 py-2 text-xs font-bold">Aperçu ↓</a>
                     <button type="button" onclick="clearForm()" class="btn-3d btn-chip px-3 py-2 text-xs font-bold text-red-500 border-red-200">Effacer</button>
-                    <button type="button" onclick="printCV()" class="btn-3d btn-chip px-3 py-2 text-xs font-bold" aria-label="Imprimer resume">Imprimer</button>
-                    <button type="button" onclick="printCV()" class="btn-3d btn-primary px-4 py-2 text-xs font-bold flex items-center gap-2" aria-label="Save resume as PDF">🖨️ Enregistrer en PDF</button>
+                    <button type="button" onclick="printCV()" class="btn-3d btn-chip px-3 py-2 text-xs font-bold" aria-label="Imprimer le CV">Imprimer</button>
+                    <button type="button" onclick="printCV()" class="btn-3d btn-primary px-4 py-2 text-xs font-bold flex items-center gap-2" aria-label="Enregistrer le CV au format PDF">🖨️ Enregistrer en PDF</button>
                 </div>
             </div>
 
@@ -441,13 +441,13 @@
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">1. Informations personnelles</h3>
                         <div class="space-y-3">
-                            <input type="text" id="inpName" oninput="updateCV()" aria-label="Full name" placeholder="Full Name" class="input-field w-full p-3 rounded-xl text-sm font-bold" autocomplete="name">
-                            <input type="text" id="inpTitle" oninput="updateCV()" aria-label="Professional title" placeholder="Professional Title (e.g. Senior Accountant)" class="input-field w-full p-3 rounded-xl text-sm" autocomplete="organization-title">
+                            <input type="text" id="inpName" oninput="updateCV()" aria-label="Nom complet" placeholder="Nom complet" class="input-field w-full p-3 rounded-xl text-sm font-bold" autocomplete="name">
+                            <input type="text" id="inpTitle" oninput="updateCV()" aria-label="Intitulé professionnel" placeholder="Intitulé professionnel (p. ex. comptable senior)" class="input-field w-full p-3 rounded-xl text-sm" autocomplete="organization-title">
                             <div class="grid grid-cols-2 gap-3">
-                                <input type="email" id="inpEmail" oninput="updateCV()" aria-label="Email address" placeholder="Email" class="input-field w-full p-3 rounded-xl text-sm" autocomplete="email">
-                                <input type="tel" id="inpPhone" oninput="updateCV()" aria-label="Phone number" placeholder="Phone" class="input-field w-full p-3 rounded-xl text-sm" autocomplete="tel">
+                                <input type="email" id="inpEmail" oninput="updateCV()" aria-label="Adresse e-mail" placeholder="E-mail" class="input-field w-full p-3 rounded-xl text-sm" autocomplete="email">
+                                <input type="tel" id="inpPhone" oninput="updateCV()" aria-label="Numéro de téléphone" placeholder="Téléphone" class="input-field w-full p-3 rounded-xl text-sm" autocomplete="tel">
                             </div>
-                            <input type="text" id="inpLocation" oninput="updateCV()" aria-label="City and country" placeholder="City, Country" class="input-field w-full p-3 rounded-xl text-sm" autocomplete="address-level2">
+                            <input type="text" id="inpLocation" oninput="updateCV()" aria-label="Ville et pays" placeholder="Ville, pays" class="input-field w-full p-3 rounded-xl text-sm" autocomplete="address-level2">
                         </div>
                     </div>
 
@@ -456,13 +456,13 @@
                             <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">2. Résumé professionnel</h3>
                             <button type="button" data-fix-for="inpSummary" onclick="fixWithAI('inpSummary', this)" class="text-[10px] font-bold text-indigo-500 hover:text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md border border-indigo-100 flex items-center gap-1">✨ Relecture rapide</button>
                         </div>
-                        <textarea id="inpSummary" oninput="updateCV()" rows="3" aria-label="Professional summary" placeholder="Brief overview of your experience..." class="input-field w-full p-3 rounded-xl text-sm" autocomplete="off"></textarea>
+                        <textarea id="inpSummary" oninput="updateCV()" rows="3" aria-label="Résumé professionnel" placeholder="Bref aperçu de votre expérience..." class="input-field w-full p-3 rounded-xl text-sm" autocomplete="off"></textarea>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
                             <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">3. Expérience professionnelle</h3>
-                            <button type="button" aria-label="Add experience entry" onclick="addExperience()" class="btn-3d btn-chip px-2 py-1 text-[10px] font-bold">+ Ajouter</button>
+                            <button type="button" aria-label="Ajouter une expérience professionnelle" onclick="addExperience()" class="btn-3d btn-chip px-2 py-1 text-[10px] font-bold">+ Ajouter</button>
                         </div>
                         <div id="experienceContainer" class="space-y-4"></div>
                     </div>
@@ -470,43 +470,43 @@
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
                             <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">4. Formation</h3>
-                            <button type="button" aria-label="Add education entry" onclick="addEducation()" class="btn-3d btn-chip px-2 py-1 text-[10px] font-bold">+ Ajouter</button>
+                            <button type="button" aria-label="Ajouter une formation" onclick="addEducation()" class="btn-3d btn-chip px-2 py-1 text-[10px] font-bold">+ Ajouter</button>
                         </div>
                         <div id="educationContainer" class="space-y-4"></div>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">5. Compétences</h3>
-                        <textarea id="inpSkills" oninput="updateCV()" rows="2" aria-label="Skills, separated by commas" placeholder="e.g. Project Management, Data Analysis, Python" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
+                        <textarea id="inpSkills" oninput="updateCV()" rows="2" aria-label="Compétences, séparées par des virgules" placeholder="p. ex. gestion de projet, analyse de données, Python" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">6. Certifications</h3>
-                        <textarea id="inpCerts" oninput="updateCV()" rows="2" aria-label="Certifications, separated by commas or new lines" placeholder="e.g. PMP Certification (2022)" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
+                        <textarea id="inpCerts" oninput="updateCV()" rows="2" aria-label="Certifications, séparées par des virgules ou des lignes" placeholder="p. ex. certification PMP (2022)" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">7. Langues</h3>
-                        <input type="text" id="inpLangs" oninput="updateCV()" aria-label="Languages, separated by commas" placeholder="e.g. English (Native), Spanish (Fluent)" class="input-field w-full p-3 rounded-xl text-sm">
+                        <input type="text" id="inpLangs" oninput="updateCV()" aria-label="Langues, séparées par des virgules" placeholder="p. ex. anglais (langue maternelle), espagnol (courant)" class="input-field w-full p-3 rounded-xl text-sm">
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">8. Références</h3>
-                        <textarea id="inpRefs" oninput="updateCV()" rows="2" aria-label="References" placeholder="e.g. Available upon request" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
+                        <textarea id="inpRefs" oninput="updateCV()" rows="2" aria-label="Références" placeholder="p. ex. disponibles sur demande" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
                 </div>
 
                 <!-- RIGHT: PREVIEW -->
                 <div id="cvPreviewCol" class="cv-preview-col">
-                    <div class="cv-preview-bar" role="toolbar" aria-label="Preview controls">
+                    <div class="cv-preview-bar" role="toolbar" aria-label="Commandes de l’aperçu">
                         <span id="cvPageInfo" class="cv-page-info" aria-live="polite">1 page · A4</span>
                         <div class="cv-bar-actions">
-                            <button type="button" id="cvPrev" class="cv-bar-btn" aria-label="Previous page" disabled>‹</button>
-                            <button type="button" id="cvNext" class="cv-bar-btn" aria-label="Next page" disabled>›</button>
+                            <button type="button" id="cvPrev" class="cv-bar-btn" aria-label="Page précédente" disabled>‹</button>
+                            <button type="button" id="cvNext" class="cv-bar-btn" aria-label="Page suivante" disabled>›</button>
                             <button type="button" id="cvZoom" class="cv-bar-btn" aria-pressed="false">🔍 Taille réelle</button>
                         </div>
                     </div>
-                    <div id="cvViewport" class="cv-viewport" role="region" aria-label="Live resume preview" tabindex="0">
+                    <div id="cvViewport" class="cv-viewport" role="region" aria-label="Aperçu du CV en direct" tabindex="0">
                         <div id="cvScaler" class="cv-scaler">
                             <div id="cvPreview" class="cv-pages"></div>
                         </div>
@@ -656,20 +656,20 @@
                 
                 <!-- COLUMN 1: Logo & Description -->
                 <div class="lg:col-span-5">
-                    <a href="/fr/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/fr/" class="flex items-center gap-2 mb-4 group" aria-label="Accueil MyToolX">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
 MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les freelances et les développeurs. La plupart ne nécessitent aucun compte. De nombreux outils traitent le contenu localement, tandis que certaines fonctionnalités et les statistiques du site utilisent des services externes. Consultez notre Politique de confidentialité pour plus de détails.
                     </p>
-                    <div class="social-links-row" aria-label="MyToolX social media links">
-                        <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
+                    <div class="social-links-row" aria-label="Réseaux sociaux de MyToolX">
+                        <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX sur Facebook" title="Facebook" class="social-btn fb-btn">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
                             </svg>
                         </a>
-                        <a href="https://www.instagram.com/mytoolx0?fqnt=dm05bDBzazZ6Nmpp" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Instagram" title="Instagram" class="social-btn ig-btn">
+                        <a href="https://www.instagram.com/mytoolx0?fqnt=dm05bDBzazZ6Nmpp" target="_blank" rel="noopener noreferrer" aria-label="MyToolX sur Instagram" title="Instagram" class="social-btn ig-btn">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                             </svg>
@@ -687,7 +687,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                         
                         <!-- THE PREMIUM BUTTON (Replaces Compresseur d’images) -->
                         <div class="flex items-start mt-0.5"> 
-                            <a href="/fr/premium.html" class="link-premium-gold" aria-label="Visit the Premium Store">
+                            <a href="/fr/premium.html" class="link-premium-gold" aria-label="Visiter la boutique premium">
                                 <span class="star-icon">⭐</span> Premium
                             </a>
                         </div>
@@ -728,10 +728,10 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                         <!-- Row 10 (Extra space filled) -->
                          <a href="/fr/text-summarizer.html">Résumeur IA</a>
                         <a href="/fr/color-converter.html">Convertisseur de couleurs</a>
-			<a href="/fr/math-sprint.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Math Sprint Game</a>
-                        <a href="/fr/wordstorm.html" class="footer-game-link"><span aria-hidden="true">⭐</span> WordStorm Game</a>
-			<a href="/fr/reaction-time-test.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Reaction Test</a>
-			<a href="/fr/word-scramble.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Word Scramble</a>
+			<a href="/fr/math-sprint.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Jeu Math Sprint</a>
+                        <a href="/fr/wordstorm.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Jeu WordStorm</a>
+			<a href="/fr/reaction-time-test.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Test de réaction</a>
+			<a href="/fr/word-scramble.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Mots mélangés</a>
                     </div>
                 </div>
 
@@ -751,7 +751,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                         <div>
                             <h3>Informations légales</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="/fr/blog.html">Blog &amp; Guides</a></li>
+                                <li><a href="/fr/blog.html">Blog et guides</a></li>
                                 <li><a href="/fr/privacy.html">Politique de confidentialité</a></li>
                                 <li><a href="/fr/terms.html">Conditions d’utilisation</a></li>
                                 <li><a href="/fr/">Plan du site</a></li>
@@ -785,7 +785,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 <div>
                     <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Que souhaitez-vous partager ? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
-                        <option value="review">⭐ Rate &amp; Review a Tool / Game</option>
+                        <option value="review">⭐ Évaluer un outil ou un jeu</option>
                         <option value="suggestion">💡 Proposer un nouvel outil ou une fonctionnalité</option>
                     </select>
                 </div>
@@ -795,7 +795,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider muted mb-1">Évaluation de :</label>
                         <div class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-black flex items-center gap-2" style="background: var(--chip-bg); color: var(--primary);">
-                            📄 Live CV Maker
+                            📄 Créateur de CV en direct
                         </div>
                         <input type="hidden" id="targetPageId" value="cv-maker">
                     </div>
@@ -828,24 +828,24 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                     </div>
                     <div id="titleGroup">
                         <label for="suggestionTitle" class="block text-xs font-bold uppercase tracking-wider muted mb-1">Titre court de l’idée *</label>
-                        <input type="text" id="suggestionTitle" name="suggestionTitle" maxlength="80" placeholder="e.g. PDF Merger or Invoice Generator" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+                        <input type="text" id="suggestionTitle" name="suggestionTitle" maxlength="80" placeholder="p. ex. fusion de PDF ou générateur de factures" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                     </div>
                 </div>
 
                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="authorName" class="block text-xs font-bold uppercase tracking-wider muted mb-1">Nom (facultatif)</label>
-                        <input type="text" id="authorName" name="authorName" maxlength="40" placeholder="Anonymous" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+                        <input type="text" id="authorName" name="authorName" maxlength="40" placeholder="Anonyme" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                     </div>
                     <div>
                         <label for="country" class="block text-xs font-bold uppercase tracking-wider muted mb-1">Pays (facultatif)</label>
-                        <input type="text" id="country" name="country" maxlength="40" placeholder="e.g. US, UK, PK" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+                        <input type="text" id="country" name="country" maxlength="40" placeholder="p. ex. FR, BE, CH" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                     </div>
                 </div>
 
                 <div>
                     <label for="commentText" id="commentLabel" class="block text-xs font-bold uppercase tracking-wider muted mb-1">3. Votre commentaire *</label>
-                    <textarea id="commentText" name="commentText" required rows="3" maxlength="400" placeholder="Write a quick note about your experience..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-medium"></textarea>
+                    <textarea id="commentText" name="commentText" required rows="3" maxlength="400" placeholder="Décrivez brièvement votre expérience..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-medium"></textarea>
                 </div>
 
                 <p class="text-[11px] muted leading-relaxed">
@@ -892,7 +892,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                     text.textContent = 'Mode sombre';
                 } else {
                     icon.textContent = '☀️';
-                    text.textContent = 'Light Mode';
+                    text.textContent = 'Mode clair';
                 }
             }
             
@@ -943,13 +943,13 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             div.style.background = 'var(--input-bg)';
             div.id = id;
             div.innerHTML = `
-                <button type="button" onclick="removeBlock('${id}')" aria-label="Supprimer this experience entry" class="absolute top-2 right-2 text-red-500 font-bold text-xs hover:underline">Supprimer</button>
+                <button type="button" onclick="removeBlock('${id}')" aria-label="Supprimer cette expérience professionnelle" class="absolute top-2 right-2 text-red-500 font-bold text-xs hover:underline">Supprimer</button>
                 <div class="space-y-2 mt-2">
-                    <input type="text" class="exp-title input-field w-full p-2 rounded-lg text-xs font-bold" placeholder="Job Title" aria-label="Job title" value="${escapeHTML(data.title)}" oninput="updateCV()" autocomplete="organization-title">
-                    <input type="text" class="exp-company input-field w-full p-2 rounded-lg text-xs" placeholder="Entreprise Name" aria-label="Entreprise name" value="${escapeHTML(data.company)}" oninput="updateCV()" autocomplete="organization">
-                    <input type="text" class="exp-dates input-field w-full p-2 rounded-lg text-xs" placeholder="Dates (e.g. Jan 2020 - Present)" aria-label="Employment dates" value="${escapeHTML(data.dates)}" oninput="updateCV()">
+                    <input type="text" class="exp-title input-field w-full p-2 rounded-lg text-xs font-bold" placeholder="Intitulé du poste" aria-label="Intitulé du poste" value="${escapeHTML(data.title)}" oninput="updateCV()" autocomplete="organization-title">
+                    <input type="text" class="exp-company input-field w-full p-2 rounded-lg text-xs" placeholder="Nom de l’entreprise" aria-label="Nom de l’entreprise" value="${escapeHTML(data.company)}" oninput="updateCV()" autocomplete="organization">
+                    <input type="text" class="exp-dates input-field w-full p-2 rounded-lg text-xs" placeholder="Dates (p. ex. janv. 2020 à aujourd’hui)" aria-label="Dates d’emploi" value="${escapeHTML(data.dates)}" oninput="updateCV()">
                     <div class="relative">
-                        <textarea class="exp-desc input-field w-full p-2 rounded-lg text-xs" rows="2" placeholder="Describe your achievements (one per line)..." aria-label="Job achievements, one per line" oninput="updateCV()">${escapeHTML(data.desc)}</textarea>
+                        <textarea class="exp-desc input-field w-full p-2 rounded-lg text-xs" rows="2" placeholder="Décrivez vos réalisations (une par ligne)..." aria-label="Réalisations professionnelles, une par ligne" oninput="updateCV()">${escapeHTML(data.desc)}</textarea>
                         <button type="button" onclick="fixWithAI(null, this)" class="absolute bottom-2 right-2 text-[9px] font-bold text-indigo-500 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-100">✨ Relecture rapide</button>
                     </div>
                 </div>
@@ -970,11 +970,11 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             div.style.background = 'var(--input-bg)';
             div.id = id;
             div.innerHTML = `
-                <button type="button" onclick="removeBlock('${id}')" aria-label="Supprimer this education entry" class="absolute top-2 right-2 text-red-500 font-bold text-xs hover:underline">Supprimer</button>
+                <button type="button" onclick="removeBlock('${id}')" aria-label="Supprimer cette formation" class="absolute top-2 right-2 text-red-500 font-bold text-xs hover:underline">Supprimer</button>
                 <div class="space-y-2 mt-2">
-                    <input type="text" class="edu-degree input-field w-full p-2 rounded-lg text-xs font-bold" placeholder="Degree (e.g. B.Sc Computer Science)" aria-label="Degree" value="${escapeHTML(data.degree)}" oninput="updateCV()">
-                    <input type="text" class="edu-school input-field w-full p-2 rounded-lg text-xs" placeholder="University / School" aria-label="University or school" value="${escapeHTML(data.school)}" oninput="updateCV()">
-                    <input type="text" class="edu-year input-field w-full p-2 rounded-lg text-xs" placeholder="Graduation Year" aria-label="Graduation year" value="${escapeHTML(data.year)}" oninput="updateCV()">
+                    <input type="text" class="edu-degree input-field w-full p-2 rounded-lg text-xs font-bold" placeholder="Diplôme (p. ex. licence en informatique)" aria-label="Diplôme" value="${escapeHTML(data.degree)}" oninput="updateCV()">
+                    <input type="text" class="edu-school input-field w-full p-2 rounded-lg text-xs" placeholder="Université / établissement" aria-label="Université ou établissement" value="${escapeHTML(data.school)}" oninput="updateCV()">
+                    <input type="text" class="edu-year input-field w-full p-2 rounded-lg text-xs" placeholder="Année d’obtention" aria-label="Année d’obtention" value="${escapeHTML(data.year)}" oninput="updateCV()">
                 </div>
             `;
             container.appendChild(div);
@@ -984,7 +984,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
 
         // --- CLEAR FORM ---
         function clearForm() {
-            if (!confirm("Are you sure you want to clear all resume data?")) return;
+            if (!confirm("Voulez-vous vraiment effacer toutes les données du CV ?")) return;
 
             ['inpName', 'inpTitle', 'inpEmail', 'inpPhone', 'inpLocation', 'inpSummary', 'inpSkills', 'inpCerts', 'inpLangs', 'inpRefs'].forEach(function (id) {
                 var e = el(id);
@@ -1284,7 +1284,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         }
         function updatePageInfo() {
             var info = el('cvPageInfo');
-            if (info) info.textContent = pageCount === 1 ? '1 page · A4' : 'Page ' + currentPage + ' of ' + pageCount + ' · A4';
+            if (info) info.textContent = pageCount === 1 ? '1 page · A4' : 'Page ' + currentPage + ' sur ' + pageCount + ' · A4';
             var prev = el('cvPrev'), next = el('cvNext');
             if (prev) prev.disabled = currentPage <= 1;
             if (next) next.disabled = currentPage >= pageCount;
@@ -1404,13 +1404,13 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         function fixWithAI(targetId, btnElement) {
             var textarea = targetId ? el(targetId) : (btnElement && btnElement.parentElement ? btnElement.parentElement.querySelector('textarea') : null);
             var btn = btnElement || (targetId ? document.querySelector('[data-fix-for="' + targetId + '"]') : null);
-            if (!textarea) { showToast('Could not find the text field to fix.', true); return; }
+            if (!textarea) { showToast('Le champ de texte à corriger est introuvable.', true); return; }
             if (btn && btn.getAttribute('data-busy') === '1') return;      
             var original = textarea.value;
-            if (!original.trim()) { showToast('Nothing to fix yet - type some text first.', false); return; }
+            if (!original.trim()) { showToast('Rien à corriger pour le moment. Saisissez d’abord du texte.', false); return; }
 
             var label = btn ? btn.innerHTML : '';
-            if (btn) { btn.setAttribute('data-busy', '1'); btn.disabled = true; btn.innerHTML = '✨ Fixing...'; }
+            if (btn) { btn.setAttribute('data-busy', '1'); btn.disabled = true; btn.innerHTML = '✨ Correction...'; }
             function finish(text) {
                 if (!btn) return;
                 btn.innerHTML = text;
@@ -1420,18 +1420,18 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 try {
                     var res = fixText(original, textarea.id === 'inpSummary');
                     if (res.text === original) {
-                        showToast('Looks good - no changes needed.', false);
-                        finish('✓ Looks good');
+                        showToast('Le texte est correct. Aucune modification nécessaire.', false);
+                        finish('✓ Aucun changement');
                     } else {
                         textarea.value = res.text;
                         lastFix = { node: textarea, prev: original };
                         scheduleUpdate();
-                        showToast('Improved ' + res.changed + (res.changed === 1 ? ' line.' : ' lines.'), false, true);
-                        finish('✅ Fixed!');
+                        showToast(' ' + res.changed + ' ligne(s) améliorée(s).'; // + (res.changed === 1 ? ' ligne.' : ' lignes.'), false, true);
+                        finish('✅ Corrigé !');
                     }
                 } catch (err) {
-                    showToast('AI Fix failed. Your text was not changed.', true);
-                    finish('❌ Failed');
+                    showToast('La correction a échoué. Votre texte n’a pas été modifié.', true);
+                    finish('❌ Échec');
                 }
             }, 40);
         }
@@ -1443,7 +1443,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             el('cvZoom').addEventListener('click', function () {
                 zoomFull = !zoomFull;
                 this.setAttribute('aria-pressed', zoomFull ? 'true' : 'false');
-                this.textContent = zoomFull ? '🔍 Fit to width' : '🔍 Taille réelle';
+                this.textContent = zoomFull ? '🔍 Ajuster à la largeur' : '🔍 Taille réelle';
                 rescale();
             });
             el('cvToastUndo').addEventListener('click', function () {
