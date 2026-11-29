@@ -220,7 +220,7 @@
     <span id="themeText" class="hidden sm:block">Mode sombre</span>
 </button>
 
-<!-- Community Link -->
+<!-- Communauté Link -->
 <a href="/fr/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
     💬 Communauté
 </a>                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
@@ -326,7 +326,7 @@
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Cet outil fournit-il de véritables réponses IA ?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. The Studio de prompts prepares prompts for apps such as ChatGPT, Gemini, Claude, GitHub Copilot, Midjourney or DALL·E.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Non. Le Studio de prompts prépare des instructions pour des applications comme ChatGPT, Gemini, Claude, GitHub Copilot, Midjourney ou DALL·E.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Mon texte est-il envoyé quelque part ?</h3>
@@ -396,7 +396,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                         </div>
 
                         <!-- Row 2 -->
-                        <a href="/fr/prompt-studio.html">AI Studio de prompts</a>
+                        <a href="/fr/prompt-studio.html">Studio de prompts IA</a>
                         <a href="/fr/image-compressor.html">Compresseur d’images</a>
                         
                         <!-- Row 3 -->
@@ -447,7 +447,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                                 <li><a href="/fr/">Accueil</a></li>
                                 <li><a href="/fr/about.html">À propos</a></li>
                                 <li><a href="/fr/contact.html">Contact</a></li>
-				<li><a href="/fr/community.html">Community</a></li>
+				<li><a href="/fr/community.html">Communauté</a></li>
 
                             </ul>
                         </div>
@@ -457,7 +457,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                                 <li><a href="/fr/blog.html">Blog et guides</a></li>
                                 <li><a href="/fr/privacy.html">Politique de confidentialité</a></li>
                                 <li><a href="/fr/terms.html">Conditions d’utilisation</a></li>
-                                <li><a href="/fr/">Sitemap</a></li>
+                                <li><a href="/fr/">Plan du site</a></li>
                             </ul>
                         </div>
                     </div>
@@ -484,7 +484,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 <button type="button" onclick="closeFeedbackModal()" aria-label="Fermer la fenêtre" title="Fermer" class="mtx-modal-close">✕</button>
             </div>
 
-            <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
+            <form id="communityForm" onsubmit="submitCommunautéFeedback(event)" class="space-y-4">
                 <div>
                     <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Que souhaitez-vous partager ? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
@@ -1164,7 +1164,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 else { selectOut(); setStatus('Votre navigateur a bloqué la copie. Le résultat est sélectionné : appuyez sur Ctrl+C.', 'warn'); }
             }
         }
-        function copyOutputText() { const st = state[current]; if (st) copyText(st.copyAll, st.stale ? 'outdated output' : 'all output'); else setStatus('Rien à copier pour le moment.', 'warn'); }
+        function copyOutputText() { const st = state[current]; if (st) copyText(st.copyAll, st.stale ? 'résultat obsolète' : 'tout le résultat'); else setStatus('Rien à copier pour le moment.', 'warn'); }
         
         $('clearBtn').addEventListener('click', clearStudio);
         copyBtn.addEventListener('click', copyOutputText);
@@ -1207,14 +1207,14 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 suggestionCategoryGroup.classList.remove("hidden");
                 ratingGroup.classList.add("hidden");
                 titleGroup.classList.remove("hidden");
-                commentLabel.textContent = "Detailed Suggestion Description *";
+                commentLabel.textContent = "Description détaillée de la suggestion *";
                 modalTitle.textContent = "Suggérer un outil ou une fonctionnalité";
             } else {
                 targetPageGroup.classList.remove("hidden");
                 suggestionCategoryGroup.classList.add("hidden");
                 ratingGroup.classList.remove("hidden");
                 titleGroup.classList.add("hidden");
-                commentLabel.textContent = "Written Comment *";
+                commentLabel.textContent = "Commentaire écrit *";
                 modalTitle.textContent = "Partagez votre avis";
             }
         }
@@ -1257,7 +1257,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             updateStars(currentRating);
         });
 
-        async function submitCommunityFeedback(event) {
+        async function submitCommunautéFeedback(event) {
             event.preventDefault();
             const errorBox = document.getElementById("formError");
             const successBox = document.getElementById("formSuccess");
