@@ -89,10 +89,10 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "Comment jouer à WordStorm ?", "acceptedAnswer": { "@type": "Answer", "text": "Phrases fall from the top of the screen. Type the letters of the phrase before it reaches the bottom. A cleared phrase bursts and earns points. A phrase that reaches the bottom costs you a heart." } },
-            { "@type": "Question", "name": "Puis-je jouer sur un téléphone ou une tablette ?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. On touch devices, the game switches to Tap Mode. Instead of typing, tap any falling phrase to clear it. Both modes share the same lives, combos, themes, and scores." } },
-            { "@type": "Question", "name": "Combien y a-t-il de mondes ?", "acceptedAnswer": { "@type": "Answer", "text": "Five worlds: Ocean, Sky, Mountain, Space, and Night City. Each world has its own phrases, background, and feel. The faster you clear a world, the faster the next one unlocks." } },
-            { "@type": "Question", "name": "Le jeu enregistre-t-il mon meilleur score ?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your best score, best combo multiplier, and the highest world you have reached are saved locally in your browser. Nothing is ever sent to a server." } }
+            { "@type": "Question", "name": "Comment jouer à WordStorm ?", "acceptedAnswer": { "@type": "Answer", "text": "Les phrases tombent du haut de l’écran. Tapez leurs lettres avant qu’elles n’atteignent le bas. Une phrase terminée disparaît et rapporte des points. Une phrase qui touche le sol vous coûte une vie." } },
+            { "@type": "Question", "name": "Puis-je jouer sur un téléphone ou une tablette ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Sur les appareils tactiles, le jeu passe en mode tactile. Au lieu de taper, touchez une phrase qui tombe pour l’éliminer. Les deux modes partagent les vies, les combos, les mondes et les scores." } },
+            { "@type": "Question", "name": "Combien y a-t-il de mondes ?", "acceptedAnswer": { "@type": "Answer", "text": "Five worlds: Océan, Ciel, Montagne, Espace, and Ville nocturne. Each world has its own phrases, background, and feel. The faster you clear a world, the faster the next one unlocks." } },
+            { "@type": "Question", "name": "Le jeu enregistre-t-il mon meilleur score ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Votre meilleur score, votre multiplicateur de combo maximal et le monde le plus avancé atteint sont enregistrés localement dans votre navigateur. Rien n’est envoyé à un serveur." } }
           ]
         }
       ]
@@ -744,7 +744,7 @@
 
                 <!-- Stage HUD -->
                 <div class="stage-hud">
-                    <div id="shWorld" class="sh-world">🌊 Ocean · 0/10</div>
+                    <div id="shWorld" class="sh-world">🌊 Océan · 0/10</div>
                     <div id="shHearts" class="sh-hearts">
                         <span class="heart">❤️</span>
                         <span class="heart">❤️</span>
@@ -773,7 +773,7 @@
                 <!-- World banner -->
                 <div id="worldBanner" class="world-banner">
                     <div id="wbIcon" class="wb-icon">🌊</div>
-                    <div id="wbName" class="wb-name">Ocean</div>
+                    <div id="wbName" class="wb-name">Océan</div>
                     <div id="wbSub" class="wb-sub">Vague 1 sur 5</div>
                 </div>
 
@@ -812,7 +812,7 @@
                 <div class="flex-1 rounded-xl px-4 py-3 flex items-center justify-between" style="background: var(--chip-bg);">
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-wider muted block">Meilleur monde</span>
-                        <span id="bestWorldDisplay" class="text-sm font-black" style="color: var(--text);">Ocean</span>
+                        <span id="bestWorldDisplay" class="text-sm font-black" style="color: var(--text);">Océan</span>
                     </div>
                     <span class="text-2xl" aria-hidden="true">🏆</span>
                 </div>
@@ -835,11 +835,11 @@
             <div class="space-y-4">
                 <h3 class="text-lg font-bold">Étape par étape (ordinateur)</h3>
                 <ol class="list-decimal pl-5 text-sm muted space-y-2">
-                    <li><strong>Appuyez sur Démarrer.</strong> Un compte à rebours 3-2-1 s’affiche, puis le monde Ocean apparaît et les phrases commencent à tomber.</li>
+                    <li><strong>Appuyez sur Démarrer.</strong> Un compte à rebours 3-2-1 s’affiche, puis le monde Océan apparaît et les phrases commencent à tomber.</li>
                     <li><strong>Commencez à taper une phrase.</strong> Dès que votre première lettre correspond à une phrase, le jeu la sélectionne. Appuyez sur Retour arrière en cas d’erreur.</li>
                     <li><strong>Terminez la phrase.</strong> Lorsque vous avez saisi tous les caractères, la phrase disparaît et vous gagnez des points. Pas besoin d’appuyer sur Entrée.</li>
                     <li><strong>Surveillez le multiplicateur.</strong> Chaque phrase éliminée augmente le multiplicateur de 1,0x jusqu’à 3,0x. Une phrase qui touche le sol le réinitialise à 1,0x et vous fait perdre une vie.</li>
-                    <li><strong>Éliminez 10 phrases par monde.</strong> Le monde change ensuite : Ocean, Sky, Mountain, Space et Night City. Chaque monde accélère le rythme et utilise des phrases plus longues.</li>
+                    <li><strong>Éliminez 10 phrases par monde.</strong> Le monde change ensuite : Océan, Ciel, Montagne, Espace et Ville nocturne. Chaque monde accélère le rythme et utilise des phrases plus longues.</li>
                     <li><strong>Survivez aux cinq mondes</strong> avec des vies restantes pour obtenir le badge Légendaire.</li>
                 </ol>
             </div>
@@ -888,7 +888,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                     <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🌊 Cinq mondes</h3>
-                    <p class="text-xs muted">Ocean, Sky, Mountain, Space et Night City. Chaque monde modifie l’arrière-plan, la longueur des phrases et la vitesse de chute.</p>
+                    <p class="text-xs muted">Océan, Ciel, Montagne, Espace et Ville nocturne. Chaque monde modifie l’arrière-plan, la longueur des phrases et la vitesse de chute.</p>
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                     <h3 class="font-bold text-sm mb-1" style="color: var(--text);">❤️ Trois vies</h3>
@@ -900,7 +900,7 @@
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                     <h3 class="font-bold text-sm mb-1" style="color: var(--text);">⭐ Classement par étoiles</h3>
-                    <p class="text-xs muted">Trois étoiles pour atteindre Space ou au-delà avec au moins 80 % de précision. Deux étoiles pour terminer trois mondes. Une étoile pour terminer une partie.</p>
+                    <p class="text-xs muted">Trois étoiles pour atteindre Espace ou au-delà avec au moins 80 % de précision. Deux étoiles pour terminer trois mondes. Une étoile pour terminer une partie.</p>
                 </div>
             </div>
         </article>
@@ -919,7 +919,7 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Combien y a-t-il de mondes ?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Il y en a cinq : Ocean, Sky, Mountain, Space et Night City. Chaque monde possède son arrière-plan, ses phrases et sa vitesse. Vous devez éliminer 10 phrases pour passer au suivant.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Il y en a cinq : Océan, Ciel, Montagne, Espace et Ville nocturne. Chaque monde possède son arrière-plan, ses phrases et sa vitesse. Vous devez éliminer 10 phrases pour passer au suivant.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Les phrases sont-elles aléatoires ou répétées ?</h3>
@@ -1170,7 +1170,7 @@
                     <span class="text-[10px] font-bold uppercase muted">Peak Combo</span>
                 </div>
                 <div class="tile-red rounded-2xl p-3 text-center">
-                    <span id="finalWorld" class="num text-base font-black block">Ocean</span>
+                    <span id="finalWorld" class="num text-base font-black block">Océan</span>
                     <span class="text-[10px] font-bold uppercase muted">Top World</span>
                 </div>
             </div>
