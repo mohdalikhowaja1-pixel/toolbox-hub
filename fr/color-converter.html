@@ -649,7 +649,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         // Populate Dropdown
         var opt = document.createElement('option');
         opt.value = "";
-        opt.textContent = "-- Select a Color --";
+        opt.textContent = "-- Sélectionnez une couleur --";
         colorDropdown.appendChild(opt);
 
         cssColors.forEach(function(colorName) {
@@ -670,9 +670,9 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             }
 
             if (!CSS.supports('color', val.trim())) {
-                hexOut.textContent = 'Invalid';
+                hexOut.textContent = 'Invalide';
                 hexOut.style.color = '#F87171';
-                rgbOut.textContent = 'Invalid';
+                rgbOut.textContent = 'Invalide';
                 rgbOut.style.color = '#F87171';
                 previewBox.style.backgroundColor = 'transparent';
                 previewBox.style.borderColor = '#F87171';
@@ -744,7 +744,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             var original = btn.innerHTML;
             
             navigator.clipboard.writeText(text).then(function() {
-                btn.textContent = '✅ Copied!';
+                btn.textContent = '✅ Copié !';
                 setTimeout(function() { btn.innerHTML = original; }, 1500);
             });
         }
