@@ -628,9 +628,9 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             var t = topic.toLowerCase(), m;
             if ((m = topic.match(/^(?:how (?:to|do you|can you|can i|do i)|comment)\s+(.+)$/i))) return { type: 'howto', subject: clean(m[1].replace(/\?+$/, '')) };
             if ((m = topic.match(/^(.+?)\s+(?:vs\.?|versus)\s+(.+)$/i))) return { type: 'compare', a: clean(m[1]), b: clean(m[2].replace(/\?+$/, '')) };
-            if ((m = topic.match(/^(?:the\s+)?(?:(\d{1,2})\s+)?(?:best|top)\s+(.+)$/i))) return { type: 'list', count: m[1] ? Math.min(+m[1], 10) : null, subject: clean(m[2]) };
-            if (/\b(?:reviews?|avis|critique)\b/.test(t)) return { type: 'review', subject: clean(topic.replace(/\s*[:\-–]?\s*\breviews?\b\s*$/i, '')) || topic };
-            if (/^(what|why|who|when|where|is|are|does|do|can|should|que|pourquoi|qui|quand|où|est|sont|peut|doit)\b/.test(t)) return { type: 'explainer', subject: topic.replace(/\?+$/, '') };
+            if ((m = topic.match(/^(?:(\d{1,2})\s+)?(?:(?:les|des)\s+)?(?:best|top|meilleurs?|meilleures?)\s+(.+)$/i))) return { type: 'list', count: m[1] ? Math.min(+m[1], 10) : null, subject: clean(m[2]) };
+            if (/\b(?:reviews?|avis|critique)\b/.test(t)) return { type: 'review', subject: clean(topic.replace(/\s*[:\-–]?\s*\b(?:reviews?|avis|critiques?)\b\s*$/i, '')) || topic };
+            if (/^(what|why|who|when|where|is|are|does|do|can|should|qu['’]est-ce|que|pourquoi|qui|quand|où|est|sont|peut|doit)\b/.test(t)) return { type: 'explainer', subject: topic.replace(/\?+$/, '') };
             return { type: 'guide', subject: topic };
         }
 
