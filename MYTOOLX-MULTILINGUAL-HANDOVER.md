@@ -875,3 +875,27 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 2. Prioritize the Blog index, Community, About, Contact, Privacy, Terms and Giveaway pages, then the remaining tool interfaces.
 3. Complete full technical/runtime validation after all translations are reviewed.
 4. Keep the development branch isolated; no merge, deployment or publishing-source change is authorized.
+
+
+## Translation QA continuation — 2026-11-29
+
+### Branch checkpoint
+- Verified active branch `multilingual-expansion`; current head after this batch: `9d000f924e6634d0441516b1fe1ab1a9c540eebd`.
+- Production/live branch was not changed. No merge or deployment performed.
+
+### Corrected in this batch
+- `fr/blog-cv-guide.html`: replaced Spanish “Weak/Strong” CV examples with idiomatic French; translated the next-guide link to French.
+- `es/blog-cv-guide.html`: translated the next-guide link to Spanish.
+- `es/blog-grammar-guide.html`: translated the next-guide link to Spanish.
+- `fr/blog-grammar-guide.html`: translated the next-guide link to French.
+- Commits: `e9251a82d50209e3d5e402447c324657a81d1f47`, `32c158f13ebd225293ed4144acaa61018bdd85cb`, `0004dba804af0f844a084defccc36e38f369752f`, `9d000f924e6634d0441516b1fe1ab1a9c540eebd`.
+
+### QA performed
+- Re-fetched all four edited files from the branch after committing and verified the new localized phrases are present.
+- Confirmed localized `og:image:alt` and `twitter:image:alt` values in the sampled CV and Grammar Guide pages are in the correct language.
+- Found no French sentence in the currently fetched source of `es/blog-grammar-guide.html` during this targeted scan; user-reported contamination still needs a more precise comparison / continued inspection before declaring resolved.
+- The broad all-page social-image-alt audit could not be completed in this tool-call batch; continue by auditing localized page families in smaller batches.
+- No browser/runtime testing performed. Changes are text-only; page structure and tool logic were not intentionally changed.
+
+### Next action
+- Continue exact English/Spanish/French comparison for the remaining CV and Grammar Guide content, then audit social image alt text across localized page families and log any source-level fixes.
