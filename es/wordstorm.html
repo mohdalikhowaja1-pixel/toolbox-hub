@@ -833,7 +833,7 @@
             <div class="space-y-4">
                 <h3 class="text-lg font-bold">Paso a paso (ordenador)</h3>
                 <ol class="list-decimal pl-5 text-sm muted space-y-2">
-                    <li><strong>Appuyez sur Start.</strong> Un compte à rebours 3-2-1 s’affiche, puis le monde Ocean apparaît et les phrases commencent à tomber.</li>
+                    <li><strong>Pulsa Iniciar.</strong> Un compte à rebours 3-2-1 s’affiche, puis le monde Ocean apparaît et les phrases commencent à tomber.</li>
                     <li><strong>Empieza a escribir cualquier frase.</strong> En cuanto tu primera letra coincide con una frase, el juego la selecciona. Pulsa Retroceso si te equivocas.</li>
                     <li><strong>Completa la frase.</strong> Cuando escribas todos los caracteres, la frase desaparece y obtienes puntos. No necesitas pulsar Intro.</li>
                     <li><strong>Vigila el multiplicador.</strong> Cada frase eliminada aumenta el multiplicador de 1,0x hasta 3,0x. Si una frase llega al suelo, el multiplicador vuelve a 1,0x y pierdes una vida.</li>
@@ -868,7 +868,7 @@
                     <a href="/es/text-suite.html" class="related-card block rounded-2xl p-4">
                         <div class="text-2xl mb-1">✍️</div>
                         <div class="font-bold text-sm" style="color: var(--text);">Herramientas de texto y palabras</div>
-                        <div class="text-xs muted">Word Counter &amp; Case</div>
+                        <div class="text-xs muted">Contador de palabras y formato de texto</div>
                     </a>
                 </div>
             </div>
@@ -1178,7 +1178,7 @@
                 <button id="modalShareBtn" onclick="shareScore()" class="btn-3d btn-chip flex-1 py-3 text-sm">🔗 Compartir</button>
             </div>
 
-            <p class="share-cta-line">🔥 Challenge your friends and colleagues to beat this score.</p>
+            <p class="share-cta-line">🔥 Reta a tus amigos y compañeros a superar esta puntuación.</p>
             <button id="copyChallengeBtn" onclick="copyChallengeLink()" class="copy-challenge-btn">📋 Copiar enlace del reto</button>
         </div>
     </div>
@@ -1225,11 +1225,11 @@
         var GO_HOLD_MS = 400;
 
         var WORLDS = [
-            { key: 'ocean',    name: 'Ocean',     icon: '🌊', phrasesToBorrar: 10, spawnMs: 2600, speedPxPerSec: 42, phrasePool: 'ocean' },
-            { key: 'sky',      name: 'Sky',       icon: '☁️', phrasesToBorrar: 10, spawnMs: 2400, speedPxPerSec: 48, phrasePool: 'sky' },
-            { key: 'mountain', name: 'Mountain',  icon: '🏔️', phrasesToBorrar: 10, spawnMs: 2200, speedPxPerSec: 56, phrasePool: 'mountain' },
-            { key: 'space',    name: 'Space',     icon: '🌌', phrasesToBorrar: 10, spawnMs: 2000, speedPxPerSec: 64, phrasePool: 'space' },
-            { key: 'night',    name: 'Night City', icon: '🌃', phrasesToBorrar: 10, spawnMs: 1800, speedPxPerSec: 72, phrasePool: 'night' }
+            { key: 'ocean',    name: 'Océano',     icon: '🌊', phrasesToBorrar: 10, spawnMs: 2600, speedPxPerSec: 42, phrasePool: 'ocean' },
+            { key: 'sky',      name: 'Cielo',       icon: '☁️', phrasesToBorrar: 10, spawnMs: 2400, speedPxPerSec: 48, phrasePool: 'sky' },
+            { key: 'mountain', name: 'Montaña',  icon: '🏔️', phrasesToBorrar: 10, spawnMs: 2200, speedPxPerSec: 56, phrasePool: 'mountain' },
+            { key: 'space',    name: 'Espacio',     icon: '🌌', phrasesToBorrar: 10, spawnMs: 2000, speedPxPerSec: 64, phrasePool: 'space' },
+            { key: 'night',    name: 'Ciudad nocturna', icon: '🌃', phrasesToBorrar: 10, spawnMs: 1800, speedPxPerSec: 72, phrasePool: 'night' }
         ];
 
         var PHRASE_POOLS = {
@@ -1441,7 +1441,7 @@
             // Banner
             wbIcon.textContent = world.icon;
             wbName.textContent = world.name;
-            wbSub.textContent = 'World ' + (worldIndex + 1) + ' of ' + WORLDS.length;
+            wbSub.textContent = 'Mundo ' + (worldIndex + 1) + ' de ' + WORLDS.length;
             worldBanner.classList.add('show');
 
             state.bannerTimeoutId = setTimeout(function () {
@@ -1862,13 +1862,13 @@
             countdownHalo.classList.remove('go-halo');
             countdownNumber.textContent = '3';
             countdownNumber.className = 'countdown-number';
-            countdownHint.textContent = 'Lock your fingers…';
+            countdownHint.textContent = 'Prepara los dedos…';
             void countdownNumber.offsetWidth;
 
             var steps = [
-                { num: '3', hint: 'Lock your fingers…', cls: 'countdown-number' },
-                { num: '2', hint: 'Focus…',             cls: 'countdown-number' },
-                { num: '1', hint: 'Last second…',       cls: 'countdown-number one' }
+                { num: '3', hint: 'Prepara los dedos…', cls: 'countdown-number' },
+                { num: '2', hint: 'Concéntrate…',             cls: 'countdown-number' },
+                { num: '1', hint: 'Último segundo…',       cls: 'countdown-number one' }
             ];
             state.countdownId = setTimeout(function () { showStep(1, steps); }, COUNTDOWN_STEP_MS);
         }
@@ -1884,9 +1884,9 @@
             state.countdownId = setTimeout(function () { showStep(idx + 1, steps); }, COUNTDOWN_STEP_MS);
         }
         function showGo() {
-            countdownNumber.textContent = 'GO!';
+            countdownNumber.textContent = '¡YA!';
             countdownNumber.className = 'countdown-number go';
-            countdownHint.textContent = 'GO!';
+            countdownHint.textContent = '¡YA!';
             countdownHalo.classList.add('go-halo');
             goFlash.classList.remove('show');
             void goFlash.offsetWidth;
@@ -2034,10 +2034,10 @@
                 resultMsg.textContent = 'Has sobrevivido a los cinco mundos. ¡Legendario!';
             } else if (state.lastRoundBest && state.score > 0) {
                 congratsEmoji.textContent = '🎉';
-                resultMsg.textContent = 'New personal best score!';
+                resultMsg.textContent = '¡Nuevo récord personal!';
             } else if (state.hearts <= 0) {
                 congratsEmoji.textContent = '💔';
-                resultMsg.textContent = 'Out of hearts. The storm wins this round.';
+                resultMsg.textContent = 'Te has quedado sin vidas. La tormenta gana esta ronda.';
             } else {
                 congratsEmoji.textContent = '🌪️';
                 resultMsg.textContent = 'Partida completada. Vuelve a intentarlo para superar tu puntuación.';
@@ -2186,12 +2186,12 @@
 
         state.inputMode = detectInputMode();
         if (state.inputMode === 'tap') {
-            modeChip.textContent = 'Tap Mode';
-            modeHint.textContent = '📱 Tap Mode — tap phrases to clear them';
+            modeChip.textContent = 'Modo táctil';
+            modeHint.textContent = '📱 Modo táctil: toca las frases para eliminarlas';
             typeBar.style.display = 'none';
         } else {
             modeChip.textContent = 'Modo de escritura';
-            modeHint.textContent = '⌨️ Modo de escritura — start typing any phrase';
+            modeHint.textContent = '⌨️ Modo de escritura: empieza a escribir cualquier frase';
             typeBar.style.display = 'flex';
             typeInput.disabled = true;
         }
