@@ -220,7 +220,7 @@
     <span id="themeText" class="hidden sm:block">Modo oscuro</span>
 </button>
 
-<!-- Community Link -->
+<!-- Comunidad Link -->
 <a href="/es/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
     💬 Comunidad
 </a>                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
@@ -291,7 +291,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Qué hace cada herramienta y cómo utilizarla</h2>
                 <ul class="list-disc pl-5 mt-4 space-y-3 text-sm muted">
-                    <li><strong>Creador de prompts</strong> crea un prompt estructurado para tu aplicación de IA. Describe lo que necesitas, añade detalles opcionales, genera el prompt y pégalo en tu aplicación de IA. Prepara instrucciones, pero no las responde. Para Midjourney añade los parámetros <code>--ar</code> and <code>--no</code>; para las demás herramientas utiliza inglés claro y natural.</li>
+                    <li><strong>Creador de prompts</strong> crea un prompt estructurado para tu aplicación de IA. Describe lo que necesitas, añade detalles opcionales, genera el prompt y pégalo en tu aplicación de IA. Prepara instrucciones, pero no las responde. Para Midjourney añade los parámetros <code>--ar</code> and <code>--no</code>; para las demás herramientas utiliza un inglés claro y natural.</li>
                     <li><strong>Generador de publicaciones para redes</strong> redacta una publicación para LinkedIn, una publicación o hilo para X, o un texto para Instagram Reel a partir del tema, los puntos clave, la audiencia, el objetivo, el tono y la llamada a la acción. Solo utiliza los datos que proporcionas y nunca inventa estadísticas ni tendencias.</li>
                     <li><strong>Optimizador de metadatos de YouTube</strong> prepara opciones de título, una descripción, etiquetas, hashtags, un gancho inicial, un comentario fijado y una lista de verificación.</li>
                 </ul>
@@ -326,7 +326,7 @@
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">¿Esta herramienta ofrece respuestas reales de IA?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. The Estudio de prompts prepares prompts for apps such as ChatGPT, Gemini, Claude, GitHub Copilot, Midjourney or DALL·E.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. El Estudio de prompts prepara instrucciones para aplicaciones como ChatGPT, Gemini, Claude, GitHub Copilot, Midjourney o DALL·E.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">¿Se sube mi texto a algún sitio?</h3>
@@ -396,7 +396,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                         </div>
 
                         <!-- Row 2 -->
-                        <a href="/es/prompt-studio.html">AI Estudio de prompts</a>
+                        <a href="/es/prompt-studio.html">Estudio de prompts de IA</a>
                         <a href="/es/image-compressor.html">Compresor de imágenes</a>
                         
                         <!-- Row 3 -->
@@ -447,7 +447,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                                 <li><a href="/es/">Inicio</a></li>
                                 <li><a href="/es/about.html">Acerca de nosotros</a></li>
                                 <li><a href="/es/contact.html">Contacto</a></li>
-				<li><a href="/es/community.html">Community</a></li>
+				<li><a href="/es/community.html">Comunidad</a></li>
 
                             </ul>
                         </div>
@@ -457,7 +457,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                                 <li><a href="/es/blog.html">Blog y guías</a></li>
                                 <li><a href="/es/privacy.html">Política de privacidad</a></li>
                                 <li><a href="/es/terms.html">Términos del servicio</a></li>
-                                <li><a href="/es/">Sitemap</a></li>
+                                <li><a href="/es/">Mapa del sitio</a></li>
                             </ul>
                         </div>
                     </div>
@@ -484,7 +484,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 <button type="button" onclick="closeFeedbackModal()" aria-label="Cerrar ventana" title="Cerrar" class="mtx-modal-close">✕</button>
             </div>
 
-            <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
+            <form id="communityForm" onsubmit="submitComunidadFeedback(event)" class="space-y-4">
                 <div>
                     <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. ¿Qué te gustaría compartir? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
@@ -1164,7 +1164,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 else { selectOut(); setStatus('Tu navegador bloqueó la copia. El resultado está seleccionado: pulsa Ctrl+C.', 'warn'); }
             }
         }
-        function copyOutputText() { const st = state[current]; if (st) copyText(st.copyAll, st.stale ? 'outdated output' : 'all output'); else setStatus('Todavía no hay nada que copiar.', 'warn'); }
+        function copyOutputText() { const st = state[current]; if (st) copyText(st.copyAll, st.stale ? 'resultado desactualizado' : 'todo el resultado'); else setStatus('Todavía no hay nada que copiar.', 'warn'); }
         
         $('clearBtn').addEventListener('click', clearStudio);
         copyBtn.addEventListener('click', copyOutputText);
@@ -1207,14 +1207,14 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 suggestionCategoryGroup.classList.remove("hidden");
                 ratingGroup.classList.add("hidden");
                 titleGroup.classList.remove("hidden");
-                commentLabel.textContent = "Detailed Suggestion Description *";
+                commentLabel.textContent = "Descripción detallada de la sugerencia *";
                 modalTitle.textContent = "Sugerir una nueva herramienta o función";
             } else {
                 targetPageGroup.classList.remove("hidden");
                 suggestionCategoryGroup.classList.add("hidden");
                 ratingGroup.classList.remove("hidden");
                 titleGroup.classList.add("hidden");
-                commentLabel.textContent = "Written Comment *";
+                commentLabel.textContent = "Comentario escrito *";
                 modalTitle.textContent = "Comparte tu opinión";
             }
         }
@@ -1257,7 +1257,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             updateStars(currentRating);
         });
 
-        async function submitCommunityFeedback(event) {
+        async function submitComunidadFeedback(event) {
             event.preventDefault();
             const errorBox = document.getElementById("formError");
             const successBox = document.getElementById("formSuccess");
