@@ -1,6 +1,6 @@
 # MyToolX Multilingual Expansion — Persistent Handover
 
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 Repository: https://github.com/mohdalikhowaja1-pixel/toolbox-hub
 Active development branch: `multilingual-expansion`
 Live publishing branch: `safe-maintenance-audit`
@@ -905,3 +905,30 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - A post-commit check found that the first exact replacement attempt had not changed the two French CV example sentences (the source markup differed from the expected markup). Corrected the actual paragraph in `fr/blog-cv-guide.html` in commit `a3aa987b4d0836c677e9d0270425eab59e7ce68c`.
 - Re-fetched the French CV guide after this correction; the French “Faible/Fort” examples and localized next-guide link are now confirmed present: PASS.
 - This correction supersedes the earlier handover note that said all four files’ localized phrases were verified in the first check. The first check was not fully passing; the missing French example correction is now recorded here.
+
+
+## GitHub Actions email loop and validation repairs — 2026-11-29
+
+### Immediate notification protection
+- The multilingual validation workflow was changed from automatic `push` and `pull_request` triggers to `workflow_dispatch` only. This prevents each development-branch commit from automatically creating another failed-run email while the QA repair is in progress.
+- This is a temporary safety pause, not a deletion of the validation workflow. Automatic triggers must remain paused until the checks are verified green.
+- Workflow file: `.github/workflows/multilingual-validation.yml`
+- Pause commit: `5f07b57ed59ff17d269e626a47116c9007100aee`
+
+### Root causes from the failure run
+- The reported six function-sequence failures were genuine identifier mismatches. Spanish and French translations had changed the JavaScript function name `submitCommunityFeedback` into translated identifiers. Restored the shared identifier and its references in `es/cv-maker.html`, `fr/cv-maker.html`, `es/about.html`, `fr/about.html`, `es/contact.html`, and `fr/contact.html`.
+- Fix commits: `60e2b58d202ad076de301a01d54ccb5c9c207414`, `142c770156f98d6f3795216629228d9b278b47e9`, `ae2b97c219f508a63e0c8ae4a3c1f0c076a563b7`, `23feaaa881ff8d310d0738ddb76d3be5fcb702d6`, `b76eeb3888c16f9c5ac19dcc39fee14ef045f780`, `aa49829fd9fb1d0fc64fca4070cb0b928ef9067c`.
+- The eight blog name-sequence failures were false positives. The validator had compared every HTML `name` attribute, including metadata. Localized pages correctly include `twitter:image:alt`, which is absent from the English pages. Updated `scripts/validate-multilingual.js` to compare `name` attributes only on actual form controls (`form`, `input`, `select`, `textarea`, `button`, `fieldset`, `output`) while retaining ID, function and event-handler checks.
+- Validator update commits: `32c8e1a96eb27da5d291da34f039798efac8bab0`, `0e9460e9f6dddfa62927e95248c06168ac43ca60`.
+
+### Targeted source validation
+- Rechecked all seven affected page families: CV Maker, About, Contact, Math Sprint, WordStorm, Word Scramble and Reaction Time.
+- Compared English/Spanish/French sequences for IDs, declared functions, inline event-handler attributes and form-control names. All targeted triplets passed after repairs.
+- Full repository validator has NOT yet been executed against the complete branch. A local clone attempt was blocked by the execution environment's unavailable DNS, and the connected GitHub tool does not expose workflow dispatch. Do not claim the full workflow is green yet.
+- Keep workflow automatic triggers paused until the complete validation can be run and passes.
+
+### Current next action
+1. Continue translation and structural QA without reintroducing automatic failed-run emails.
+2. Obtain a complete validation run when repository execution/Actions dispatch is available; inspect the result before restoring `push`/`pull_request` triggers.
+3. Re-enable automatic validation only after it passes, then verify the resulting run is green.
+4. Continue the remaining language QA and update this handover with each meaningful batch.
