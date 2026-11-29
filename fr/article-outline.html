@@ -626,83 +626,83 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         // Engine
         function analyse(topic) {
             var t = topic.toLowerCase(), m;
-            if ((m = topic.match(/^how (?:to|do you|can you|can i|do i)\s+(.+)$/i))) return { type: 'howto', subject: clean(m[1].replace(/\?+$/, '')) };
+            if ((m = topic.match(/^(?:how (?:to|do you|can you|can i|do i)|comment)\s+(.+)$/i))) return { type: 'howto', subject: clean(m[1].replace(/\?+$/, '')) };
             if ((m = topic.match(/^(.+?)\s+(?:vs\.?|versus)\s+(.+)$/i))) return { type: 'compare', a: clean(m[1]), b: clean(m[2].replace(/\?+$/, '')) };
             if ((m = topic.match(/^(?:the\s+)?(?:(\d{1,2})\s+)?(?:best|top)\s+(.+)$/i))) return { type: 'list', count: m[1] ? Math.min(+m[1], 10) : null, subject: clean(m[2]) };
-            if (/\breviews?\b/.test(t)) return { type: 'review', subject: clean(topic.replace(/\s*[:\-–]?\s*\breviews?\b\s*$/i, '')) || topic };
-            if (/^(what|why|who|when|where|is|are|does|do|can|should)\b/.test(t)) return { type: 'explainer', subject: topic.replace(/\?+$/, '') };
+            if (/\b(?:reviews?|avis|critique)\b/.test(t)) return { type: 'review', subject: clean(topic.replace(/\s*[:\-–]?\s*\breviews?\b\s*$/i, '')) || topic };
+            if (/^(what|why|who|when|where|is|are|does|do|can|should|que|pourquoi|qui|quand|où|est|sont|peut|doit)\b/.test(t)) return { type: 'explainer', subject: topic.replace(/\?+$/, '') };
             return { type: 'guide', subject: topic };
         }
 
         function plan(topic) {
             var a = analyse(topic), T = titleCase(topic.replace(/\?+$/, '')), s, i;
-            var faq = sec('FAQs', [], ['Write 3-5 questions your reader would really ask. Find them in search suggestions, forums, comments or customer emails.', 'Answer each in 2-3 sentences.']);
+            var faq = sec('Questions fréquentes', [], ['Rédigez 3 à 5 questions que votre lecteur pourrait réellement se poser. Trouvez-les dans les suggestions de recherche, les forums, les commentaires ou les courriels des clients.', 'Répondez à chacune en 2 à 3 phrases.']);
 
             if (a.type === 'howto') {
                 s = a.subject; var S = titleCase(s);
-                return { title: 'How to ' + S + ': Step-by-Step Guide', alts: [S + ' for Beginners: A Practical Walkthrough', 'How to ' + S + ' (Common Mistakes and Fixes)'], secs: [
+                return { title: 'Comment ' + S + ' : guide étape par étape', alts: [S + ' pour débutants : guide pratique', 'Comment ' + S + ' (erreurs courantes et solutions)'], secs: [
                     sec('Introduction', [], ['Name the problem the reader has and what they will be able to do after reading.', 'Say who this guide is for and roughly how long it takes.']),
-                    sec('What you need before you start', ['Requirements and tools', 'Time and cost'], ['List only items you have verified.']),
-                    sec('Step-by-step: how to ' + s, ['Step 1: the first action', 'Step 2: the next action', 'Step 3: the next action', 'Step 4: check the result'], ['For each step: what to do, why it matters, and one common mistake.']),
-                    sec('Troubleshooting and common mistakes', [], ['List problems readers are likely to hit and how to fix each one.']),
-                    sec('Tips for better results', [], ['Add advice from your own experience.']),
+                    sec('Ce dont vous avez besoin avant de commencer', ['Prérequis et outils', 'Temps et coût'], ['Ne listez que les éléments que vous avez vérifiés.']),
+                    sec('Étapes : comment ' + s, ['Étape 1 : première action', 'Étape 2 : action suivante', 'Étape 3 : action suivante', 'Étape 4 : vérifier le résultat'], ['Pour chaque étape, indiquez quoi faire, pourquoi c’est important et quelle erreur fréquente éviter.']),
+                    sec('Dépannage et erreurs courantes', [], ['Listez les problèmes que les lecteurs risquent de rencontrer et expliquez comment les résoudre.']),
+                    sec('Conseils pour de meilleurs résultats', [], ['Ajoutez des conseils tirés de votre expérience.']),
                     faq,
-                    sec('Conclusion and next step', [], ['Recap the steps in one short list.', 'Give one clear next action.'])] };
+                    sec('Conclusion et prochaine étape', [], ['Résumez les étapes dans une courte liste.', 'Indiquez une prochaine action claire.'])] };
             }
             if (a.type === 'compare') {
                 var A = titleCase(a.a), B = titleCase(a.b);
-                return { title: A + ' vs ' + B + ': Key Differences and How to Choose', alts: [A + ' or ' + B + '? A Practical Comparison', 'Choosing Between ' + A + ' and ' + B], secs: [
+                return { title: A + ' vs ' + B + ' : différences clés et comment choisir', alts: [A + ' ou ' + B + ' ? Comparaison pratique', 'Choisir entre ' + A + ' et ' + B], secs: [
                     sec('Introduction', [], ['Say who is choosing between these two and what decision they face.', 'State your verdict in one sentence, or promise it at the end.']),
-                    sec('Quick comparison', [], ['A short table: the criteria that matter most, with one row per criterion.']),
-                    sec('What is ' + a.a + '?', ['Overview', 'Strengths', 'Limitations']),
-                    sec('What is ' + a.b + '?', ['Overview', 'Strengths', 'Limitations']),
-                    sec('Key differences', ['Cost', 'Ease of use', 'Features', 'Support and community'], ['Use only criteria that apply to this comparison and back claims with sources.']),
-                    sec('Which one should you choose?', ['Choose ' + a.a + ' if...', 'Choose ' + a.b + ' if...'], ['Match each option to a specific type of reader or use case.']),
+                    sec('Comparaison rapide', [], ['Un tableau synthétique présentant les critères les plus importants, avec une ligne par critère.']),
+                    sec('Qu’est-ce que ' + a.a + ' ?', ['Présentation', 'Points forts', 'Limites']),
+                    sec('Qu’est-ce que ' + a.b + ' ?', ['Présentation', 'Points forts', 'Limites']),
+                    sec('Différences clés', ['Coût', 'Facilité d’utilisation', 'Fonctionnalités', 'Assistance et communauté'], ['Utilisez uniquement des critères pertinents pour cette comparaison et étayez vos affirmations avec des sources.']),
+                    sec('Lequel devriez-vous choisir ?', ['Choisissez ' + a.a + ' si...', 'Choisissez ' + a.b + ' si...'], ['Associez chaque option à un profil de lecteur ou à un cas d’utilisation précis.']),
                     faq,
-                    sec('Conclusion', [], ['Repeat the verdict and point to a next step.'])] };
+                    sec('Conclusion', [], ['Rappelez votre verdict et indiquez la prochaine étape.'])] };
             }
             if (a.type === 'list') {
                 var count = a.count || 5;
-                var secs = [sec('Introduction', [], ['Explain who the list is for.', 'Explain honestly how you chose the items: tested them, researched them, or compared published information.']),
-                    sec('Quick summary', [], ['A short table of the picks with one line on what each is best for.'])];
-                for (i = 1; i <= count; i++) secs.push(sec(i + '. Pick ' + i, ['What it is', 'Best for', 'Pros and cons', 'Price (check the current price before publishing)']));
-                secs.push(sec('How to choose', [], ['The two or three factors that matter most for ' + a.subject + '.']), faq, sec('Conclusion', [], ['Restate your top pick and who it suits.']));
+                var secs = [sec('Introduction', [], ['Expliquez à qui s’adresse cette liste.', 'Expliquez honnêtement comment vous avez sélectionné les éléments : tests, recherches ou comparaison d’informations publiées.']),
+                    sec('Résumé rapide', [], ['Un tableau synthétique des choix, avec une phrase indiquant le meilleur usage de chacun.'])];
+                for (i = 1; i <= count; i++) secs.push(sec(i + '. Pick ' + i, ['De quoi il s’agit', 'Idéal pour', 'Avantages et inconvénients', 'Prix (vérifiez le tarif actuel avant publication)']));
+                secs.push(sec('Comment choisir', [], ['Les deux ou trois critères les plus importants pour ' + a.subject + '.']), faq, sec('Conclusion', [], ['Rappelez votre meilleur choix et précisez à qui il convient.']));
                 
                 return { title: (a.count ? a.count + ' Best ' : 'Top ') + titleCase(a.subject) + (a.count ? ': Compared and Explained' : ': How to Choose'), alts: ['Best ' + titleCase(a.subject) + ': How to Choose the Right One', T + ' (Tested and Compared)'], secs: secs };
             }
             if (a.type === 'review') {
                 var R = titleCase(a.subject);
                 return { title: R + ' Review: Features, Pros, Cons and Verdict', alts: [R + ': Is It Worth It?', R + ' Review: Who It Is Best For'], secs: [
-                    sec('Summary and verdict', [], ['Give the short verdict first, then link to the details below.']),
-                    sec('What is ' + a.subject + '?', [], ['One short paragraph on what it is and who makes it.']),
-                    sec('Key features', [], ['Only features you have checked yourself or confirmed from official sources.']),
-                    sec('Hands-on experience', ['How you tested it', 'What worked', 'What did not'], ['Include this section only if you really used it.']),
-                    sec('Pros and cons', ['Pros', 'Cons']),
-                    sec('Pricing', [], ['Check the current price on the official site before publishing.']),
-                    sec('Alternatives', [], ['Two or three alternatives and when each is a better fit.']),
-                    sec('Who is it for?', []),
+                    sec('Résumé et verdict', [], ['Présentez d’abord un verdict bref, puis développez les détails ci-dessous.']),
+                    sec('Qu’est-ce que ' + a.subject + ' ?', [], ['Un court paragraphe expliquant de quoi il s’agit et qui le propose.']),
+                    sec('Fonctionnalités clés', [], ['Ne mentionnez que les fonctionnalités que vous avez testées ou confirmées à partir de sources officielles.']),
+                    sec('Expérience pratique', ['Méthode de test', 'Ce qui a fonctionné', 'Ce qui n’a pas fonctionné'], ['N’incluez cette section que si vous avez réellement utilisé le produit.']),
+                    sec('Avantages et inconvénients', ['Pros', 'Cons']),
+                    sec('Tarification', [], ['Vérifiez le prix actuel sur le site officiel avant publication.']),
+                    sec('Alternatives', [], ['Présentez deux ou trois alternatives et précisez dans quels cas chacune convient mieux.']),
+                    sec('À qui s’adresse-t-il ?', []),
                     faq,
-                    sec('Final verdict', [], ['Restate the verdict and the reason for it.'])] };
+                    sec('Verdict final', [], ['Rappelez le verdict et expliquez-en la raison.'])] };
             }
             if (a.type === 'explainer') {
                 var q = titleCase(a.subject) + '?';
                 return { title: q, alts: [titleCase(a.subject) + ': A Clear Explanation', titleCase(a.subject) + ': Everything You Need to Know'], secs: [
-                    sec('The short answer', [], ['Answer the question directly in 40-60 words before anything else.']),
-                    sec('The detailed explanation', ['Background', 'How it works or why it happens', 'What it means for the reader'], ['Break the answer into the smallest logical pieces.']),
-                    sec('Examples', [], ['One or two concrete, real examples.']),
-                    sec('Common misconceptions', [], ['Correct things readers often get wrong.']),
-                    sec('Related questions', [], ['Answer the next questions a reader is likely to have.']),
-                    sec('Conclusion', [], ['Repeat the answer and suggest where to read next.'])] };
+                    sec('Réponse courte', [], ['Répondez directement à la question en 40 à 60 mots avant d’aborder les détails.']),
+                    sec('Explication détaillée', ['Contexte', 'Fonctionnement ou raisons du phénomène', 'Ce que cela signifie pour le lecteur'], ['Décomposez la réponse en parties logiques et faciles à suivre.']),
+                    sec('Exemples', [], ['Un ou deux exemples concrets et réels.']),
+                    sec('Idées reçues courantes', [], ['Corrigez les erreurs d’interprétation fréquentes.']),
+                    sec('Questions connexes', [], ['Répondez aux questions complémentaires que le lecteur pourrait se poser.']),
+                    sec('Conclusion', [], ['Rappelez la réponse et indiquez une ressource à consulter ensuite.'])] };
             }
-            return { title: T + ': A Practical Guide', alts: ['What to Know About ' + T, T + ' Explained: Key Concepts and Practical Steps'], secs: [
-                sec('Introduction', [], ['State the problem or question behind this topic.', 'Say what the reader will learn and who the article is for.']),
-                sec('What is ' + topic + '?', ['Definition in plain words', 'Why it matters to your reader'], ['Support importance with a source or your own experience.']),
-                sec('Key concepts', ['Concept 1', 'Concept 2', 'Concept 3'], ['One H3 per main idea, each with a short explanation and an example.']),
-                sec('How to get started', ['Step 1', 'Step 2', 'Step 3'], ['Concrete actions in order.']),
-                sec('Tools, resources and examples', [], ['Recommend only tools you have verified, and include one real example.']),
-                sec('Common mistakes to avoid', []),
+            return { title: T + ' : guide pratique', alts: ['Ce qu’il faut savoir sur ' + T, T + ' expliqué : notions clés et étapes pratiques'], secs: [
+                sec('Introduction', [], ['Présentez le problème ou la question au cœur du sujet.', 'Précisez ce que le lecteur va apprendre et à qui s’adresse l’article.']),
+                sec('Qu’est-ce que ' + topic + ' ?', ['Définition en termes simples', 'Pourquoi cela importe au lecteur'], ['Étayer son importance avec une source ou votre expérience.']),
+                sec('Notions clés', ['Notion 1', 'Notion 2', 'Notion 3'], ['Prévoyez un H3 par idée principale, avec une brève explication et un exemple.']),
+                sec('Comment commencer', ['Étape 1', 'Étape 2', 'Étape 3'], ['Des actions concrètes présentées dans l’ordre.']),
+                sec('Outils, ressources et exemples', [], ['Ne recommandez que des outils que vous avez vérifiés et ajoutez un exemple concret.']),
+                sec('Erreurs courantes à éviter', []),
                 faq,
-                sec('Conclusion and next step', [], ['Summarise the key points and give one clear next action.'])] };
+                sec('Conclusion et prochaine étape', [], ['Résumez les points clés et proposez une prochaine action claire.'])] };
         }
 
         function generateOutlineText() {
@@ -722,7 +722,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
 
             try {
                 var p = plan(topic), slug = slugify(topic), lines = [], n = 0;
-                lines.push('H1: ' + p.title, '(Alternative titles: ' + p.alts.join(' | ') + ')', '');
+                lines.push('H1: ' + p.title, '(Titres alternatifs : ' + p.alts.join(' | ') + ')', '');
 
                 p.secs.forEach(function (s) {
                     var isIntro = s.h2 === 'Introduction';
@@ -732,21 +732,21 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                     lines.push('');
                 });
 
-                lines.push('SEO NOTES (not part of the article)');
-                lines.push('  - Use one H1. Put your focus keyword in the H1, the first 100 words and one or two H2s, only where it reads naturally.');
-                lines.push('  - Keep H3s under a related H2 and do not skip heading levels.');
-                if (slug) lines.push('  - Suggested URL slug: ' + slug);
-                lines.push('  - Write a meta description of about 150-160 characters that tells readers what they will get.');
+                lines.push('CONSEILS SEO (hors article)');
+                lines.push('  - Utilisez un seul H1. Placez votre mot-clé principal dans le H1, dans les 100 premiers mots et dans un ou deux H2, uniquement lorsque cela reste naturel.');
+                lines.push('  - Placez les H3 sous un H2 pertinent et ne sautez pas de niveau de titre.');
+                if (slug) lines.push('  - Slug d’URL suggéré : ' + slug);
+                lines.push('  - Rédigez une méta-description d’environ 150 à 160 caractères qui explique ce que le lecteur va trouver dans l’article.');
                 
                 var len = p.title.length;
-                var titleNote = len > 60 ? '(Warning: your title is ' + len + ' characters. Titles over 60 characters may be cut off in search results.)' : '(Title length: ' + len + ' characters. Good for search results.)';
+                var titleNote = len > 60 ? '(Attention : votre titre compte ' + len + ' caractères. Les titres de plus de 60 caractères risquent d’être tronqués dans les résultats de recherche.)' : '(Longueur du titre : ' + len + ' caractères. Adaptée aux résultats de recherche.)';
                 lines.push('  - ' + titleNote);
 
                 out.textContent = lines.join('\n').replace(/\n+$/, '');
                 hasResult = true;
             } catch (e) {
                 console.error(e);
-                out.textContent = 'Something went wrong. Please try a different topic.';
+                out.textContent = 'Une erreur s’est produite. Veuillez essayer un autre sujet.';
                 out.classList.add('panel-error');
                 hasResult = false;
             }
