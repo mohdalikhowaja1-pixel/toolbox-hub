@@ -969,3 +969,29 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 3. Recheck all localized social image alt tags and the corrected WordStorm/Math Sprint metadata.
 4. Continue runtime/accessibility/SEO checks and update this handover with the verified results.
 5. Keep workflow automatic triggers paused until the full validation passes, then restore them and confirm a green run before considering release.
+
+
+## Visible navigation and shared fee-tool label QA — 2026-11-29
+
+### Current development checkpoint
+- Branch: `multilingual-expansion`
+- Content fixes remain isolated to the development branch. No merge or deployment.
+- Checkpoint before this handover update: `cbc229495f6da6414e6728073860de2222b3c915`.
+
+### Corrections completed
+- Audited all 56 Spanish and all 56 French localized HTML pages for recurring fee-calculator navigation spelling defects.
+- Corrected the recurring Spanish typo `comisioness` to `comisiones` across the affected Spanish pages.
+- Corrected the recurring French typo `fraiss` to `frais` across the affected French pages.
+- Fixed visible English category suffix `Free Tools` in the Spanish and French tool selectors on the home, contact and privacy pages to `Herramientas gratuitas` and `Outils gratuits`.
+- Corrected malformed fee calculator labels and shortened/incorrect article-outline labels found in Spanish and French contact/privacy selectors.
+- Targeted samples of fee calculator, grammar checker, prompt studio, text suite, CV Maker and premium page headings/buttons did not reveal further obvious English UI labels in the extracted button/heading scan. This was a targeted source scan, not browser verification.
+
+### Remaining work
+1. Continue page-by-page visible text review for all 112 localized pages, including FAQ answers, placeholders, dynamic JS-generated UI strings, footer and error/success states.
+2. Verify language switcher and CSS/JS asset paths across every localized URL.
+3. Run the full static validator, sitemap and JSON-LD checks in an actual execution environment or via a supported Actions dispatch path. The connected GitHub actions integration currently exposes run inspection and rerun operations but no workflow-dispatch operation.
+4. Complete browser/runtime, responsive, accessibility, canonical/hreflang and link checks.
+5. Keep the workflow manual-only until the full validation has passed. Do not restore automatic triggers or merge/deploy before a verified green result.
+
+### Email protection
+- The validation workflow remains manual-only during QA to prevent every content commit from generating another automatic failed-run email.
