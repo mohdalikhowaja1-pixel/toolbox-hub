@@ -629,7 +629,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             if ((m = topic.match(/^(?:how (?:to|do you|can you|can i|do i)|cómo|como)\s+(.+)$/i))) return { type: 'howto', subject: clean(m[1].replace(/\?+$/, '')) };
             if ((m = topic.match(/^(.+?)\s+(?:vs\.?|versus)\s+(.+)$/i))) return { type: 'compare', a: clean(m[1]), b: clean(m[2].replace(/\?+$/, '')) };
             if ((m = topic.match(/^(?:(\d{1,2})\s+)?(?:(?:los|las)\s+)?(?:best|top|mejores|mejor)\s+(.+)$/i))) return { type: 'list', count: m[1] ? Math.min(+m[1], 10) : null, subject: clean(m[2]) };
-            if (/\b(?:reviews?|reseñas?|opinión)\b/.test(t)) return { type: 'review', subject: clean(topic.replace(/\s*[:\-–]?\s*\breviews?\b\s*$/i, '')) || topic };
+            if (/\b(?:reviews?|reseñas?|opinión)\b/.test(t)) return { type: 'review', subject: clean(topic.replace(/\s*[:\-–]?\s*\b(?:reviews?|reseñas?|opinión)\b\s*$/i, '')) || topic };
             if (/^(what|why|who|when|where|is|are|does|do|can|should|qué|que|por qué|quién|quien|cuándo|cuando|dónde|donde|es|son|puede|debe)\b/.test(t)) return { type: 'explainer', subject: topic.replace(/\?+$/, '') };
             return { type: 'guide', subject: topic };
         }
