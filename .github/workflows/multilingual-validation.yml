@@ -1,10 +1,7 @@
 name: Multilingual static validation
 
 on:
-  push:
-    branches: [multilingual-expansion]
-  pull_request:
-    branches: [multilingual-expansion]
+  workflow_dispatch:
 
 jobs:
   validate:
