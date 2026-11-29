@@ -1081,3 +1081,43 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Sitemap verification was independently repeated against the current branch: 168 unique URLs, exactly 56 each for en/es/fr, each URL has the four expected reciprocal hreflang links (en/es/fr/x-default), and all 168 sitemap page paths exist in the tracked tree. No sitemap consistency errors were found.
 - This is a static source audit only. It does not prove external/live HTTP responses, browser routing, or dynamically generated navigation strings. Live website pages remain inaccessible through the current web-checking environment.
 - No source page was changed in this audit. No merge, deployment, or production branch modification was performed.
+
+## Consolidated localization heading QA — 2026-11-29
+
+### Scope checked
+- Re-read the development-branch sitemap and confirmed 168 URL entries: 56 English, 56 Spanish and 56 French. The localized sitemap contains 56 Spanish and 56 French URLs, including each language homepage.
+- Inspected the H1 and H1-H3 heading text in all 56 Spanish and all 56 French localized page files, including `es/index.html` and `fr/index.html`.
+- Reviewed every Spanish heading containing the opening inverted question mark `¿`. The occurrences found are genuine interrogative headings or question titles (including FAQ headings and the reaction-time article title). No incorrect opening `¿` was found on a declarative heading in this source-level sweep. Do not remove `¿` globally: it is required Spanish punctuation for questions.
+- French headings were also inspected for corresponding localized H1 and heading structure. This was a heading-level linguistic screen, not full native-speaker proofreading of every paragraph, label or dynamic message.
+
+### Defects corrected on `multilingual-expansion`
+1. `es/image-compressor.html`: changed the H1 from a misleading “compress without losing quality” promise to “Reduce el tamaño y ajusta la calidad”. The tool encodes the result as JPEG with a user-adjustable quality value, so the earlier wording could imply lossless compression.
+2. `fr/image-compressor.html`: changed the equivalent H1 to “Réduisez la taille et ajustez la qualité” for the same accuracy reason.
+3. `es/password-generator.html`: translated the mixed-language H1 to “Generador de contraseñas seguras — 100 % privado”.
+4. `fr/password-generator.html`: translated the mixed-language H1 to “Générateur de mots de passe sécurisés — 100 % privé”.
+5. `es/unit-converter.html`: translated the mixed-language H1 to “Conversor de unidades gratuito — rápido y preciso”.
+
+### Verification
+- Re-fetched all five changed files from `multilingual-expansion` after their updates and confirmed the revised H1 values.
+- Latest confirmed development-branch commit from this batch: `26953e0f34d455e4f574650db6bd017d6660661f` — `es/unit-converter.html` H1 correction. The preceding commits in this batch are:
+  - `f7bbca17ed7111c6cc9acb36501bcee5164b8b7d` — Spanish Image Compressor H1 accuracy correction.
+  - `abe0a6da87e0015a01ba932658e2a7fb7fffdc14` — French Image Compressor H1 accuracy correction.
+  - `f394eba3d5b80f6176714fa77f7c35278a16b4ab` — Spanish Password Generator H1 translation correction.
+  - `74ffe713b8fffd384f15dd7ab069c5411575bfcd` — French Password Generator H1 translation correction.
+- These are source-level edits and source re-fetch verification only. They do not establish browser/runtime, accessibility, HTTP or production readiness.
+
+## User's future SEO and promotion instructions — 2026-11-29
+- User wants the assistant to own the future backlink education and promotion workflow: explain what backlinks are, how to identify safe/relevant opportunities, how to earn/place links, how to use outreach, and how to promote MyToolX. User has limited SEO/backlink experience and wants step-by-step practical guidance and assistance, not just a list of tools.
+- Do not begin the paid backlink campaign until the multilingual technical audit is complete and launch readiness has been assessed.
+- User plans to consider a one-month OpenSEO subscription (quoted by user as USD 8) after the audit and when launch is approved. Do not purchase, activate, or spend credits without explicit user approval. Verify current price, included limits and credit costs at that time rather than assuming the quoted plan remains unchanged.
+- Planned next SEO phase after audit: keyword mapping and search-intent alignment across English, Spanish and French; competitor gap research; backlink profile review; qualified outreach prospects; safe, relevant link acquisition; and a practical promotion calendar.
+- Do not promise high rankings or guaranteed backlinks. Prioritize relevant editorial/contextual links, genuine citations, useful partnerships and audience distribution; avoid paid link schemes, spam directories and automated link blasts.
+
+## Current resume point — after 2026-11-29 heading QA
+1. Continue one consolidated, non-repetitive audit of the remaining localized page content, including visible text, metadata, internal links, structured data, assets, language switcher and application-specific UI. Record each finding once and correct it once.
+2. Recheck corrected pages and compare their functional identifiers, event handlers and application logic against the English source; do not change behavior while correcting copy.
+3. Confirm current development branch head and available GitHub Actions validation evidence. The validation workflow is manual-only (`workflow_dispatch`); do not change its trigger or create noisy push-triggered emails.
+4. Run the complete validator against the exact latest development commit if an authorized execution path becomes available. Do not report it as passed until actual output is available.
+5. Browser/runtime, mobile, theme, keyboard/accessibility, console/network and live HTTP/indexability checks remain outstanding unless separately evidenced.
+6. Keep all changes on `multilingual-expansion`. Do not merge, deploy, change GitHub Pages source or modify the publishing branch without the user's explicit approval.
+
