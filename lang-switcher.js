@@ -42,9 +42,9 @@
     if (!supported[currentLang]) supported[currentLang] = window.location.href;
 
     var labels = {
-      en: { name: 'English', flag: '🇬🇧' },
-      es: { name: 'Español', flag: '🇪🇸' },
-      fr: { name: 'Français', flag: '🇫🇷' }
+      en: { name: 'English', flag: '🇬🇧', changeLanguage: 'Change language' },
+      es: { name: 'Español', flag: '🇪🇸', changeLanguage: 'Cambiar idioma' },
+      fr: { name: 'Français', flag: '🇫🇷', changeLanguage: 'Changer de langue' }
     };
     var codes = ['en', 'es', 'fr'].filter(function (code) {
       return Boolean(supported[code]);
@@ -60,7 +60,7 @@
     button.type = 'button';
     button.setAttribute('aria-haspopup', 'true');
     button.setAttribute('aria-expanded', 'false');
-    button.setAttribute('aria-label', 'Change language');
+    button.setAttribute('aria-label', labels[currentLang].changeLanguage);
     button.innerHTML = '<span aria-hidden="true">' + labels[currentLang].flag +
       '</span><span class="mtx-lang-name">' + labels[currentLang].name +
       '</span><span class="mtx-caret" aria-hidden="true">▼</span>';
