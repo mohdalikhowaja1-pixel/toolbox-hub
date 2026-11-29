@@ -1024,3 +1024,32 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Re-fetched `.github/workflows/multilingual-validation.yml`: it is configured with `workflow_dispatch` only, so normal pushes do not trigger this workflow. Keep this protection until a successful full validation run is confirmed.
 - Re-fetched `scripts/validate-multilingual.js` and confirmed its intended scope is the 168 sitemap pages plus 24 blog article triplets, including local-target, JavaScript syntax, canonical, hreflang, and Article/Breadcrumb JSON-LD checks. The script has NOT yet been executed successfully against this checkpoint.
 - This was a repository/source audit only. No live HTTP, browser, mobile, visual, or runtime test was performed. No code changes, merge, or deployment were made in this audit.
+
+
+## Full source-level SEO and link audit — 2026-11-29
+
+### Scope
+- Audited all 56 English public sitemap pages, all 56 Spanish pages and all 56 French pages: 168 page variants in total.
+- Audited every Spanish and French page's local `href` and `src` references against tracked repository files (112 localized pages).
+- Audited all 24 blog article triplets (72 article pages) for parseable JSON-LD, Article/BlogPosting URL and `inLanguage` matching each page's canonical/language, and BreadcrumbList presence.
+- Rechecked the previous validator mismatch categories: function sequence across all 24 blog triplets; named form-control sequences on the previously failing Math Sprint, WordStorm, Word Scramble and Reaction Time articles; CV Maker function sequence; and About/Contact function and named-control sequences.
+
+### Results
+- All 168 public sitemap pages passed source-level checks for correct document language, canonical URL, four expected hreflang links (en/es/fr/x-default), exactly one root-relative language-switcher CSS reference, exactly one root-relative language-switcher JS reference, title, meta description and exactly one H1.
+- All 112 localized pages passed the local-reference scan: no missing same-origin local href/src target was found among repository-tracked files. This checks source references and repository existence, not HTTP responses or runtime network success.
+- All 24 blog article triplets (72 pages) passed JSON-LD parsing, Article/BlogPosting canonical URL and language matching, and BreadcrumbList presence.
+- The prior named-control sequence mismatches reported for Math Sprint, WordStorm, Word Scramble and Reaction Time were not reproduced in current source.
+- Prior function-sequence mismatches in CV Maker, About, Contact and the blog article triplets were not reproduced in current source.
+- The root-level sitemap exclusions remain intentional: five noindex/no-follow purchase confirmation pages and one Google site-verification token file.
+
+### Important validation limitation
+- The GitHub Actions workflow is still configured as `workflow_dispatch` only. The available GitHub connector supports run inspection but does not expose a workflow-dispatch operation.
+- The full `scripts/validate-multilingual.js` has NOT been executed as a complete Node process against this commit. The checks above independently reproduce major validator checks at source level, but they are not a substitute for a green run of the actual script.
+- No browser, mobile, screen-reader, live HTTP, production network, or real tool-interaction testing was performed. Native-level Spanish/French linguistic proofreading of every paragraph and dynamic message is also still outstanding.
+- No production changes, merge, or deployment were made.
+
+### Next actions
+1. Obtain a real successful Actions run for the latest development branch commit when workflow dispatch is available.
+2. Continue detailed linguistic QA, including visible labels, placeholders, FAQs, dynamic JavaScript messages and game instructions.
+3. Complete browser/runtime, mobile/responsive, accessibility, and live HTTP/indexability checks.
+4. Keep production isolated until all release gates are satisfied and Ali explicitly approves deployment.
