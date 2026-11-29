@@ -539,7 +539,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             var out = document.getElementById('sumOutput');
             
             if (text.length < 150) {
-                out.textContent = "Please enter a longer text (at least 150 characters) to summarize.";
+                out.textContent = "Introduce un texto más largo (al menos 150 caracteres) para resumir.";
                 out.style.color = '#EF4444';
                 return;
             }
@@ -556,7 +556,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             }
 
             if (paragraphs.length < 2) {
-                out.textContent = "Please enter at least two sentences or separate your text into paragraphs.";
+                out.textContent = "Introduce al menos dos oraciones o separa el texto en párrafos.";
                 return;
             }
 
@@ -621,7 +621,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             var btn = document.getElementById('copyBtn');
             var orig = btn.innerHTML;
             navigator.clipboard.writeText(txt).then(function() {
-                btn.textContent = '✅ Copied!';
+                btn.textContent = '✅ ¡Copiado!';
                 setTimeout(function() { btn.innerHTML = orig; }, 1500);
             });
         }
