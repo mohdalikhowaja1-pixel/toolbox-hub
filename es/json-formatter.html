@@ -305,8 +305,8 @@
                 <h2 class="text-lg font-bold">Cómo embellecer, validar o minificar JSON</h2>
                 <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm muted leading-relaxed">
                     <li><strong>Pega JSON sin formato:</strong> Pega la respuesta de tu API, el archivo de configuración o la cadena JSON en el campo anterior. El formato automático comienza de inmediato.</li>
-                    <li><strong>Embellece o minifica:</strong> Haz clic en <em>Beautify JSON</em> pour obtener código legible y con sangría, o en <em>Minify JSON</em> para eliminar los espacios y obtener una cadena compacta de una sola línea.</li>
-                    <li><strong>Valida y copia:</strong> Si hay un error de sintaxis, el mensaje exacto del analizador aparecerá en rojo. Cuando el JSON sea válido, haz clic en <em>Copy Output</em> para copiar el JSON limpio.</li>
+                    <li><strong>Embellece o minifica:</strong> Haz clic en <em>Formatear JSON</em> pour obtener código legible y con sangría, o en <em>Minificar JSON</em> para eliminar los espacios y obtener una cadena compacta de una sola línea.</li>
+                    <li><strong>Valida y copia:</strong> Si hay un error de sintaxis, el mensaje exacto del analizador aparecerá en rojo. Cuando el JSON sea válido, haz clic en <em>Copiar resultado</em> para copiar el JSON limpio.</li>
                 </ol>
             </div>
 
@@ -646,7 +646,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 outEl.classList.remove('panel-error');
                 hasResult = true;
             } catch (e) {
-                outEl.textContent = "Invalid JSON: " + e.message;
+                outEl.textContent = "JSON no válido: " + e.message;
                 outEl.classList.add('panel-error');
                 hasResult = false;
             }
@@ -661,7 +661,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
         // Auto-format on type for live feedback
         inputEl.addEventListener('input', function() {
             if (inputEl.value.trim() === '') {
-                outEl.textContent = 'Formatted result will appear here...';
+                outEl.textContent = 'El resultado formateado aparecerá aquí...';
                 outEl.classList.remove('panel-error');
                 hasResult = false;
             } else {
@@ -675,7 +675,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             
             var original = copyBtn.innerHTML;
             navigator.clipboard.writeText(txt).then(function() {
-                copyBtn.textContent = '✅ Copied!';
+                copyBtn.textContent = '✅ ¡Copiado!';
                 setTimeout(function() { copyBtn.innerHTML = original; }, 1500);
             });
         }
@@ -683,7 +683,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
         function clearJSON() {
             inputEl.value = '';
-            outEl.textContent = 'Formatted result will appear here...';
+            outEl.textContent = 'El resultado formateado aparecerá aquí...';
             outEl.classList.remove('panel-error');
             hasResult = false;
         }
