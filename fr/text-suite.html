@@ -266,7 +266,7 @@
             </div>
 
             <div class="flex items-center justify-between gap-3 flex-wrap mb-4 pb-4 border-b" style="border-color: var(--card-border);">
-                <div class="flex items-center gap-2" role="tablist" aria-label="Tool type">
+                <div class="flex items-center gap-2" role="tablist" aria-label="Type d’outil">
                     <button id="tabCounterBtn" type="button" onclick="switchTab('counter')" role="tab" aria-selected="true" aria-controls="contentCounter" class="btn-3d btn-primary px-4 py-2 text-xs font-bold flex items-center gap-1.5">✍️ Compteur de mots et de caractères</button>
                     <button id="tabCaseBtn" type="button" onclick="switchTab('case')" role="tab" aria-selected="false" aria-controls="contentCase" class="btn-3d btn-chip px-4 py-2 text-xs font-bold flex items-center gap-1.5">🔤 Convertisseur de casse</button>
                 </div>
@@ -275,7 +275,7 @@
             <!-- TAB 1: COUNTER -->
             <div id="contentCounter" role="tabpanel" aria-labelledby="tabCounterBtn">
                 <label for="suiteInput" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Texte à saisir</label>
-                <textarea id="suiteInput" rows="7" class="input-field w-full p-4 rounded-2xl text-sm font-medium transition mb-6" placeholder="Type or paste text here..."></textarea>
+                <textarea id="suiteInput" rows="7" class="input-field w-full p-4 rounded-2xl text-sm font-medium transition mb-6" placeholder="Saisissez ou collez votre texte ici..."></textarea>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div class="tile-indigo rounded-2xl p-4 text-center">
@@ -303,7 +303,7 @@
                     <label for="caseInput" class="block text-xs font-bold uppercase tracking-wider muted">Texte à convertir</label>
                     <button id="copyCaseBtn" type="button" onclick="copyCaseText()" class="btn-3d btn-chip px-3 py-1.5 text-xs font-bold flex items-center gap-1.5">📋 Copier</button>
                 </div>
-                <textarea id="caseInput" rows="7" class="input-field w-full p-4 rounded-2xl text-sm font-medium transition mb-6" placeholder="Type or paste text here to convert case..."></textarea>
+                <textarea id="caseInput" rows="7" class="input-field w-full p-4 rounded-2xl text-sm font-medium transition mb-6" placeholder="Saisissez ou collez le texte ici pour modifier la casse..."></textarea>
 
                 <div class="flex flex-wrap gap-3">
                     <button type="button" onclick="convertCase('upper')" class="btn-3d btn-primary px-5 py-2.5 text-xs">MAJUSCULES</button>
