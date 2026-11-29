@@ -1089,13 +1089,13 @@
                     <label for="suggestionCategory" class="block text-xs font-bold uppercase tracking-wider muted mb-1">2. Categoría de la idea *</label>
                     <select id="suggestionCategory" name="suggestionCategory" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                         <option value="Idea para un nuevo juegos">Idea para un nuevo mundo o modo de WordStorm</option>
-                        <option value="Existing Tool Improvements">Improve Juego WordStormplay</option>
+                        <option value="Existing Tool Improvements">Mejorar el juego WordStorm</option>
                         <option value="Mejora del sitio webs">Mejora del sitio web</option>
                     </select>
                 </div>
                 <div id="titleGroup">
                     <label for="suggestionTitle" class="block text-xs font-bold uppercase tracking-wider muted mb-1">Título breve de la idea *</label>
-                    <input type="text" id="suggestionTitle" name="suggestionTitle" maxlength="80" placeholder="e.g. Volcano World or Hardcore Speed Mode" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+                    <input type="text" id="suggestionTitle" name="suggestionTitle" maxlength="80" placeholder="p. ej., Mundo Volcánico o modo de velocidad extrema" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                 </div>
             </div>
 
@@ -1112,7 +1112,7 @@
 
             <div>
                 <label for="commentText" id="commentLabel" class="block text-xs font-bold uppercase tracking-wider muted mb-1">3. Tu comentario sobre WordStorm *</label>
-                <textarea id="commentText" name="commentText" required rows="3" maxlength="400" placeholder="Write a quick note about playing WordStorm..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-medium"></textarea>
+                <textarea id="commentText" name="commentText" required rows="3" maxlength="400" placeholder="Escribe brevemente tu experiencia jugando a WordStorm..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-medium"></textarea>
             </div>
 
             <p class="text-[11px] muted leading-relaxed">
@@ -1142,11 +1142,11 @@
         <div class="surface rounded-3xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl relative overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
             <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 via-purple-500 to-amber-500"></div>
 
-            <button type="button" class="modal-close" onclick="closeResults()" aria-label="Close and replay">✕</button>
+            <button type="button" class="modal-close" onclick="closeResults()" aria-label="Cerrar y volver a jugar">✕</button>
 
             <div id="congratsEmoji" class="text-5xl mb-2" aria-hidden="true">🌪️</div>
             <h2 id="resultsTitle" class="text-2xl font-black mb-2" style="color: var(--text);">¡Fin de la tormenta!</h2>
-            <p id="resultMsg" class="text-sm muted mb-4">Nice work.</p>
+            <p id="resultMsg" class="text-sm muted mb-4">¡Buen trabajo!</p>
 
             <div class="stars-row" id="starsRow">
                 <span class="star-icon" id="star1">⭐</span>
@@ -2108,13 +2108,13 @@
         function copyChallengeLink() {
             var url = 'https://mytoolx.org/es/wordstorm.html?challenge=' + state.score;
             var btn = document.getElementById('copyChallengeBtn');
-            copyFallback(url, btn, '📋 Copiar enlace del reto', '✓ Link copied!');
+            copyFallback(url, btn, '📋 Copiar enlace del reto', '✓ ¡Enlace copiado!');
         }
         window.copyChallengeLink = copyChallengeLink;
 
         function copyFallback(text, button, origLabel, doneLabel) {
-            var orig = origLabel || (button ? button.textContent : 'Share');
-            var done = doneLabel || '✓ Copied!';
+            var orig = origLabel || (button ? button.textContent : 'Compartir');
+            var done = doneLabel || '✓ ¡Copiado!';
             function onDone() {
                 if (!button) return;
                 button.textContent = done;
@@ -2122,10 +2122,10 @@
             }
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(onDone).catch(function () {
-                    window.prompt('Copy and share:', text);
+                    window.prompt('Copia y comparte:', text);
                 });
             } else {
-                window.prompt('Copy and share:', text);
+                window.prompt('Copia y comparte:', text);
             }
         }
 
@@ -2239,7 +2239,7 @@
                 ratingGroup.classList.add("hidden");
                 titleGroup.classList.remove("hidden");
                 commentLabel.textContent = "Descripción detallada de la sugerencia *";
-                modalTitle.textContent = "Suggest a WordStorm Improvement";
+                modalTitle.textContent = "Sugerir una mejora para WordStorm";
             } else {
                 targetPageGroup.classList.remove("hidden");
                 suggestionCategoryGroup.classList.add("hidden");
