@@ -84,7 +84,7 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "Mon texte est-il stocké ou envoyé quelque part ?", "acceptedAnswer": { "@type": "Answer", "text": "MyToolX does not store your text. For the online check, the text is transmitted securely to the LanguageTool API and, if you explicitly enable the AI option, to a free AI model provider for processing. If you need complete privacy, avoid pasting sensitive content." } }
+            { "@type": "Question", "name": "Mon texte est-il stocké ou envoyé quelque part ?", "acceptedAnswer": { "@type": "Answer", "text": "MyToolX ne stocke pas votre texte. Pour la vérification en ligne, le texte est transmis de manière sécurisée à l’API LanguageTool et, si vous activez explicitement l’option IA, à un fournisseur gratuit de modèles d’IA pour traitement. Si vous avez besoin d’une confidentialité totale, évitez de coller des informations sensibles." } }
           ]
         }
       ]
@@ -287,7 +287,7 @@
                 <label for="grammarInput" class="block text-xs font-bold uppercase tracking-wider muted">Texte à vérifier</label>
                 <span id="wordCountLabel" class="text-xs font-bold muted">0 / 300 mots</span>
             </div>
-            <textarea id="grammarInput" rows="6" class="input-field w-full p-4 rounded-2xl text-sm font-medium transition mb-4" placeholder="Paste your text here to check for grammar, spelling, and punctuation errors..."></textarea>
+            <textarea id="grammarInput" rows="6" class="input-field w-full p-4 rounded-2xl text-sm font-medium transition mb-4" placeholder="Collez votre texte ici pour vérifier la grammaire, l’orthographe et la ponctuation..."></textarea>
 
             <div class="flex items-center justify-between gap-4 mb-6">
                 <div id="statusBox" class="hidden flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold border" role="status" aria-live="polite"></div>
@@ -315,7 +315,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Correction gratuite en ligne de la grammaire, de l’orthographe et de la ponctuation</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    Writing clear and error-free content is essential for professional communication, academic submissions, email correspondence, and online publishing. The Correcteur grammatical et orthographique MyToolX uses the open-source LanguageTool engine to detect spelling mistakes, grammar errors, missing commas, wrong capitalization and spacing problems in more than 30 languages, then applies the corrections for you in one click.
+                    Rédiger des textes clairs et sans fautes est essentiel pour la communication professionnelle, les travaux universitaires, les courriels et la publication en ligne. Le correcteur grammatical et orthographique de MyToolX utilise le moteur open source LanguageTool pour détecter les fautes d’orthographe et de grammaire, les virgules manquantes, les majuscules incorrectes et les problèmes d’espacement dans plus de 30 langues, puis applique les corrections en un clic.
                 </p>
             </div>
 
@@ -360,7 +360,7 @@
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Mon texte est-il stocké ou envoyé quelque part ?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">MyToolX does not store your text. For the online check, the text is transmitted securely to the LanguageTool API and, if you explicitly enable the AI option, to a free AI model provider for processing. If you need complete privacy, avoid pasting sensitive content.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">MyToolX ne stocke pas votre texte. Pour la vérification en ligne, le texte est transmis de manière sécurisée à l’API LanguageTool et, si vous activez explicitement l’option IA, à un fournisseur gratuit de modèles d’IA pour traitement. Si vous avez besoin d’une confidentialité totale, évitez de coller des informations sensibles.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Existe-t-il une limite de mots pour la vérification ?</h3>
@@ -397,7 +397,7 @@
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX provides free browser-based tools for writers, freelancers and developers. Most tools require no sign-up. This grammar checker sends submitted text to LanguageTool and, when enabled, the configured AI service for processing.
+MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les travailleurs indépendants et les développeurs. La plupart ne nécessitent pas d’inscription. Ce correcteur envoie le texte soumis à LanguageTool et, lorsque l’option est activée, au service d’IA configuré pour traitement.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -580,7 +580,7 @@ MyToolX provides free browser-based tools for writers, freelancers and developer
 
                 <div>
                     <label for="commentText" id="commentLabel" class="block text-xs font-bold uppercase tracking-wider muted mb-1">3. Votre commentaire *</label>
-                    <textarea id="commentText" name="commentText" required rows="3" maxlength="400" placeholder="Write a quick note about your experience..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-medium"></textarea>
+                    <textarea id="commentText" name="commentText" required rows="3" maxlength="400" placeholder="Décrivez brièvement votre expérience..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-medium"></textarea>
                 </div>
 
                 <p class="text-[11px] muted leading-relaxed">
@@ -942,14 +942,14 @@ MyToolX provides free browser-based tools for writers, freelancers and developer
                 ratingGroup.classList.add("hidden");
                 titleGroup.classList.remove("hidden");
                 commentLabel.textContent = "Detailed Suggestion Description *";
-                modalTitle.textContent = "Suggest a New Tool or Feature";
+                modalTitle.textContent = "Suggérer un nouvel outil ou une fonctionnalité";
             } else {
                 targetPageGroup.classList.remove("hidden");
                 suggestionCategoryGroup.classList.add("hidden");
                 ratingGroup.classList.remove("hidden");
                 titleGroup.classList.add("hidden");
                 commentLabel.textContent = "Written Comment *";
-                modalTitle.textContent = "Share Your Feedback";
+                modalTitle.textContent = "Partagez votre avis";
             }
         }
 
@@ -1019,7 +1019,7 @@ MyToolX provides free browser-based tools for writers, freelancers and developer
                 payload.suggestionCategory = document.getElementById("suggestionCategory").value;
                 payload.suggestionTitle = document.getElementById("suggestionTitle").value.trim();
                 if (!payload.suggestionTitle || !commentText) {
-                    errorBox.textContent = "Please fill out all required suggestion fields.";
+                    errorBox.textContent = "Veuillez remplir tous les champs obligatoires de la suggestion.";
                     errorBox.classList.remove("hidden");
                     return;
                 }
@@ -1028,7 +1028,7 @@ MyToolX provides free browser-based tools for writers, freelancers and developer
                 payload.starRating = document.getElementById("starRating").value;
                 payload.pageUrl = "grammar-checker.html";
                 if (!commentText) {
-                    errorBox.textContent = "Please enter your written review.";
+                    errorBox.textContent = "Veuillez saisir votre avis écrit.";
                     errorBox.classList.remove("hidden");
                     return;
                 }
@@ -1046,7 +1046,7 @@ MyToolX provides free browser-based tools for writers, freelancers and developer
                 const result = await response.json();
 
                 if (result.status === "success") {
-                    successBox.textContent = "🎉 Thank you! Your submission is pending moderation.";
+                    successBox.textContent = "🎉 Merci ! Votre contribution est en attente de modération.";
                     successBox.classList.remove("hidden");
                     document.getElementById("communityForm").reset();
                     setTimeout(() => { 
