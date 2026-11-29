@@ -1121,3 +1121,32 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 5. Browser/runtime, mobile, theme, keyboard/accessibility, console/network and live HTTP/indexability checks remain outstanding unless separately evidenced.
 6. Keep all changes on `multilingual-expansion`. Do not merge, deploy, change GitHub Pages source or modify the publishing branch without the user's explicit approval.
 
+## Dynamic interface and localization corrections — 2026-11-29
+
+### Scope and confirmed corrections
+- Completed a sitemap-driven scan of all 110 localized `.html` files (55 Spanish and 55 French files) for selected high-risk untranslated interface strings. The two language homepages were inspected separately as `es/index.html` and `fr/index.html`.
+- Localized the visible dark-mode toggle text in 11 Spanish/French page pairs: image compressor, AI bio generator, article outline, text summarizer, SIP calculator, QR code generator, password generator, unit converter, JSON formatter, Base64 tool and color converter. Follow-up exact-string scan found no remaining `text.textContent = 'Dark Mode'` assignments in the sitemap-listed localized HTML files.
+- Localized the generic feedback suggestion placeholder “e.g. PDF Merger or Invoice Generator” in 12 Spanish/French page pairs: premium, blog, love calculator, word scramble, reaction-time test, math sprint, typing test, text suite, community, privacy, terms and contact. A subsequent sitemap scan found no remaining exact English placeholder.
+- Localized the password-generator character counter (`CHARS`) in Spanish and French.
+- Localized the Image Compressor runtime messages in both languages: oversized-file warning, processing state, original-width placeholder, image decode error, unavailable canvas error, compression failure and retry guidance. The H1 accuracy correction from the prior section remains in place.
+- Localized WordStorm feedback and result UI in Spanish and French: suggestion category visible label, suggestion-title placeholder, result-modal close label, default result message, copy/share fallbacks, copied-link confirmation and suggestion modal title. Existing submitted category values and game logic were preserved.
+- Localized Math Sprint result-modal close labels and default result message in both languages.
+- Localized Text Summarizer processing status and empty-result placeholder in both languages. Crucially, updated the internal empty-placeholder comparison guard to the same translated string so the copy/empty-state guard remains synchronized with the visible placeholder.
+- Corrected mixed-language SIP Calculator currency-selector accessibility labels in Spanish and French.
+- Localized Prompt Studio's primary generation buttons, role/tone labels, example placeholders, empty output text, aspect-ratio validation guidance and generated-title accessible labels in both languages. The generator's generated-content templates, metadata checklist and some explanatory output text still contain English and require a separate, careful language-output review; do not claim the entire Prompt Studio generated output is fully localized yet.
+- Localized Premium Store JSON-LD collection name and description, product purchase email subjects/bodies, custom-project email template, and section/button accessibility labels in Spanish and French. All six mailto links per language were decoded after update and checked for the intended localized subject/body and preserved recipient/prices.
+- Re-checked the Spanish opening question-mark issue across all 56 Spanish pages. Every heading occurrence found is a genuine question or question title; no opening `¿` was found on a declarative heading in this sweep. Correct punctuation remains intact.
+
+### Functional safety and verification boundaries
+- Updates were limited to visible text, placeholders, accessibility labels, mailto templates, JSON-LD text and the Text Summarizer placeholder guard. No application calculations, DOM IDs, event handlers, API endpoints, form field names, submitted category values, or core processing algorithms were intentionally changed.
+- Verification was by exact source fetch, targeted string checks, decoded mailto checks and sitemap-driven scans. This is not a substitute for executing the full validation script or testing the pages in real browsers.
+- The source-only fixes do not prove JavaScript runtime correctness, responsive layout, keyboard/screen-reader behavior, network behavior, live HTTP responses or production indexing.
+
+## Latest development checkpoint — 2026-11-29
+- Confirmed development commit before this handover update: `bf4fec400cd723aa85f4e1aa4123b95b8ceb61e2` — localized French Premium Store metadata, purchase email templates and accessibility labels. This commit includes the preceding localized code corrections in its branch history.
+- Continue work only on `multilingual-expansion`. Keep the manual-only validation workflow unchanged to avoid repeated notification emails.
+- The full Node validator has still not been run against this exact checkpoint, and no browser/runtime or live HTTP test has been evidenced. Do not label the site launch-ready until those checks are completed.
+- Prompt Studio generated output language is a remaining localization review item, especially Social Media Post and YouTube SEO output templates and their explanatory notes. Preserve algorithms and validate any text-only edits carefully.
+- Continue reviewing localized visible text and accessibility strings in a single consolidated pass. Do not repeat already completed scans unless a change makes a targeted regression check necessary.
+- User's future backlink/promotion instruction remains active: after technical audit and launch approval, teach and help execute a practical, safe backlink and promotion workflow. User plans to consider one month of OpenSEO (quoted as USD 8) at that stage. No purchase or paid-credit use without explicit approval.
+
