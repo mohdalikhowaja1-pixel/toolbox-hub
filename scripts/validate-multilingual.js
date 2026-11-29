@@ -53,7 +53,7 @@ function compareTriplet(relative) {
     const base = sequence(sources[0], re);
     for (let i = 1; i < 3; i++) if (JSON.stringify(base) !== JSON.stringify(sequence(sources[i], re))) fail(files[i] + ': ' + label + ' sequence differs from English');
   }
-  const namedControls = source => [...source.matchAll(/<(?:form|input|select|textarea|button|fieldset|output)\\b[^>]*>/gi)]
+  const namedControls = source => [...source.matchAll(/<(?:form|input|select|textarea|button|fieldset|output)\b[^>]*>/gi)]
     .map(match => attr(match[0], 'name')).filter(Boolean);
   const baseNames = namedControls(sources[0]);
   for (let i = 1; i < 3; i++) if (JSON.stringify(baseNames) !== JSON.stringify(namedControls(sources[i]))) fail(files[i] + ': form-control name sequence differs from English');
