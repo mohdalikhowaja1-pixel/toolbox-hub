@@ -1053,3 +1053,19 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 2. Continue detailed linguistic QA, including visible labels, placeholders, FAQs, dynamic JavaScript messages and game instructions.
 3. Complete browser/runtime, mobile/responsive, accessibility, and live HTTP/indexability checks.
 4. Keep production isolated until all release gates are satisfied and Ali explicitly approves deployment.
+
+
+## Localized feedback categories and homepage structured data — 2026-11-29
+
+- Reconfirmed the development branch before this batch; all changes remained on `multilingual-expansion`.
+- Corrected residual English category labels `(Games)` in `es/contact.html` and `fr/contact.html` to `(Juegos)` and `(Jeux)`.
+- Localized the homepage JSON-LD on `es/index.html` and `fr/index.html`: WebSite URL and SearchAction target now point to the matching language homepage; ItemList URL and its 23 item URLs now point to the matching localized pages. French WebSite description was translated rather than retaining the English source description.
+- Post-change verification: all four JSON-LD blocks parsed successfully; Spanish/French homepage structured-data URLs resolve to their respective language paths; the inspected contact-page visible text no longer contains the `Games` label.
+- Changes were committed in:
+  - `eb047616a3e00881024bc3e8a400ced758cf5d06` — Spanish feedback categories.
+  - `79ecc57bb98000293b6b10ff4e8dc6d01ef7e90d` — French feedback categories.
+  - `994c0d7e88733fde1018e5455c828c7df13c12bf` — Spanish homepage JSON-LD.
+  - `a3d3bed53b58d6f90df63143eda6676d9fd9d81d` — French homepage JSON-LD.
+- Additional French sitewide metadata/feedback copy commits appeared after this batch; the branch was rechecked and those commits were present at the time of the next handover refresh.
+- Validation limits: this batch used source inspection and JSON parsing only. It did not run the full repository validator or browser tests. The latest visible Actions failures still relate to older commits; there is no successful Actions run for the current branch head.
+- No production branch changes, merge, or deployment were made.
