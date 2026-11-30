@@ -1832,3 +1832,5 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - No files were changed in this checkpoint. No workflow was dispatched, no external browser service was connected, and no production/main/publishing branch, merge or deployment action occurred.
 
 Implementation follow-up: reviewed the generated validator source after the first commit and corrected escaping in the newly added regex literals. The correction is committed separately. No workflow run was initiated; execution remains unverified until the user can safely run the manual validation without triggering unwanted notification volume.
+
+Final checkpoint 2026-11-30: the audit report now also records the sitemap inventory validator enhancement. Latest report commit: `2a0098ca27c39e010b2e1df2a658a1f1e30d5163`. The latest validator correction is `805622aed91d72c40fda8914d58c016551470903`; validator/handover correction note commit is `7d49913e09313b1e4a1eae26e7767941e7721a54`. The validator's source was re-fetched and the regex escaping was visually checked. It has not been executed. No Actions run, merge, deployment, or production change was performed.
