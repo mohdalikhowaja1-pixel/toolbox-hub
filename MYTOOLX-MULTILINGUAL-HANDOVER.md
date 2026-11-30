@@ -1353,3 +1353,14 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - This remains a source-text sample review, not a complete proofreading of all 24 blog articles or browser/functional verification.
 - Current branch remains `multilingual-expansion`; no merge or production action.
 - Next: continue remaining blog article families and then finish the application/tool translation review. After source QA, execute the full static validator from a local checkout and complete browser/runtime, responsive, theme, accessibility, console/network and live URL checks. Release remains on hold until these are verified.
+
+
+## Blog editorial QA — JSON Tools, Loan EMI and Love Calculator — 2026-11-30
+
+- Reviewed English, Spanish and French versions of `blog-json-tools.html`, `blog-loan-emi.html` and `blog-love-calculator.html` for title, meta description, H1-H3 hierarchy and representative article copy.
+- The reviewed JSON Tools pages correctly emphasize browser-side formatting and avoiding disclosure of sensitive API keys. Loan EMI pages use localized headings and examples; the checked Spanish copy clarifies that example figures are illustrative and exclude taxes/other costs. Love Calculator pages consistently frame the result as compatibility entertainment rather than a scientific relationship decision.
+- Continued a focused sample review of `blog-password-security.html`, `blog-premium-bundles.html` and `blog-sip-investing.html`. Their checked Spanish/French headings and opening paragraphs are localized. The Premium Bundle copy avoids the prior unsupported guarantee that ATS templates “pass perfectly” and states that no template can guarantee passage through every ATS.
+- No source edits were justified in this batch; the French SIP title and H1 were confirmed in French on direct source recheck. This is an editorial sample, not complete proofreading of the full articles or financial-advice certification.
+- No browser, runtime, purchase-flow, financial-calculation or live HTTP tests were performed. Existing release blockers remain: full linguistic review, full static validator execution on exact head, browser/tool regression, mobile/theme/accessibility, console/network, and live HTTP/indexability checks.
+- Work remains on `multilingual-expansion`; no merge, deployment or publishing-source change.
+- Next: continue remaining blog article source review and tool/application dynamic-output QA; preserve functional logic and update the handover after the next meaningful batch.
