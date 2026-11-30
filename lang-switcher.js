@@ -31,11 +31,7 @@
   }
 
   function getDestinations(route) {
-    var destinations = {
-      en: localPath('en', route),
-      es: localPath('es', route),
-      fr: localPath('fr', route)
-    };
+    var destinations = {};
 
     Array.prototype.forEach.call(
       document.querySelectorAll('link[rel="alternate"][hreflang][href]'),
@@ -61,6 +57,11 @@
         }
       }
     );
+
+    // Keep the current page represented even if its own hreflang tag is absent.
+    if (!destinations[route.language]) {
+      destinations[route.language] = window.location.pathname || '/';
+    }
 
     return destinations;
   }
