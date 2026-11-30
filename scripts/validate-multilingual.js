@@ -138,6 +138,14 @@ for (const row of pageRows) {
   const links = [...source.matchAll(/<link\b[^>]*>/gi)].map(x => x[0]);
   const canonical = links.find(x => attr(x, 'rel') === 'canonical');
   if (!canonical || attr(canonical, 'href') !== row.loc) fail(row.file + ': canonical mismatch');
+  const titles = [...source.matchAll(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/gi)];
+  if (titles.length !== 1 || !titles[0][1].trim()) fail(row.file + ': expected exactly one non-empty title element');
+  const descriptions = [...source.matchAll(/<meta\\b[^>]*>/gi)]
+    .map(match => match[0])
+    .filter(tag => (attr(tag, 'name') || '').toLowerCase() === 'description');
+  if (descriptions.length !== 1 || !attr(descriptions[0], 'content')?.trim()) fail(row.file + ': expected exactly one non-empty meta description');
+  const h1Count = [...source.matchAll(/<h1\\b[^>]*>/gi)].length;
+  if (h1Count !== 1) fail(row.file + ': expected exactly one H1, found ' + h1Count);
   if ((source.match(/href=["\x27]\/lang-switcher\.css["\x27]/g) || []).length !== 1) fail(row.file + ': switcher CSS must be linked exactly once');
   if ((source.match(/src=["\x27]\/lang-switcher\.js["\x27]/g) || []).length !== 1) fail(row.file + ': switcher JS must be linked exactly once');
   const alternates = links.filter(x => attr(x, 'rel') === 'alternate' && attr(x, 'hreflang'));
