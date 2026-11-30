@@ -1952,3 +1952,11 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Full DOM/browser interaction testing has NOT yet been completed because a browser automation runtime is not available in the current execution environment. Do not mark runtime or mobile testing passed based on the syntax check.
 - No production files, `safe-maintenance-audit`, `main`, publishing source, or deployment settings were changed. No GitHub Actions workflow was dispatched.
 - Next: perform a DOM/browser test for English, Spanish and French routes (including localhost origin, menu links, query/hash preservation and keyboard behavior), then continue the exhaustive page-reference audit. Keep production release on hold until the complete localized bundle is ready and Ali explicitly approves release.
+
+### Follow-up switcher logic test — 2026-11-30
+
+- Ran a Node.js simulated-DOM test against the revised switcher logic for six routes: English, Spanish and French homepages, plus English, Spanish and French About pages.
+- All six cases created the three expected menu destinations.
+- In every case, generated URLs stayed on the simulated localhost origin rather than switching to `https://mytoolx.org`.
+- Query string and fragment were preserved in all generated destination links.
+- This is a focused logic/unit-style test using a mocked DOM. It is NOT a real browser rendering, visual, mobile, keyboard interaction or end-to-end navigation test. Those remain pending.
