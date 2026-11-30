@@ -100,6 +100,12 @@ Latest known commit from this batch: `56e64c27f600174544d163253d3005dc7bc27ca9` 
 
 The sitemap now advertises localized URLs for all 56 page families. This must be treated as a candidate release sitemap only. Before production deployment, verify that every URL is complete, indexable, canonicalized correctly, returns HTTP 200 and has a reciprocal hreflang set. If any translation fails QA, remove that page's localized sitemap/hreflang references until corrected. Do not deploy solely because the files exist.
 
+## Validator coverage improvement — 2026-11-30
+
+The static validator was strengthened to verify sitemap inventory, not only URL totals. It now derives the public canonical HTML page set from the repository root, requires matching Spanish and French counterparts, checks that all expected public URLs are present, rejects unexpected sitemap URLs, and requires the production HTTPS origin. This guards against a sitemap that has 56 URLs per language but accidentally omits a public page or includes an unintended URL.
+
+The validator source was updated on `multilingual-expansion`. It has **not** been executed in this environment, and the manual-only GitHub Actions workflow was not triggered. Full validation and browser/runtime checks remain pending.
+
 ## Next work — resume here
 
 1. Fetch the current branch head and re-read this handover and `MULTILINGUAL-SEO-PLAN.md`.
