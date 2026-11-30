@@ -731,15 +731,15 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             for (const h of hooks) for (const p of (point ? [point, ''] : [''])) for (const ts of [tags.slice(0, 2), tags.slice(0, 1), []]) {
                 const t = join([h, p, cta, ts.join(' ')]);
                 if (xLen(t) <= 280) {
-                    if (h !== hooks[0]) dropped.push('used a shorter opening line');
-                    if (point && !p) dropped.push('left out the extra point');
-                    if (ts.length < Math.min(2, tags.length)) dropped.push('removed some hashtags');
+                    if (h !== hooks[0]) dropped.push(tr('se usó una frase inicial más corta','une accroche plus courte a été utilisée','used a shorter opening line'));
+                    if (point && !p) dropped.push(tr('se omitió el punto adicional','le point supplémentaire a été omis','left out the extra point'));
+                    if (ts.length < Math.min(2, tags.length)) dropped.push(tr('se eliminaron algunos hashtags','certains hashtags ont été retirés','removed some hashtags'));
                     return { text: t, dropped };
                 }
             }
             let c = cta, h = hooks[0];
-            const cut = ['shortened your wording'];
-            if (xLen(c) > 200) { c = trimTo(c, 200, xLen); cut.push('shortened the call to action'); }
+            const cut = [tr('se acortó el texto','le texte a été raccourci','shortened your wording')];
+            if (xLen(c) > 200) { c = trimTo(c, 200, xLen); cut.push(tr('se acortó la llamada a la acción','l’appel à l’action a été raccourci','shortened the call to action')); }
             h = trimTo(h, 280 - xLen(c) - 2, xLen);
             return { text: join([h, c]), dropped: cut, ctaTrimmed: cut.length > 1 };
         }
@@ -794,17 +794,17 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             const topics = [], ch = [], issues = [];
             lines(raw).forEach(l => {
                 const m = l.match(/^(\d{1,2}(?::\d{1,2}){1,2})\s+(.+)$/);
-                if (!m) { if (/^\d{1,2}(?::\d{1,2}){1,2}$/.test(l)) issues.push(`"${l}" has no chapter title.`); else topics.push(l); return; }
+                if (!m) { if (/^\d{1,2}(?::\d{1,2}){1,2}$/.test(l)) issues.push(tr('"'+l+'" no tiene título de capítulo.','« '+l+' » n’a pas de titre de chapitre.','"'+l+'" has no chapter title.')); else topics.push(l); return; }
                 const sec = parseTs(m[1]);
-                if (sec === null) issues.push(`"${l}" has an invalid timestamp (minutes and seconds must be 00-59).`); else ch.push({ ts: m[1], sec, title: m[2] });
+                if (sec === null) issues.push(tr('"'+l+'" tiene una marca de tiempo no válida (los minutos y segundos deben estar entre 00 y 59).','« '+l+' » contient un horodatage invalide (minutes et secondes entre 00 et 59).','"'+l+'" has an invalid timestamp (minutes and seconds must be 00-59).')); else ch.push({ ts: m[1], sec, title: m[2] });
             });
             if (ch.length) {
-                if (ch[0].sec !== 0) issues.push('The first chapter must start at 0:00.');
+                if (ch[0].sec !== 0) issues.push(tr('El primer capítulo debe comenzar en 0:00.','Le premier chapitre doit commencer à 0:00.','The first chapter must start at 0:00.'));
                 for (let i = 1; i < ch.length; i++) {
-                    if (ch[i].sec <= ch[i - 1].sec) issues.push(`${ch[i].ts} is not later than the previous chapter (${ch[i - 1].ts}).`);
-                    else if (ch[i].sec - ch[i - 1].sec < 10) issues.push(`Chapters ${ch[i - 1].ts} and ${ch[i].ts} are less than 10 seconds apart.`);
+                    if (ch[i].sec <= ch[i - 1].sec) issues.push(tr(ch[i].ts+' no es posterior al capítulo anterior ('+ch[i - 1].ts+').',ch[i].ts+' n’est pas postérieur au chapitre précédent ('+ch[i - 1].ts+').',ch[i].ts+' is not later than the previous chapter ('+ch[i - 1].ts+').'));
+                    else if (ch[i].sec - ch[i - 1].sec < 10) issues.push(tr('Los capítulos '+ch[i - 1].ts+' y '+ch[i].ts+' están separados por menos de 10 segundos.','Les chapitres '+ch[i - 1].ts+' et '+ch[i].ts+' sont espacés de moins de 10 secondes.','Chapters '+ch[i - 1].ts+' and '+ch[i].ts+' are less than 10 seconds apart.'));
                 }
-                if (ch.length < 3) issues.push('At least three chapters are needed.');
+                if (ch.length < 3) issues.push(tr('Se necesitan al menos tres capítulos.','Il faut au moins trois chapitres.','At least three chapters are needed.'));
             }
             return { topics, ch, issues, valid: ch.length >= 3 && !issues.length };
         }
@@ -831,13 +831,13 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             case:k=>'What would you do differently with '+k+'? Let me know in the comments.'
         };
         function genYoutube(v) {
-            const howRe=isES?/^(?:cómo hacer|como hacer)\s+/i:/^comment faire\s+/i;
+            const howRe=isES?/^(?:cómo|como)\s+/i:/^comment\s+/i;
             const isHow=howRe.test(v.topic);
             const t=clean(v.topic).replace(howRe,''), T=titleCase(t);
             const kw=v.keyword||t, N=isHow&&v.keyword?titleCase(v.keyword):T, aud=v.audience;
             const noun=(isES?{tutorial:'tutorial',guide:'guía',listicle:'video',review:'reseña',explainer:'explicación',case:'recorrido'}:isFR?{tutorial:'tutoriel',guide:'guide',listicle:'vidéo',review:'avis',explainer:'explication',case:'démonstration'}:{tutorial:'tutorial',guide:'guide',listicle:'video',review:'review',explainer:'explainer',case:'walkthrough'})[v.vformat];
             const howPrefix=isES?'cómo hacer ':isFR?'comment faire ':'how to ';
-            const topicPhrase=isHow?howPrefix+t:clean(v.topic);
+            const topicPhrase=clean(v.topic);
             const fmt=isES?{tutorial:'Cómo '+T+': paso a paso',guide:T+': guía práctica completa',listicle:'Consejos prácticos sobre '+T,review:T+': reseña honesta',explainer:T+' explicado de forma sencilla',case:T+': un ejemplo práctico'}:isFR?{tutorial:'Comment '+T+' : étape par étape',guide:T+' : le guide pratique complet',listicle:'Conseils pratiques sur '+T,review:T+' : avis honnête',explainer:T+' expliqué simplement',case:T+' : démonstration concrète'}:{tutorial:'How to '+T+': Step-by-Step',guide:T+': The Complete Practical Guide',listicle:'Practical '+T+' Tips You Can Use Today',review:T+': Honest Review',explainer:T+' Explained Simply',case:T+': A Real Walkthrough'};
             const byFormat=fmt[v.vformat];
             const start=isES?N+' para principiantes: empieza aquí':isFR?N+' pour débutants : commencez ici':N+' for Beginners: Start Here';
