@@ -86,7 +86,7 @@
             { "@type": "Question", "name": "¿Esta herramienta valida la sintaxis JSON incorrecta?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Si tu JSON contiene errores de sintaxis, el analizador integrado detecta el problema y muestra el mensaje de error para ayudarte a corregir rápidamente la estructura." } },
             { "@type": "Question", "name": "¿Mi código JSON se sube a algún servidor externo?", "acceptedAnswer": { "@type": "Answer", "text": "El contenido JSON se procesa localmente en tu navegador y esta herramienta no lo sube a ningún servidor. Las estadísticas básicas del sitio pueden procesar información general de uso, como se explica en nuestra Política de privacidad." } },
             { "@type": "Question", "name": "¿Qué ventajas tiene minificar JSON?", "acceptedAnswer": { "@type": "Answer", "text": "La minificación elimina espacios de formato, saltos de línea y tabulaciones. Así se reduce el tamaño de los datos y se acelera su transmisión a través de las API de aplicaciones web." } },
-            { "@type": "Question", "name": "¿Existe un tamaño máximo de archivo para el formato?", "acceptedAnswer": { "@type": "Answer", "text": "Como el procesamiento utiliza la memoria del navegador de tu dispositivo, puede manejar archivos JSON grandes de varios megabytes sin depender de los límites de tiempo de los servidores en la nube." } },
+            { "@type": "Question", "name": "¿Existe un tamaño máximo de archivo para el formato?", "acceptedAnswer": { "@type": "Answer", "text": "El límite práctico depende de la memoria disponible en tu navegador y de la capacidad de tu dispositivo. Los archivos muy grandes pueden tardar más en procesarse y consumir bastante memoria." } },
             { "@type": "Question", "name": "¿Puedo utilizar comillas simples en JSON estándar?", "acceptedAnswer": { "@type": "Answer", "text": "No. Según la especificación oficial JSON (RFC 8259), las claves y los valores de texto deben ir entre comillas dobles estándar." } }
           ]
         }
@@ -305,7 +305,7 @@
                 <h2 class="text-lg font-bold">Cómo embellecer, validar o minificar JSON</h2>
                 <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm muted leading-relaxed">
                     <li><strong>Pega JSON sin formato:</strong> Pega la respuesta de tu API, el archivo de configuración o la cadena JSON en el campo anterior. El formato automático comienza de inmediato.</li>
-                    <li><strong>Embellece o minifica:</strong> Haz clic en <em>Formatear JSON</em> pour obtener código legible y con sangría, o en <em>Minificar JSON</em> para eliminar los espacios y obtener una cadena compacta de una sola línea.</li>
+                    <li><strong>Embellece o minifica:</strong> Haz clic en <em>Formatear JSON</em> para obtener código legible y con sangría, o en <em>Minificar JSON</em> para eliminar los espacios y obtener una cadena compacta de una sola línea.</li>
                     <li><strong>Valida y copia:</strong> Si hay un error de sintaxis, el mensaje exacto del analizador aparecerá en rojo. Cuando el JSON sea válido, haz clic en <em>Copiar resultado</em> para copiar el JSON limpio.</li>
                 </ol>
             </div>
