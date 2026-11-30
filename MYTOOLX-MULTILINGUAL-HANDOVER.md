@@ -1855,3 +1855,16 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - **Execution status remains pending.** The validator has not been run against a complete local checkout; this source review is not a passing test. The manual-only GitHub Actions workflow was not triggered, to avoid unwanted failure-email volume.
 - A fresh comparison against `safe-maintenance-audit` reports `multilingual-expansion` 1,799 commits ahead and 0 behind (177 changed paths in the comparison response). This is a commit-history count, not a release-readiness signal. No publishing branch, `main`, Pages source, or production deployment was changed.
 - Next: obtain a safe local validation run without triggering repeated email notifications, then resolve every actual finding before browser/runtime testing.
+
+
+## Release verification results — 2026-11-30 (read-only)
+
+- Reconfirmed development branch head: `f57aee2580c4428ff67dcf818f620016becae89e`.
+- Rechecked development inventory samples directly from the branch: `index.html`, `es/index.html`, `fr/index.html`, and English/Spanish/French About pages exist; each sampled file has the correct `html lang`, canonical, four hreflang alternates, and references both `/lang-switcher.css` and `/lang-switcher.js`. The branch contains the language switcher JS source.
+- Fresh comparison now reports `multilingual-expansion` **1,804 commits ahead and 0 behind** `safe-maintenance-audit`. This is a very large divergence; it is not safe to merge blindly. Comparison lists a broad set of translated files and source edits. Publishing branch and `main` remain untouched.
+- Read-only live browser smoke test visited the English and localized home/About URLs. English home/About loaded; `/es/`, `/fr/`, `/es/about.html`, and `/fr/about.html` returned GitHub Pages 404. No visible language switcher was found on the tested live English pages.
+- Independent live fetch found the published `sitemap.xml` contains **56 English URLs only**, not the candidate 168-URL multilingual sitemap. Live `/lang-switcher.css` is reachable, but live `/lang-switcher.js` returns 404. Live `robots.txt` points to `https://mytoolx.org/sitemap.xml` and allows crawling.
+- The development branch's candidate `sitemap.xml` source contains the English, Spanish and French URL alternates, but those candidate URLs are not currently published. Do not interpret candidate source as live indexing readiness.
+- **Static validator execution remains NOT RUN.** The complete repository checkout was not available in the execution environment. The manual-only GitHub Actions workflow was not dispatched because the owner previously received more than 50 failure emails and no notification-safe execution plan was established. Source inspection is not a passing test.
+- Browser verification was a limited six-page smoke test, not a full 168-page or 56-family runtime regression. PDF/print, calculator boundaries, game controls, forms, mobile/responsive and third-party integrations remain unverified.
+- Release status: **HOLD**. Do not merge, deploy, change GitHub Pages publishing source, or alter `safe-maintenance-audit`/`main` without explicit owner approval. Before release, run the validator safely, complete full runtime QA, reconcile the publishing branch and verify the intended live deployment.
