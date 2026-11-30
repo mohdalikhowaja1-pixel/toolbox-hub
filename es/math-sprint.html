@@ -1203,10 +1203,10 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             currentTier: 1,
             topTier: 1,
             recentQuestions: [],
-            bestPuntuación: 0,
+            bestScore: 0,
             bestStreakSaved: 0,
             bestAccSaved: 0,
-            lastRoundRécordPuntuación: false,
+            lastRoundBestScore: false,
             questionStartTime: 0,
             answerLocked: false,
             roundNumber: 1
@@ -1221,7 +1221,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 var k = parseInt(localStorage.getItem(KEY_STREAK), 10);
                 var a = parseFloat(localStorage.getItem(KEY_ACC));
                 var d = parseInt(localStorage.getItem(KEY_DURATION), 10);
-                state.bestPuntuación       = (isFinite(s) && s > 0) ? s : 0;
+                state.bestScore       = (isFinite(s) && s > 0) ? s : 0;
                 state.bestStreakSaved = (isFinite(k) && k > 0) ? k : 0;
                 state.bestAccSaved    = (isFinite(a) && a > 0) ? a : 0;
                 if (d === 30 || d === 60 || d === 90) {
@@ -1230,19 +1230,19 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                     state.duration = DEFAULT_DURATION;
                 }
             } catch (e) {
-                state.bestPuntuación = 0; state.bestStreakSaved = 0; state.bestAccSaved = 0; state.duration = DEFAULT_DURATION;
+                state.bestScore = 0; state.bestStreakSaved = 0; state.bestAccSaved = 0; state.duration = DEFAULT_DURATION;
             }
-            bestDisplay.textContent = state.bestPuntuación;
+            bestDisplay.textContent = state.bestScore;
             timerSelect.value = String(state.duration);
             state.timeLeft = state.duration;
             timerDisplay.textContent = state.duration;
         }
         function saveBest() {
             try {
-                if (state.score > state.bestPuntuación) {
-                    state.bestPuntuación = state.score;
-                    localStorage.setItem(KEY_SCORE, String(state.bestPuntuación));
-                    state.lastRoundRécordPuntuación = true;
+                if (state.score > state.bestScore) {
+                    state.bestScore = state.score;
+                    localStorage.setItem(KEY_SCORE, String(state.bestScore));
+                    state.lastRoundBestScore = true;
                 }
                 if (state.bestStreak > state.bestStreakSaved) {
                     state.bestStreakSaved = state.bestStreak;
@@ -1254,7 +1254,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                     localStorage.setItem(KEY_ACC, accNow.toFixed(1));
                 }
             } catch (e) {}
-            bestDisplay.textContent = state.bestPuntuación;
+            bestDisplay.textContent = state.bestScore;
         }
 
         /* =========================================================
@@ -1619,7 +1619,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 flash(false);
             }
 
-            if (state.score > state.bestPuntuación && state.bestPuntuación > 0) {
+            if (state.score > state.bestScore && state.bestScore > 0) {
                 newBestBadge.classList.remove('hidden');
             }
 
@@ -1762,7 +1762,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             state.topTier     = 1;
             state.currentTier = 1;
             state.recentQuestions = [];
-            state.lastRoundRécordPuntuación = false;
+            state.lastRoundBestScore = false;
             state.answerLocked = false;
             state.timeLeft = state.duration;
 
@@ -1815,13 +1815,13 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
             if (isCongrats) {
                 congratsEmoji.textContent = '🎉';
-                if (state.lastRoundRécordPuntuación) {
+                if (state.lastRoundBestScore) {
                     resultMsg.textContent = '¡Felicidades! Nuevo récord personal con ' + accPct + '% de precisión!';
                 } else {
                     resultMsg.textContent = '¡Felicidades! Has superado el 80 % de precisión con ' + accPct + '%!';
                 }
                 startConfetti();
-            } else if (state.lastRoundRécordPuntuación) {
+            } else if (state.lastRoundBestScore) {
                 congratsEmoji.textContent = '🏆';
                 resultMsg.textContent = '¡Nuevo récord personal!';
             } else if (state.attempted === 0) {
@@ -1829,7 +1829,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 resultMsg.textContent = 'No has respondido ninguna pregunta en esta ronda. ¡Inténtalo de nuevo!';
             } else {
                 congratsEmoji.textContent = '🎯';
-                resultMsg.textContent = 'Buen intento. Tu mejor puntuación es ' + state.bestPuntuación + '.';
+                resultMsg.textContent = 'Buen intento. Tu mejor puntuación es ' + state.bestScore + '.';
             }
 
             shareBtn.disabled = false;
@@ -1851,7 +1851,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             state.currentAnswer = null;
             state.currentFamily = '';
             state.recentQuestions = [];
-            state.lastRoundRécordPuntuación = false;
+            state.lastRoundBestScore = false;
             state.answerLocked = false;
 
             state.timeLeft = state.duration;
