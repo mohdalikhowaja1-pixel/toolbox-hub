@@ -144,7 +144,7 @@ for (const row of pageRows) {
     .map(match => match[0])
     .filter(tag => (attr(tag, 'name') || '').toLowerCase() === 'description');
   if (descriptions.length !== 1 || !attr(descriptions[0], 'content')?.trim()) fail(row.file + ': expected exactly one non-empty meta description');
-  const h1Count = [...source.matchAll(/<h1\\b[^>]*>/gi)].length;
+  const h1Count = [...source.matchAll(/<h1\b[^>]*>/gi)].length;
   if (h1Count !== 1) fail(row.file + ': expected exactly one H1, found ' + h1Count);
   if ((source.match(/href=["\x27]\/lang-switcher\.css["\x27]/g) || []).length !== 1) fail(row.file + ': switcher CSS must be linked exactly once');
   if ((source.match(/src=["\x27]\/lang-switcher\.js["\x27]/g) || []).length !== 1) fail(row.file + ': switcher JS must be linked exactly once');
