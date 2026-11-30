@@ -97,7 +97,7 @@ for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
   const head = source.match(/<head\b[\s\S]*?<\/head>/i);
   const headSource = head ? head[0] : source.slice(0, 5000);
   if (/name=["\x27]robots["\x27][^>]*content=["\x27][^"\x27]*noindex/i.test(headSource) ||
-      /content=["\x27][^"\x27]*noindex[^"\x27]*["\x27][^>]*name=["\x27]robots["\x27/i.test(headSource)) continue;
+      /content=["\x27][^"\x27]*noindex[^"\x27]*["\x27][^>]*name=["\x27]robots["\x27]/i.test(headSource)) continue;
   const canonicalTag = [...source.matchAll(/<link\b[^>]*>/gi)].map(m => m[0]).find(tag => attr(tag, 'rel') === 'canonical');
   if (!canonicalTag) continue; // e.g. the Google site-verification file
   const canonical = attr(canonicalTag, 'href');
