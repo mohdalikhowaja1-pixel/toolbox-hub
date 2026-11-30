@@ -1244,3 +1244,26 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Handover update commit: 8e09713d059a3684c9f893e3a70333ea850da026.
 - The development branch was compared against this commit and returned identical (no unrecorded branch changes at that check).
 - No production merge, deployment, paid OpenSEO research, or subscription purchase was performed.
+
+
+## Prompt Studio generated-output localization — 2026-11-30
+
+### Corrections committed
+- Completed the previously pending Spanish/French Prompt Studio Social Post and YouTube Metadata output localization in `es/prompt-studio.html` and `fr/prompt-studio.html`.
+- Social output now uses locale-specific hooks, default calls to action, section labels and guidance for Spanish and French. Character fitting and X post/thread limits remain unchanged.
+- YouTube output now localizes title patterns, descriptions, calls to action, pinned comments, chapter validation messages, checklist items, section labels and copy-all headings.
+- Localized how-to topic recognition for Spanish `cómo/como` and French `comment`, and adjusted localized title capitalization to sentence case.
+- Restored the stable English feedback handler identifier `submitCommunityFeedback` in both localized pages and its references; no handler logic was changed.
+- Preserved DOM IDs and named function declaration sequences compared with the English Prompt Studio source.
+
+### Source and function-level verification
+- Compiled the inline JavaScript in both localized pages; syntax check passed. JSON-LD script content was excluded from JavaScript compilation as expected.
+- Executed isolated generator smoke tests for Spanish and French social post and YouTube metadata generation. Both generated localized section labels, sample titles and guidance; the targeted English checklist phrases were absent.
+- Rechecked English-versus-localized DOM ID sequence and named function declaration sequence: both match for Spanish and French.
+- These are source and generator-function checks only. Full browser interaction, copy-all behavior in the browser, mobile/theme/accessibility, console/network and live HTTP checks remain outstanding.
+- No production merge, deployment, GitHub Pages source change, paid OpenSEO research or subscription purchase was performed.
+
+### Commits
+- Spanish Prompt Studio final correction: `e2d83b3269ef804b1dc0f2bb5d4dcef4e746f81d`
+- French Prompt Studio final correction / latest content commit: `ba336468db1e2060fa362f6c8683a027ce7aa2c0`
+- Continue with the remaining consolidated audit. Keep the manual-only validation workflow unchanged and do not deploy without Ali's explicit approval.
