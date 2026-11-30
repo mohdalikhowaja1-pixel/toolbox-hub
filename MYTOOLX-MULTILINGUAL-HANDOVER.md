@@ -1927,3 +1927,16 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - The validator has not yet been executed against a complete checkout. Do not report the all-page header audit as passed until it is run successfully and its results are reviewed.
 - The live production browser test remains separate: production has not deployed the shared script, so the missing production toggle does not prove the development HTML headers are missing their insertion anchor.
 - No merge, production deployment, publishing-branch change, or `main` modification was made.
+
+
+## 2026-11-30 — Publishing-branch language-switcher diagnosis
+
+- Confirmed the publishing branch is `safe-maintenance-audit`; the live website reflects this English-only publishing state.
+- In `safe-maintenance-audit/index.html`, the global switcher comment, CSS reference, and deferred JavaScript reference already exist in the head (lines 277–279). The references are relative paths, which resolve correctly from the root homepage.
+- `safe-maintenance-audit/lang-switcher.css` exists, but `safe-maintenance-audit/lang-switcher.js` does not exist. This explains the live JavaScript 404.
+- `safe-maintenance-audit/es/index.html` and `safe-maintenance-audit/fr/index.html` do not exist. This explains the live localized homepage 404s and means the switcher cannot provide working destinations even if its JS is copied alone.
+- `main` has the same missing JS and localized homepage files. No publishing branch, `main`, or production changes were made.
+- Development branch `multilingual-expansion` has `lang-switcher.js`, `es/index.html`, and `fr/index.html`. A test-only change was committed to its root `index.html` in commit `0e6beb76cc8c4fcbcc4dbe266b0210f534cebc68`, moving the existing single JS reference into the head beside the CSS. Verified exactly one CSS and one JS reference after commit.
+- Important: a JS-only production patch would still leave the language selector without valid Spanish/French destinations; publishing only the two translated homepages would expose a partial language release with incomplete localized navigation. Do not apply a partial production patch. Complete QA of the multilingual release bundle and publish the JS, CSS, translated pages, sitemap/hreflang, and related assets together after explicit release approval.
+- Live read-only verification: homepage loads; `/lang-switcher.css` loads; `/lang-switcher.js`, `/es/`, and `/fr/` return 404.
+- Release remains on hold. No GitHub Actions workflow was dispatched.
