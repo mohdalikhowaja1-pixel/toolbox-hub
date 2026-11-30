@@ -1968,3 +1968,14 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - The current page remains represented as a safe fallback if its own hreflang declaration is missing. This avoids inventing links to unverified translations while still keeping the user in the current language.
 - Re-ran the Node.js syntax check and the six-route simulated-DOM test after this refinement. The six expected routes still produced three same-origin links each, preserving query strings and fragments.
 - Real browser and mobile testing remain pending. Production is unchanged.
+
+## Static validator repair and sitemap consistency check — 2026-11-30
+
+- Identified and fixed a genuine JavaScript parse defect in `scripts/validate-multilingual.js`: the second robots `noindex` detection regex had a missing closing bracket in its final quote character class. This caused Node to report `Invalid regular expression: missing /` before the validator could execute.
+- Re-fetched the latest validator, applied only the missing bracket, and compiled the complete updated source with JavaScript's function parser. Syntax check passed after the repair.
+- Validator commit: `f12fc35d896c2b19f94f1191e0ef95d74533d47b`.
+- Audited the development sitemap contents: 168 URL entries total, exactly 56 English, 56 Spanish and 56 French; no duplicate URLs; every sitemap URL block contains the expected four reciprocal alternate declarations (en, es, fr, x-default). This is a content-level audit; an XML parser run in the repository workflow is still pending.
+- Confirmed the six extra root HTML files are the Google verification file plus five thank-you pages, which are outside the 56-page indexable language inventory. The validator intentionally skips pages without a canonical and pages marked noindex when building the public sitemap inventory.
+- Repository tree inventory remains 174 HTML files: 62 root, 56 Spanish and 56 French. The 168-page public multilingual sitemap is consistent with the intended 56-per-language release set.
+- Workflow remains `workflow_dispatch` only and was not triggered, to avoid another notification burst. No production branch or deployment setting was changed.
+- A full checkout was unavailable in this execution environment (GitHub clone DNS resolution failed), so the complete repository validator has not been executed against all local files. The syntax defect is fixed, but static validation is not yet marked passed.
