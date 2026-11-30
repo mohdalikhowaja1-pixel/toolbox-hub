@@ -1663,10 +1663,10 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 ## Legal-page privacy and retention consistency review — 2026-11-30
 
 - Reviewed EN/ES/FR Privacy Policy and Terms pages for local processing, third-party service disclosures, analytics/advertising, community submissions, campaign data, premium orders and deletion wording.
-- The Privacy Policy clearly distinguishes local browser processing from features that transmit data to external providers, and explains that analytics/advertising may process usage information. It also states that giveaway-specific records are manually deleted after the campaign and prize delivery when no longer needed for campaign administration.
-- The Terms pages state a more specific retention commitment: submitted campaign data and contact information will be permanently deleted within 30 days after the campaign officially ends. This is more precise than the Privacy Policy's current wording and could be read as a timing inconsistency.
-- No legal retention wording was changed because the actual operational deletion timeline must be confirmed rather than inferred. Before release, confirm whether campaign records are deleted within 30 days of the official end date, or only after all prizes have been delivered. Then align all three language versions of both legal pages to the verified practice.
-- Localized privacy and terms headings/content appear complete in this targeted review. Browser link checks, legal review and verification of actual external-service behavior remain outstanding.
+- The Privacy Policy clearly distinguishes local browser processing from features that transmit data to external providers, and explains that analytics/advertising may process usage information.
+- On 2026-11-30, the campaign-retention timeline was confirmed by the project owner: digital prizes are to be emailed to verified winners within 30 days after a campaign closes; after all prizes have been delivered, campaign-specific entry records are to be manually deleted within a further 30 days. These deadlines apply only when an optional campaign is actually run.
+- The English, Spanish and French Privacy Policy, Terms and active Giveaway pages were aligned to this timeline. The Terms now describe campaigns as optional and typically annual rather than promising a fixed annual schedule. The active Giveaway pages specify prize delivery within 7 days after the Jan 10 draw and in any case no later than 30 days after the campaign closes; campaign-specific data deletion is due within 30 days after all prizes are delivered.
+- This is a source-text alignment, not verification that the external form, spreadsheet or file-storage provider has been configured to perform deletion. Before campaign launch, the operator must manually delete campaign records from each relevant account/workspace and confirm completion. Browser link checks, legal review and verification of actual external-service behavior remain outstanding.
 
 
 ## Repository report synchronization — 2026-11-30
@@ -1675,3 +1675,12 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Audit report commit: `a5cb6a43ba0be109c9eeaec638254cb735edb40c`.
 - Branch head before this handover update: `a5cb6a43ba0be109c9eeaec638254cb735edb40c`.
 - No source, application or production publishing changes were made in this report synchronization. Continue from the current `multilingual-expansion` branch head after this commit.
+
+
+## Campaign privacy and retention alignment — 2026-11-30
+
+- Project-owner decision: campaign participation remains optional; campaigns may be run at the owner's discretion, typically once a year. No campaign-specific collection or retention process applies when no campaign is being run.
+- Delivery commitment: verified winners receive digital prizes by email within 30 days after the campaign closes. The active 2027 Giveaway page sets the tighter operational target of 7 days after the Jan 10 draw, and states that delivery will in all cases occur no later than 30 days after campaign close.
+- Deletion commitment: only after all prizes have been delivered, campaign-specific records are manually deleted within 30 days. The Privacy Policy, Terms and Giveaway privacy notices now express this sequence in English, Spanish and French.
+- Nine page updates were made on the development branch: privacy.html, es/privacy.html, fr/privacy.html, terms.html, es/terms.html, fr/terms.html, giveaway.html, es/giveaway.html and fr/giveaway.html. No main-branch, merge or deployment action was taken.
+- Before operating the campaign, manually carry out the deletion in every relevant external form, spreadsheet and file-storage account/workspace. Source wording does not itself delete external records or backups.
