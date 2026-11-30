@@ -2081,3 +2081,18 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - This was source-level wording and functional-signature review. It does not test the actual email order flow or payment/delivery operations.
 - No workflow run, merge, deployment or production change was performed.
 - Development branch head before this handover update: `3307b19be70e5dfabd839b0c9a35d16732613d6a`.
+
+
+## Contact, Community and Blog page-family QA — 2026-11-30
+
+- Reviewed visible text samples and form-option labels in the English, Spanish and French Contact, Community and Blog page families.
+- The sampled main copy and FAQ content is localized. The Blog pages retain technical names and concepts where appropriate.
+- Found mixed English category labels in the Spanish and French Community and Contact forms: `Browser Games`, `Premium Bundles`, and three `(Games)` suffixes in each Community form.
+- Localized the Spanish/French Community and Contact option-group labels and the remaining game-category suffixes. English values, option `value` attributes, IDs, form field names, handlers and submission behavior were preserved.
+- Rechecked functional signatures: Contact triplet matches across 24 IDs, 10 function declarations, 8 inline handlers and 14 form-control names; Community triplet matches across 48 IDs, 4 function declarations, 18 inline handlers and 8 form-control names.
+- Community option-label commits: Spanish `9cda8abd3f169f9733f6eac4a3ac23062769cff4`, French `85bbe287bad865b8ddcda15cc63729b2f21c6c55`.
+- Contact and Community group-label commits: Spanish Contact `5cf57f626282595bb2d89d6e407f6a90ae1ad757`, French Contact `f8faaf2e21ba1cc24c4d557b6ca8da4a969732c5`, Spanish Community `b8d7537929a81d09c2f349046bfd15993f63b9eb`, French Community `89f0b77e4d336c20308a934279051f215e9d1623`.
+- Re-fetched the current pages and confirmed the localized option-group labels and absence of remaining `(Games)` suffixes in the two Community forms.
+- This was targeted source-text review, not a full native-speaker proofread or browser form-submission test.
+- No workflow run, merge, deployment or production change was performed.
+- Development branch head before this handover update: `89f0b77e4d336c20308a934279051f215e9d1623`.
