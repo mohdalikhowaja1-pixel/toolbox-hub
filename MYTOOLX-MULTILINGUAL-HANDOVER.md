@@ -2126,3 +2126,16 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - This is an automated residual-text screen; it does not replace native-speaker proofreading or semantic accuracy review of every sentence.
 - No workflow run, merge, deployment or production change was performed.
 - Development branch head before this handover update: `b7a295401d083d78ad22512105de83c16bbbc1b4`.
+
+
+## Full structured-data parse review across 168 public pages — 2026-11-30
+
+- Extended the JSON-LD review from the 72 blog article pages to the remaining 96 non-blog pages (32 English/Spanish/French page families).
+- Parsed every `application/ld+json` script block in all 96 additional pages. No malformed JSON-LD blocks were found.
+- Confirmed a BreadcrumbList object is present on all 96 non-blog pages.
+- Where a WebPage object was present (including Community, Privacy and Terms triplets), its `url` matched that page's canonical URL and its `inLanguage` matched the page locale.
+- Combined with the prior audit of all 72 blog article pages, JSON-LD parsing has now been checked across the full 168-page public inventory. All 24 blog article triplets also retain a matching Article/BlogPosting canonical URL and language plus BreadcrumbList.
+- This is source-level JSON parsing and schema-field consistency only. It is not Google's Rich Results Test, Schema.org validator, or a live crawl.
+- No source changes were required in this batch.
+- No workflow run, merge, deployment or production change was performed.
+- Development branch head before this handover update: `a220c7038a6ff2ffa629cb9ed38deb3d87c9bb3f`.
