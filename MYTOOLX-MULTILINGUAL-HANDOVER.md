@@ -2041,3 +2041,16 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Retrieved both commit diffs and confirmed each changes only the single intended explanatory paragraph. Re-fetched both files from the development branch and confirmed the revised text is present.
 - Next editorial batch: continue source comparison on the remaining tool/application page families, preserving all functional code and identifiers.
 - This work remains on `multilingual-expansion`; no workflow was run and no production changes were made.
+
+
+## Tool-page editorial QA — second batch — 2026-11-30
+
+- Reviewed visible editorial text samples across the English, Spanish and French versions of Unit Converter, Typing Test, Word Scramble, WordStorm, Math Sprint, Reaction Time Test, Password Generator and Text Suite.
+- Confirmed the Typing Test and Word Scramble translations clearly disclose that the practice passages/word list remain in English. This is intentional because the game corpus and typing prompts are functional content and must not be translated without owner approval.
+- Found and corrected a mixed-language sentence in `es/wordstorm.html`: a French countdown instruction had been left inside an otherwise Spanish step-by-step guide.
+- Replaced that sentence with natural Spanish. The commit diff confirms only the single visible text line changed.
+- Rechecked the WordStorm triplet's functional signature after the correction: English, Spanish and French match across 69 IDs, 51 function declarations, 16 inline handler attributes and 8 form-control names. No game logic, phrase corpus, event handlers or identifiers were changed.
+- Correction commit: `1e40a93a4c9b1c56c43965f2d29433358f3029fc`.
+- This remains targeted source-text review, not native-speaker certification or runtime testing. Continue with the remaining tool/application families and retain English game corpora where already intended.
+- No workflow run, merge, deployment or production change was performed.
+- Development branch head before this handover update: `1e40a93a4c9b1c56c43965f2d29433358f3029fc`.
