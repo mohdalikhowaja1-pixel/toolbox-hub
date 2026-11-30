@@ -2054,3 +2054,16 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - This remains targeted source-text review, not native-speaker certification or runtime testing. Continue with the remaining tool/application families and retain English game corpora where already intended.
 - No workflow run, merge, deployment or production change was performed.
 - Development branch head before this handover update: `1e40a93a4c9b1c56c43965f2d29433358f3029fc`.
+
+
+## Giveaway, privacy and terms consistency QA — 2026-11-30
+
+- Rechecked the English, Spanish and French Giveaway pages alongside all three Privacy Policy and Terms pages against the owner's campaign decisions: optional seasonal campaign, normally once a year; digital prizes delivered by email within 30 days after campaign close; delete campaign-specific records only after all prizes have been delivered, then within 30 days.
+- Confirmed the English, Spanish and French Privacy Policy and Terms pages already state the 30-day delivery and post-delivery deletion sequence consistently, and state that campaign rules apply only when a campaign is run/announced.
+- Found that all three Giveaway pages had added a faster, unnecessary 7-day prize-delivery promise. Removed that extra promise so all three now state delivery by email within 30 days after campaign close.
+- Corrected residual English date connector `to` in the Spanish and French campaign date-range rules to `al` and `au`, and translated the remaining `Status` label to Spanish `Estado` and French `Statut`.
+- Retrieved each of the three commit diffs and confirmed only the intended visible text lines changed. Rechecked the Giveaway triplet functional signature: English, Spanish and French match across 52 IDs, 11 function declarations, 5 inline handler attributes and 11 form-control names.
+- English Giveaway commit: `afc35f484b76ce7fda27d2ba47ef22ca2e2b6227`; Spanish commit: `3a0382234fabd6e1f313c7b8c122d7df718bbb40`; French commit: `0c340286268450a095be5870d826ab408d4a90cf`.
+- This was source-text consistency QA. It does not verify the external form provider's storage/deletion behavior or the actual delivery process.
+- No workflow run, merge, deployment, or production change was performed.
+- Development branch head before this handover update: `0c340286268450a095be5870d826ab408d4a90cf`.
