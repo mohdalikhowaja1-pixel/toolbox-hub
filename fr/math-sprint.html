@@ -1206,7 +1206,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             bestScore: 0,
             bestStreakSaved: 0,
             bestAccSaved: 0,
-            lastRoundRecordScore: false,
+            lastRoundBestScore: false,
             questionStartTime: 0,
             answerLocked: false,
             roundNumber: 1
@@ -1242,7 +1242,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 if (state.score > state.bestScore) {
                     state.bestScore = state.score;
                     localStorage.setItem(KEY_SCORE, String(state.bestScore));
-                    state.lastRoundRecordScore = true;
+                    state.lastRoundBestScore = true;
                 }
                 if (state.bestStreak > state.bestStreakSaved) {
                     state.bestStreakSaved = state.bestStreak;
@@ -1762,7 +1762,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             state.topTier     = 1;
             state.currentTier = 1;
             state.recentQuestions = [];
-            state.lastRoundRecordScore = false;
+            state.lastRoundBestScore = false;
             state.answerLocked = false;
             state.timeLeft = state.duration;
 
@@ -1815,13 +1815,13 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
 
             if (isCongrats) {
                 congratsEmoji.textContent = '🎉';
-                if (state.lastRoundRecordScore) {
+                if (state.lastRoundBestScore) {
                     resultMsg.textContent = 'Félicitations ! Nouveau record personnel avec ' + accPct + '% de précision !';
                 } else {
                     resultMsg.textContent = 'Félicitations ! Vous avez dépassé les 80 % avec ' + accPct + '% de précision !';
                 }
                 startConfetti();
-            } else if (state.lastRoundRecordScore) {
+            } else if (state.lastRoundBestScore) {
                 congratsEmoji.textContent = '🏆';
                 resultMsg.textContent = 'Nouveau record personnel !';
             } else if (state.attempted === 0) {
@@ -1851,7 +1851,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             state.currentAnswer = null;
             state.currentFamily = '';
             state.recentQuestions = [];
-            state.lastRoundRecordScore = false;
+            state.lastRoundBestScore = false;
             state.answerLocked = false;
 
             state.timeLeft = state.duration;
