@@ -308,3 +308,16 @@ The validator changes and handover notes are committed on `multilingual-expansio
 ## Authoritative branch checkpoint — 2026-11-30
 
 Current `multilingual-expansion` head after the validator and documentation follow-up: `e99b765eaef336601a13ed29a15c667f35bfad94`. The six commits since the prior release-checkpoint head changed only the static validator and project documentation. The validator remains unexecuted; the workflow was not dispatched. Production and publishing branches remain untouched.
+
+
+## Historical validator failure investigation and current branch recheck — 2026-11-30
+
+- Retrieved the full GitHub Actions job log for run `46249785697` (run number 349, commit `25e573428a688f2089aef60ba08635dbd4b35974`). The sitemap XML parsing step passed. The multilingual validator failed with 14 source-structure mismatches: function-declaration sequence differences in Spanish/French CV Maker, About and Contact pages, and named form-control sequence differences in Spanish/French Math Sprint, WordStorm, Word Scramble and Reaction Time blog pages.
+- Re-fetched the current English, Spanish and French versions of all seven affected page families (21 pages). Their current named-function sequences and named form-control-name sequences match within each triplet. The earlier failure is therefore not reproduced in these affected page samples at the current branch head.
+- The commit history after the failed run includes explicit restoration of English game-state identifiers in localized pages, including WordStorm and Math Sprint. Current source parity checks support that the historical game-name mismatches have since been corrected.
+- Current validator and language-switcher JavaScript both pass syntax parsing. This is not a full execution of the validator against the repository.
+- The workflow is currently manual-only (`workflow_dispatch`). It was not triggered again during this review to avoid another possible failure-email notification.
+- A Vercel preview lookup for `multilingual-expansion` found no linked Vercel project or preview deployment. Actual browser/mobile QA therefore remains blocked until a usable local or staging preview is available.
+- GitHub's recursive tree remains non-truncated: 174 HTML files (62 root, 56 Spanish, 56 French). Sitemap source contains 168 unique public URLs (56 per language).
+- Latest branch head before this report update: `8953376c6fb9bdd47c995f12ad6d13563513cf50`. Development branch is 1,856 commits ahead and 0 behind `safe-maintenance-audit`, with 177 changed paths returned. Do not merge the full development branch.
+- Remaining release blockers: execute the complete current validator; perform browser, mobile, accessibility, console/network and app-interaction testing; verify live HTTP/indexability; and prepare a selective release plan. No production, publishing branch or `main` changes, merge or deployment were made.
