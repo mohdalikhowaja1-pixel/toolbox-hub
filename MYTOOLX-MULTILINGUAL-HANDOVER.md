@@ -1539,3 +1539,12 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Latest content commit in this batch: `b9875cfec6eef6280ec323bb23e0c9cc80f91852`. No color-conversion logic, template generation, article-outline generation, form payloads, or application identifiers were changed.
 - Source-level validation only. Browser interaction, input boundary tests, mobile/theme/accessibility, console/network and live HTTP/indexability checks remain outstanding.
 - Continue remaining application families and blog article families. Run the full manual validator and release checks after editorial QA is complete. Keep release on hold; do not merge, deploy, change GitHub Pages publishing source, or modify `main` without Ali's explicit approval.
+
+
+## Spanish heading punctuation sweep — all 56 Spanish pages — 2026-11-30
+
+- Scanned every Spanish HTML page in the 56-page sitemap set (56/56) for heading text beginning with the inverted question mark `¿`.
+- Every occurrence was part of a genuine Spanish question heading, such as FAQ questions or question-form article headings, and each retained its closing question mark. No ordinary descriptive heading was found with an accidental leading `¿`.
+- No punctuation was removed. Removing the opening question mark from genuine Spanish questions would make the Spanish punctuation incorrect; the current source does not show the previously reported symbol appearing before every heading.
+- This was a source scan of H1-H6 text, not a browser visual check. If the symbol still appears before non-question headings in the user's local copy, compare that copy with the latest development branch before editing further.
+- All work remains isolated on `multilingual-expansion`; no merge, deployment, publishing-source change or modification to `main`.
