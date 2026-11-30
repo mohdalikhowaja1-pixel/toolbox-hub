@@ -1960,3 +1960,11 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - In every case, generated URLs stayed on the simulated localhost origin rather than switching to `https://mytoolx.org`.
 - Query string and fragment were preserved in all generated destination links.
 - This is a focused logic/unit-style test using a mocked DOM. It is NOT a real browser rendering, visual, mobile, keyboard interaction or end-to-end navigation test. Those remain pending.
+
+### Explicit-alternate safeguard — 2026-11-30
+
+- Refined `lang-switcher.js` again in commit `ad56a51156124ee018da85c9be1bdd188c88b5bb`.
+- The switcher now builds menu entries only from valid, trusted `hreflang` declarations. It no longer assumes all three language destinations exist when a page has not declared them.
+- The current page remains represented as a safe fallback if its own hreflang declaration is missing. This avoids inventing links to unverified translations while still keeping the user in the current language.
+- Re-ran the Node.js syntax check and the six-route simulated-DOM test after this refinement. The six expected routes still produced three same-origin links each, preserving query strings and fragments.
+- Real browser and mobile testing remain pending. Production is unchanged.
