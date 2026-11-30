@@ -1895,3 +1895,19 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Validation performed: fetched the updated file from GitHub and parsed it with the JavaScript engine successfully. Confirmed the Spanish and French homepages both include the language switcher CSS and JS references.
 - Runtime browser testing of the new switcher and live HTTP verification remain pending. The current production publishing source still does not serve the localized folders, and the live `/lang-switcher.js` was previously found to return 404. This development-branch correction alone cannot fix production until the appropriate files are published through the approved release process.
 - No merge, deployment, publishing-source change, or modification to `safe-maintenance-audit` or `main` was performed. Release remains on hold pending the full audit and explicit owner approval.
+
+
+## Live browser test of language navigation — 2026-11-30
+
+- Ran a read-only browser automation against the live production domain. No forms or settings were changed.
+- Live homepage `https://mytoolx.org/` loaded in English. No language switcher was visible in the header or page UI. The inspected homepage did not expose an HTML `lang` attribute.
+- Browser checks found:
+  - `/es/`: GitHub Pages 404 response followed by navigation to the English homepage; no Spanish content served.
+  - `/fr/`: GitHub Pages 404 response followed by navigation to the English homepage; no French content served.
+  - `/es/about.html`: GitHub Pages 404 at the requested URL.
+  - `/fr/about.html`: GitHub Pages 404 at the requested URL.
+  - `/lang-switcher.js`: GitHub Pages 404; the file is not deployed to production.
+- Conclusion: production remains English-only. The development branch language switcher and translated folders are not deployed. This confirms the existing release hold; it does not authorize or justify deployment.
+- Additional safety correction in development commit `3a7658706c19100bbffc369312fc5cbf4f49e93a`: the switcher now rejects a candidate when the server redirects it to a different path, even if the final response is HTTP 200. This prevents a missing `/es/` or `/fr/` route that redirects to English from being misclassified as an available localized page.
+- JavaScript syntax parsing passed after this additional correction. A full browser runtime test of the unmerged development branch is still pending because an isolated Vercel sandbox could not be created: the connected Vercel team authorization returned 403. No workflow was dispatched, avoiding additional GitHub failure-notification emails.
+- No production, publishing branch, `safe-maintenance-audit`, or `main` changes were made. No merge or deployment was performed.
