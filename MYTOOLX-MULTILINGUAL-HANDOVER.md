@@ -1,10 +1,10 @@
 # MyToolX Multilingual Expansion — Persistent Handover
 ## Authoritative current checkpoint — 2026-11-30
 
-- Current verified branch head: `cc49fb961ceb25163120bda2350b7118a7d5f3f1` (GitHub branch API, checked 2026-11-30).
-- Reconciled an incorrect stale checkpoint in this handover: `b011f39c248533d640dc3660474d647429052618` is not the current branch head.
-- Current head `cc49fb961ceb25163120bda2350b7118a7d5f3f1` is 1 commit ahead of `e99b765eaef336601a13ed29a15c667f35bfad94`, 0 behind; that commit changes only `MULTILINGUAL-AUDIT-REPORT.md`.
-- The validator source includes the public sitemap inventory checks, but it has not been executed against a local checkout. GitHub Actions remains manual-only and was not dispatched. No merge, deployment, production publishing change, or `main` modification occurred.
+- Branch head verified before this handover update: `f962e69e68aa9a6c621fe407a08ccc63a50ec3b9` (GitHub branch API, 2026-11-30). This follows the checkpoint correction commit recorded below.
+- Earlier stale handover values `b011f39c248533d640dc3660474d647429052618` and `cc49fb961ceb25163120bda2350b7118a7d5f3f1` are not the current branch head.
+- Development vs. publishing branch comparison on 2026-11-30: `multilingual-expansion` is 1,798 commits ahead and 0 behind `safe-maintenance-audit`, with 177 changed paths in the comparison response. This is a large development delta, not release readiness; do not merge or deploy blindly.
+- The validator includes complete public sitemap inventory checks, but it has not been executed against a local checkout. The execution environment cannot resolve GitHub for a clone, and the workflow is manual-only; it was not dispatched to avoid triggering another possible failure email. No merge, deployment, production publishing change, or `main` modification occurred.
 
 
 Last updated: 2026-11-30
