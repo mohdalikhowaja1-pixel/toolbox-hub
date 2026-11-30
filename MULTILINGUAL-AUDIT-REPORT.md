@@ -214,3 +214,17 @@ Reviewed the previously unlisted EN/ES/FR Base64 guide triplet. Fixed untranslat
 - No game mechanics, scoring, word banks, timers, storage keys, event handlers, identifiers, form names or layouts were changed.
 - Source-level QA only. Actual gameplay, keyboard/touch interaction, score persistence, share links, mobile rendering, accessibility and browser console/network checks remain pending.
 - No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Text tools and typing/game language disclosure QA — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets for `text-suite.html`, `text-summarizer.html`, `typing-test.html`, `math-sprint.html`, `wordstorm.html` and `word-scramble.html` (18 pages).
+- Text Suite: reviewed word/character counting, case conversion, reading-time explanation and local-processing disclosure. Localized interface and FAQ copy is aligned; no source correction was required in this pass.
+- Text Summarizer: clarified the privacy FAQ in all three languages. The summarizer does not transmit entered text to MyToolX or third-party AI providers; basic website analytics may still process general usage information. Updated visible FAQ and matching structured-data wording where present. Confirmed both JSON-LD blocks remain parseable in each language.
+- Typing Test: confirmed the sample passages in the EN/ES/FR files are all English-language passages. Added a clear notice in the Spanish and French interfaces so visitors know the practice texts are in English. Keystroke privacy disclosures already distinguish local test processing from general analytics.
+- WordStorm and Word Scramble: confirmed the game phrase/word content uses an English vocabulary corpus. Added short Spanish and French notices explaining that the game phrases/word list are in English, avoiding the impression that the game corpus itself has been translated.
+- Math Sprint: no language-specific question corpus issue identified; the game is arithmetic-based. The previously updated score-storage privacy wording remains aligned with the analytics disclosure.
+- Re-fetched and structurally checked the six triplets. Ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. Correct language attributes, canonical URLs, four hreflang declarations, one switcher CSS/JS reference and parseable JSON-LD were confirmed. The Text Summarizer has two valid JSON-LD blocks per locale; other pages in this batch have one each.
+- No text-processing algorithms, game word banks, scoring, timers, keyboard/touch mechanics, storage keys, event handlers, identifiers, form names or layouts were changed. Only privacy wording and explanatory language notices were updated.
+- Source-level QA only. Browser/runtime checks, typing speed scoring, actual game play, keyboard/touch interaction, score persistence, share links, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
