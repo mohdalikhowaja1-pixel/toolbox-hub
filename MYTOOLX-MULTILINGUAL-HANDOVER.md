@@ -1658,3 +1658,12 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - The latest GitHub Actions runs returned for this branch are still the historical 2026-11-29 push-triggered failures on earlier commits. No run exists for the current branch head. The current workflow's manual-only setting is therefore intact, and no current automated pass should be inferred.
 - Current targeted checks: sitemap counterpart/alternate audit passed; all 14 historical sequence findings were rechecked and not reproduced. Full validator, browser/runtime, live HTTP/indexability and production checks remain pending.
 - Production remains untouched. Explicit permission will be required before any merge, deployment or publishing-source change.
+
+
+## Legal-page privacy and retention consistency review — 2026-11-30
+
+- Reviewed EN/ES/FR Privacy Policy and Terms pages for local processing, third-party service disclosures, analytics/advertising, community submissions, campaign data, premium orders and deletion wording.
+- The Privacy Policy clearly distinguishes local browser processing from features that transmit data to external providers, and explains that analytics/advertising may process usage information. It also states that giveaway-specific records are manually deleted after the campaign and prize delivery when no longer needed for campaign administration.
+- The Terms pages state a more specific retention commitment: submitted campaign data and contact information will be permanently deleted within 30 days after the campaign officially ends. This is more precise than the Privacy Policy's current wording and could be read as a timing inconsistency.
+- No legal retention wording was changed because the actual operational deletion timeline must be confirmed rather than inferred. Before release, confirm whether campaign records are deleted within 30 days of the official end date, or only after all prizes have been delivered. Then align all three language versions of both legal pages to the verified practice.
+- Localized privacy and terms headings/content appear complete in this targeted review. Browser link checks, legal review and verification of actual external-service behavior remain outstanding.
