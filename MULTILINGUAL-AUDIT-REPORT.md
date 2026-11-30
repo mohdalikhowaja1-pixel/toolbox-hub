@@ -285,3 +285,14 @@ Reviewed the previously unlisted EN/ES/FR Base64 guide triplet. Fixed untranslat
 - Important distinction: this milestone means source-level editorial/structural review is complete across the 56 families; it does not mean the multilingual release has passed full automated validation or browser QA. The current validator has not been run on the latest branch head. The GitHub Actions workflow remains manual-only (workflow_dispatch) to avoid repeat failure-email noise.
 - Remaining release blockers: run the full manual validator on the final candidate commit when a safe notification plan is in place; perform browser/runtime tests across all 56 families in EN/ES/FR; verify responsive/mobile, dark/light theme, accessibility, console/network, form submissions, PDF/print, calculator boundary cases, game controls and external integrations; verify live HTTP 200 responses, canonical/hreflang and sitemap behavior on the actual publishing environment; complete native-speaker review where available.
 - Production publishing branch remains safe-maintenance-audit. No merge, deployment, publishing-source change or modification to main has been made. Explicit owner approval remains mandatory for release actions.
+
+
+
+## Release-checkpoint follow-up — 2026-11-30
+
+- Confirmed the latest development branch head is `d4f3a99290a31031003b9a462d14b6b85ad0dedf`; repository inventory remains 62 English HTML files, 56 Spanish and 56 French. The five English-only thank-you pages are intentionally noindex and excluded from the public 168-URL sitemap.
+- Re-read the full `scripts/validate-multilingual.js` and its workflow. The workflow is still manual-only. It validates sitemap counts/alternates, local href/src targets, inline and local JavaScript syntax, HTML lang/canonical/hreflang, switcher asset counts, Article/BreadcrumbList schema on blog pages and structural identifier triplets. It does not replace browser testing or verify external runtime services.
+- Latest commit has no reported CI status checks. The full validator was not triggered because the manual workflow may generate the unwanted failure notifications previously reported by the owner.
+- Read-only live endpoint checks for the production domain could not resolve DNS from this execution environment. This is an environment access limitation, not proof that the site is down; live HTTP/indexability remains pending.
+- Rechecked the English, Spanish and French Giveaway pages: campaign window is 2026-12-05 through 2027-01-05; prize delivery wording remains within 7 days after the Jan 10 draw and in all cases within 30 days after campaign close; campaign records are deleted within 30 days after all prizes are delivered. The language versions are aligned. No dates or live campaign content were changed.
+- No files were changed in this checkpoint. No workflow was dispatched, no external browser service was connected, and no production/main/publishing branch, merge or deployment action occurred.
