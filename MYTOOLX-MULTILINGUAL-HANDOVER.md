@@ -1506,3 +1506,21 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - The workflow still validates sitemap XML and runs `scripts/validate-multilingual.js`, including sitemap counts and alternates, local internal targets, HTML language/canonical/hreflang, switcher asset references, inline/local JavaScript syntax, blog Article/BreadcrumbList data and cross-language identifier sequences.
 - Queried combined commit status for the latest handover commit before this note (`4a12da4266a020b84edd7d3c4d1355bb5ba8b58d`); no status records were returned. This is not a pass. The manual workflow has not been dispatched from this session.
 - Do not enable push or pull-request triggers just to obtain a test run. Keep the manual-only configuration to protect the user's inbox; run it deliberately at the final validation checkpoint.
+
+
+## Application editorial and structural QA — QR Code Generator, JSON Formatter and Base64 Tool — 2026-11-30
+
+- Reviewed EN/ES/FR versions of QR Code Generator, JSON Formatter and Base64 Tool (nine pages).
+- QR Code Generator: reviewed localized metadata, FAQ, local QR generation and privacy disclosure. The pages correctly distinguish local QR input processing from basic Google Analytics usage data. No correction was required in this batch.
+- JSON Formatter: replaced broad “free and private” social descriptions and absolute statements that “nothing” is transmitted with precise copy: JSON content is processed locally and is not uploaded by the formatter, while basic site analytics may process general usage information. Updated visible FAQs and matching FAQ structured data in EN/ES/FR.
+  - `850f97396d61fd95fdbd70a6e220b3b3a11af304` — English.
+  - `c04a306701d885c195deee3915c5b9d15e44ab8e` — Spanish.
+  - `c94589b7614342583ae283f2b7d33d277d82407f` — French.
+- Base64 Tool: replaced the absolute “100% privacy” feature heading with “Local Base64 Processing” and localized equivalents. Updated the visible FAQ and matching FAQ structured data to clarify that Base64 input is processed locally and not uploaded by the tool, while basic site analytics may process general usage information.
+  - `1ad9463de8749733f005a0cf5b46b3324e396474` — English.
+  - `9c5f480a49ec947677ceb9922dbc3d662e1e0125` — Spanish.
+  - `6b93e604a402ac6bbb6b0fb792c6cd5b3fabf2d7` — French.
+- Structural validation across all nine pages: one valid JSON-LD block per page, one canonical, four hreflang declarations, one language-switcher CSS and JS reference, no duplicate IDs, and matching ordered IDs, form-control names and named JavaScript function sequences across each EN/ES/FR triplet.
+- Latest content commit in this batch: `6b93e604a402ac6bbb6b0fb792c6cd5b3fabf2d7`. No tool logic, encoding/decoding algorithms, QR generation behavior, form payloads, or identifiers were changed.
+- Source-level validation only. Browser interaction, large-input/boundary testing, mobile/theme/accessibility, console/network and live HTTP/indexability checks remain outstanding.
+- Continue remaining application families and article families, then run the full manual static validator and final release checks. Keep release on hold; do not merge, deploy, change GitHub Pages publishing source, or modify `main` without Ali's explicit approval.
