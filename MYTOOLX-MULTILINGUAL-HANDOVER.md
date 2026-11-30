@@ -1223,3 +1223,9 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Manual-only validation workflow remains unchanged to prevent repeated failed-run email notifications.
 - Full Node validator execution against the exact current branch head, browser/mobile/tool smoke tests, and live HTTP checks remain outstanding. Do not call the multilingual release launch-ready until those are completed.
 - Backlink audit is not yet measured: OpenSEO backlink overview requires more than the 9 available credits. At the approved one-month OpenSEO stage, perform the backlink profile/competitor review and build the safe outreach/promotion plan. No paid credits or subscription were used in this checkpoint.
+
+
+### Sitemap performance refinement — 2026-11-30
+- GSC sitemap performance confirmed the currently submitted live sitemap contains 56 URLs; 42 of those URLs received impressions during 2026-08-30 to 2026-11-27. This is a lower-bound visibility measure, not a count of all indexed pages.
+- The live sitemap had 0 errors and 1 warning. The connected GSC endpoint returns only the warning count, not its diagnostic text; investigate in the Search Console Sitemaps report after launch preparation, without resubmitting prematurely.
+- The 168-page multilingual sitemap remains a development-branch target and is not currently the live submitted sitemap.
