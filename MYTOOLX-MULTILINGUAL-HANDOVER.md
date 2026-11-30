@@ -1627,3 +1627,12 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - No design, template-generation behavior, giveaway mechanics, contact form logic, identifiers, event handlers or form payload names were changed.
 - Source-level checks only. Contact form submission, giveaway entry flow, runtime/browser behavior, responsive/theme/accessibility, console/network and live HTTP/indexability remain outstanding.
 - Continue remaining site pages and final static/browser checks. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without explicit approval.
+
+
+## Audit report synchronization — 2026-11-30
+
+- Updated `MULTILINGUAL-AUDIT-REPORT.md` to distinguish the historical successful workflow runs from the current branch validation state.
+- Corrected the historical description of the workflow: it was push/PR-triggered during the earlier 2026-11-28 runs, but is now intentionally manual-only (`workflow_dispatch`) to prevent repeated failure-email noise.
+- Added a current release checkpoint recording the fresh 168-URL sitemap/tree comparison (56 EN, 56 ES, 56 FR; four correct alternates per URL; zero counterpart mismatches), the fact that the latest branch head has not passed the manual validator, and remaining browser/runtime/live-production checks.
+- Latest audit-report commit: `70a825d7e19143e623e9229e07b2a0703698bbe2`.
+- Do not treat the historical passing workflow runs as validation of the current branch head. No production merge, deployment, publishing-source change or modification to `main`.
