@@ -833,8 +833,8 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
         function genYoutube(v) {
             const howRe=isES?/^(?:cómo|como)\s+/i:/^comment\s+/i;
             const isHow=howRe.test(v.topic);
-            const t=clean(v.topic).replace(howRe,''), T=titleCase(t);
-            const kw=v.keyword||t, N=isHow&&v.keyword?titleCase(v.keyword):T, aud=v.audience;
+            const t=clean(v.topic).replace(howRe,''), T=(isES||isFR)?cap(t):titleCase(t);
+            const kw=v.keyword||t, N=isHow&&v.keyword?((isES||isFR)?cap(v.keyword):titleCase(v.keyword)):T, aud=v.audience;
             const noun=(isES?{tutorial:'tutorial',guide:'guía',listicle:'video',review:'reseña',explainer:'explicación',case:'recorrido'}:isFR?{tutorial:'tutoriel',guide:'guide',listicle:'vidéo',review:'avis',explainer:'explication',case:'démonstration'}:{tutorial:'tutorial',guide:'guide',listicle:'video',review:'review',explainer:'explainer',case:'walkthrough'})[v.vformat];
             const howPrefix=isES?'cómo hacer ':isFR?'comment faire ':'how to ';
             const topicPhrase=clean(v.topic);
