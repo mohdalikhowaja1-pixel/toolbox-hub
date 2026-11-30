@@ -2113,3 +2113,16 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - This was a static source-text correction and structural spot-check, not a browser form-submission test.
 - No workflow run, merge, deployment, publishing-branch update or `main` change occurred.
 - Development branch head before this handover update: `449c150891f3f5dd225d80fa0e98f80df08839a6`.
+
+
+## Exact-text translation scan of all 24 blog article triplets — 2026-11-30
+
+- Compared visible paragraph, list, heading, label, button, option, summary and caption text nodes across all 24 English/Spanish/French blog article triplets (72 pages), looking for long exact English text carried unchanged into localized pages.
+- Found one genuine residual English sentence in both `es/blog-ai-prompts.html` and `fr/blog-ai-prompts.html`: “Leave a quick rating or suggest an improvement right here.”
+- Replaced it with natural Spanish and French wording. The commit diffs confirm only that visible sentence changed.
+- Spanish correction commit: `2e67606195e0ea6626d38005de441f15be1748f6`; French correction commit: `b7a295401d083d78ad22512105de83c16bbbc1b4`.
+- Rechecked the AI Prompts article triplet functional signature after correction: English, Spanish and French match across 34 IDs, 16 function declarations, 9 inline handler attributes and 13 form-control names.
+- The exact-text scan also identified the same JSON example in the English, Spanish and French JSON-tools article. This is intentional code sample content, not untranslated prose. Other long exact text-node matches were not found in the remaining article triplets.
+- This is an automated residual-text screen; it does not replace native-speaker proofreading or semantic accuracy review of every sentence.
+- No workflow run, merge, deployment or production change was performed.
+- Development branch head before this handover update: `b7a295401d083d78ad22512105de83c16bbbc1b4`.
