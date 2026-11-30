@@ -1884,3 +1884,14 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
   - Sitemap performance for 2026-10-31 through 2026-11-27: 56 sitemap URLs; 40 received Google Search impressions; 16 received none in that window. This is a visibility/performance measure, not a full indexed-URL count.
 - A public search query did not return useful results for Spanish/French URLs; Search Console URL Inspection is the stronger evidence above. Do not interpret empty public search results alone as proof of deindexing.
 - **Release verdict: HOLD.** All three outstanding areas are not fully passed: static validator execution remains blocked, browser/mobile testing is partial, and live multilingual HTTP/indexability is not ready. No merge, deployment, publishing-source change, `safe-maintenance-audit` change, or `main` modification was made. Explicit owner approval remains mandatory before any release action.
+
+
+## Language switcher routing correction — 2026-11-30
+
+- Updated `lang-switcher.js` on `multilingual-expansion` in commit `6e91fd394a76115a0c77b1fe3333d6d11acf5816`.
+- The switcher now identifies the current language from the `/es/` or `/fr/` folder and derives the equivalent page path in the other language folders. It retains explicit same-origin hreflang destinations where available.
+- Before displaying a destination, it sends a same-origin HEAD request. If the matching translated page is unavailable, it checks the relevant language homepage and uses that as a safe fallback. It does not expose a link known to return a missing-page response.
+- Query strings and URL fragments are preserved. Localhost previews remain on their current origin. Existing CSS, page content, SEO metadata, and application logic were not changed.
+- Validation performed: fetched the updated file from GitHub and parsed it with the JavaScript engine successfully. Confirmed the Spanish and French homepages both include the language switcher CSS and JS references.
+- Runtime browser testing of the new switcher and live HTTP verification remain pending. The current production publishing source still does not serve the localized folders, and the live `/lang-switcher.js` was previously found to return 404. This development-branch correction alone cannot fix production until the appropriate files are published through the approved release process.
+- No merge, deployment, publishing-source change, or modification to `safe-maintenance-audit` or `main` was performed. Release remains on hold pending the full audit and explicit owner approval.
