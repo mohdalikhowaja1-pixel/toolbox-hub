@@ -1,9 +1,9 @@
 # MyToolX Multilingual Expansion — Persistent Handover
 ## Authoritative current checkpoint — 2026-11-30
 
-- Verified development branch head before this handover correction: `d76350b0e5b0c1f88dfbdfa434f34d552adcaf32` (GitHub branch API, 2026-11-30).
-- Branch comparison on 2026-11-30: `multilingual-expansion` is 1,824 commits ahead and 0 behind `safe-maintenance-audit`, with 177 changed paths returned. This is a large development delta, not release readiness; do not merge or deploy blindly.
-- The current validator and switcher JavaScript sources both pass JavaScript syntax parsing. The complete validator has NOT been executed against a full checkout or latest branch snapshot. The workflow is now manual-only and was not dispatched to avoid another notification burst. No merge, deployment, production publishing change, or `main` modification occurred.
+- Verified development branch head before this handover update: `8953376c6fb9bdd47c995f12ad6d13563513cf50` (GitHub branch API, 2026-11-30).
+- Latest comparison: `multilingual-expansion` is 1,856 commits ahead and 0 behind `safe-maintenance-audit`; GitHub returned 177 changed paths. This is a substantial release delta and must not be merged wholesale.
+- Current validator and switcher JavaScript sources pass JavaScript syntax parsing. The complete validator has not been executed against the current full checkout. The workflow is manual-only and was not dispatched during this review. No merge, deployment, production publishing change, or `main` modification occurred.
 
 
 Last updated: 2026-11-30
@@ -2139,3 +2139,16 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - No source changes were required in this batch.
 - No workflow run, merge, deployment or production change was performed.
 - Development branch head before this handover update: `a220c7038a6ff2ffa629cb9ed38deb3d87c9bb3f`.
+
+
+## Historical validator failure investigation and current source recheck — 2026-11-30
+
+- Retrieved the full job log for historical GitHub Actions run `46249785697` (run number 349, commit `25e573428a688f2089aef60ba08635dbd4b35974`). The sitemap XML parser passed. The JavaScript validator then reported 14 structural parity mismatches: function-declaration sequence differences in Spanish/French CV Maker, About and Contact pages; and named form-control sequence differences in Spanish/French Math Sprint, WordStorm, Word Scramble and Reaction Time blog pages.
+- Reviewed the current branch versions of all seven affected page families across English, Spanish and French (21 pages). The current ordered named-function sequences and named form-control-name sequences match within each triplet. This is a current source-level spot recheck, not a rerun of the complete validator.
+- The repository history after the failed run includes explicit corrections restoring English game state identifiers in localized pages (including WordStorm and Math Sprint) and subsequent localized page QA. These current parity checks show the historical 14 mismatches are not reproduced in the affected current page-family samples.
+- Re-read the current validator and switcher files. Both pass JavaScript syntax parsing. The validator includes checks for sitemap inventory and alternates, local href/src targets, HTML language/canonical/hreflang, switcher assets, inline and local JavaScript syntax, blog schema, and triplet identifier/function/handler/form-name parity.
+- Confirmed the current workflow is `workflow_dispatch` only. The workflow was not run again, to avoid generating another failure notification before the source recheck was complete. No new pass claim is made for the complete validator.
+- Checked Vercel preview availability for repository `mohdalikhowaja1-pixel/toolbox-hub` and branch `multilingual-expansion`. No Vercel project is linked to this repository/commit, so there is no preview deployment available for browser QA through that integration.
+- Current GitHub recursive tree remains non-truncated and contains 174 HTML files: 62 root, 56 Spanish, 56 French. The public sitemap contains 168 unique URLs, 56 per language.
+- Current development branch head before this documentation update: `8953376c6fb9bdd47c995f12ad6d13563513cf50`. Development branch comparison: 1,856 commits ahead and 0 behind `safe-maintenance-audit`, 177 changed paths returned.
+- Remaining blockers: execute the latest full validator in a complete checkout or controlled CI run; run real browser/mobile and application-interaction QA; obtain a preview or staging environment; complete external HTTP/indexability verification; and prepare a selective release plan. Do not merge/deploy or alter publishing settings without explicit owner approval.
