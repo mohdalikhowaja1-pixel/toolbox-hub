@@ -1343,3 +1343,13 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Source-level QA only. No browser, external-service request, actual QR scan or image-compression test was run.
 - Continue reviewing remaining blog articles and tool page families. Full static validator, browser/runtime regression, local link/assets, mobile/theme and live HTTP/indexability checks remain outstanding. Do not state release readiness until these checks are completed.
 - No merge, deployment or publishing-source change.
+
+
+## Blog article QA sample — Typing Speed, WordStorm and Word Scramble — 2026-11-30
+
+- Compared English, Spanish and French `blog-typing-speed.html`, `blog-wordstorm.html` and `blog-word-scramble.html` titles, descriptions, headings and representative body copy.
+- The reviewed Spanish and French sections are generally localized and preserve game names, WPM terminology and key instructions appropriately. No source changes were required in this sample.
+- The static extraction displayed apparent spaces before punctuation in linked phrases, but source inspection confirmed the punctuation is adjacent to the closing anchor; no unnecessary edits were made.
+- This remains a source-text sample review, not a complete proofreading of all 24 blog articles or browser/functional verification.
+- Current branch remains `multilingual-expansion`; no merge or production action.
+- Next: continue remaining blog article families and then finish the application/tool translation review. After source QA, execute the full static validator from a local checkout and complete browser/runtime, responsive, theme, accessibility, console/network and live URL checks. Release remains on hold until these are verified.
