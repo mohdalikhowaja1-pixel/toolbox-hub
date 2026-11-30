@@ -1,10 +1,10 @@
 # MyToolX Multilingual Expansion — Persistent Handover
 ## Authoritative current checkpoint — 2026-11-30
 
-- Current branch head: `b011f39c248533d640dc3660474d647429052618`.
-- The six commits after the prior release checkpoint modify only `scripts/validate-multilingual.js`, this handover, and `MULTILINGUAL-AUDIT-REPORT.md`; comparison shows 6 commits ahead, 0 behind, with no other changed paths.
-- Latest validator changes add complete public sitemap inventory coverage checks. The source has been re-fetched and reviewed, but the validator has not been executed.
-- GitHub Actions remains manual-only and was not dispatched. No merge, deployment, production publishing change, or `main` modification occurred.
+- Current verified branch head: `cc49fb961ceb25163120bda2350b7118a7d5f3f1` (GitHub branch API, checked 2026-11-30).
+- Reconciled an incorrect stale checkpoint in this handover: `b011f39c248533d640dc3660474d647429052618` is not the current branch head.
+- Current head `cc49fb961ceb25163120bda2350b7118a7d5f3f1` is 1 commit ahead of `e99b765eaef336601a13ed29a15c667f35bfad94`, 0 behind; that commit changes only `MULTILINGUAL-AUDIT-REPORT.md`.
+- The validator source includes the public sitemap inventory checks, but it has not been executed against a local checkout. GitHub Actions remains manual-only and was not dispatched. No merge, deployment, production publishing change, or `main` modification occurred.
 
 
 Last updated: 2026-11-30
