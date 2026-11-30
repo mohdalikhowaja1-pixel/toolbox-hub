@@ -1911,3 +1911,19 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Additional safety correction in development commit `3a7658706c19100bbffc369312fc5cbf4f49e93a`: the switcher now rejects a candidate when the server redirects it to a different path, even if the final response is HTTP 200. This prevents a missing `/es/` or `/fr/` route that redirects to English from being misclassified as an available localized page.
 - JavaScript syntax parsing passed after this additional correction. A full browser runtime test of the unmerged development branch is still pending because an isolated Vercel sandbox could not be created: the connected Vercel team authorization returned 403. No workflow was dispatched, avoiding additional GitHub failure-notification emails.
 - No production, publishing branch, `safe-maintenance-audit`, or `main` changes were made. No merge or deployment was performed.
+
+
+## Header language-switcher anchor audit — 2026-11-30
+
+- Clarification: the language toggle is not hard-coded as a standalone button in each HTML header. The shared `lang-switcher.js` creates `#mtx-lang-switcher` dynamically after the existing header button `#themeToggle`. If that anchor is absent, the script falls back to appending the switcher to the first `<header>`.
+- Inspected the shared switcher implementation and confirmed it looks up `document.getElementById('themeToggle')`, inserts the language control immediately after it with `insertAdjacentElement('afterend', wrapper)`, and has a header fallback.
+- Checked representative pages across all three language folders (English root, `/es/`, `/fr/`), including home, About, blog, community, giveaway, premium, grammar, image compression, AI bio, and Wordstorm pages. Every inspected page had:
+  - A `<header>` element.
+  - A `themeToggle` button inside the header.
+  - Exactly the expected root-absolute `/lang-switcher.css` and `/lang-switcher.js` references in the inspected samples.
+  - An explicit HTML language attribute.
+- Repository tree inventory currently contains 174 HTML files: 62 root HTML files, 56 Spanish files, and 56 French files. The intended translated inventory remains 56 pages per language; six additional root HTML pages are not part of the 56-page translated set.
+- Important: this was a representative source inspection, not a completed per-file audit of all 174 HTML files. To make the exhaustive check enforceable, `scripts/validate-multilingual.js` was updated in commits `9c7cde8` and `3b8ae1e` to require, for each validator inventory page, a header element containing the `themeToggle` insertion anchor in addition to the existing exactly-once CSS/JS reference checks.
+- The validator has not yet been executed against a complete checkout. Do not report the all-page header audit as passed until it is run successfully and its results are reviewed.
+- The live production browser test remains separate: production has not deployed the shared script, so the missing production toggle does not prove the development HTML headers are missing their insertion anchor.
+- No merge, production deployment, publishing-branch change, or `main` modification was made.
