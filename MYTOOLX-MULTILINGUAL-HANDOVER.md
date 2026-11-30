@@ -1548,3 +1548,12 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - No punctuation was removed. Removing the opening question mark from genuine Spanish questions would make the Spanish punctuation incorrect; the current source does not show the previously reported symbol appearing before every heading.
 - This was a source scan of H1-H6 text, not a browser visual check. If the symbol still appears before non-question headings in the user's local copy, compare that copy with the latest development branch before editing further.
 - All work remains isolated on `multilingual-expansion`; no merge, deployment, publishing-source change or modification to `main`.
+
+
+## Financial calculator source review — Fee Calculator, SIP Calculator and Loan EMI — 2026-11-30
+
+- Reviewed EN/ES/FR source structure for Fee Calculator, SIP Calculator and Loan EMI (nine pages), including localized title/description/H1, JSON-LD parsing, canonical/hreflang declarations, switcher assets, duplicate IDs, ordered IDs, form-control names and named JavaScript functions.
+- All nine pages had one valid JSON-LD block, one canonical, four hreflang declarations, one switcher CSS/JS reference, no duplicate IDs, and matching identifier/form/function sequences across each language triplet.
+- SIP Calculator explanatory copy in EN/ES/FR clearly states that the projection is an estimate based on assumed monthly compounding, not a guarantee, and that actual fund returns fluctuate and can be negative.
+- No confirmed defect requiring a source edit was found in this targeted review. No calculator formulas, financial assumptions, labels, or UI behavior were changed.
+- This was a source-level check, not independent financial fact-checking or boundary testing of calculator outputs. Formula, zero-rate, rounding, extreme-input and browser interaction tests remain pending.
