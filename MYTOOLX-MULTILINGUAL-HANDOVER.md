@@ -1288,3 +1288,19 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Validation: exact source-string replacements were confirmed before write; all eight targeted corrections applied in one update. This is source-level QA only, not browser or live URL testing.
 - Current branch remains `multilingual-expansion`. No merge, deployment, publishing-source change or production modification was performed.
 - Next: continue editorial comparison of the remaining informational page families (Blog index, Community, About, Contact, Terms and Giveaway), then review the remaining tool/application interfaces. Continue updating this handover after meaningful batches.
+
+
+## Informational pages and community/giveaway QA — 2026-11-30
+
+- Compared source copy and localized titles, descriptions, headings, and representative body/form text across English, Spanish and French About, Contact, Privacy Policy, Terms, Community, Giveaway and Blog index pages.
+- The About, Contact, Terms and Blog index samples reviewed had no blocking translation defect in the checked headings and representative article/card copy. This was not a full line-by-line review of every page element.
+- Additional corrections committed:
+  - `es/privacy.html`: corrected the French section 4 heading, English social metadata, English JSON-LD description, breadcrumb destination and dynamic “Light Mode” label. Commit: `dfa42644ce5094dc9a8a15f4d6ab51ab2676a971`.
+  - `es/community.html`: translated the “All” category filter and remaining mixed-language footer labels. Commit: `d456f9de69cb3be7bfd8b0c9d368597d2d408935`.
+  - `fr/community.html`: translated the “All” category filter. Commit: `409ba5f2efc92c0ca1049a99835ebe9ee19d303f`.
+  - `es/giveaway.html`: repaired the missing text in the social-sharing sentence (“100 % opcional”) and clarified the meta description to say the tools respect privacy rather than calling them “private tools”. Commits: `dea75b316f6ba6777f4dfdfa58144a29b2709b5e` and `5ec033412750880fa92f7ff6bbae79c25208b94e`.
+  - `fr/giveaway.html`: removed duplicate punctuation from the optional social-sharing sentence. Commit: `f0b243092233cc3bc4e10a0c286850dd1836fdbc`.
+- The Spanish community footer’s “Empresa & Legal” was corrected to “Empresa e información legal”; remaining footer labels in that section were localized. Functional category values and submission payloads were preserved.
+- Validation: targeted exact-string corrections applied only after confirming the expected source text and current blob SHA. Source-level QA only; no browser, form-submission or live HTTP test was performed.
+- Current work remains isolated on `multilingual-expansion`. No merge, deployment, publishing-source change or production modification was performed.
+- Next: continue the 56 tool/application page families in manageable batches, prioritizing visible interface text, SEO/social metadata, structured-data copy, accessibility labels and translation-only defects. Revisit the Community privacy FAQ claim that all files/text always remain on-device; reconcile it with the accurate external-service disclosures before release.
