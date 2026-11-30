@@ -151,3 +151,8 @@ Added a Python standard-library XML parse step to CI. Latest run [46151901562](h
 ### Historical workflow failure triage — 2026-11-30
 
 The latest historical automatic run before the workflow was made manual-only was run `46249785697` on commit `25e573428a688f2089aef60ba08635dbd4b35974` (2026-11-29). Its sitemap XML step passed; the validator reported 14 sequence mismatches. A targeted recheck against the current development branch reproduced none of them: CV Maker, About and Contact function declaration sequences match English, and the form-control name sequences for the Math Sprint, WordStorm, Word Scramble and Reaction Time blog article triplets match English in Spanish and French. No additional correction was required for these 14 items. This targeted recheck is not a substitute for running the complete validator on the latest branch head. The current workflow remains manual-only, and the latest branch head has not yet received a full automated pass.
+
+
+### Legal retention consistency item — 2026-11-30
+
+A targeted EN/ES/FR review of Privacy Policy and Terms found a timing difference in campaign-record deletion wording. The Privacy Policy says campaign-specific records are manually deleted after the campaign and prize delivery when no longer needed for administration; the Terms promise permanent deletion within 30 days after the official campaign end. No wording was changed because the actual operating timeline must be confirmed. Before launch, verify whether deletion occurs within 30 days of the campaign end or after all prizes are delivered, then align both legal documents in all three languages to that practice.
