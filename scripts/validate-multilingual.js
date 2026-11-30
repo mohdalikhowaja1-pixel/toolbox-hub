@@ -78,6 +78,39 @@ for (const m of blocks) {
 stats.urls = locs.length;
 if (new Set(locs).size !== locs.length) fail('Duplicate sitemap loc URL');
 if (stats.urls !== 168 || stats.en !== 56 || stats.es !== 56 || stats.fr !== 56) fail('Sitemap must contain 56 URLs per language (168 total)');
+
+// Ensure the sitemap covers the complete public English page inventory and its
+// Spanish/French counterparts, rather than merely containing 56 URLs per locale.
+const sitemapSet = new Set(locs);
+for (const loc of locs) {
+  const url = new URL(loc);
+  if (url.protocol !== 'https:' || url.hostname !== new URL(BASE).hostname) {
+    fail('Sitemap URL must use the production HTTPS origin: ' + loc);
+  }
+  if (url.pathname === '/es' || url.pathname === '/fr') fail('Localized sitemap URL must end with a slash: ' + loc);
+}
+const expectedSitemap = new Set();
+for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
+  if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+  const file = entry.name;
+  const source = read(file);
+  const head = source.match(/<head\\b[\\s\\S]*?<\\/head>/i);
+  const headSource = head ? head[0] : source.slice(0, 5000);
+  if (/name=["\\x27]robots["\\x27][^>]*content=["\\x27][^"\\x27]*noindex/i.test(headSource) ||
+      /content=["\\x27][^"\\x27]*noindex[^"\\x27]*["\\x27][^>]*name=["\\x27]robots["\\x27/i.test(headSource)) continue;
+  const canonicalTag = [...source.matchAll(/<link\\b[^>]*>/gi)].map(m => m[0]).find(tag => attr(tag, 'rel') === 'canonical');
+  if (!canonicalTag) continue; // e.g. the Google site-verification file
+  const canonical = attr(canonicalTag, 'href');
+  if (!canonical) continue;
+  const relative = file === 'index.html' ? '' : file;
+  for (const lang of ['en', 'es', 'fr']) {
+    const localizedFile = lang === 'en' ? file : lang + '/' + file;
+    if (!fs.existsSync(path.join(ROOT, localizedFile))) fail('Missing public language counterpart ' + localizedFile);
+    expectedSitemap.add(localized(relative, lang));
+  }
+}
+for (const expectedUrl of expectedSitemap) if (!sitemapSet.has(expectedUrl)) fail('Public page missing from sitemap: ' + expectedUrl);
+for (const actualUrl of sitemapSet) if (!expectedSitemap.has(actualUrl)) fail('Unexpected or non-public URL in sitemap: ' + actualUrl);
 for (const row of pageRows) {
   if (!fs.existsSync(path.join(ROOT, row.file))) continue;
   const source = read(row.file);
