@@ -1277,3 +1277,14 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - The full project Node validator has not been run against this exact checkpoint. The available GitHub integration exposes repository reads but no workflow-dispatch action; keep the validation workflow manual-only to prevent notification spam. Do not report CI as passing without a recorded successful run for the exact current commit.
 - Browser/runtime testing, all-tool interaction regression, mobile/responsive, dark/light theme, keyboard/accessibility, console/network and live HTTP/indexability checks remain release blockers.
 - Keep work on `multilingual-expansion`. Do not merge, deploy, change GitHub Pages source or modify the publishing branch without Ali's explicit approval.
+
+
+## Spanish Privacy Policy localization correction — 2026-11-30
+
+- Reviewed the English, Spanish and French About, Contact and Privacy Policy page copy at the current development branch. The Spanish Privacy Policy contained an accidentally French section heading: “4. Commandes et paiements premium”. Corrected it to natural Spanish: “4. Pedidos y pagos prémium”.
+- Corrected the Spanish privacy page's Open Graph and Twitter title/description, which still contained English wording; localized its WebPage JSON-LD description and Spanish breadcrumb home URL; and localized the dynamic light-theme label from “Light Mode” to “Modo claro”.
+- Preserved application logic, form values, identifiers, submission endpoint and other functional content.
+- Updated file: `es/privacy.html`. Content commit: `dfa42644ce5094dc9a8a15f4d6ab51ab2676a971`.
+- Validation: exact source-string replacements were confirmed before write; all eight targeted corrections applied in one update. This is source-level QA only, not browser or live URL testing.
+- Current branch remains `multilingual-expansion`. No merge, deployment, publishing-source change or production modification was performed.
+- Next: continue editorial comparison of the remaining informational page families (Blog index, Community, About, Contact, Terms and Giveaway), then review the remaining tool/application interfaces. Continue updating this handover after meaningful batches.
