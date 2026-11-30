@@ -1684,3 +1684,13 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Deletion commitment: only after all prizes have been delivered, campaign-specific records are manually deleted within 30 days. The Privacy Policy, Terms and Giveaway privacy notices now express this sequence in English, Spanish and French.
 - Nine page updates were made on the development branch: privacy.html, es/privacy.html, fr/privacy.html, terms.html, es/terms.html, fr/terms.html, giveaway.html, es/giveaway.html and fr/giveaway.html. No main-branch, merge or deployment action was taken.
 - Before operating the campaign, manually carry out the deletion in every relevant external form, spreadsheet and file-storage account/workspace. Source wording does not itself delete external records or backups.
+
+## Blog Base64 guide localization and privacy QA — 2026-11-30
+
+- Reviewed the previously unlisted English, Spanish and French Base64 guide triplet: `blog-base64.html`, `es/blog-base64.html` and `fr/blog-base64.html`.
+- Corrected an untranslated English footer paragraph in the Spanish and French pages.
+- Replaced absolute privacy claims in all three versions with precise wording: Base64 encoding and decoding run locally in the browser; text entered into this tool is not sent to a processing server; other site features and analytics may use external services, with a Privacy Policy reference.
+- Re-fetched all three pages after editing. Confirmed the new processing disclosure, removal of the former absolute claims, correct HTML language values, one canonical per page, one language-switcher CSS and JS reference each, and valid Article and BreadcrumbList JSON-LD blocks.
+- Compared ordered IDs, named function declarations, inline-handler types and named form-control sequences across EN/ES/FR; all matched.
+- No tool logic, event handlers, form payload names, article structure, canonical URLs or schema types were changed.
+- This is targeted source-level QA only. It does not replace the full manual validator, browser/runtime checks, live HTTP checks or native-speaker review.
