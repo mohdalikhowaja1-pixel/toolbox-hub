@@ -1375,7 +1375,7 @@
             playing: false,
             score: 0,
             streak: 0,
-            bestSérie: 0,
+            bestStreak: 0,
             wordsSolved: 0,
             hintsUsed: 0,
             timeLeft: 60,
@@ -1632,7 +1632,7 @@
 
             var base = state.currentWord.length * 10;
             state.streak += 1;
-            if (state.streak > state.bestSérie) state.bestSérie = state.streak;
+            if (state.streak > state.bestStreak) state.bestStreak = state.streak;
             var streakBonus = Math.min(state.streak, 5) * 5;
             if (state.streak > 1) streakBonus += (state.streak - 1) * 2;
             var gained = base + streakBonus;
@@ -1754,7 +1754,7 @@
             state.playing = true;
             state.score = 0;
             state.streak = 0;
-            state.bestSérie = 0;
+            state.bestStreak = 0;
             state.wordsSolved = 0;
             state.hintsUsed = 0;
             state.hintsLeft = 2;
@@ -1819,7 +1819,7 @@
             el.rankBadge.className = 'result-rank ' + rank.cls;
             el.newBestBadge.classList.toggle('hidden', !isNewBest);
             el.statWords.textContent = String(state.wordsSolved);
-            el.statStreak.textContent = String(state.bestSérie);
+            el.statStreak.textContent = String(state.bestStreak);
             el.statHints.textContent = String(state.hintsUsed);
 
             if (isNewBest) {
