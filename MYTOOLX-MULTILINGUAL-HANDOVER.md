@@ -1841,3 +1841,17 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 Implementation follow-up: reviewed the generated validator source after the first commit and corrected escaping in the newly added regex literals. The correction is committed separately. No workflow run was initiated; execution remains unverified until the user can safely run the manual validation without triggering unwanted notification volume.
 
 Final checkpoint 2026-11-30: the audit report now also records the sitemap inventory validator enhancement. Latest report commit: `2a0098ca27c39e010b2e1df2a658a1f1e30d5163`. The latest validator correction is `805622aed91d72c40fda8914d58c016551470903`; validator/handover correction note commit is `7d49913e09313b1e4a1eae26e7767941e7721a54`. The validator's source was re-fetched and the regex escaping was visually checked. It has not been executed. No Actions run, merge, deployment, or production change was performed.
+
+
+## SEO validator coverage enhancement — 2026-11-30
+
+- Extended `scripts/validate-multilingual.js` to require exactly one non-empty HTML title, exactly one non-empty meta description, and exactly one H1 on every page included in the candidate sitemap.
+- The checks run alongside the existing canonical, HTML language, hreflang, switcher asset, local target, JavaScript syntax, sitemap inventory and blog structured-data checks.
+- Commits:
+  - `deeb1b82e0370ef489c34a454178ae8b8f992218` — added title, description and H1 checks.
+  - `da60b20080a17a9aa00c8755ca7bff04a3aa1579` — corrected regex escaping in title/description checks.
+  - `1315049960b102fce66aa266894667692e8903eb` — corrected H1 regex escaping.
+- Re-fetched the final validator section and visually confirmed all three regular expressions use the intended HTML tag boundaries.
+- **Execution status remains pending.** The validator has not been run against a complete local checkout; this source review is not a passing test. The manual-only GitHub Actions workflow was not triggered, to avoid unwanted failure-email volume.
+- A fresh comparison against `safe-maintenance-audit` reports `multilingual-expansion` 1,799 commits ahead and 0 behind (177 changed paths in the comparison response). This is a commit-history count, not a release-readiness signal. No publishing branch, `main`, Pages source, or production deployment was changed.
+- Next: obtain a safe local validation run without triggering repeated email notifications, then resolve every actual finding before browser/runtime testing.
