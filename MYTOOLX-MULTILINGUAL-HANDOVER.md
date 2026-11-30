@@ -1705,3 +1705,15 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Re-fetched all three pages after edits. Confirmed correct language attributes, canonical URLs, exactly one shared language-switcher CSS and JS reference, and parseable CollectionPage and BreadcrumbList JSON-LD. CollectionPage language and URL match each page; each collection still lists five products.
 - Source-level review only. Purchase email delivery, payment processing, fulfilment timing after payment and browser behavior have not been tested. The strikethrough reference prices should be retained only if they represent genuine regular prices and comply with applicable pricing rules.
 - No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Tool-page editorial QA — Article Outline, Image Compressor and Fee Calculator — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets: `article-outline.html`, `image-compressor.html` and `fee-calculator.html` (nine pages).
+- Article Outline: confirmed all three locales clearly state that the tool uses predefined templates and does not connect to a live AI model. Visible instructions, explanatory copy, FAQ and related-guide links are localized. No correction required in this pass.
+- Image Compressor: corrected the Spanish and French feature badge from an overly broad “100% private/confidential” claim to the more precise “local file processing” wording. The English, Spanish and French pages describe image processing as local to the browser/device. The source uses the HTML5 Canvas workflow; no image-upload endpoint was identified in this page review.
+- Fee Calculator: reviewed localized interface labels, currency choices, payment gateway options, calculation modes, contract/hourly/annual sub-calculators, explanatory copy and FAQ. The Spanish and French interface copy is localized. Current provider fee assumptions and calculation edge cases still require independent verification and runtime testing; this source review does not certify current Stripe/PayPal fee schedules.
+- Re-fetched all nine pages after edits. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. All pages have the correct HTML language, canonical URL, four hreflang references, exactly one shared switcher CSS/JS reference, and parseable JSON-LD (one block per page).
+- No calculation algorithms, image processing behavior, file limits, event handlers, form names, or page layout were changed.
+- Source-level QA only. Browser/runtime, file-format edge cases, large-image behavior, calculator numerical boundaries, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
