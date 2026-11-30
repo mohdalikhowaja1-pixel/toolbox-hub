@@ -1,9 +1,9 @@
 # MyToolX Multilingual Expansion — Persistent Handover
 ## Authoritative current checkpoint — 2026-11-30
 
-- Verified development branch head before this handover update: `8953376c6fb9bdd47c995f12ad6d13563513cf50` (GitHub branch API, 2026-11-30).
-- Latest comparison: `multilingual-expansion` is 1,856 commits ahead and 0 behind `safe-maintenance-audit`; GitHub returned 177 changed paths. This is a substantial release delta and must not be merged wholesale.
-- Current validator and switcher JavaScript sources pass JavaScript syntax parsing. The complete validator has not been executed against the current full checkout. The workflow is manual-only and was not dispatched during this review. No merge, deployment, production publishing change, or `main` modification occurred.
+- Verified development branch head before this handover update: `3b377a6fcb7e479c2893913cc857fdfb592597ca` (GitHub branch API, 2026-11-30).
+- Latest comparison: `multilingual-expansion` is 1,860 commits ahead and 0 behind `safe-maintenance-audit`; GitHub returned 177 changed paths. This is a substantial release delta and must not be merged wholesale.
+- Current validator and switcher JavaScript sources pass JavaScript syntax parsing. The complete validator has not been executed against the current full checkout. The workflow is manual-only and was not dispatched during this review. Read-only production checks confirmed the localized routes are not deployed. No merge, deployment, production publishing change, or `main` modification occurred.
 
 
 Last updated: 2026-11-30
@@ -2152,3 +2152,15 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Current GitHub recursive tree remains non-truncated and contains 174 HTML files: 62 root, 56 Spanish, 56 French. The public sitemap contains 168 unique URLs, 56 per language.
 - Current development branch head before this documentation update: `8953376c6fb9bdd47c995f12ad6d13563513cf50`. Development branch comparison: 1,856 commits ahead and 0 behind `safe-maintenance-audit`, 177 changed paths returned.
 - Remaining blockers: execute the latest full validator in a complete checkout or controlled CI run; run real browser/mobile and application-interaction QA; obtain a preview or staging environment; complete external HTTP/indexability verification; and prepare a selective release plan. Do not merge/deploy or alter publishing settings without explicit owner approval.
+
+
+## Production route recheck and English About privacy correction — 2026-11-30
+
+- Read-only production fetches confirmed: English homepage and About page return content; live sitemap remains 56 English URLs; `/es/`, `/fr/`, `/es/about.html` and `/fr/about.html` return HTTP 404; `/lang-switcher.js` returns HTTP 404; `/lang-switcher.css` is available.
+- Live homepage still displays the older premium wording about instant downloads and ACH checkout. The development homepage already reflects email-based ordering, emailed payment instructions and digital delivery after payment confirmation. Live About content still contains older campaign-frequency and browser-only privacy statements. These are production/development differences, not a deployment failure; production was not changed.
+- Found an additional source inconsistency in the English development About page: Open Graph, Twitter and JSON-LD descriptions still promised that data never leaves the browser, and one introductory sentence said the tools run entirely in the browser. The main body and Spanish/French equivalents correctly disclosed that selected features use external services.
+- Corrected only the two English social descriptions, the introductory sentence and the JSON-LD description to accurately state that many tools process locally while selected features use external services. Commit: `d68b473b1599f338eefa1305f74fc67a6af442d8`.
+- Re-fetched the EN/ES/FR About triplet after the change. All three retain one H1, correct locale, canonical URL and four hreflang declarations; structural parity matches across 23 IDs, 9 function declarations, 8 inline handler attributes and 8 named form controls.
+- Updated `MULTILINGUAL-AUDIT-REPORT.md` with the historical validator investigation and production check. Report update commit: `3b377a6fcb7e479c2893913cc857fdfb592597ca`.
+- Current branch comparison before this handover update: 1,860 commits ahead and 0 behind `safe-maintenance-audit`, with 177 changed paths returned. This is not a safe wholesale merge candidate.
+- Current remaining blockers: complete validator execution; browser/mobile/accessibility and app runtime testing; a controlled preview/staging environment; final production HTTP/indexability verification after approved deployment; and a selective release plan. No workflow run, merge, deployment, publishing-source change or `main` modification occurred.
