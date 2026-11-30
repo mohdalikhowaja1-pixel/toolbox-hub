@@ -303,3 +303,8 @@ Reviewed the previously unlisted EN/ES/FR Base64 guide triplet. Fixed untranslat
 The manual static validator now checks more than the total sitemap URL count. It derives the expected public page inventory from root-level HTML pages with canonical tags, excludes noindex and verification pages, requires Spanish and French counterparts, compares the complete expected URL set with sitemap entries, and rejects sitemap URLs outside the production HTTPS origin. This closes a coverage gap where a sitemap could have 56 URLs per language while omitting a page or including an unintended URL.
 
 The validator changes and handover notes are committed on `multilingual-expansion`. The manual-only workflow was not triggered. The validator has not yet been executed, so this improvement is code-reviewed but not test-passed. Browser/runtime, live HTTP and deployment checks remain pending.
+
+
+## Authoritative branch checkpoint — 2026-11-30
+
+Current `multilingual-expansion` head after the validator and documentation follow-up: `e99b765eaef336601a13ed29a15c667f35bfad94`. The six commits since the prior release-checkpoint head changed only the static validator and project documentation. The validator remains unexecuted; the workflow was not dispatched. Production and publishing branches remain untouched.
