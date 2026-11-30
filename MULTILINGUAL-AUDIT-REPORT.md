@@ -264,3 +264,15 @@ Reviewed the previously unlisted EN/ES/FR Base64 guide triplet. Fixed untranslat
 - No conversion factors, reaction timing logic, score handling, numerology mapping, identifiers, event handlers, form names or page layouts were changed.
 - Source-level QA only. Browser/runtime, numerical edge cases, reaction timing device variability, share functionality, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
 - No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Tool-page QA — Base64 Tool, CV Maker and Community — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets for `base64-tool.html`, `cv-maker.html` and `community.html` (nine pages).
+- Base64 Tool: corrected the use-case heading that could imply Base64 provides API security. The English, Spanish and French wording now describes Base64 as a text-compatibility encoding for representing binary/configuration data in text-based payloads. The FAQ already states clearly that Base64 is not encryption and provides no data security or privacy.
+- CV Maker: replaced the overly broad “complete/total privacy” claim with a precise statement that CV details are processed in the browser and are not uploaded by the CV builder, while basic website analytics may still process general usage information. This also fixes the malformed English sentence that previously lacked punctuation between “server” and “perfect”. The Spanish and French equivalents were aligned.
+- Community: corrected the Spanish guideline typo “Partage” to “Comparte”. The localized moderation guidance, sorting labels, category filters and voluntary feedback explanation were otherwise consistent in this pass.
+- Re-fetched all nine pages. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. All pages have correct language attributes and canonical URLs, four hreflang declarations, one switcher CSS/JS reference and valid JSON-LD (three blocks per CV Maker page; one per other page).
+- No Base64 encoding/decoding behavior, CV field handling, PDF/print logic, proofread behavior, community filtering/moderation flow, identifiers, handlers, form names or layout were changed.
+- Source-level QA only. Browser/runtime, CV pagination and PDF rendering, print output, community form moderation and external endpoint behavior, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
