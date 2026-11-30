@@ -1603,3 +1603,14 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - No game mechanics, phrase sets, worlds, scoring, timing, lives, multipliers, IDs, event handlers or visual design were changed.
 - Source-level checks only. Runtime game play, mobile/touch, keyboard input, browser storage, responsive/theme/accessibility, console/network and live HTTP/indexability remain outstanding.
 - Continue remaining page families and global static validation. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without explicit approval.
+
+
+## Sitemap and release-validator source audit — 2026-11-30
+
+- Parsed the current development-branch sitemap entries and compared them with the recursive Git tree.
+- Sitemap contains 168 unique URLs: 56 English, 56 Spanish and 56 French. All 168 URL blocks contain exactly four hreflang alternates (en, es, fr and x-default), and each alternate points to the expected language counterpart. All corresponding HTML files exist in the branch tree. This targeted sitemap consistency check returned zero discrepancies.
+- The five thank-you pages and Google Search Console verification HTML are present in the repository but intentionally outside the 168-page sitemap set; they are not counted as localized indexable page families.
+- Inspected `.github/workflows/multilingual-validation.yml` and `scripts/validate-multilingual.js`. The workflow remains manual-only (`workflow_dispatch`) and the validator checks sitemap XML, 168-page counts, sitemap/HTML hreflang and canonical values, local internal targets, switcher assets, JavaScript syntax, blog Article/BreadcrumbList data and cross-language identifier sequences.
+- The GitHub connector available in this session supports reading workflow runs and logs but does not expose a workflow-dispatch action. The manual validator has therefore not been run from this session. Do not report it as passed; keep the workflow manual-only to avoid automatic failure-email noise. The user can run it from GitHub Actions when a dispatch-capable session is available.
+- This source-level sitemap audit does not replace XML parser execution, full local-link/asset validation, browser tests or live HTTP/indexability checks.
+- No production changes, merge, deployment, publishing-source change or modification to `main`.
