@@ -333,3 +333,12 @@ Current `multilingual-expansion` head after the validator and documentation foll
 - Re-fetched the English, Spanish and French About triplet after the correction. All three retain one H1, correct locale, canonical URL and four hreflang alternates. Ordered IDs, named function declarations, inline-handler types and named form-control-name sequences match across all three languages (23 IDs, 9 functions, 8 handler attributes and 8 named form controls each).
 - No app logic, form names, IDs, event handlers, page layout, theme, or production files were changed.
 - Production 404s and the 56-URL live sitemap confirm that multilingual deployment has not occurred. Keep the release on hold pending the owner's explicit approval and a selective release plan.
+
+
+## Shared JavaScript source syntax check — 2026-11-30
+
+- Fetched the current branch versions of all four JavaScript files in the repository: `community.js`, `lang-switcher.js`, `scripts/validate-multilingual.js` and `tailwind.config.js`.
+- Parsed each complete file with JavaScript's function parser. All four passed syntax parsing.
+- Rechecked the shared language-switcher source: it contains no `fetch()`, `XMLHttpRequest` or HEAD request probe. It continues to derive destinations from declared page alternates and uses the current origin for local previews.
+- The `fetch()` calls in `community.js` are expected application API requests, not language-switcher existence probes. Syntax parsing does not test the remote API, request responses, form submission or runtime behavior.
+- This is a complete syntax pass for the four standalone JavaScript files only. Inline scripts across the 168 HTML pages still require execution of the repository validator or equivalent full-checkout test.
