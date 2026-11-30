@@ -240,3 +240,15 @@ Reviewed the previously unlisted EN/ES/FR Base64 guide triplet. Fixed untranslat
 - No cryptographic generation method, password options, SIP formulas, currency handling, color parsing, preview/copy behavior, identifiers, handlers, form names or layout were changed.
 - Source-level QA only. Browser/runtime, entropy behavior, calculator boundary cases, color parser edge cases, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
 - No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Tool-page QA — Grammar Checker, Prompt Studio and Bio Template Generator — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets for `grammar-checker.html`, `prompt-studio.html` and `ai-bio-generator.html` (nine pages).
+- Grammar Checker: verified that all three locales disclose that online checking sends entered text to LanguageTool, while optional AI processing is disabled by default and occurs only when the user enables it. The 300-word per-check limit is consistently disclosed. The copy advises users not to paste sensitive content when they need complete privacy. Runtime provider behavior and external retention remain unverified.
+- Prompt Studio: confirmed that it prepares prompts and social/YouTube drafts but does not provide live AI answers. The localized pages disclose browser-side processing and no submission of entered text to MyToolX or AI services. The documentation correctly explains that some generated prompts use English phrasing for compatibility with target AI tools.
+- Bio Template Generator: confirmed that it uses predefined editable templates and user-selected details rather than a live AI model. LinkedIn, Upwork, X and Instagram limits/features are described consistently across the three locales.
+- Re-fetched all nine pages. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. All pages have the correct language attribute and canonical URL, four hreflang declarations, one switcher CSS/JS reference and one parseable JSON-LD block.
+- No grammar-checking provider calls, optional AI toggle, prompt generation, template logic, character limits, identifiers, event handlers, form names or page layouts were changed.
+- Source-level QA only. Browser/runtime, external provider behavior, optional AI consent flow, prompt output quality, generated bio limits, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
