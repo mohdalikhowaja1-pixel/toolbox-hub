@@ -189,3 +189,15 @@ Reviewed the previously unlisted EN/ES/FR Base64 guide triplet. Fixed untranslat
 - No calculation algorithms, image processing behavior, file limits, event handlers, form names, or page layout were changed.
 - Source-level QA only. Browser/runtime, file-format edge cases, large-image behavior, calculator numerical boundaries, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
 - No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Tool-page editorial QA — JSON Formatter, Loan EMI and QR Code Generator — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets: `json-formatter.html`, `loan-emi.html` and `qr-code-generator.html` (nine pages).
+- JSON Formatter: corrected a French word accidentally embedded in the Spanish instruction (“pour” to “para”). Clarified the large-file FAQ in all three languages: practical limits depend on browser memory and device capacity, and very large JSON files may take longer and use substantial memory. This avoids implying guaranteed handling of arbitrarily large files.
+- Loan EMI: reviewed localized input labels, currency/tenure controls, formula explanation, zero-interest behavior and FAQ. Spanish and French copy is aligned with the English calculation concepts. Numerical boundary and amortization tests remain pending.
+- QR Code Generator: aligned Spanish and French lead benefit headings with the English explanation that generation occurs in the browser, rather than adding a broad “private/confidential” claim. Reviewed static-code behavior and the caveat that the linked destination must remain available; privacy FAQ distinguishes local QR generation from general site analytics.
+- Re-fetched all nine pages. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. All pages have correct HTML language and canonical URL, four hreflang references, exactly one shared switcher CSS/JS reference and one parseable JSON-LD block.
+- No formatter logic, EMI formula, currency handling, QR encoding/download/share behavior, identifiers, event handlers, form names or page layout was changed.
+- Source-level QA only. Browser/runtime tests, malformed/large JSON tests, loan calculator numerical edge cases, QR scan/download/share tests, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
