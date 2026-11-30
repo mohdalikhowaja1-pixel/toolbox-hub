@@ -1313,9 +1313,9 @@
             inputMode: 'type',   // 'type' or 'tap'
             score: 0,
             multiplier: 1.0,
-            peakMultiplicador: 1.0,
+            peakMultiplier: 1.0,
             hearts: 3,
-            phrasesSuperadas: 0,
+            phrasesCleared: 0,
             correctChars: 0,
             totalCharsTyped: 0,
             // World progression
@@ -1335,8 +1335,8 @@
             bannerTimeoutId: null,
             lastFrameTime: 0,
             // Persistence
-            bestPuntuación: 0,
-            bestMultiplicador: 0,
+            bestScore: 0,
+            bestMultiplier: 0,
             bestWorldIndex: 0,
             // Session
             roundNumber: 1,
@@ -1352,30 +1352,30 @@
                 var s = parseInt(localStorage.getItem(KEY_SCORE), 10);
                 var m = parseFloat(localStorage.getItem(KEY_MULT));
                 var w = parseInt(localStorage.getItem(KEY_WORLD), 10);
-                state.bestPuntuación = isFinite(s) && s > 0 ? s : 0;
-                state.bestMultiplicador = isFinite(m) && m > 0 ? m : 0;
+                state.bestScore = isFinite(s) && s > 0 ? s : 0;
+                state.bestMultiplier = isFinite(m) && m > 0 ? m : 0;
                 state.bestWorldIndex = isFinite(w) && w >= 0 ? Math.min(w, 4) : 0;
             } catch (e) {}
-            bestDisplay.textContent = state.bestPuntuación;
+            bestDisplay.textContent = state.bestScore;
             bestWorldDisplay.textContent = WORLDS[state.bestWorldIndex].icon + ' ' + WORLDS[state.bestWorldIndex].name;
         }
         function saveBest() {
             try {
-                if (state.score > state.bestPuntuación) {
-                    state.bestPuntuación = state.score;
-                    localStorage.setItem(KEY_SCORE, String(state.bestPuntuación));
+                if (state.score > state.bestScore) {
+                    state.bestScore = state.score;
+                    localStorage.setItem(KEY_SCORE, String(state.bestScore));
                     state.lastRoundBest = true;
                 }
-                if (state.peakMultiplicador > state.bestMultiplicador) {
-                    state.bestMultiplicador = state.peakMultiplicador;
-                    localStorage.setItem(KEY_MULT, state.peakMultiplicador.toFixed(1));
+                if (state.peakMultiplier > state.bestMultiplier) {
+                    state.bestMultiplier = state.peakMultiplier;
+                    localStorage.setItem(KEY_MULT, state.peakMultiplier.toFixed(1));
                 }
                 if (state.worldIndex > state.bestWorldIndex) {
                     state.bestWorldIndex = state.worldIndex;
                     localStorage.setItem(KEY_WORLD, String(state.bestWorldIndex));
                 }
             } catch (e) {}
-            bestDisplay.textContent = state.bestPuntuación;
+            bestDisplay.textContent = state.bestScore;
             bestWorldDisplay.textContent = WORLDS[state.bestWorldIndex].icon + ' ' + WORLDS[state.bestWorldIndex].name;
         }
 
@@ -1577,14 +1577,14 @@
             // Puntuación
             var points = Math.round(p.text.length * state.multiplier);
             state.score += points;
-            state.phrasesSuperadas++;
+            state.phrasesCleared++;
             state.clearedInWorld++;
             state.correctChars += p.text.length;
             state.totalCharsTyped += p.text.length;
 
             // Raise multiplier
             state.multiplier = Math.min(3.0, state.multiplier + 0.1);
-            if (state.multiplier > state.peakMultiplicador) state.peakMultiplicador = state.multiplier;
+            if (state.multiplier > state.peakMultiplier) state.peakMultiplier = state.multiplier;
 
             // Visual: burst
             burst(p.left + p.dom.offsetWidth / 2, p.top + p.dom.offsetHeight / 2);
@@ -1801,7 +1801,7 @@
         function updateHud() {
             scoreDisplay.textContent = state.score.toLocaleString();
             multDisplay.textContent = state.multiplier.toFixed(1) + 'x';
-            clearedDisplay.textContent = state.phrasesSuperadas;
+            clearedDisplay.textContent = state.phrasesCleared;
             shCombo.textContent = state.multiplier.toFixed(1) + 'x';
 
             var world = WORLDS[state.worldIndex];
@@ -1976,9 +1976,9 @@
             state.paused = false;
             state.score = 0;
             state.multiplier = 1.0;
-            state.peakMultiplicador = 1.0;
+            state.peakMultiplier = 1.0;
             state.hearts = 3;
-            state.phrasesSuperadas = 0;
+            state.phrasesCleared = 0;
             state.correctChars = 0;
             state.totalCharsTyped = 0;
             state.worldIndex = 0;
@@ -2012,17 +2012,17 @@
 
             var accuracy = state.totalCharsTyped > 0
                 ? Math.round((state.correctChars / state.totalCharsTyped) * 100)
-                : (state.phrasesSuperadas > 0 ? 100 : 0);
+                : (state.phrasesCleared > 0 ? 100 : 0);
 
             var stars = 0;
             if (won && state.worldIndex >= 3 && accuracy >= 80) stars = 3;
             else if (state.worldIndex >= 2) stars = 2;
-            else if (state.phrasesSuperadas >= 3) stars = 1;
+            else if (state.phrasesCleared >= 3) stars = 1;
             if (won && stars < 3) stars = Math.max(stars, 2);
 
             finalScoreEl.textContent = state.score.toLocaleString();
             finalAccEl.textContent = accuracy + '%';
-            finalMultEl.textContent = state.peakMultiplicador.toFixed(1) + 'x';
+            finalMultEl.textContent = state.peakMultiplier.toFixed(1) + 'x';
             finalWorldEl.textContent = WORLDS[state.worldIndex].name;
 
             star1.classList.toggle('earned', stars >= 1);
@@ -2088,7 +2088,7 @@
 
             if (state.score > 0) {
                 text = 'I scored ' + state.score + ' in WordStorm with a peak ' +
-                       state.peakMultiplicador.toFixed(1) + 'x multiplier and reached ' +
+                       state.peakMultiplier.toFixed(1) + 'x multiplier and reached ' +
                        WORLDS[state.worldIndex].name + '. Can you beat me?\n' + baseUrl + '?challenge=' + state.score;
             } else {
                 text = 'Play WordStorm! Catch the falling phrases before they hit the ground.\n' + baseUrl;
