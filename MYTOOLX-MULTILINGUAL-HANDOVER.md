@@ -1304,3 +1304,18 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Validation: targeted exact-string corrections applied only after confirming the expected source text and current blob SHA. Source-level QA only; no browser, form-submission or live HTTP test was performed.
 - Current work remains isolated on `multilingual-expansion`. No merge, deployment, publishing-source change or production modification was performed.
 - Next: continue the 56 tool/application page families in manageable batches, prioritizing visible interface text, SEO/social metadata, structured-data copy, accessibility labels and translation-only defects. Revisit the Community privacy FAQ claim that all files/text always remain on-device; reconcile it with the accurate external-service disclosures before release.
+
+
+## Tool page QA checkpoint — Fee Calculator, Image Compressor and QR Generator — 2026-11-30
+
+- Compared English, Spanish and French titles, meta descriptions, H1-H3, selected explanatory paragraphs and Open Graph descriptions for `fee-calculator.html`, `image-compressor.html` and `qr-code-generator.html`.
+- Corrected localized Fee Calculator defects:
+  - Spanish page had an entire French sentence in its guide link paragraph.
+  - Spanish and French rate explanations contained the untranslated English word “at” before gateway rates.
+  - Spanish Open Graph and Twitter titles/descriptions and WebPage structured-data description still contained English copy. These were localized without changing the stated fee values or calculation logic.
+- Commits: Spanish content `23c770bef0eca77bf296e74555463e2d222ea601`, final Spanish metadata `06e72a7837841a7ad7ba786bd3f90347b4956576`, French copy `f992346c6b6d6e6bbda7797387d0661b34dca7e0`.
+- Image Compressor and QR Generator sampled page copy and metadata were generally localized in the reviewed fields. No code or calculation changes were made.
+- Validation: exact source phrases were checked before each update. No browser interaction, compression download, QR generation, calculator boundary test or live URL check was performed in this batch.
+- Keep the Community FAQ privacy wording under review: localized pages currently repeat an absolute “all files/text stay on device” statement that may conflict with the documented external-service features. Resolve this against the actual tool behavior and privacy policy before release.
+- Current branch remains `multilingual-expansion`; no production changes, merge or deployment.
+- Next: continue tool/application page source QA, then run the automated validator and browser/regression suite when supported. Record only actual test results; deployment still requires explicit owner approval.
