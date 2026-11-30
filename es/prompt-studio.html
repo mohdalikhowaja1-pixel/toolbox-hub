@@ -700,13 +700,31 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
         }
 
         /* ---------- 2. SOCIAL POST ---------- */
-        const CTA = { educate: 'Save this for later and share it with someone who could use it.', promote: 'Send me a message to learn more.', engage: 'What is your take? Tell me in the comments.', announce: 'Follow for updates.' };
-        const fa = a => a ? ' for ' + a : '';
-        const HK = {
-            educate:  { professional: (T, a) => cap(T) + ': a practical overview' + fa(a), friendly: (T, a) => `Let's talk about ${T}` + fa(a), bold: (T, a) => cap(T) + fa(a) + ': start with the essentials', educational: (T, a) => 'A quick guide to ' + T + fa(a), q: (T, a) => (a ? cap(a) + ': how' : 'How') + ` much do you know about ${T}?`, d: (T, a) => cap(T) + ': the key points in one post' + fa(a) },
-            promote:  { professional: (T, a) => 'Professional support with ' + T + fa(a), friendly: (T, a) => (a ? cap(a) + ', need' : 'Need') + ` a hand with ${T}? I can help`, bold: (T, a) => cap(T) + ', done properly' + fa(a), educational: (T, a) => 'How I approach ' + T + fa(a), q: (T, a) => (a ? cap(a) + ': looking' : 'Looking') + ` for help with ${T}?`, d: (T, a) => `Here is how I can help ${a ? a + ' ' : ''}with ${T}` },
-            engage:   { professional: (T, a) => `A question for ${a || 'my network'}: what is your experience with ${T}?`, friendly: (T, a) => (a ? cap(a) + ', I' : 'I') + ` am curious: how do you handle ${T}?`, bold: T => `Let's debate ${T}. Where do you stand?`, educational: (T, a) => (a ? cap(a) + ': what' : 'What') + ` is the most useful thing you have learned about ${T}?`, q: T => `What is your take on ${T}?`, d: T => 'Share your experience with ' + T },
-            announce: { professional: (T, a) => 'Announcement: ' + T + fa(a), friendly: (T, a) => 'Some news' + fa(a) + ': ' + T, bold: (T, a) => 'Announcing ' + T + fa(a), educational: (T, a) => 'New: ' + T + fa(a) + '. Here is what to know', q: T => `Ready for ${T}?`, d: (T, a) => cap(T) + ': the details' + fa(a) }
+        const LOCALE = document.documentElement.lang || 'es';
+        const isES = LOCALE === 'es', isFR = LOCALE === 'fr';
+        const tr = (es, fr, en) => isES ? es : isFR ? fr : (en || fr);
+        const CTA = {
+            educate: tr('Guarda esta publicación y compártela con alguien a quien pueda ayudar.','Enregistrez cette publication et partagez-la avec une personne à qui elle pourrait être utile.','Save this for later and share it with someone who could use it.'),
+            promote: tr('Envíame un mensaje para saber más.','Envoyez-moi un message pour en savoir plus.','Send me a message to learn more.'),
+            engage: tr('¿Qué opinas? Cuéntamelo en los comentarios.','Qu’en pensez-vous ? Dites-le en commentaire.','What is your take? Tell me in the comments.'),
+            announce: tr('Sígueme para recibir novedades.','Suivez-moi pour les prochaines actualités.','Follow for updates.')
+        };
+        const fa = a => a ? (isES ? ' para ' + a : isFR ? ' pour ' + a : ' for ' + a) : '';
+        const HK = isES ? {
+            educate: { professional:(T,a)=>cap(T)+': una guía práctica'+fa(a), friendly:(T,a)=>'Hablemos de '+T+fa(a), bold:(T,a)=>cap(T)+fa(a)+': empieza por lo esencial', educational:(T,a)=>'Una guía rápida de '+T+fa(a), q:(T,a)=>(a?cap(a)+': ¿cuánto':'¿Cuánto')+' sabes sobre '+T+'?', d:(T,a)=>cap(T)+': los puntos clave en una publicación'+fa(a) },
+            promote: { professional:(T,a)=>'Ayuda profesional con '+T+fa(a), friendly:(T,a)=>(a?cap(a)+', ¿necesitas':'¿Necesitas')+' ayuda con '+T+'? Puedo ayudarte', bold:(T,a)=>cap(T)+', bien hecho'+fa(a), educational:(T,a)=>'Así abordo '+T+fa(a), q:(T,a)=>(a?cap(a)+': ¿buscas':'¿Buscas')+' ayuda con '+T+'?', d:(T,a)=>'Así puedo ayudarte'+(a?' '+a:'')+' con '+T },
+            engage:{ professional:(T,a)=>'Una pregunta para '+(a||'mi comunidad')+': ¿qué experiencia tienes con '+T+'?', friendly:(T,a)=>(a?cap(a)+', me':'Me')+' interesa saber: ¿cómo gestionas '+T+'?', bold:T=>'Hablemos de '+T+'. ¿Qué opinas?', educational:(T,a)=>(a?cap(a)+': ¿qué':'¿Qué')+' es lo más útil que has aprendido sobre '+T+'?', q:T=>'¿Qué opinas sobre '+T+'?', d:T=>'Comparte tu experiencia con '+T },
+            announce:{ professional:(T,a)=>'Anuncio: '+T+fa(a), friendly:(T,a)=>'Novedades'+fa(a)+': '+T, bold:(T,a)=>'Presentamos '+T+fa(a), educational:(T,a)=>'Nuevo: '+T+fa(a)+'. Esto es lo que debes saber', q:T=>'¿Listo para '+T+'?', d:(T,a)=>cap(T)+': los detalles'+fa(a) }
+        } : isFR ? {
+            educate:{ professional:(T,a)=>cap(T)+': un aperçu pratique'+fa(a), friendly:(T,a)=>'Parlons de '+T+fa(a), bold:(T,a)=>cap(T)+fa(a)+': commencez par l’essentiel', educational:(T,a)=>'Un guide rapide de '+T+fa(a), q:(T,a)=>(a?cap(a)+': que':'Que')+' savez-vous de '+T+' ?', d:(T,a)=>cap(T)+': les points clés en une publication'+fa(a) },
+            promote:{ professional:(T,a)=>'Un accompagnement professionnel pour '+T+fa(a), friendly:(T,a)=>(a?cap(a)+', besoin':'Besoin')+' d’aide pour '+T+' ? Je peux vous aider', bold:(T,a)=>cap(T)+', avec méthode'+fa(a), educational:(T,a)=>'Voici comment j’aborde '+T+fa(a), q:(T,a)=>(a?cap(a)+': vous cherchez':'Vous cherchez')+' de l’aide pour '+T+' ?', d:(T,a)=>'Voici comment je peux vous aider'+(a?' '+a:'')+' avec '+T },
+            engage:{ professional:(T,a)=>'Une question pour '+(a||'mon réseau')+' : quelle est votre expérience avec '+T+' ?', friendly:(T,a)=>(a?cap(a)+', je':'Je')+' me demande : comment gérez-vous '+T+' ?', bold:T=>'Débattons de '+T+'. Quel est votre avis ?', educational:(T,a)=>(a?cap(a)+': quelle':'Quelle')+' est la chose la plus utile que vous ayez apprise sur '+T+' ?', q:T=>'Quel est votre avis sur '+T+' ?', d:T=>'Partagez votre expérience de '+T },
+            announce:{ professional:(T,a)=>'Annonce : '+T+fa(a), friendly:(T,a)=>'Quelques nouvelles'+fa(a)+' : '+T, bold:(T,a)=>'Nous annonçons '+T+fa(a), educational:(T,a)=>'Nouveau : '+T+fa(a)+'. Voici ce qu’il faut savoir', q:T=>'Prêt à découvrir '+T+' ?', d:(T,a)=>cap(T)+': les détails'+fa(a) }
+        } : {
+            educate:{ professional:(T,a)=>cap(T)+': a practical overview'+fa(a), friendly:(T,a)=>'Let’s talk about '+T+fa(a), bold:(T,a)=>cap(T)+fa(a)+': start with the essentials', educational:(T,a)=>'A quick guide to '+T+fa(a), q:(T,a)=>(a?cap(a)+': how':'How')+' much do you know about '+T+'?', d:(T,a)=>cap(T)+': the key points in one post'+fa(a) },
+            promote:{ professional:(T,a)=>'Professional support with '+T+fa(a), friendly:(T,a)=>(a?cap(a)+', need':'Need')+' a hand with '+T+'? I can help', bold:(T,a)=>cap(T)+', done properly'+fa(a), educational:(T,a)=>'How I approach '+T+fa(a), q:(T,a)=>(a?cap(a)+': looking':'Looking')+' for help with '+T+'?', d:(T,a)=>'Here is how I can help '+(a?a+' ':'')+'with '+T },
+            engage:{ professional:(T,a)=>'A question for '+(a||'my network')+': what is your experience with '+T+'?', friendly:(T,a)=>(a?cap(a)+', I':'I')+' am curious: how do you handle '+T+'?', bold:T=>'Let’s debate '+T+'. Where do you stand?', educational:(T,a)=>(a?cap(a)+': what':'What')+' is the most useful thing you have learned about '+T+'?', q:T=>'What is your take on '+T+'?', d:T=>'Share your experience with '+T },
+            announce:{ professional:(T,a)=>'Announcement: '+T+fa(a), friendly:(T,a)=>'Some news'+fa(a)+': '+T, bold:(T,a)=>'Announcing '+T+fa(a), educational:(T,a)=>'New: '+T+fa(a)+'. Here is what to know', q:T=>'Ready for '+T+'?', d:(T,a)=>cap(T)+': the details'+fa(a) }
         };
         function fitX(hooks, point, cta, tags) {
             const join = a => a.filter(Boolean).join('\n\n'), dropped = [];
@@ -733,40 +751,37 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             return posts.map((p, i) => `${i + 1}/${posts.length} ${p}`);
         }
         function genSocial(v) {
-            const T = v.topic, aud = v.audience, obj = v.objective, set = HK[obj];
-            const hook = endp(set[v.tone](T, aud));
-            const alt = uniq([endp(set.q(T, aud)), endp(set.d(T, aud))].filter(a => a !== hook), x => x);
-            const cta = v.cta || CTA[obj];
-            const pts = lines(v.points), notes = [];
-            const kws = clean(v.keywords).split(/\s*,\s*/).filter(Boolean);
-            const tags = hashtags(v.hashtags, [v.niche, ...kws, kws.length || v.niche ? '' : v.topic], v.platform === 'instagram' ? 8 : v.platform === 'twitter' ? 2 : v.length === 'long' ? 5 : 3);
-            if (!pts.length) notes.push('Add key points for a more specific post.');
-            const sections = []; let copyAll;
-            if (v.platform === 'twitter' && v.xformat === 'thread') {
-                const n = { short: 2, medium: 4, long: 6 }[v.length];
-                const posts = buildThread(hook, pts.slice(0, n), cta, tags);
-                posts.forEach((p, i) => sections.push(section(`Post ${i + 1} of ${posts.length}`, p, { meta: xLen(p) + '/280' })));
-                copyAll = posts.join('\n\n');
-                notes.push(`Thread of ${posts.length} posts. Counts are approximate (links count as 23, emoji as 2); X may count differently.`);
-            } else if (v.platform === 'twitter') {
-                const r = fitX([hook, ...alt.slice().reverse()], v.length === 'short' ? '' : pts[0] || '', cta, tags);
-                sections.push(section('Post', r.text, { meta: xLen(r.text) + '/280' })); copyAll = r.text;
-                notes.push(r.dropped.length ? 'To fit 280 characters the tool ' + uniq(r.dropped, x => x).join(' and ') + (r.ctaTrimmed ? '.' : '. The call to action was kept in full.') : 'Fits within 280 characters.');
-                notes.push('Counts are approximate (links count as 23, emoji as 2); X may count differently.');
-            } else if (v.platform === 'instagram') {
-                const text = [hook, bullets(pts.slice(0, { short: 1, medium: 3, long: 5 }[v.length]), '→ '), cta, tags.join(' ')].filter(Boolean).join('\n\n');
-                sections.push(section('Caption', text, { meta: len(text) + ' characters' })); copyAll = text;
-                sections.push(section('On-screen text for the first seconds of the Reel', alt[0] || hook, { optional: 1 }));
-                notes.push('Check current Instagram caption and hashtag limits in the app.');
+            const T=v.topic, aud=v.audience, obj=v.objective, set=HK[obj];
+            const hook=endp(set[v.tone](T,aud));
+            const alt=uniq([endp(set.q(T,aud)),endp(set.d(T,aud))].filter(a=>a!==hook),x=>x);
+            const cta=v.cta||CTA[obj], pts=lines(v.points), notes=[];
+            const kws=clean(v.keywords).split(/\\s*,\\s*/).filter(Boolean);
+            const tags=hashtags(v.hashtags,[v.niche,...kws,kws.length||v.niche?'':v.topic],v.platform==='instagram'?8:v.platform==='twitter'?2:v.length==='long'?5:3);
+            if(!pts.length) notes.push(tr('Añade puntos clave para crear una publicación más específica.','Ajoutez des points clés pour obtenir une publication plus précise.','Add key points for a more specific post.'));
+            const sections=[]; let copyAll;
+            if(v.platform==='twitter'&&v.xformat==='thread'){
+                const n={short:2,medium:4,long:6}[v.length], posts=buildThread(hook,pts.slice(0,n),cta,tags);
+                posts.forEach((p,i)=>sections.push(section(tr('Publicación','Publication','Post')+' '+(i+1)+' '+tr('de','sur','of')+' '+posts.length,p,{meta:xLen(p)+'/280'})));
+                copyAll=posts.join('\\n\\n');
+                notes.push(tr('Hilo de '+posts.length+' publicaciones. El recuento es aproximado (los enlaces cuentan como 23 y los emojis como 2); X puede calcularlo de otra manera.','Fil de '+posts.length+' publications. Le décompte est approximatif (liens : 23, émojis : 2) ; X peut compter différemment.','Thread of '+posts.length+' posts. Counts are approximate (links count as 23, emoji as 2); X may count differently.'));
+            } else if(v.platform==='twitter'){
+                const r=fitX([hook,...alt.slice().reverse()],v.length==='short'?'':pts[0]||'',cta,tags);
+                sections.push(section(tr('Publicación','Publication','Post'),r.text,{meta:xLen(r.text)+'/280'})); copyAll=r.text;
+                notes.push(r.dropped.length?tr('Para ajustarse a 280 caracteres, la herramienta '+uniq(r.dropped,x=>x).join(' y ')+(r.ctaTrimmed?'.':'. Se mantuvo completa la llamada a la acción.'),'Pour respecter 280 caractères, l’outil a '+uniq(r.dropped,x=>x).join(' et ')+(r.ctaTrimmed?'.':'. L’appel à l’action a été conservé intégralement.'),'To fit 280 characters the tool '+uniq(r.dropped,x=>x).join(' and ')+(r.ctaTrimmed?'.':'. The call to action was kept in full.') ):tr('Cabe en 280 caracteres.','Le texte tient dans 280 caractères.','Fits within 280 characters.'));
+                notes.push(tr('El recuento es aproximado (enlaces: 23; emojis: 2); X puede calcularlo de otra manera.','Le décompte est approximatif (liens : 23 ; émojis : 2) ; X peut compter différemment.','Counts are approximate (links count as 23, emoji as 2); X may count differently.'));
+            } else if(v.platform==='instagram'){
+                const text=[hook,bullets(pts.slice(0,{short:1,medium:3,long:5}[v.length]),'→ '),cta,tags.join(' ')].filter(Boolean).join('\\n\\n');
+                sections.push(section(tr('Texto de la publicación','Légende','Caption'),text,{meta:len(text)+' '+tr('caracteres','caractères','characters')})); copyAll=text;
+                sections.push(section(tr('Texto en pantalla para los primeros segundos del Reel','Texte à l’écran pour les premières secondes du Reel','On-screen text for the first seconds of the Reel'),alt[0]||hook,{optional:1}));
+                notes.push(tr('Comprueba los límites actuales de texto y hashtags de Instagram en la aplicación.','Vérifiez les limites actuelles de légende et de hashtags dans l’application Instagram.','Check current Instagram caption and hashtag limits in the app.'));
             } else {
-                const body = [hook, v.objective === 'promote' && v.niche ? `I work in ${v.niche}.` : '', bullets(pts.slice(0, { short: 1, medium: 3, long: 5 }[v.length]), '• '), cta, tags.join(' ')].filter(Boolean).join('\n\n');
-                sections.push(section('Post', body, { meta: len(body) + ' characters' })); copyAll = body;
-                notes.push('Only the first lines show before "see more" on LinkedIn, so the opening line matters most.');
+                const body=[hook,v.objective==='promote'&&v.niche?tr('Trabajo en ','Je travaille dans ','I work in ')+v.niche+'.':'',bullets(pts.slice(0,{short:1,medium:3,long:5}[v.length]),'• '),cta,tags.join(' ')].filter(Boolean).join('\\n\\n');
+                sections.push(section(tr('Publicación','Publication','Post'),body,{meta:len(body)+' '+tr('caracteres','caractères','characters')})); copyAll=body;
+                notes.push(tr('En LinkedIn solo se muestran las primeras líneas antes de «ver más», por lo que la apertura es especialmente importante.','Sur LinkedIn, seules les premières lignes apparaissent avant « voir plus » ; l’accroche est donc essentielle.','Only the first lines show before "see more" on LinkedIn, so the opening line matters most.'));
             }
-            if (alt.length && v.platform !== 'instagram' || alt.length > 1) sections.push(section('Alternative opening lines', bullets(v.platform === 'instagram' ? alt.slice(1) : alt), { optional: 1 }));
-            return { sections, copyAll, note: notes.join(' ') };
+            if((alt.length&&v.platform!=='instagram')||alt.length>1) sections.push(section(tr('Frases iniciales alternativas','Autres accroches possibles','Alternative opening lines'),bullets(v.platform==='instagram'?alt.slice(1):alt),{optional:1}));
+            return {sections,copyAll,note:notes.join(' ')};
         }
-
         /* ---------- 3. YOUTUBE METADATA ---------- */
         function parseTs(s) {
             const p = s.split(':').map(Number);
@@ -793,60 +808,85 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             }
             return { topics, ch, issues, valid: ch.length >= 3 && !issues.length };
         }
-        const COMMENT = {
-            tutorial: (k, how) => (how ? `Which step of "${how}" is hardest for you?` : `Which part of ${k} is hardest for you?`) + ' Tell me in the comments.',
-            guide: k => `What would you add to this guide on ${k}? Share it in the comments.`,
-            listicle: k => `Which tip about ${k} would you add to the list? Tell me below.`,
-            review: k => `Do you agree with this take on ${k}? Share your view in the comments.`,
-            explainer: k => `Which part of ${k} is still unclear? Ask below and I will help.`,
-            case: k => `What would you do differently with ${k}? Let me know in the comments.`
+        const COMMENT = isES ? {
+            tutorial:(k,how)=>(how?'¿Qué paso de "'+how+'" te resulta más difícil?':'¿Qué parte de '+k+' te resulta más difícil?')+' Cuéntamelo en los comentarios.',
+            guide:k=>'¿Qué añadirías a esta guía sobre '+k+'? Compártelo en los comentarios.',
+            listicle:k=>'¿Qué consejo sobre '+k+' añadirías a la lista? Cuéntalo abajo.',
+            review:k=>'¿Estás de acuerdo con esta opinión sobre '+k+'? Comparte tu punto de vista.',
+            explainer:k=>'¿Qué parte de '+k+' sigue sin estar clara? Pregunta y te ayudaré.',
+            case:k=>'¿Qué harías de otra manera con '+k+'? Cuéntamelo en los comentarios.'
+        } : isFR ? {
+            tutorial:(k,how)=>(how?'Quelle étape de « '+how+' » est la plus difficile ?':'Quelle partie de '+k+' est la plus difficile ?')+' Dites-le en commentaire.',
+            guide:k=>'Que rajouteriez-vous à ce guide sur '+k+' ? Partagez votre avis en commentaire.',
+            listicle:k=>'Quel conseil sur '+k+' ajouteriez-vous à la liste ? Dites-le ci-dessous.',
+            review:k=>'Êtes-vous d’accord avec cet avis sur '+k+' ? Partagez votre opinion.',
+            explainer:k=>'Quelle partie de '+k+' reste floue ? Posez votre question, je vous aiderai.',
+            case:k=>'Que feriez-vous différemment avec '+k+' ? Dites-le en commentaire.'
+        } : {
+            tutorial:(k,how)=>(how?'Which step of "'+how+'" is hardest for you?':'Which part of '+k+' is hardest for you?')+' Tell me in the comments.',
+            guide:k=>'What would you add to this guide on '+k+'? Share it in the comments.',
+            listicle:k=>'Which tip about '+k+' would you add to the list? Tell me below.',
+            review:k=>'Do you agree with this take on '+k+'? Share your view in the comments.',
+            explainer:k=>'Which part of '+k+' is still unclear? Ask below and I will help.',
+            case:k=>'What would you do differently with '+k+'? Let me know in the comments.'
         };
         function genYoutube(v) {
-            const isHow = /^how to\s+/i.test(v.topic), t = clean(v.topic).replace(/^how to\s+/i, ''), T = titleCase(t);
-            const kw = v.keyword || t, N = isHow && v.keyword ? titleCase(v.keyword) : T, aud = v.audience;
-            const noun = { tutorial: 'tutorial', guide: 'guide', listicle: 'video', review: 'review', explainer: 'explainer', case: 'walkthrough' }[v.vformat];
-            const topicPhrase = isHow ? 'how to ' + t : clean(v.topic);
-            const byFormat = { tutorial: `How to ${T}: Step-by-Step`, guide: `${T}: The Complete Practical Guide`, listicle: `Practical ${T} Tips You Can Use Today`, review: `${T}: Honest Review`, explainer: `${T} Explained Simply`, case: `${T}: A Real Walkthrough` }[v.vformat];
-            let titles = uniq([byFormat, `${N} for Beginners: Start Here`, `Common ${N} Mistakes and How to Avoid Them`, v.benefit && `${N}: ${cap(v.benefit)}`, isHow ? `Want to ${t}? Start With These Steps` : `${N}: A Clear Overview`].filter(Boolean), x => x.replace(/[^a-z0-9]/gi, '')).filter(x => len(x) <= 70);
-            if (!titles.length) titles = [trimTo(byFormat, 100)];
-            const rec = titles.find(x => len(x) <= 60 && x.toLowerCase().includes(kw.toLowerCase())) || titles.find(x => len(x) <= 60) || titles[0];
-            const sup = clean(v.supporting).split(/\s*,\s*/).filter(Boolean);
-            const cta = v.cta || `If this helped, subscribe for more${v.niche ? ' ' + v.niche : ''} videos.`;
-            const hs = hashtags('', [kw, ...sup], 3);
-            const hook = { Educational: `If you want a clear explanation of ${topicPhrase}, start here.`, Professional: `This video explains ${topicPhrase} in a structured, practical way.`, Casual: `Let's walk through ${topicPhrase} together.`, Entertaining: `Here is ${topicPhrase}, without the boring parts.` }[v.ctone] + (v.benefit ? ` You will see how to ${v.benefit.replace(/^to\s+/i, '')}.` : '');
-            const cp = parseChapters(v.details);
-            const opener = v.benefit ? `In this ${noun} on ${kw}: ${v.benefit}.` : `This ${noun} covers ${t}.`;
-            const desc = [opener + (aud ? ` Made for ${aud}.` : ''), cp.topics.length ? 'What is covered:\n' + bullets(cp.topics) : '', cp.valid ? 'Chapters:\n' + cp.ch.map(c => `${c.ts} ${c.title}`).join('\n') : '', cta, hs.join(' ')].filter(Boolean).join('\n\n');
-            const tags = []; let tl = 0;
-            uniq([kw, ...sup, `${kw} tutorial`, `${kw} for beginners`, `${kw} guide`, v.niche].filter(Boolean).map(x => x.replace(/[,"<>]/g, '').trim()), x => x).forEach(x => { if (tl + x.length + 2 <= 500) { tags.push(x); tl += x.length + 2; } });
-            const tagText = tags.join(', ');
-            const comment = COMMENT[v.vformat](kw, isHow ? topicPhrase : '') + (v.cta ? ' ' + v.cta : '');
-            const first2 = desc.split('\n').slice(0, 2).join(' ').toLowerCase();
-            const ok = (c, y, n) => (c ? '✓ ' : '✗ ') + (c ? y : n);
-            const check = [
-                ok(len(rec) <= 60, `Recommended title is ${len(rec)} characters (about 60 or fewer is less likely to be cut off).`, `Recommended title is ${len(rec)} characters; shorten it to about 60.`),
-                ok(rec.toLowerCase().includes(kw.toLowerCase()), 'Main keyword appears in the recommended title.', 'Main keyword is not in the recommended title.'),
-                ok(first2.includes(kw.toLowerCase()), 'Main keyword appears in the first lines of the description.', 'Main keyword is not in the first lines of the description.'),
-                cp.valid ? '✓ Chapters are valid and were added to the description.' : cp.issues.length ? '✗ Chapters were not added: ' + cp.issues.join(' ') : '• No chapters supplied (opcional). Add timestamped lines to create them.',
-                ok(len(tagText) <= 500, `Tags total ${len(tagText)} of 500 characters.`, 'Tags exceed 500 characters.'),
-                ok(len(desc) <= 5000, `Description is ${len(desc)} of 5,000 characters.`, 'Description is over 5,000 characters.'),
-                hs.length ? `✓ ${hs.length} hashtag${hs.length > 1 ? 's' : ''} (YouTube shows the first three above the title).` : '• No hashtags suggested; use a shorter main keyword (three words or fewer).',
-                '• Verify keywords yourself with YouTube search suggestions and YouTube Studio; this tool does not check search data.',
-                '• Make sure the title and thumbnail match what the video actually delivers.'
+            const howRe=isES?/^(?:cómo hacer|como hacer)\\s+/i:/^comment faire\\s+/i;
+            const isHow=howRe.test(v.topic);
+            const t=clean(v.topic).replace(howRe,''), T=titleCase(t);
+            const kw=v.keyword||t, N=isHow&&v.keyword?titleCase(v.keyword):T, aud=v.audience;
+            const noun=(isES?{tutorial:'tutorial',guide:'guía',listicle:'video',review:'reseña',explainer:'explicación',case:'recorrido'}:isFR?{tutorial:'tutoriel',guide:'guide',listicle:'vidéo',review:'avis',explainer:'explication',case:'démonstration'}:{tutorial:'tutorial',guide:'guide',listicle:'video',review:'review',explainer:'explainer',case:'walkthrough'})[v.vformat];
+            const howPrefix=isES?'cómo hacer ':isFR?'comment faire ':'how to ';
+            const topicPhrase=isHow?howPrefix+t:clean(v.topic);
+            const fmt=isES?{tutorial:'Cómo '+T+': paso a paso',guide:T+': guía práctica completa',listicle:'Consejos prácticos sobre '+T,review:T+': reseña honesta',explainer:T+' explicado de forma sencilla',case:T+': un ejemplo práctico'}:isFR?{tutorial:'Comment '+T+' : étape par étape',guide:T+' : le guide pratique complet',listicle:'Conseils pratiques sur '+T,review:T+' : avis honnête',explainer:T+' expliqué simplement',case:T+' : démonstration concrète'}:{tutorial:'How to '+T+': Step-by-Step',guide:T+': The Complete Practical Guide',listicle:'Practical '+T+' Tips You Can Use Today',review:T+': Honest Review',explainer:T+' Explained Simply',case:T+': A Real Walkthrough'};
+            const byFormat=fmt[v.vformat];
+            const start=isES?N+' para principiantes: empieza aquí':isFR?N+' pour débutants : commencez ici':N+' for Beginners: Start Here';
+            const mistakes=isES?'Errores comunes de '+N+' y cómo evitarlos':isFR?'Erreurs fréquentes sur '+N+' et comment les éviter':'Common '+N+' Mistakes and How to Avoid Them';
+            const last=isES?(isHow?'¿Quieres '+t+'? Empieza con estos pasos':N+': una visión clara'):isFR?(isHow?'Vous voulez '+t+' ? Commencez par ces étapes':N+' : aperçu clair'):(isHow?'Want to '+t+'? Start With These Steps':N+': A Clear Overview');
+            let titles=uniq([byFormat,start,mistakes,v.benefit&&N+': '+cap(v.benefit),last].filter(Boolean),x=>x.replace(/[^\\p{L}\\p{N}]/gu,'')).filter(x=>len(x)<=70);
+            if(!titles.length) titles=[trimTo(byFormat,100)];
+            const rec=titles.find(x=>len(x)<=60&&x.toLowerCase().includes(kw.toLowerCase()))||titles.find(x=>len(x)<=60)||titles[0];
+            const sup=clean(v.supporting).split(/\\s*,\\s*/).filter(Boolean);
+            const cta=v.cta||(isES?'Si te ha resultado útil, suscríbete para ver más vídeos'+(v.niche?' de '+v.niche:'')+'.':isFR?'Si cette vidéo vous a aidé, abonnez-vous pour voir d’autres vidéos'+(v.niche?' sur '+v.niche:'')+'.':'If this helped, subscribe for more'+(v.niche?' '+v.niche:'')+' videos.');
+            const hs=hashtags('',[kw,...sup],3);
+            const hook=(isES?{Educational:'Si quieres entender '+topicPhrase+', empieza aquí.',Professional:'Este vídeo explica '+topicPhrase+' de forma práctica y estructurada.',Casual:'Veamos '+topicPhrase+' juntos.',Entertaining:'Aquí tienes '+topicPhrase+', sin partes aburridas.'}:isFR?{Educational:'Pour comprendre '+topicPhrase+' clairement, commencez ici.',Professional:'Cette vidéo explique '+topicPhrase+' de façon pratique et structurée.',Casual:'Découvrons '+topicPhrase+' ensemble.',Entertaining:'Voici '+topicPhrase+', sans les passages ennuyeux.'}:{Educational:'If you want a clear explanation of '+topicPhrase+', start here.',Professional:'This video explains '+topicPhrase+' in a structured, practical way.',Casual:'Let’s walk through '+topicPhrase+' together.',Entertaining:'Here is '+topicPhrase+', without the boring parts.'})[v.ctone]+(v.benefit?(isES?' Verás cómo '+v.benefit.replace(/^para\\s+/i,'')+'.':isFR?' Vous verrez comment '+v.benefit.replace(/^pour\\s+/i,'')+'.':' You will see how to '+v.benefit.replace(/^to\\s+/i,'')+'.'):'');
+            const cp=parseChapters(v.details);
+            const opener=v.benefit?(isES?'En este '+noun+' sobre '+kw+': '+v.benefit+'.':isFR?'Dans ce '+noun+' sur '+kw+' : '+v.benefit+'.':'In this '+noun+' on '+kw+': '+v.benefit+'.'):(isES?'Este '+noun+' trata sobre '+t+'.':isFR?'Ce '+noun+' présente '+t+'.':'This '+noun+' covers '+t+'.');
+            const covered=tr('Contenido del vídeo:','Contenu abordé :','What is covered:');
+            const chapterLabel=tr('Capítulos:','Chapitres :','Chapters:');
+            const desc=[opener+(aud?(isES?' Dirigido a '+aud+'.':isFR?' Destiné à '+aud+'.':' Made for '+aud+'.'):''),cp.topics.length?covered+'\\n'+bullets(cp.topics):'',cp.valid?chapterLabel+'\\n'+cp.ch.map(c=>c.ts+' '+c.title).join('\\n'):'',cta,hs.join(' ')].filter(Boolean).join('\\n\\n');
+            const tags=[];let tl=0;
+            uniq([kw,...sup,isES?kw+' tutorial':isFR?kw+' tutoriel':kw+' tutorial',isES?kw+' para principiantes':isFR?kw+' pour débutants':kw+' for beginners',isES?guíaDe(kw):isFR?guideDe(kw):kw+' guide',v.niche].filter(Boolean).map(x=>x.replace(/[,"<>]/g,'').trim()),x=>x).forEach(x=>{if(tl+x.length+2<=500){tags.push(x);tl+=x.length+2;}});
+            const tagText=tags.join(', ');
+            const comment=COMMENT[v.vformat](kw,isHow?topicPhrase:'')+(v.cta?' '+v.cta:'');
+            const first2=desc.split('\\n').slice(0,2).join(' ').toLowerCase();
+            const ok=(condition,yes,no)=>(condition?'✓ ':'✗ ')+(condition?yes:no);
+            const check=[
+                ok(len(rec)<=60,tr('El título recomendado tiene '+len(rec)+' caracteres (unos 60 o menos reduce el riesgo de que se corte).','Le titre recommandé compte '+len(rec)+' caractères (environ 60 ou moins limite le risque de troncature).','Recommended title is '+len(rec)+' characters (about 60 or fewer is less likely to be cut off).'),tr('El título recomendado tiene '+len(rec)+' caracteres; acórtalo a unos 60.','Le titre recommandé compte '+len(rec)+' caractères ; raccourcissez-le à environ 60.','Recommended title is '+len(rec)+' characters; shorten it to about 60.')),
+                ok(rec.toLowerCase().includes(kw.toLowerCase()),tr('La palabra clave principal aparece en el título recomendado.','Le mot-clé principal figure dans le titre recommandé.','Main keyword appears in the recommended title.'),tr('La palabra clave principal no aparece en el título recomendado.','Le mot-clé principal ne figure pas dans le titre recommandé.','Main keyword is not in the recommended title.')),
+                ok(first2.includes(kw.toLowerCase()),tr('La palabra clave principal aparece al principio de la descripción.','Le mot-clé principal apparaît au début de la description.','Main keyword appears in the first lines of the description.'),tr('La palabra clave principal no aparece al principio de la descripción.','Le mot-clé principal n’apparaît pas au début de la description.','Main keyword is not in the first lines of the description.')),
+                cp.valid?tr('Los capítulos son válidos y se añadieron a la descripción.','Les chapitres sont valides et ont été ajoutés à la description.','Chapters are valid and were added to the description.'):cp.issues.length?tr('No se añadieron los capítulos: ','Chapitres non ajoutés : ','Chapters were not added: ')+cp.issues.join(' '):tr('No se han añadido capítulos (opcional). Añade líneas con marcas de tiempo para crearlos.','Aucun chapitre fourni (facultatif). Ajoutez des lignes horodatées pour les créer.','No chapters supplied (optional). Add timestamped lines to create them.')),
+                ok(len(tagText)<=500,tr('Etiquetas: '+len(tagText)+' de 500 caracteres.','Tags : '+len(tagText)+' sur 500 caractères.','Tags total '+len(tagText)+' of 500 characters.'),tr('Las etiquetas superan los 500 caracteres.','Les tags dépassent 500 caractères.','Tags exceed 500 characters.')),
+                ok(len(desc)<=5000,tr('La descripción tiene '+len(desc)+' de 5.000 caracteres.','La description compte '+len(desc)+' sur 5 000 caractères.','Description is '+len(desc)+' of 5,000 characters.'),tr('La descripción supera los 5.000 caracteres.','La description dépasse 5 000 caractères.','Description is over 5,000 characters.')),
+                hs.length?tr('✓ '+hs.length+' hashtags (YouTube muestra los tres primeros sobre el título).','✓ '+hs.length+' hashtags (YouTube affiche les trois premiers au-dessus du titre).','✓ '+hs.length+' hashtags (YouTube shows the first three above the title).'):tr('• No se sugieren hashtags; usa una palabra clave principal más corta (tres palabras o menos).','• Aucun hashtag suggéré ; utilisez un mot-clé principal plus court (trois mots ou moins).','• No hashtags suggested; use a shorter main keyword (three words or fewer).'),
+                tr('• Comprueba las palabras clave con las sugerencias de búsqueda de YouTube y YouTube Studio; esta herramienta no consulta datos de búsqueda.','• Vérifiez les mots-clés dans les suggestions YouTube et YouTube Studio ; cet outil ne consulte pas les données de recherche.','• Verify keywords yourself with YouTube search suggestions and YouTube Studio; this tool does not check search data.'),
+                tr('• Asegúrate de que el título y la miniatura reflejen el contenido real del vídeo.','• Assurez-vous que le titre et la miniature correspondent au contenu réel de la vidéo.','• Make sure the title and thumbnail match what the video actually delivers.')
             ];
-            const sections = [
-                section('Title options', '', { rows: titles.map(x => ({ text: x, meta: len(x) + ' chars' })) }),
-                section('Recommended title', rec, { meta: len(rec) + ' characters' }),
-                section('Opening hook', hook),
-                section('Description', desc, { meta: len(desc) + '/5,000' }),
-                section('Tags', tagText, { meta: len(tagText) + '/500' }),
-                hs.length ? section('Hashtags', hs.join(' ')) : null,
-                section('Pinned comment', comment),
-                section('Metadata checklist', check.join('\n'), { nocopy: 1 })
+            const sections=[
+                section(tr('Opciones de título','Propositions de titres','Title options'),'',{rows:titles.map(x=>({text:x,meta:len(x)+' '+tr('caracteres','caractères','chars')}))}),
+                section(tr('Título recomendado','Titre recommandé','Recommended title'),rec,{meta:len(rec)+' '+tr('caracteres','caractères','characters')}),
+                section(tr('Gancho inicial','Accroche','Opening hook'),hook),
+                section(tr('Descripción','Description','Description'),desc,{meta:len(desc)+'/5,000'}),
+                section(tr('Etiquetas','Tags','Tags'),tagText,{meta:len(tagText)+'/500'}),
+                hs.length?section(tr('Hashtags','Hashtags','Hashtags'),hs.join(' ')):null,
+                section(tr('Comentario fijado','Commentaire épinglé','Pinned comment'),comment),
+                section(tr('Lista de verificación de metadatos','Checklist des métadonnées','Metadata checklist'),check.join('\\n'),{nocopy:1})
             ].filter(Boolean);
-            const copyAll = sections.filter(s => !s.nocopy && s.label !== 'Title options').map(s => s.label.toUpperCase() + '\n' + s.text).join('\n\n');
-            return { sections, copyAll: 'TITLE OPTIONS\n' + titles.join('\n') + '\n\n' + copyAll, note: 'Suggestions only. No search volume, competition or trend data was used, and rankings or views are never guaranteed.' };
+            const copyAll=sections.filter(s=>!s.nocopy&&s.label!==tr('Opciones de título','Propositions de titres','Title options')).map(s=>s.label.toUpperCase()+'\\n'+s.text).join('\\n\\n');
+            return {sections,copyAll:tr('OPCIONES DE TÍTULO','PROPOSITIONS DE TITRES','TITLE OPTIONS')+'\\n'+titles.join('\\n')+'\\n\\n'+copyAll,note:tr('Solo son sugerencias. No se utilizaron datos de volumen de búsqueda, competencia o tendencias; no se garantizan posiciones ni visualizaciones.','Suggestions uniquement. Aucune donnée de volume de recherche, de concurrence ou de tendance n’a été utilisée ; aucun classement ni nombre de vues n’est garanti.','Suggestions only. No search volume, competition or trend data was used, and rankings or views are never guaranteed.')};
         }
+        const guíaDe = k => 'guía de '+k;
+        const guideDe = k => 'guide de '+k;
 
         /* ---------- TOOL DEFINITIONS ---------- */
         const notImg = ['writing', 'coding', 'business', 'marketing', 'research', 'education', 'youtube'], img = ['image'], cod = ['coding'];
