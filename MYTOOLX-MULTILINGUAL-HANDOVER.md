@@ -1588,3 +1588,18 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - No typing-test or word-game logic, scoring, timing, word corpus, identifiers, form names, event handlers, conversion formulas or UI design were changed.
 - Source-level checks only. Browser interaction, typing WPM calculations, word-game scoring/timing, unit-conversion boundary tests, mobile/theme/accessibility, console/network and live HTTP/indexability remain outstanding.
 - Continue remaining application page families, then run the full static validator and global cross-language checks. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without Ali's explicit approval.
+
+
+## WordStorm localization, FAQ schema and privacy-consistency QA — 2026-11-30
+
+- Reviewed EN/ES/FR WordStorm pages, including metadata, WebApplication/FAQ structured data and visible FAQ copy.
+- Spanish: translated the remaining English Twitter description, WebApplication description and the mixed-language answer about the five worlds. Corrected the FAQ structured-data privacy answer so it matches the visible disclosure: scores remain local and are not uploaded by the game, while basic website analytics may process general usage information.
+  - Latest page commit: `d902318252b12f4a20497bbeba29836849d98001`.
+- French: translated the mixed-language answer about the five worlds and aligned the FAQ structured-data privacy answer with the visible disclosure about local game scores and general website analytics.
+  - Latest page commit: `291dc4135907ac566039e7d8b4e35c1e43515b4f`.
+- English: aligned the FAQ structured-data answer with the visible FAQ's more precise disclosure that game scores are not uploaded by the game, while basic website analytics may process usage information. Aligned the world-count schema answer with the visible instruction that 10 phrases must be cleared to advance.
+  - Latest page commit: `e5a91bda89320d9c4fa5f90f3686bbc756a4dd70`.
+- Post-edit checks: one JSON-LD block parsed successfully on each page; one canonical; four hreflang declarations; correct language attribute; one language-switcher CSS and JS reference. Targeted English-copy remainder scan returned zero matches in Spanish and French structured data. English page naturally retains English copy.
+- No game mechanics, phrase sets, worlds, scoring, timing, lives, multipliers, IDs, event handlers or visual design were changed.
+- Source-level checks only. Runtime game play, mobile/touch, keyboard input, browser storage, responsive/theme/accessibility, console/network and live HTTP/indexability remain outstanding.
+- Continue remaining page families and global static validation. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without explicit approval.
