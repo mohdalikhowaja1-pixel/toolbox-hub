@@ -84,7 +84,7 @@
           "@type": "FAQPage",
           "mainEntity": [
             { "@type": "Question", "name": "Cet outil valide-t-il la syntaxe JSON incorrecte ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Si votre JSON contient des erreurs de syntaxe, le parseur intégré détecte l’exception et affiche le message d’erreur pour vous aider à corriger rapidement la structure." } },
-            { "@type": "Question", "name": "Mon code JSON est-il envoyé à un serveur externe ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Toutes les fonctions de formatage, de validation et de minification s’exécutent directement dans votre navigateur avec JavaScript côté client. Aucune donnée n’est transmise ni enregistrée en ligne." } },
+            { "@type": "Question", "name": "Mon code JSON est-il envoyé à un serveur externe ?", "acceptedAnswer": { "@type": "Answer", "text": "Le contenu JSON est traité localement dans votre navigateur et n’est pas envoyé par cet outil à un serveur. Les statistiques de base du site peuvent toutefois traiter des informations générales d’utilisation, comme indiqué dans notre Politique de confidentialité." } },
             { "@type": "Question", "name": "Quel est l’intérêt de minifier le JSON ?", "acceptedAnswer": { "@type": "Answer", "text": "La minification supprime les espaces de mise en forme, les retours à la ligne et les tabulations. Elle réduit ainsi la taille des données et accélère leur transmission via les API web." } },
             { "@type": "Question", "name": "Existe-t-il une taille maximale de fichier pour le formatage ?", "acceptedAnswer": { "@type": "Answer", "text": "Le traitement s’appuyant sur la mémoire du navigateur de votre appareil, il peut gérer de gros fichiers JSON de plusieurs mégaoctets sans dépendre des délais d’attente des serveurs cloud." } },
             { "@type": "Question", "name": "Puis-je utiliser des apostrophes dans le JSON standard ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Selon la spécification JSON officielle (RFC 8259), les clés et les valeurs textuelles doivent être entourées de guillemets doubles standard." } }
@@ -341,7 +341,7 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Mon code JSON est-il envoyé à un serveur externe ?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Non. Toutes les fonctions de formatage, de validation et de minification s’exécutent directement dans votre navigateur avec JavaScript côté client. Aucune donnée n’est transmise ni enregistrée en ligne.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Le contenu JSON est traité localement dans votre navigateur et n’est pas envoyé par cet outil à un serveur. Les statistiques de base du site peuvent toutefois traiter des informations générales d’utilisation, comme indiqué dans notre Politique de confidentialité.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Quel est l’intérêt de minifier le JSON ?</h3>
