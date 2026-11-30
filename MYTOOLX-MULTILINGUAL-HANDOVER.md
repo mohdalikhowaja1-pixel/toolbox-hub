@@ -1557,3 +1557,19 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - SIP Calculator explanatory copy in EN/ES/FR clearly states that the projection is an estimate based on assumed monthly compounding, not a guarantee, and that actual fund returns fluctuate and can be negative.
 - No confirmed defect requiring a source edit was found in this targeted review. No calculator formulas, financial assumptions, labels, or UI behavior were changed.
 - This was a source-level check, not independent financial fact-checking or boundary testing of calculator outputs. Formula, zero-rate, rounding, extreme-input and browser interaction tests remain pending.
+
+
+## Application localization and structured-data QA — Reaction Time Test and Text Suite — 2026-11-30
+
+- Reviewed the English, Spanish and French source pages for Reaction Time Test and Text Suite (six pages), plus the three-language Text Summarizer family (reviewed for metadata and localized application schema).
+- Corrected Spanish Reaction Time Test Open Graph and Twitter titles/descriptions that contained English copy. Localized its WebApplication description and all HowTo structured-data names, descriptions and steps; the visible FAQ and breadcrumb data were already localized.
+  - Spanish page commit: `137c7463d15da8aa83bffdd701b3979ec138bd1a`.
+- Corrected French Reaction Time Test HowTo structured-data name and all five step names/instructions, which had remained partly in English. French social metadata and WebApplication description were already localized.
+  - French page commit: `337825027a74ee2a44e2a208bbfc4f63066447c6`.
+- Corrected Spanish Text Suite Open Graph and Twitter titles/descriptions, which were still in English. The visible page copy and application/FAQ structured data were already localized.
+  - Spanish page commit: `c751ee13e673231b764e00f6c58bcf498dcf9bce`.
+- Text Summarizer EN/ES/FR metadata and WebApplication descriptions reviewed; the three language versions use localized title, description, social metadata and application descriptions. No edit was required in this targeted review.
+- Post-edit checks on all three corrected pages: one JSON-LD block parsed successfully; one canonical; four hreflang declarations; correct language attribute; one language-switcher CSS and JS reference; targeted English-remainder scan returned zero matches.
+- No app/game logic, scoring, algorithms, IDs, form names, event handlers or UI design were changed.
+- Source-level review only. Runtime/browser interaction, game timing and scoring tests, mobile/theme/accessibility, console/network and live HTTP/indexability remain outstanding.
+- Continue remaining application page families and complete the global 168-page static validation. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without Ali's explicit approval.
