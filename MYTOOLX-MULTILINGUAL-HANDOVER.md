@@ -1694,3 +1694,14 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Compared ordered IDs, named function declarations, inline-handler types and named form-control sequences across EN/ES/FR; all matched.
 - No tool logic, event handlers, form payload names, article structure, canonical URLs or schema types were changed.
 - This is targeted source-level QA only. It does not replace the full manual validator, browser/runtime checks, live HTTP checks or native-speaker review.
+
+
+## Premium Store delivery and product-claim wording QA — 2026-11-30
+
+- Re-reviewed the English, Spanish and French Premium Store pages: `premium.html`, `es/premium.html` and `fr/premium.html`.
+- Corrected the five product cards' misleading “instant digital delivery” implication. The visible wording now accurately says that digital products are delivered by email after purchase confirmation, consistent with the current email-based purchase inquiry flow.
+- Replaced the overly strong ATS claim “Optimized to pass ATS resume parsers” with “Designed to be ATS-friendly”; Spanish and French equivalents were updated to avoid implying guaranteed parser success.
+- Preserved all five product names, prices, original-price display, email inquiry links, purchase email content, identifiers, named functions, form names, handlers and page design.
+- Re-fetched all three pages after edits. Confirmed correct language attributes, canonical URLs, exactly one shared language-switcher CSS and JS reference, and parseable CollectionPage and BreadcrumbList JSON-LD. CollectionPage language and URL match each page; each collection still lists five products.
+- Source-level review only. Purchase email delivery, payment processing, fulfilment timing after payment and browser behavior have not been tested. The strikethrough reference prices should be retained only if they represent genuine regular prices and comply with applicable pricing rules.
+- No production, publishing branch or main-branch changes; no merge or deployment.
