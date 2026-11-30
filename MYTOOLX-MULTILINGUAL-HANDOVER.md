@@ -1480,3 +1480,21 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Latest verified content commit in this batch: `dd2e4f87743bc3e55af30f10cb9bb41e8ef9deef` — French Love Calculator local-processing disclosure. Earlier small file updates in this batch were committed sequentially on `multilingual-expansion`; this final commit is the latest content change verified directly.
 - These are source-level checks only. Browser runtime, full functional regression, responsive/theme/accessibility, console/network, live HTTP/indexability and native-level linguistic checks remain outstanding.
 - Continue the remaining application families and blog pages. Re-run the full static validator and cross-language identifier, link, asset, metadata and schema checks after the editorial batches. Keep release on hold; do not merge, deploy, change GitHub Pages publishing source, or modify `main` without Ali's explicit approval.
+
+
+## Application editorial and structural QA — Image Compressor, Grammar Checker and Prompt Studio — 2026-11-30
+
+- Reviewed all three language versions of Image Compressor, Grammar Checker and Prompt Studio (nine HTML pages).
+- Image Compressor: checked localized title/description, H1, local image-processing disclosure, FAQ and JSON-LD. The copy correctly states that image files are processed locally and are not uploaded by this tool, while basic site analytics may process general usage information. No correction was needed in this batch.
+- Grammar Checker: replaced the potentially misleading “Privacy-First Architecture” heading with “Transparent Data Handling” and localized equivalents. The page's existing FAQ and disclosure correctly explain that text is sent securely to LanguageTool for online checking and to an AI provider only when the user explicitly enables the AI option. No provider or app behavior was changed.
+  - `d2fe18115d0e927eb79c79b041874507667254b7` — English heading.
+  - `0f16b2e4db4292dc5e25583c728fb3f7219f6115` — Spanish heading.
+  - `4572656e50df43b4cbca53554d11689f824fdbeb` — French heading.
+- Prompt Studio: corrected the malformed CSS comment `./* --- MEGA FOOTER --- */` in all three language files to a valid CSS comment. This removes an invalid CSS token without changing styling rules or layout.
+  - `36296fc29c6e05aa8d52c4161b732536b938b0c1` — English.
+  - `4677ebbf49a316bd93a380ccc9d2452a6bfa3be7` — Spanish.
+  - `88ab7632fab25685414668736a1a32d5a76be930` — French.
+- Structural validation across all nine pages: correct `lang` attributes; one canonical; four hreflang declarations; one language-switcher CSS and JS reference; one valid JSON-LD block per page; no duplicate IDs; matching ordered ID sequences, form-name sequences, named function sequences and inline-handler types across each EN/ES/FR triplet.
+- Latest content commit in this batch: `4572656e50df43b4cbca53554d11689f824fdbeb`. All changes remain on `multilingual-expansion`.
+- Source-level validation only. Browser rendering, live HTTP/indexability, runtime functionality, responsive/theme/accessibility and console/network checks remain outstanding.
+- Continue remaining tool/application page families and blog article families. Run the full validator and final cross-language link, asset, metadata, schema and identifier checks after editorial work. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without Ali's explicit approval.
