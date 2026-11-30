@@ -1989,3 +1989,13 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Representative homepage and premium page triplets (English, Spanish, French) each have one H1, correct `html lang`, canonical, four hreflang alternates, the global switcher CSS/JS references, and the header `themeToggle` insertion anchor.
 - Full all-page local-link/asset validation and all-page metadata validation are still pending because a complete repository checkout is not available here. The repository's validator source includes those checks, but it has not been executed against a full checkout. Real browser/mobile testing of the development branch also remains pending.
 - GitHub Actions validation remains manual-only and has not been run. Production remains unchanged.
+
+## Branch separation and release-risk check — 2026-11-30
+
+- Compared `multilingual-expansion` against the publishing branch `safe-maintenance-audit` using GitHub's branch comparison.
+- Development branch is reported as 1,823 commits ahead and 0 commits behind; the comparison reports 177 changed files. This is a substantial release delta and must not be merged wholesale without a separately reviewed release plan.
+- The publishing branch head at this check is `391d9a058924f86053f5de6bff66ab8a1be8babe`; development branch head before this handover note was `3078fb8e29381972e493c795a6f146dab846f857`.
+- Development and publishing branches remain separate. No merge, cherry-pick, publishing-branch update, Pages-source change, or deployment was performed.
+- Workflow source confirms only `workflow_dispatch`; no push or pull-request trigger is configured. It was not dispatched.
+- Sitemap structural counts: 168 opening and closing URL blocks, 168 loc elements, and 672 alternate-link elements (four per URL).
+- This confirms branch isolation and source-level sitemap structure only; it does not replace a real XML parser run, complete local-link scan, or browser regression.
