@@ -1332,3 +1332,14 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Current branch was confirmed at `f5563e82f6dd833b03f9534a5c45f8e1df730a16` before this batch. Latest edits are isolated to `multilingual-expansion`; update the handover and verify branch head after the documentation commit.
 - No browser testing, deployment, merge or publishing-source change was performed.
 - Next: continue source QA across remaining blog articles and tool triplets, then run a full validator/browser regression from a local repository checkout when available. Keep the Community FAQ absolute on-device claim and final live HTTP/indexability checks as release blockers until resolved and verified.
+
+
+## Blog article translation and claim accuracy QA — 2026-11-30 (continued)
+
+- Compared English, Spanish and French `blog-ai-prompts.html`, `blog-image-compression.html` and `blog-qr-codes.html` titles, descriptions, headings and representative body copy. The sampled AI prompts article is naturally localized in the checked sections.
+- Corrected a misleading “without losing quality” claim in the Image Compression blog title, headings, social image alt text and Article JSON-LD headline/name across English, Spanish and French. The article itself explains lossy and lossless compression, and the tool can use lossy output; the new titles accurately describe reducing image file size without guaranteeing zero quality loss. Commits: English `d10c0dc69acca8b29a936908416f1cbc8b913383`, Spanish `0edced6dd2c2f3d6add7fb292b2a82b780fa446e`, French `fc09e6de3da34dc15bd1dd9fec1e396d72506fbf`.
+- Corrected the English QR Codes guide’s “Completely offline” claim to “generated locally in your browser,” which avoids promising offline operation when the page may load external assets. Commit: `61de228f07568b9453f2816384935227af591d92`.
+- Reviewed blog CV guide, freelance finance guide and grammar guide samples in the previous batch. Spanish and French Grammar Guide copy discloses online text processing by LanguageTool and optional AI service; no change to that behavior was made.
+- Source-level QA only. No browser, external-service request, actual QR scan or image-compression test was run.
+- Continue reviewing remaining blog articles and tool page families. Full static validator, browser/runtime regression, local link/assets, mobile/theme and live HTTP/indexability checks remain outstanding. Do not state release readiness until these checks are completed.
+- No merge, deployment or publishing-source change.
