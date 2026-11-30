@@ -1729,3 +1729,16 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - No formatter logic, EMI formula, currency handling, QR encoding/download/share behavior, identifiers, event handlers, form names or page layout was changed.
 - Source-level QA only. Browser/runtime tests, malformed/large JSON tests, loan calculator numerical edge cases, QR scan/download/share tests, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
 - No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Game-page privacy and localization QA — Math Sprint, WordStorm and Word Scramble — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets for `math-sprint.html`, `wordstorm.html` and `word-scramble.html` (nine pages).
+- Math Sprint: aligned both the feature explanation and FAQ in all three languages so localStorage game records are described as not uploaded by the game, while basic site analytics may still process general usage information. Removed the broader wording that implied nothing was ever sent to any server.
+- Word Scramble: aligned the visible FAQ and structured-data FAQ answer in all three languages to distinguish local game-score storage from general site analytics. Removed the old absolute “never leaves your device / never sent to any server” wording from the English structured data and localized pages.
+- WordStorm: reviewed desktop typing mode, mobile tap mode, worlds, hearts, multipliers, scoring and FAQ. Its existing privacy disclosure already distinguishes local game records from general site analytics; no copy correction was needed.
+- Re-fetched all nine pages. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. Each page has the correct language attribute and canonical, four hreflang declarations, one switcher CSS/JS reference and one parseable JSON-LD block. Targeted residual checks found no remaining absolute game-score/server privacy claims in these triplets.
+- Preserved English word/phrase gameplay content where the game uses an English vocabulary corpus; translated instructions and interface text remain localized. This source review does not certify that every player-facing string in active game states is localized.
+- No game mechanics, scoring, word banks, timers, storage keys, event handlers, identifiers, form names or layouts were changed.
+- Source-level QA only. Actual gameplay, keyboard/touch interaction, score persistence, share links, mobile rendering, accessibility and browser console/network checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
