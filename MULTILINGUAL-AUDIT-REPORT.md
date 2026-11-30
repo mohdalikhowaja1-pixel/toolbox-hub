@@ -296,3 +296,10 @@ Reviewed the previously unlisted EN/ES/FR Base64 guide triplet. Fixed untranslat
 - Read-only live endpoint checks for the production domain could not resolve DNS from this execution environment. This is an environment access limitation, not proof that the site is down; live HTTP/indexability remains pending.
 - Rechecked the English, Spanish and French Giveaway pages: campaign window is 2026-12-05 through 2027-01-05; prize delivery wording remains within 7 days after the Jan 10 draw and in all cases within 30 days after campaign close; campaign records are deleted within 30 days after all prizes are delivered. The language versions are aligned. No dates or live campaign content were changed.
 - No files were changed in this checkpoint. No workflow was dispatched, no external browser service was connected, and no production/main/publishing branch, merge or deployment action occurred.
+
+
+## Sitemap inventory validator enhancement — 2026-11-30
+
+The manual static validator now checks more than the total sitemap URL count. It derives the expected public page inventory from root-level HTML pages with canonical tags, excludes noindex and verification pages, requires Spanish and French counterparts, compares the complete expected URL set with sitemap entries, and rejects sitemap URLs outside the production HTTPS origin. This closes a coverage gap where a sitemap could have 56 URLs per language while omitting a page or including an unintended URL.
+
+The validator changes and handover notes are committed on `multilingual-expansion`. The manual-only workflow was not triggered. The validator has not yet been executed, so this improvement is code-reviewed but not test-passed. Browser/runtime, live HTTP and deployment checks remain pending.
