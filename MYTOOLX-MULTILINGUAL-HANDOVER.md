@@ -1373,3 +1373,15 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - No confirmed translation or factual defect was found in the checked portions, so no page source was modified.
 - This is a source-level sample review, not full article proofreading, current payment-provider fee verification, or browser/runtime testing. No calculation, external payment or live HTTP test was performed.
 - Work remains on `multilingual-expansion`; no merge, deployment or publishing-source change. Continue remaining article families and tool/application interfaces, then complete static and browser regression checks. Do not mark release-ready until all outstanding checks are completed.
+
+
+## Blog editorial QA — LinkedIn Bio, Text Summarizer and Unit Converter — 2026-11-30
+
+- Reviewed English, Spanish and French versions of `blog-linkedin-bio.html`, `blog-text-summarizer.html` and `blog-unit-conversion.html`, comparing page titles, meta descriptions, heading hierarchy and representative body copy.
+- Confirmed and corrected a factual product-description mismatch in all three LinkedIn Bio articles: the linked Bio Generator uses predefined templates, not a live AI model. Updated the English title/description/social descriptions and CTA wording, and corrected the corresponding Spanish and French article copy to describe template-based generation. No generator code, templates, handlers or app logic were changed.
+- The reviewed Text Summarizer articles accurately describe local extractive analysis rather than generative AI. The linked tool's copy states that submitted text is processed locally; site analytics and selected external services remain separately disclosed in the site footer/privacy messaging. No change was made to these pages in this sample.
+- The reviewed Unit Converter article samples are localized across English, Spanish and French and accurately describe the listed distance, mass and temperature categories. No source change was justified in the checked sections.
+- This is a focused source-level editorial sample, not complete article proofreading, live URL verification, browser testing, or full app functionality testing. Full static validator execution, browser/runtime regression, responsive/mobile, theme, accessibility, console/network and live HTTP/indexability checks remain release blockers.
+- Commits for the LinkedIn Bio corrections: `a6b1181421a480906ab49a6f40d94945ca2e8648`, `b46754ee3f1e047356c54f3f77a629fe8584e471`, `d0b9e6e2e0d716baf154f9409ba7e8c039cd923d`. Current branch head before this handover update: `d0b9e6e2e0d716baf154f9409ba7e8c039cd923d`.
+- Work remains on `multilingual-expansion`; no merge, deployment or publishing-source change.
+- Next: continue remaining blog article families and application/tool pages, then run the full static validator and the required browser/runtime checks from the exact final candidate head. Preserve functional logic and keep release on hold until verification is complete.
