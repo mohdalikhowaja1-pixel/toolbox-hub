@@ -228,3 +228,15 @@ Reviewed the previously unlisted EN/ES/FR Base64 guide triplet. Fixed untranslat
 - No text-processing algorithms, game word banks, scoring, timers, keyboard/touch mechanics, storage keys, event handlers, identifiers, form names or layouts were changed. Only privacy wording and explanatory language notices were updated.
 - Source-level QA only. Browser/runtime checks, typing speed scoring, actual game play, keyboard/touch interaction, score persistence, share links, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
 - No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Tool-page QA — Password Generator, SIP Calculator and Color Converter — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets for `password-generator.html`, `sip-calculator.html` and `color-converter.html` (nine pages).
+- Password Generator: reviewed Web Crypto API explanation, character-set controls, password-length guidance and local-generation disclosures. The localized pages accurately describe browser-side generation and avoid claiming that password generation alone guarantees overall account security. No correction required in this pass.
+- SIP Calculator: reviewed currency options, optional initial deposit, monthly contribution, expected annual return, time horizon, future-value explanation and FAQ. The English, Spanish and French pages all state that the result is an estimate based on an assumed return, not a guarantee, and that mutual fund returns fluctuate and can be negative. Numerical calculation tests and current financial suitability review remain pending.
+- Color Converter: localized the English abbreviation “e.g.” in the Spanish and French HEX examples to their respective local forms. Reviewed HEX/RGB inputs, standard CSS color-name examples, live preview, copy controls and local-processing/privacy wording.
+- Re-fetched all nine pages. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. All pages have correct language attributes and canonical URLs, four hreflang declarations, one switcher CSS/JS reference and one parseable JSON-LD block.
+- No cryptographic generation method, password options, SIP formulas, currency handling, color parsing, preview/copy behavior, identifiers, handlers, form names or layout were changed.
+- Source-level QA only. Browser/runtime, entropy behavior, calculator boundary cases, color parser edge cases, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
