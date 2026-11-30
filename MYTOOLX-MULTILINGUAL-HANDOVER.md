@@ -1940,3 +1940,15 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Important: a JS-only production patch would still leave the language selector without valid Spanish/French destinations; publishing only the two translated homepages would expose a partial language release with incomplete localized navigation. Do not apply a partial production patch. Complete QA of the multilingual release bundle and publish the JS, CSS, translated pages, sitemap/hreflang, and related assets together after explicit release approval.
 - Live read-only verification: homepage loads; `/lang-switcher.css` loads; `/lang-switcher.js`, `/es/`, and `/fr/` return 404.
 - Release remains on hold. No GitHub Actions workflow was dispatched.
+
+## Language switcher reliability correction — 2026-11-30
+
+- Updated `lang-switcher.js` on `multilingual-expansion` in commit `0c766797bde11cb799d4d97205380af1107d355c`.
+- Removed all `HEAD`/network existence probes. The switcher now reads the page's reciprocal `hreflang` declarations and builds the three language destinations locally.
+- This follows the SEO plan's requirement that the switcher use explicit alternate links rather than fetching/probing URLs. It also removes the failure mode where a host, static preview, or local server handles `HEAD` differently from normal page navigation.
+- Same-origin links are accepted. Canonical MyToolX absolute alternate links are also accepted by hostname, but only their path is used; generated menu links always use the current page origin. This keeps localhost testing on localhost instead of sending users to production.
+- The switcher preserves the current page's query string and fragment, retains the accessible dropdown behavior and Escape-key handling, and still inserts beside `#themeToggle` with a header fallback.
+- Verified the updated file was fetched back from the development branch. JavaScript syntax check with Node.js v22.16.0 passed (no syntax errors).
+- Full DOM/browser interaction testing has NOT yet been completed because a browser automation runtime is not available in the current execution environment. Do not mark runtime or mobile testing passed based on the syntax check.
+- No production files, `safe-maintenance-audit`, `main`, publishing source, or deployment settings were changed. No GitHub Actions workflow was dispatched.
+- Next: perform a DOM/browser test for English, Spanish and French routes (including localhost origin, menu links, query/hash preservation and keyboard behavior), then continue the exhaustive page-reference audit. Keep production release on hold until the complete localized bundle is ready and Ali explicitly approves release.
