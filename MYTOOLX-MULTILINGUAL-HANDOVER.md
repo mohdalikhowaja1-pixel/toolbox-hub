@@ -2067,3 +2067,17 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - This was source-text consistency QA. It does not verify the external form provider's storage/deletion behavior or the actual delivery process.
 - No workflow run, merge, deployment, or production change was performed.
 - Development branch head before this handover update: `0c340286268450a095be5870d826ab408d4a90cf`.
+
+
+## About and premium-ordering consistency QA — 2026-11-30
+
+- Reviewed the English, Spanish and French About pages and homepage premium teaser against the campaign and premium-ordering terms.
+- Corrected an About-page policy mismatch: the old wording said campaigns ran “a few times a year” / “several times per year,” while the Terms specify an optional campaign, typically once a year. All three About versions now describe a campaign as optional and typically annual.
+- Corrected misleading homepage premium-teaser wording that described an “instant digital download” and “ACH bank transfer checkout.” Premium orders are currently initiated by email, payment instructions are sent by email, and digital files are delivered after payment confirmation. The English, Spanish and French homepage captions now state those actual steps without implying a live checkout.
+- Retrieved the six commit diffs and confirmed each edit changes only its intended visible copy. Rechecked functional signature parity: About triplet matches across 23 IDs, 9 function declarations, 8 inline handlers and 8 form-control names; homepage triplet matches across 34 IDs, 14 function declarations, 16 inline handlers and 8 form-control names.
+- About commits: English `7faf87a146ac0153bfa9aa0a43661ebbb84b986b`, Spanish `8b05243616b88dd8ac08cb8ae5ba6c50f038d66a`, French `d21386dcf5733a955483f03ebe40de07aa46a8`.
+- Homepage commits: English `8bea23f257fadbfdd60baa5a301894cc97693ba5`, Spanish `3c07a293d083454c70e9f6b9a237a58fe2afa04c`, French `3307b19be70e5dfabd839b0c9a35d16732613d6a`.
+- No layout, design, links, mailto actions, product prices, payment processing, or application logic were changed.
+- This was source-level wording and functional-signature review. It does not test the actual email order flow or payment/delivery operations.
+- No workflow run, merge, deployment or production change was performed.
+- Development branch head before this handover update: `3307b19be70e5dfabd839b0c9a35d16732613d6a`.
