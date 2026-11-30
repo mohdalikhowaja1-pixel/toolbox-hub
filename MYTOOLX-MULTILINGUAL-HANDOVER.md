@@ -1,6 +1,13 @@
 # MyToolX Multilingual Expansion — Persistent Handover
+## Authoritative current checkpoint — 2026-11-30
 
-Last updated: 2026-11-29
+- Current branch head: `b011f39c248533d640dc3660474d647429052618`.
+- The six commits after the prior release checkpoint modify only `scripts/validate-multilingual.js`, this handover, and `MULTILINGUAL-AUDIT-REPORT.md`; comparison shows 6 commits ahead, 0 behind, with no other changed paths.
+- Latest validator changes add complete public sitemap inventory coverage checks. The source has been re-fetched and reviewed, but the validator has not been executed.
+- GitHub Actions remains manual-only and was not dispatched. No merge, deployment, production publishing change, or `main` modification occurred.
+
+
+Last updated: 2026-11-30
 Repository: https://github.com/mohdalikhowaja1-pixel/toolbox-hub
 Active development branch: `multilingual-expansion`
 Live publishing branch: `safe-maintenance-audit`
@@ -1824,7 +1831,7 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 
 ## Release-checkpoint follow-up — 2026-11-30
 
-- Confirmed the latest development branch head is `d4f3a99290a31031003b9a462d14b6b85ad0dedf`; repository inventory remains 62 English HTML files, 56 Spanish and 56 French. The five English-only thank-you pages are intentionally noindex and excluded from the public 168-URL sitemap.
+- At that earlier checkpoint, the development branch head was `d4f3a99290a31031003b9a462d14b6b85ad0dedf`; repository inventory remains 62 English HTML files, 56 Spanish and 56 French. The five English-only thank-you pages are intentionally noindex and excluded from the public 168-URL sitemap.
 - Re-read the full `scripts/validate-multilingual.js` and its workflow. The workflow is still manual-only. It validates sitemap counts/alternates, local href/src targets, inline and local JavaScript syntax, HTML lang/canonical/hreflang, switcher asset counts, Article/BreadcrumbList schema on blog pages and structural identifier triplets. It does not replace browser testing or verify external runtime services.
 - Latest commit has no reported CI status checks. The full validator was not triggered because the manual workflow may generate the unwanted failure notifications previously reported by the owner.
 - Read-only live endpoint checks for the production domain could not resolve DNS from this execution environment. This is an environment access limitation, not proof that the site is down; live HTTP/indexability remains pending.
