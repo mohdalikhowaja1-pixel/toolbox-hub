@@ -1979,3 +1979,13 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Repository tree inventory remains 174 HTML files: 62 root, 56 Spanish and 56 French. The 168-page public multilingual sitemap is consistent with the intended 56-per-language release set.
 - Workflow remains `workflow_dispatch` only and was not triggered, to avoid another notification burst. No production branch or deployment setting was changed.
 - A full checkout was unavailable in this execution environment (GitHub clone DNS resolution failed), so the complete repository validator has not been executed against all local files. The syntax defect is fixed, but static validation is not yet marked passed.
+
+## Blog structured-data audit — 2026-11-30
+
+- Inspected the JSON-LD in all 24 blog article triplets (24 English + 24 Spanish + 24 French = 72 HTML files).
+- Every checked article contains parseable JSON-LD, an Article/BlogPosting object whose `url` matches that page's canonical URL and whose `inLanguage` matches the page locale, plus a BreadcrumbList object.
+- No malformed JSON-LD or canonical/language mismatches were found in the 72 article pages.
+- Also checked the six non-inventory root HTML files: the five thank-you pages are explicitly `noindex, nofollow`; the Google site-verification HTML has no canonical. This supports their exclusion from the 168-URL public sitemap inventory.
+- Representative homepage and premium page triplets (English, Spanish, French) each have one H1, correct `html lang`, canonical, four hreflang alternates, the global switcher CSS/JS references, and the header `themeToggle` insertion anchor.
+- Full all-page local-link/asset validation and all-page metadata validation are still pending because a complete repository checkout is not available here. The repository's validator source includes those checks, but it has not been executed against a full checkout. Real browser/mobile testing of the development branch also remains pending.
+- GitHub Actions validation remains manual-only and has not been run. Production remains unchanged.
