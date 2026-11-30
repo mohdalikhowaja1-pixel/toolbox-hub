@@ -161,3 +161,8 @@ The project owner confirmed the operating commitment: optional campaigns may be 
 ### Campaign privacy and retention alignment completed — 2026-11-30
 
 The nine EN/ES/FR Privacy Policy, Terms and Giveaway pages were updated on the development branch. The agreed sequence is: prize delivery by email within 30 days after campaign close; deletion of campaign-specific records within 30 days after all prizes have been delivered. Campaign participation and the campaign-specific handling are optional and apply only when a campaign is announced. The 2027 Giveaway page retains its tighter delivery target of 7 days after the Jan 10 draw, with an outer limit of 30 days after campaign close. Source-level re-fetch checks confirmed the updated timing language in all nine pages. External provider storage/deletion behavior and browser rendering remain unverified; manual cleanup across the form, spreadsheet and file-storage workspaces is required after prize delivery. No merge or deployment was performed.
+
+
+### Blog Base64 guide QA — 2026-11-30
+
+Reviewed the previously unlisted EN/ES/FR Base64 guide triplet. Fixed untranslated English footer copy in Spanish and French and revised all three pages' privacy wording to describe local browser processing without implying that all site features are isolated from external services. Re-fetched all pages and confirmed correct language attributes, canonical tags, switcher asset references and valid Article/BreadcrumbList JSON-LD. Ordered IDs, named functions, inline-handler types and named form-control sequences match across all three languages. No application behavior or schema structure was changed. This targeted source review does not constitute a full validator or browser/runtime pass.
