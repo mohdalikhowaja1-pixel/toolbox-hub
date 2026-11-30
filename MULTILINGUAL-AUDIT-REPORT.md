@@ -108,7 +108,7 @@ This is structural source verification only. Browser execution, JavaScript runti
 
 ## 10. Automated validation and CV maker hreflang fix — 2026-11-28
 
-Added a static validation script at `scripts/validate-multilingual.js` and a GitHub Actions workflow at `.github/workflows/multilingual-validation.yml`. The workflow runs on pushes and pull requests to `multilingual-expansion` only; it does not deploy the site.
+Added a static validation script at `scripts/validate-multilingual.js` and a GitHub Actions workflow at `.github/workflows/multilingual-validation.yml`. At the time of the initial 2026-11-28 validation, the workflow ran on pushes and pull requests to `multilingual-expansion`; it did not deploy the site. The workflow was subsequently changed to manual-only (`workflow_dispatch`) to prevent repeated failure-notification emails.
 
 The first completed validation identified incorrect English hreflang targets in `es/cv-maker.html` and `fr/cv-maker.html`. Both now correctly point to `https://mytoolx.org/cv-maker.html`.
 
@@ -136,3 +136,13 @@ The automated validator now checks same-origin `href` and `src` references on al
 
 ### Sitemap XML parser check
 Added a Python standard-library XML parse step to CI. Latest run [46151901562](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/46151901562) passed both the XML well-formedness check and the full multilingual validator.
+
+
+## 11. Current release checkpoint — 2026-11-30
+
+- The development branch currently contains 56 English public pages, 56 Spanish pages and 56 French pages. The sitemap contains 168 unique URLs, split 56/56/56. A fresh source-level comparison against the recursive branch tree verified all 168 sitemap page files, exactly four alternates per URL (en, es, fr and x-default), and zero sitemap counterpart mismatches.
+- Recent editorial QA has continued after the historical successful workflow runs recorded above. The historical runs are not evidence that the latest branch head has passed the validator.
+- `.github/workflows/multilingual-validation.yml` is now intentionally manual-only (`workflow_dispatch`). The latest workflow has not been dispatched in this session. The current GitHub connector does not expose a workflow-dispatch action, so do not mark current automated validation as passed until the workflow is manually run and its result inspected.
+- The 2026-11-30 source-level checks include localized metadata/structured-data corrections and per-page JSON-LD, canonical, hreflang, language and switcher checks documented in `MYTOOLX-MULTILINGUAL-HANDOVER.md`. These are targeted checks, not a substitute for the full validator.
+- Outstanding before release: run the manual validator on the latest branch head; resolve any findings; execute browser/runtime tests for all 56 app/page families in EN/ES/FR, including calculator boundaries, games, CV Maker PDF, forms, external integrations, responsive/mobile and dark mode; inspect browser console/network failures; verify live HTTP 200 responses, canonical/hreflang and sitemap indexing on the actual publishing environment; complete human/native-speaker language review where possible.
+- No merge, deployment, publishing-source change or modification to `main` has been performed. Production remains unchanged pending explicit approval.
