@@ -1498,3 +1498,11 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Latest content commit in this batch: `4572656e50df43b4cbca53554d11689f824fdbeb`. All changes remain on `multilingual-expansion`.
 - Source-level validation only. Browser rendering, live HTTP/indexability, runtime functionality, responsive/theme/accessibility and console/network checks remain outstanding.
 - Continue remaining tool/application page families and blog article families. Run the full validator and final cross-language link, asset, metadata, schema and identifier checks after editorial work. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without Ali's explicit approval.
+
+
+## Validation workflow and CI status check — 2026-11-30
+
+- Rechecked `.github/workflows/multilingual-validation.yml` on `multilingual-expansion`. Its only trigger is `workflow_dispatch`; there are no automatic push or pull-request triggers. This confirms that ordinary development commits will not automatically generate repeated validation-failure emails.
+- The workflow still validates sitemap XML and runs `scripts/validate-multilingual.js`, including sitemap counts and alternates, local internal targets, HTML language/canonical/hreflang, switcher asset references, inline/local JavaScript syntax, blog Article/BreadcrumbList data and cross-language identifier sequences.
+- Queried combined commit status for the latest handover commit before this note (`4a12da4266a020b84edd7d3c4d1355bb5ba8b58d`); no status records were returned. This is not a pass. The manual workflow has not been dispatched from this session.
+- Do not enable push or pull-request triggers just to obtain a test run. Keep the manual-only configuration to protect the user's inbox; run it deliberately at the final validation checkpoint.
