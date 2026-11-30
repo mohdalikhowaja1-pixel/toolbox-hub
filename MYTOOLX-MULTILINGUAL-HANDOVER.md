@@ -2096,3 +2096,20 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - This was targeted source-text review, not a full native-speaker proofread or browser form-submission test.
 - No workflow run, merge, deployment or production change was performed.
 - Development branch head before this handover update: `89f0b77e4d336c20308a934279051f215e9d1623`.
+
+
+## Localize premium-product options across translated pages — 2026-11-30
+
+- Completed a full option-label scan across all 56 Spanish and 56 French HTML pages for the repeated premium-product list in feedback forms.
+- Found untranslated English product names in the About page and all 25 Blog listing/article page families in both languages. The homepage also retained the English category suffix `Premium Products` on four premium options in each language.
+- Corrected the visible labels in 54 translated files: 26 Spanish/French About and Blog pages (52 files) plus both localized homepages. This updates 260 product names and 8 remaining premium-category labels.
+- Spanish product labels now use: `Paquete de currículum ATS`, `Paquete de Excel`, `Kit de contratos`, `Biblioteca de prompts de IA`, and `Seguimiento mensual del presupuesto familiar`, with the localized `Productos prémium` category.
+- French product labels now use: `Pack de CV ATS`, `Pack Excel`, `Kit de contrats`, `Bibliothèque de prompts IA`, and `Suivi mensuel du budget familial`, with the localized `Produits premium` category.
+- Only the visible text inside the existing `option` elements was changed. Option `value` attributes, form names, IDs, handlers, links, layout, product prices and behavior were preserved.
+- Staged the 54 file changes through Git blobs and a tree overlay, verified the resulting tree was non-truncated and contained exactly 54 changed paths, then committed and advanced only `multilingual-expansion`.
+- Commit: `449c150891f3f5dd225d80fa0e98f80df08839a6`.
+- Re-fetched Spanish and French Blog Grammar Guide and homepage files from the updated branch. Confirmed product labels and category text are localized and no English product names remain in the sampled option list. English/Spanish/French Blog Grammar Guide functional signatures still match across 23 IDs, 10 function declarations, 8 inline handlers and 8 form-control names.
+- The prior full scan showed no matching English product options on the remaining translated tool, Contact, Community, Privacy, Terms and Giveaway pages; Contact and Community already have their own fully localized product-option lists.
+- This was a static source-text correction and structural spot-check, not a browser form-submission test.
+- No workflow run, merge, deployment, publishing-branch update or `main` change occurred.
+- Development branch head before this handover update: `449c150891f3f5dd225d80fa0e98f80df08839a6`.
