@@ -1573,3 +1573,18 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - No app/game logic, scoring, algorithms, IDs, form names, event handlers or UI design were changed.
 - Source-level review only. Runtime/browser interaction, game timing and scoring tests, mobile/theme/accessibility, console/network and live HTTP/indexability remain outstanding.
 - Continue remaining application page families and complete the global 168-page static validation. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without Ali's explicit approval.
+
+
+## Application localization and structural QA — Typing Test, Unit Converter and Word Scramble — 2026-11-30
+
+- Reviewed EN/ES/FR versions of Typing Test, Unit Converter and Word Scramble (nine pages).
+- Typing Test: corrected the Spanish Open Graph and Twitter titles, which mixed Spanish and English, and localized the remaining English WebApplication description in JSON-LD.
+  - Spanish page commit: `f2e6a320f60334206ecb784136ddb460b049870c`.
+- Unit Converter: reviewed localized title/description/social metadata, application schema, canonical/hreflang and language-switcher references. No correction was required in this targeted review.
+- Word Scramble: corrected Spanish Open Graph and Twitter titles and localized the remaining English WebApplication description plus HowTo description and all five instruction steps. Corrected the corresponding English step names/instructions in the French HowTo schema, including the one mixed-language first step.
+  - Spanish page commit: `7ae6b54b808cc26940a1e022896bed5cd7c9c40c`.
+  - French page commit: `a6b11da37f5dae462e8edaeda72bde534e13e1af`.
+- Post-edit checks on corrected pages and the reviewed Spanish/French Unit Converter and French Typing Test: one JSON-LD block parsed successfully per page, one canonical, four hreflang declarations, correct language attribute, and one language-switcher CSS and JS reference. Targeted residual English strings in the corrected localized schema returned zero matches.
+- No typing-test or word-game logic, scoring, timing, word corpus, identifiers, form names, event handlers, conversion formulas or UI design were changed.
+- Source-level checks only. Browser interaction, typing WPM calculations, word-game scoring/timing, unit-conversion boundary tests, mobile/theme/accessibility, console/network and live HTTP/indexability remain outstanding.
+- Continue remaining application page families, then run the full static validator and global cross-language checks. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without Ali's explicit approval.
