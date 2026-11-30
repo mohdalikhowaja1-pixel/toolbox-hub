@@ -1183,3 +1183,43 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - Latest confirmed development commit before this handover update: `a4c9037672c8d9afc8f995fae23cffb18a41246f` — French homepage feedback suggestion placeholder. The Spanish homepage correction is the immediately preceding commit.
 - This completes the targeted source-level language/UI string correction pass described above. It does not certify every paragraph as native-speaker reviewed, and it does not replace full script execution, browser/runtime testing or live HTTP testing.
 
+
+
+## Free connected-plugin review and SEO checkpoint — 2026-11-30
+
+### Tools used without spending OpenSEO credits
+- Confirmed the MyToolX Search Console property is readable and active through GSC Wizard.
+- OpenSEO project context, project list, account balance and suggested keyword shortlist were read using free calls.
+- OpenSEO balance remains 9 credits. No paid keyword metrics, backlink overview, domain overview or keyword research calls were made. Do not spend credits or buy a subscription without Ali's explicit approval.
+- The existing 50-page OpenSEO crawl and prior source audit were reused rather than rerun, to avoid repetitive checks. The crawl was on the live English site, not the unlaunched Spanish/French branch.
+
+### First-party SEO evidence from Google Search Console
+- Latest settled data currently available: 2026-11-28.
+- Last 90 days (2026-08-30 to 2026-11-27): 4 clicks, 72 impressions, 5.56% CTR and average position 27.56. This is a very small sample; do not infer stable traffic trends or guaranteed gains.
+- Fee Calculator URL, 2026-08-24 to 2026-11-27: 16 impressions, 0 clicks, average position 16.81.
+- Queries mapped to the Fee Calculator include:
+  - “tool fee” — 3 impressions, average position 7
+  - “fees tool” — 1 impression, average position 9
+  - “fee calculation” — 2 impressions, average position 11
+  - “fee calculator” — 5 impressions, average position 22
+  - “calculating fees” and “payment cost simulation tool” — currently weak positions
+- OpenSEO's free suggested-keyword feature surfaced “fee calculation” and “create ATS” as striking-distance queries. These are suggestions from existing Search Console data, not newly purchased keyword-volume research.
+- This supports preserving and strengthening the Fee Calculator's intent cluster: payment processing fees, Stripe/PayPal fees, fee calculation, net payout and freelancer pricing. Do not combine these into one broad, keyword-stuffed title.
+- The natural multilingual intent map to carry through the launch review:
+  - English: fee calculator, payment processing fees, Stripe fees, PayPal fees, net payout, freelance rate
+  - Spanish: calculadora de comisiones, calculadora de tarifas, comisiones de Stripe/PayPal, pago neto, tarifa freelance
+  - French: calculateur de frais, calculateur de tarifs freelance, frais Stripe/PayPal, montant net, tarif freelance
+  - ATS CV intent: free ATS resume/CV builder in English; creador de currículum compatible con ATS in Spanish; créateur de CV compatible ATS in French
+- This is a semantic intent map, not a claim that search volumes are equal across languages. Spanish and French volume/difficulty remain unmeasured until the approved OpenSEO subscription/credits stage.
+
+### Sitemap and language-launch status from Search Console
+- The live Search Console sitemap is currently https://mytoolx.org/sitemap.xml, last downloaded 2026-11-29, with 56 submitted URLs, 0 errors and 1 warning. The warning detail was not returned by this list endpoint and has not yet been diagnosed.
+- GSC page-performance filters returned no Spanish /es/ or French /fr/ URLs with impressions for 2026-08-30 to 2026-11-27. This is consistent with the multilingual branch not yet being launched; it does not prove live HTTP availability or index status.
+- Do not submit or resubmit a 168-URL multilingual sitemap before the corresponding pages are approved and published. The connected Search Console permission is read-only, so sitemap submission cannot be performed through this connection anyway.
+- After approved launch: confirm the published sitemap contains the 168 intended canonical pages, inspect the sitemap warning, submit/update sitemap through a full-permission account if needed, then monitor indexing and hreflang coverage.
+
+### Current technical boundary
+- The development branch remains multilingual-expansion; no production merge or deployment was performed.
+- Manual-only validation workflow remains unchanged to prevent repeated failed-run email notifications.
+- Full Node validator execution against the exact current branch head, browser/mobile/tool smoke tests, and live HTTP checks remain outstanding. Do not call the multilingual release launch-ready until those are completed.
+- Backlink audit is not yet measured: OpenSEO backlink overview requires more than the 9 available credits. At the approved one-month OpenSEO stage, perform the backlink profile/competitor review and build the safe outreach/promotion plan. No paid credits or subscription were used in this checkpoint.
