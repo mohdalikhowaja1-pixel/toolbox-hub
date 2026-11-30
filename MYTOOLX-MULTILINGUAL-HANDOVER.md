@@ -1229,3 +1229,18 @@ Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, includ
 - GSC sitemap performance confirmed the currently submitted live sitemap contains 56 URLs; 42 of those URLs received impressions during 2026-08-30 to 2026-11-27. This is a lower-bound visibility measure, not a count of all indexed pages.
 - The live sitemap had 0 errors and 1 warning. The connected GSC endpoint returns only the warning count, not its diagnostic text; investigate in the Search Console Sitemaps report after launch preparation, without resubmitting prematurely.
 - The 168-page multilingual sitemap remains a development-branch target and is not currently the live submitted sitemap.
+
+
+## Remaining localized output audit — 2026-11-30
+
+- Inspected the dynamic Social Post and YouTube Metadata generator code in both Spanish and French Prompt Studio pages.
+- The surrounding form labels and examples are localized, but several generated post/title/description templates, section labels, chapter-validation messages, and metadata-checklist explanations still emit English text.
+- This is not a missing CSS or route issue; it is a localized output-quality gap. Fixing it properly requires a locale-aware text layer for the generated Social/YouTube content while preserving character-count logic, chapter validation, hashtags, copy-all behavior and output structure.
+- Do not apply a broad search-and-replace. Do not claim Prompt Studio is fully localized until this is resolved and tested.
+- Decision needed before modifying this feature: whether Spanish/French Prompt Studio should automatically generate Social/YouTube text in the page language, or whether it should add an explicit output-language selector. The current generic Prompt generator already has a response-language field, but Social/YouTube do not.
+- This is a user-visible launch-quality issue to resolve before release; it was found during this focused audit and is not a repeated check.
+
+## Checkpoint confirmation — 2026-11-30
+- Handover update commit: 8e09713d059a3684c9f893e3a70333ea850da026.
+- The development branch was compared against this commit and returned identical (no unrecorded branch changes at that check).
+- No production merge, deployment, paid OpenSEO research, or subscription purchase was performed.
