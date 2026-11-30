@@ -38,10 +38,29 @@
   function checkPage(path) {
     return fetch(path, {
       method: 'HEAD',
+      redirect: 'follow',
       cache: 'no-store',
       credentials: 'same-origin'
     }).then(function (response) {
-      return response.ok;
+      if (!response.ok) return false;
+
+      // A host may redirect a missing localized route to the English
+      // homepage with HTTP 200. That is not a valid language destination.
+      try {
+        var requested = new URL(path, window.location.href);
+        var finalUrl = new URL(response.url, window.location.href);
+        var requestedPath = requested.pathname;
+        var finalPath = finalUrl.pathname;
+        if (requestedPath.length > 1 && requestedPath.charAt(requestedPath.length - 1) === '/') {
+          requestedPath = requestedPath.slice(0, -1);
+        }
+        if (finalPath.length > 1 && finalPath.charAt(finalPath.length - 1) === '/') {
+          finalPath = finalPath.slice(0, -1);
+        }
+        return finalUrl.origin === requested.origin && finalPath === requestedPath;
+      } catch (error) {
+        return false;
+      }
     }).catch(function () {
       return false;
     });
