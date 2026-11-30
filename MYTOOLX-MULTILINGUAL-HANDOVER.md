@@ -1,10 +1,9 @@
 # MyToolX Multilingual Expansion — Persistent Handover
 ## Authoritative current checkpoint — 2026-11-30
 
-- Latest branch head after the validator and handover updates: `72602c2f9b9876d7cd0e932bd0ce98f4fb942026` (GitHub branch API, 2026-11-30).
-- Earlier stale handover values `b011f39c248533d640dc3660474d647429052618` and `cc49fb961ceb25163120bda2350b7118a7d5f3f1` are not the current branch head.
-- Development vs. publishing branch comparison on 2026-11-30: `multilingual-expansion` is 1,799 commits ahead and 0 behind `safe-maintenance-audit`, with 177 changed paths in the comparison response. This is a large development delta, not release readiness; do not merge or deploy blindly.
-- The validator includes complete public sitemap inventory checks, but it has not been executed against a local checkout. The execution environment cannot resolve GitHub for a clone, and the workflow is manual-only; it was not dispatched to avoid triggering another possible failure email. No merge, deployment, production publishing change, or `main` modification occurred.
+- Verified development branch head before this handover correction: `d76350b0e5b0c1f88dfbdfa434f34d552adcaf32` (GitHub branch API, 2026-11-30).
+- Branch comparison on 2026-11-30: `multilingual-expansion` is 1,824 commits ahead and 0 behind `safe-maintenance-audit`, with 177 changed paths returned. This is a large development delta, not release readiness; do not merge or deploy blindly.
+- The current validator and switcher JavaScript sources both pass JavaScript syntax parsing. The complete validator has NOT been executed against a full checkout or latest branch snapshot. The workflow is now manual-only and was not dispatched to avoid another notification burst. No merge, deployment, production publishing change, or `main` modification occurred.
 
 
 Last updated: 2026-11-30
@@ -1999,3 +1998,19 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Workflow source confirms only `workflow_dispatch`; no push or pull-request trigger is configured. It was not dispatched.
 - Sitemap structural counts: 168 opening and closing URL blocks, 168 loc elements, and 672 alternate-link elements (four per URL).
 - This confirms branch isolation and source-level sitemap structure only; it does not replace a real XML parser run, complete local-link scan, or browser regression.
+
+
+## Final checkpoint review — 2026-11-30
+
+- Re-read the current development branch API, this handover, `MULTILINGUAL-SEO-PLAN.md`, the full static validator source, the shared language-switcher source, and the workflow definition.
+- Corrected stale checkpoint metadata in this handover. The verified branch head immediately before this documentation commit was `d76350b0e5b0c1f88dfbdfa434f34d552adcaf32`; the branch comparison was 1,824 commits ahead and 0 behind the publishing branch, with 177 changed paths returned.
+- GitHub's recursive tree API returned a complete, non-truncated tree: 174 HTML files total (62 root, 56 Spanish, 56 French). The intended public multilingual inventory remains 168 pages (56 per language); the six additional root HTML files are the five thank-you pages and Google site-verification file.
+- Rechecked the sitemap source: 168 URL blocks, 168 unique locations, split 56 English / 56 Spanish / 56 French. This is source-level counting, not a fresh XML parser run or HTTP availability check.
+- Re-parsed the complete current `scripts/validate-multilingual.js` source and `lang-switcher.js` with JavaScript's function parser. Both syntax checks passed. This does not execute the repository validator against all files or simulate a real browser.
+- Confirmed the current workflow file has only `workflow_dispatch`; there are no `push` or `pull_request` triggers. This prevents automatic runs from ordinary pushes/PRs for this workflow. It does not control notification settings for other workflows.
+- Reviewed recent historical Actions records: GitHub reports 697 runs for this workflow. The 10 most recent returned records were failures from the earlier push-triggered configuration. For run `46249785697` (run number 349, 2026-11-29), the sitemap XML validation step succeeded and the multilingual validator step failed. Detailed step log output was not available through the connected GitHub read interface. The workflow was not dispatched again, so there is no new pass claim.
+- Inspected validator coverage: it checks sitemap inventory and language alternates, canonical and page metadata, H1 count, switcher assets and header anchor, local href/src targets, JavaScript syntax for inline and local non-module scripts, blog Article/BreadcrumbList JSON-LD, and code-identifier parity across all page triplets. Known limitation: source checks cannot prove browser rendering, actual app behavior, network availability, mobile layout, accessibility, or linguistic quality.
+- The 24 blog article triplets (72 pages) were previously source-audited for JSON-LD and canonical/language consistency. The remaining 96 non-blog pages still require complete structured-data review if applicable; the 112 translated pages still require full linguistic review, especially tool UI and residual English copy.
+- Release remains ON HOLD. Outstanding blockers: run the latest validator in a complete checkout or controlled CI run; finish full translated-copy review; complete real browser, mobile, theme, accessibility, console/network and app-interaction tests; verify live HTTP/indexability for all 168 URLs after an approved staging/release process; and prepare a safe, selective release plan rather than merging the 1,824-commit development delta wholesale.
+- Production branch `safe-maintenance-audit`, `main`, GitHub Pages source and live site were not changed. No workflow was triggered during this review.
+- Next action: continue only development-branch QA. Obtain a complete local checkout or a controlled preview environment, resolve the validator failure using its full log, complete runtime and linguistic QA, then present the release report for explicit owner approval. Do not publish without that approval.
