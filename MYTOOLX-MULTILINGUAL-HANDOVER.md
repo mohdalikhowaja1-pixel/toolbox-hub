@@ -2029,3 +2029,15 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Current branch head before this handover update: `13185f41b0d8fc692ba437a524fa23327c2d9824`. Development vs publishing branch comparison: 1825 commits ahead, 0 behind, 177 changed paths returned. This remains a large release delta and is not suitable for a wholesale merge.
 - Remaining release blockers: full latest validator execution in a controlled checkout; all-page JSON-LD review outside the 72 article pages; detailed linguistic QA of the 112 translated pages, especially all 56 tool/application interfaces; real browser and mobile testing, accessibility, theme, console/network and actual app/form/game interactions; live HTTP/indexability checks after an approved staging/release plan.
 - No production changes, merge, deployment, publishing-branch update, GitHub Pages source change, or `main` modification occurred.
+
+
+## Tool-page editorial QA — first eight page families — 2026-11-30
+
+- Reviewed visible editorial text samples from the English, Spanish and French source pages for CV Maker, Grammar Checker, Image Compressor, QR Code Generator, Fee Calculator, JSON Formatter, Loan EMI Calculator and SIP Calculator.
+- The sampled Spanish and French body copy was substantially localized; technical product names, acronyms (ATS, JSON, EMI, SIP), standards, and API terms were retained where appropriate. This was a targeted source-text review, not a complete line-by-line linguistic certification of these eight pages.
+- Found one locale-formatting inconsistency in the Spanish and French Fee Calculator explanatory paragraph: US percentage and fixed-fee examples were still written with English decimal and currency placement.
+- Corrected only the visible explanatory sentence in `es/fee-calculator.html` and `fr/fee-calculator.html`, changing the amounts to locale-appropriate decimal formatting and explicit USD units. The existing JavaScript fee values, labels, calculation logic, handlers, IDs, and form fields were not changed.
+- Spanish content commit: `4bc2668324d329aa2dee5bd2aafe45a0411f0cea`. French content commit: `c4cd6b113cdfdcda0fd0a93395d6aeda18174a42`.
+- Retrieved both commit diffs and confirmed each changes only the single intended explanatory paragraph. Re-fetched both files from the development branch and confirmed the revised text is present.
+- Next editorial batch: continue source comparison on the remaining tool/application page families, preserving all functional code and identifiers.
+- This work remains on `multilingual-expansion`; no workflow was run and no production changes were made.
