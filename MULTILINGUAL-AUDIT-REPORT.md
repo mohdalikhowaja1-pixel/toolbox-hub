@@ -252,3 +252,15 @@ Reviewed the previously unlisted EN/ES/FR Base64 guide triplet. Fixed untranslat
 - No grammar-checking provider calls, optional AI toggle, prompt generation, template logic, character limits, identifiers, event handlers, form names or page layouts were changed.
 - Source-level QA only. Browser/runtime, external provider behavior, optional AI consent flow, prompt output quality, generated bio limits, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
 - No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Tool-page QA — Unit Converter, Reaction Time Test and Love Calculator — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets for `unit-converter.html`, `reaction-time-test.html` and `love-calculator.html` (nine pages).
+- Unit Converter: reviewed all supported length, weight and temperature conversions, localized unit labels, live-update behavior descriptions and the local-processing/analytics disclosure. The three locales describe the same conversion categories and units. Runtime numeric precision and edge-case tests remain pending.
+- Reaction Time Test: reviewed the localized test instructions, local result processing, analytics disclosure and score interpretation. The 250 ms reference is consistently presented as an approximate guide rather than a universal benchmark, with factors affecting results explained.
+- Love Calculator: reviewed the localized name-entry interface, result labels, explanatory numerology content and entertainment-only caveat. The pages preserve the distinction that name numerology is not a scientific assessment of relationship compatibility.
+- Re-fetched all nine pages. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. All pages have correct language attributes and canonical URLs, four hreflang declarations, one switcher CSS/JS reference and one parseable JSON-LD block.
+- No conversion factors, reaction timing logic, score handling, numerology mapping, identifiers, event handlers, form names or page layouts were changed.
+- Source-level QA only. Browser/runtime, numerical edge cases, reaction timing device variability, share functionality, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
