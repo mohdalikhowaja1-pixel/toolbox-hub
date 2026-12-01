@@ -14,8 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Calculadora de comisiones y tarifas freelance | MyToolX</title>
-    <meta name="description" content="Calcula comisiones de Stripe y PayPal, pagos netos y facturas. Estima la tarifa por hora para alcanzar tus objetivos de ingresos.">
+    <title>Calculadora de comisiones Stripe y PayPal | MyToolX</title>
+    <meta name="description" content="Calcula en USD las comisiones de Stripe y PayPal en EE. UU., el pago neto y el importe de factura. Estima también tu tarifa freelance.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/es/fee-calculator.html">
 
@@ -37,8 +37,8 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/es/fee-calculator.html">
-    <meta property="og:title" content="Calculadora de comisiones freelance de Stripe y PayPal | MyToolX">
-    <meta property="og:description" content="Calcula las comisiones de Stripe y PayPal, los pagos netos, los importes de factura y tus tarifas por hora como profesional independiente.">>
+    <meta property="og:title" content="Calculadora de comisiones Stripe y PayPal | MyToolX">
+    <meta property="og:description" content="Calcula en USD las comisiones de Stripe y PayPal en EE. UU., el pago neto y el importe de factura. Estima también tu tarifa freelance.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
     <meta property="og:image:alt" content="Calculadora gratuita de comisiones y tarifas freelance MyToolX">
     <meta property="og:image:width" content="1200">
@@ -49,8 +49,8 @@
     <!-- TWITTER / X CARD -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/es/fee-calculator.html">
-    <meta name="twitter:title" content="Calculadora de comisiones freelance de Stripe y PayPal | MyToolX">
-    <meta name="twitter:description" content="Calcula las comisiones de Stripe y PayPal, los pagos netos, los importes de factura y tus tarifas por hora como profesional independiente.">
+    <meta name="twitter:title" content="Calculadora de comisiones Stripe y PayPal | MyToolX">
+    <meta name="twitter:description" content="Calcula en USD las comisiones de Stripe y PayPal en EE. UU., el pago neto y el importe de factura. Estima también tu tarifa freelance.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
     <meta name="twitter:image:alt" content="Calculadora gratuita de comisiones y tarifas freelance MyToolX">
 
@@ -85,8 +85,10 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "¿Qué significa «Importe a solicitar o facturar»?", "acceptedAnswer": { "@type": "Answer", "text": "The reverse fee calculation showing the total amount you must invoice so that, after payment-gateway deductions, you receive your exact net payout. If you invoice X, you receive X minus the fee. This tool solves for the X that nets you your target." } },
-            { "@type": "Question", "name": "¿El selector de moneda se aplica a ambas calculadoras?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Change the currency once at the top of the tool panel. The payment fee and contract earnings outputs both update instantly." } }
+            { "@type": "Question", "name": "¿Qué significa «Importe a solicitar o facturar»?", "acceptedAnswer": { "@type": "Answer", "text": "Es el importe bruto que debes cobrar para que, después de descontar la comisión estimada, recibas el pago neto que deseas." } },
+            { "@type": "Question", "name": "¿Qué moneda utiliza la calculadora de comisiones de pago?", "acceptedAnswer": { "@type": "Answer", "text": "La calculadora de comisiones utiliza únicamente USD y no convierte divisas. El selector de moneda solo se aplica a la calculadora independiente de ingresos por contrato." } },
+            { "@type": "Question", "name": "¿Son estas las comisiones exactas para todas las cuentas de Stripe o PayPal?", "acceptedAnswer": { "@type": "Answer", "text": "No. Son estimaciones estándar para pagos nacionales en Estados Unidos. Las tarifas reales pueden variar según el país, el método de pago, el tipo de tarjeta, el acuerdo de la cuenta, los pagos internacionales y la conversión de divisas. Consulta las tarifas actuales del proveedor para tu cuenta." } },
+            { "@type": "Question", "name": "¿Puedo utilizar estas tarifas para pagos fuera de Estados Unidos?", "acceptedAnswer": { "@type": "Answer", "text": "No. La calculadora no estima tarifas de otros países ni pagos transfronterizos. Consulta las tarifas locales del proveedor e incluye los posibles recargos internacionales o de conversión de divisas." } }
           ]
         }
       ]
@@ -267,8 +269,8 @@
 
             <div class="flex items-center justify-between gap-3 flex-wrap mb-4 pb-4 border-b" style="border-color: var(--card-border);">
                 <div class="flex items-center gap-2">
-                    <label for="feeCurr" class="text-xs font-bold uppercase tracking-wider muted">Moneda</label>
-                    <select id="feeCurr" onchange="onCurrencyChange()" class="input-field px-3 py-2 rounded-xl text-xs font-semibold" aria-label="Moneda para ambas calculadoras">
+                    <label for="feeCurr" class="text-xs font-bold uppercase tracking-wider muted">Moneda de contratos</label>
+                    <select id="feeCurr" onchange="onCurrencyChange()" class="input-field px-3 py-2 rounded-xl text-xs font-semibold" aria-label="Moneda solo para ingresos por contrato">
                         <option value="$">USD ($)</option>
                         <option value="€">EUR (€)</option>
                         <option value="£">GBP (£)</option>
@@ -298,18 +300,20 @@
                     </button>
                 </div>
 
+                <p class="text-xs muted">Las estimaciones utilizan USD y las tarifas nacionales estándar de Estados Unidos. Introduce el importe de la transacción en dólares estadounidenses.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="feeGateway" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Pasarela de pago</label>
                         <select id="feeGateway" onchange="calcPaymentFee()" class="input-field w-full p-3.5 rounded-xl text-xs font-semibold">
                             <option value="stripe">Stripe</option>
-                            <option value="paypal">PayPal comercial</option>
+                            <option value="paypal">Pagos de PayPal (nacionales en EE. UU.)</option>
                         </select>
-                        <p id="feeRateNote" class="text-xs mt-1 font-semibold muted" aria-live="polite">Tarifa: 2,9 % + 0,30 $ (estándar USD)</p>
+                        <p id="feeRateNote" class="text-xs mt-1 font-semibold muted" aria-live="polite">Tarifa: 2,9 % + 0,30 $ (tarjetas nacionales en EE. UU.)</p>
                     </div>
                     <div>
-                        <label for="feeAmount" id="feeAmountLabel" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Importe que cobras</label>
-                        <input type="number" id="feeAmount" oninput="calcPaymentFee()" min="0" step="0.01" inputmode="decimal" placeholder="p. ej., 100" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                        <label for="feeAmount" id="feeAmountLabel" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Importe que cobras (USD)</label>
+                        <input type="number" id="feeAmount" oninput="calcPaymentFee()" min="0" step="0.01" inputmode="decimal" placeholder="100 USD" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                        <p class="text-xs muted mt-1">Introduce el importe de la transacción en USD. Esta calculadora no convierte divisas.</p>
                     </div>
                 </div>
 
@@ -335,7 +339,7 @@
                     <button id="subTab2" onclick="switchSubTab(2)" role="tab" aria-selected="false" aria-controls="subContent2" class="btn-3d btn-chip px-4 py-2 text-xs font-bold">Tarifa por hora deseada</button>
                     <button id="subTab3" onclick="switchSubTab(3)" role="tab" aria-selected="false" aria-controls="subContent3" class="btn-3d btn-chip px-4 py-2 text-xs font-bold">Salario anual deseado</button>
                 </div>
-                <p class="text-xs muted -mt-2">Utiliza la moneda seleccionada en la parte superior de este panel. Cámbiala una vez y se actualizarán ambas calculadoras.</p>
+                <p class="text-xs muted -mt-2">La moneda seleccionada se aplica únicamente a los ingresos por contrato. Las comisiones de pago se calculan en USD.</p>
 
                 <div id="subContent1" role="tabpanel" aria-labelledby="subTab1" class="space-y-6">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -414,21 +418,17 @@
 
         <article class="surface rounded-3xl shadow-md p-6 sm:p-8 mb-10 space-y-6">
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
-                <h2 class="text-xl font-bold">💳 Cómo calcular las comisiones de Stripe y PayPal y fijar tu tarifa freelance</h2>
-                <p class="text-sm leading-relaxed mt-2 muted">
-                    Cada pago que recibes mediante Stripe o PayPal descuenta una comisión de procesamiento. En una factura de 100 $, Stripe retiene aproximadamente 3,20 $ y PayPal unos 3,98 $ por transacción; estas cantidades pueden acumularse durante el año. Esta calculadora muestra las comisiones, el importe neto que recibes y cuánto debes facturar para alcanzar tu objetivo. La segunda pestaña calcula la tarifa por hora necesaria para lograr los ingresos mensuales o anuales deseados.
-                </p>
-                <p class="text-sm leading-relaxed mt-3 muted">Para comprender las comisiones de pago y las tarifas freelance, consulta nuestra <a href="/es/blog-freelance-finance.html" class="font-semibold underline" style="color: var(--primary);">guía de comisiones y precios para freelancers</a>.</p>
+                <h2 class="text-xl font-bold">💳 Cómo calcular las comisiones de Stripe y PayPal en EE. UU.</h2>
+                <p class="text-sm leading-relaxed mt-2 muted">Calcula los costes estándar de procesamiento de pagos nacionales en Estados Unidos antes de emitir una factura. En un pago nacional de 100 $ con tarjeta online, la tarifa estándar de Stripe es de 3,20 $ (2,9 % + 0,30 $). En un pago nacional de 100 $ mediante PayPal, la tarifa estándar es de 3,98 $ (3,49 % + 0,49 $). Esta calculadora estima la comisión, el pago neto y el importe de factura en USD. La calculadora independiente de ingresos por contrato te ayuda a planificar una tarifa por hora o un objetivo de ingresos.</p>
+                <p class="text-sm leading-relaxed mt-3 muted">Para comprender las comisiones de pago y los precios freelance, consulta nuestra <a href="/es/blog-freelance-finance.html" class="font-semibold underline" style="color: var(--primary);">guía de comisiones y precios para freelancers</a>.</p>
             </div>
 
             <div class="space-y-4">
                 <h3 class="text-lg font-bold">Cómo funciona la calculadora de comisiones</h3>
-                <p class="text-sm muted leading-relaxed">
-                    La calculadora aplica las tarifas estándar de Estados Unidos para ambas plataformas: <strong>Stripe cobra el 2,9 % + 0,30 USD</strong> por cada cobro realizado correctamente y <strong>PayPal Comercial cobra el 3,49 % + 0,49 USD</strong>. Permite realizar dos tipos de cálculo:
-                </p>
+                <p class="text-sm muted leading-relaxed">La calculadora utiliza las tarifas nacionales estándar de Estados Unidos: tarjetas nacionales online de Stripe: 2,9 % + 0,30 $ por transacción completada y pagos nacionales de PayPal: 3,49 % + 0,49 $. Son estimaciones en USD, no tarifas universales para todos los países, métodos de pago o cuentas. Consulta las tarifas actuales en las páginas oficiales de <a href="https://stripe.com/pricing" target="_blank" rel="noopener">precios de Stripe</a> y <a href="https://www.paypal.com/business/paypal-business-fees" target="_blank" rel="noopener">comisiones para empresas de PayPal</a>.</p>
                 <ul class="space-y-2 text-sm muted">
-                    <li class="flex items-start gap-2"><span class="brand font-bold">1.</span><span><strong>Cobro X</strong> : introduce el importe bruto de tu factura. La herramienta muestra la comisión y el importe neto que recibes.</span></li>
-                    <li class="flex items-start gap-2"><span class="brand font-bold">2.</span><span><strong>Quiero recibir X</strong> : introduce el importe neto que deseas recibir. La herramienta calcula el importe bruto que debes facturar para que, después de las comisiones, recibas exactamente esa cantidad.</span></li>
+                    <li class="flex items-start gap-2"><span class="brand font-bold">1.</span><span>Introduce el importe bruto en USD para estimar la comisión y el pago neto.</span></li>
+                    <li class="flex items-start gap-2"><span class="brand font-bold">2.</span><span>Introduce el importe neto que deseas recibir en USD para calcular cuánto debes facturar.</span></li>
                 </ul>
             </div>
 
@@ -458,12 +458,20 @@
             <h2 class="text-xl font-bold border-b pb-3 mb-6" style="border-color: var(--card-border);">Preguntas frecuentes</h2>
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
-                    <h3 class="text-sm font-bold mb-1">Qué significa «Importe a solicitar o facturar»?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Es el cálculo inverso de las comisiones: muestra cuánto debes facturar para recibir exactamente el importe neto deseado después de descontar las tarifas de la pasarela de pago. Si facturas X, recibes X menos la comisión. La herramienta calcula el importe bruto necesario.</p>
+                    <h3 class="text-sm font-bold mb-1">¿Qué significa «Importe a solicitar o facturar»?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Es el importe bruto que debes cobrar para que, después de descontar la comisión estimada, recibas el pago neto que deseas.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
-                    <h3 class="text-sm font-bold mb-1">El selector de moneda se aplica a ambas calculadoras?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Sí. Cambia la moneda una sola vez en la parte superior del panel y se actualizarán al instante los resultados de comisiones e ingresos por contrato.</p>
+                    <h3 class="text-sm font-bold mb-1">¿Qué moneda utiliza la calculadora de comisiones de pago?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">La calculadora de comisiones utiliza únicamente USD y no convierte divisas. El selector de moneda solo se aplica a la calculadora independiente de ingresos por contrato.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">¿Son estas las comisiones exactas para todas las cuentas de Stripe o PayPal?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. Son estimaciones estándar para pagos nacionales en Estados Unidos. Las tarifas reales pueden variar según el país, el método de pago, el tipo de tarjeta, el acuerdo de la cuenta, los pagos internacionales y la conversión de divisas. Consulta las tarifas actuales del proveedor para tu cuenta.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">¿Puedo utilizar estas tarifas para pagos fuera de Estados Unidos?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. La calculadora no estima tarifas de otros países ni pagos transfronterizos. Consulta las tarifas locales del proveedor e incluye los posibles recargos internacionales o de conversión de divisas.</p>
                 </div>
             </div>
         </section>
@@ -739,8 +747,8 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
         window.toggleTheme = toggleTheme;
 
         var GATEWAYS = {
-            stripe: { rate: 0.029,  fixed: 0.30, label: 'Tarifa: 2,9 % + 0,30 USD (tarifa estándar)' },
-            paypal: { rate: 0.0349, fixed: 0.49, label: 'Tarifa: 3,49 % + 0,49 USD (tarifa estándar)' }
+            stripe: { rate: 0.029, fixed: 0.30, label: 'Tarifa: 2,9 % + 0,30 $ (tarjetas nacionales en EE. UU.)' },
+            paypal: { rate: 0.0349, fixed: 0.49, label: 'Tarifa: 3,49 % + 0,49 $ (pagos nacionales de PayPal en EE. UU.)' }
         };
 
         function money(n) {
@@ -789,11 +797,11 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             if (mode === 'net') {
                 netBtn.style.background = 'var(--card)'; netBtn.style.color = 'var(--text)'; netBtn.style.boxShadow = '0 1px 2px rgba(0,0,0,0.05)'; netBtn.setAttribute('aria-pressed', 'true');
                 grossBtn.style.background = 'transparent'; grossBtn.style.color = 'var(--text-muted)'; grossBtn.style.boxShadow = 'none'; grossBtn.setAttribute('aria-pressed', 'false');
-                lbl.textContent = 'Importe que cobras';
+                lbl.textContent = 'Importe que cobras (USD)';
             } else {
                 grossBtn.style.background = 'var(--card)'; grossBtn.style.color = 'var(--text)'; grossBtn.style.boxShadow = '0 1px 2px rgba(0,0,0,0.05)'; grossBtn.setAttribute('aria-pressed', 'true');
                 netBtn.style.background = 'transparent'; netBtn.style.color = 'var(--text-muted)'; netBtn.style.boxShadow = 'none'; netBtn.setAttribute('aria-pressed', 'false');
-                lbl.textContent = 'Importe que deseas recibir';
+                lbl.textContent = 'Importe que deseas recibir (USD)';
             }
             calcPaymentFee();
         }
@@ -827,7 +835,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
         function calcPaymentFee() {
             var gw = document.getElementById('feeGateway').value;
-            var sym = getCurrency();
+            var sym = '$';
             var amt = num('feeAmount');
             var cfg = GATEWAYS[gw] || GATEWAYS.stripe;
 
