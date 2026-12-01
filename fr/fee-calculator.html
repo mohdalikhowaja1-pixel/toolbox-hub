@@ -14,8 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Calculateur de frais et tarifs freelance | MyToolX</title>
-    <meta name="description" content="Calculez les frais Stripe et PayPal, les paiements nets et les factures. Estimez le taux horaire nécessaire pour atteindre vos objectifs.">
+    <title>Calculateur de frais Stripe et PayPal | MyToolX</title>
+    <meta name="description" content="Estimez en USD les frais Stripe et PayPal aux États-Unis, le versement net et le montant à facturer. Calculez aussi votre tarif freelance.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/fr/fee-calculator.html">
 
@@ -37,8 +37,8 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/fr/fee-calculator.html">
-    <meta property="og:title" content="Calculateur de tarifs freelance et de frais de paiement : Stripe et PayPal | MyToolX">
-    <meta property="og:description" content="Estimez les frais Stripe et PayPal, les versements nets, les montants de facture et vos tarifs horaires en freelance avec ce calculateur gratuit en ligne.">
+    <meta property="og:title" content="Calculateur de frais Stripe et PayPal | MyToolX">
+    <meta property="og:description" content="Estimez en USD les frais Stripe et PayPal aux États-Unis, le versement net et le montant à facturer. Calculez aussi votre tarif freelance.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
     <meta property="og:image:alt" content="Calculateur gratuit de frais et tarifs freelance MyToolX">
     <meta property="og:image:width" content="1200">
@@ -49,8 +49,8 @@
     <!-- TWITTER / X CARD -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/fr/fee-calculator.html">
-    <meta name="twitter:title" content="Calculateur de tarifs freelance et de frais de paiement : Stripe et PayPal | MyToolX">
-    <meta name="twitter:description" content="Estimez les frais Stripe et PayPal, les versements nets, les montants de facture et vos tarifs horaires en freelance avec ce calculateur gratuit en ligne.">
+    <meta name="twitter:title" content="Calculateur de frais Stripe et PayPal | MyToolX">
+    <meta name="twitter:description" content="Estimez en USD les frais Stripe et PayPal aux États-Unis, le versement net et le montant à facturer. Calculez aussi votre tarif freelance.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
     <meta name="twitter:image:alt" content="Calculateur gratuit de frais et tarifs freelance MyToolX">
 
@@ -73,7 +73,7 @@
           "description": "Calculez les frais de paiement Stripe et PayPal, le versement net, le montant de facture et les revenus de contrat freelance selon les tarifs horaires, les objectifs mensuels et les salaires annuels.",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceDevise": "USD" }
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
         {
           "@type": "BreadcrumbList",
@@ -85,8 +85,10 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "Que signifie « Montant à demander ou facturer » ?", "acceptedAnswer": { "@type": "Answer", "text": "The reverse fee calculation showing the total amount you must invoice so that, after payment-gateway deductions, you receive your exact net payout. If you invoice X, you receive X minus the fee. This tool solves for the X that nets you your target." } },
-            { "@type": "Question", "name": "Le sélecteur de devise s’applique-t-il aux deux calculateurs ?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Change the currency once at the top of the tool panel. The payment fee and contract earnings outputs both update instantly." } }
+            { "@type": "Question", "name": "Que signifie « Montant à demander ou facturer » ?", "acceptedAnswer": { "@type": "Answer", "text": "Il s’agit du montant brut à facturer pour recevoir le montant net souhaité après déduction des frais de paiement estimés." } },
+            { "@type": "Question", "name": "Quelle devise utilise le calculateur de frais de paiement ?", "acceptedAnswer": { "@type": "Answer", "text": "Le calculateur de frais de paiement utilise uniquement l’USD et ne convertit pas les devises. Le sélecteur de devise s’applique uniquement au calculateur distinct des revenus contractuels." } },
+            { "@type": "Question", "name": "Ces frais sont-ils exacts pour tous les comptes Stripe ou PayPal ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Il s’agit d’estimations standards pour les paiements nationaux aux États-Unis. Les frais réels peuvent varier selon le pays, le moyen de paiement, le type de carte, le contrat du compte, les paiements internationaux et la conversion de devises. Consultez les tarifs actuels du fournisseur pour votre compte." } },
+            { "@type": "Question", "name": "Puis-je utiliser ces tarifs pour des paiements hors des États-Unis ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Le calculateur n’estime pas les tarifs des autres pays ni les paiements transfrontaliers. Consultez les tarifs locaux du fournisseur et ajoutez les éventuels frais internationaux ou de conversion." } }
           ]
         }
       ]
@@ -267,8 +269,8 @@
 
             <div class="flex items-center justify-between gap-3 flex-wrap mb-4 pb-4 border-b" style="border-color: var(--card-border);">
                 <div class="flex items-center gap-2">
-                    <label for="feeCurr" class="text-xs font-bold uppercase tracking-wider muted">Devise</label>
-                    <select id="feeCurr" onchange="onCurrencyChange()" class="input-field px-3 py-2 rounded-xl text-xs font-semibold" aria-label="Devise des deux calculateurs">
+                    <label for="feeCurr" class="text-xs font-bold uppercase tracking-wider muted">Devise des contrats</label>
+                    <select id="feeCurr" onchange="onCurrencyChange()" class="input-field px-3 py-2 rounded-xl text-xs font-semibold" aria-label="Devise réservée aux revenus contractuels">
                         <option value="$">USD ($)</option>
                         <option value="€">EUR (€)</option>
                         <option value="£">GBP (£)</option>
@@ -298,18 +300,20 @@
                     </button>
                 </div>
 
+                <p class="text-xs muted">Les estimations utilisent l’USD et les tarifs nationaux standards des États-Unis. Saisissez le montant de la transaction en dollars américains.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="feeGateway" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Passerelle de paiement</label>
                         <select id="feeGateway" onchange="calcPaymentFee()" class="input-field w-full p-3.5 rounded-xl text-xs font-semibold">
                             <option value="stripe">Stripe</option>
-                            <option value="paypal">PayPal Commercial</option>
+                            <option value="paypal">Paiements PayPal (nationaux aux États-Unis)</option>
                         </select>
-                        <p id="feeRateNote" class="text-xs mt-1 font-semibold muted" aria-live="polite">Tarif : 2,9 % + 0,30 $ (standard USD)</p>
+                        <p id="feeRateNote" class="text-xs mt-1 font-semibold muted" aria-live="polite">Frais : 2,9 % + 0,30 $ (cartes nationales aux États-Unis)</p>
                     </div>
                     <div>
-                        <label for="feeAmount" id="feeAmountLabel" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Montant facturé</label>
-                        <input type="number" id="feeAmount" oninput="calcPaymentFee()" min="0" step="0.01" inputmode="decimal" placeholder="p. ex. 100" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                        <label for="feeAmount" id="feeAmountLabel" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Montant facturé (USD)</label>
+                        <input type="number" id="feeAmount" oninput="calcPaymentFee()" min="0" step="0.01" inputmode="decimal" placeholder="100 USD" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                        <p class="text-xs muted mt-1">Saisissez le montant de la transaction en USD. Ce calculateur ne convertit pas les devises.</p>
                     </div>
                 </div>
 
@@ -335,7 +339,7 @@
                     <button id="subTab2" onclick="switchSubTab(2)" role="tab" aria-selected="false" aria-controls="subContent2" class="btn-3d btn-chip px-4 py-2 text-xs font-bold">Tarif horaire cible</button>
                     <button id="subTab3" onclick="switchSubTab(3)" role="tab" aria-selected="false" aria-controls="subContent3" class="btn-3d btn-chip px-4 py-2 text-xs font-bold">Salaire annuel cible</button>
                 </div>
-                <p class="text-xs muted -mt-2">Utilise la devise sélectionnée en haut de ce panneau. Modifiez-la une seule fois : les deux calculateurs seront mis à jour.</p>
+                <p class="text-xs muted -mt-2">La devise sélectionnée s’applique uniquement aux revenus contractuels. Les frais de paiement sont calculés en USD.</p>
 
                 <div id="subContent1" role="tabpanel" aria-labelledby="subTab1" class="space-y-6">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -414,21 +418,17 @@
 
         <article class="surface rounded-3xl shadow-md p-6 sm:p-8 mb-10 space-y-6">
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
-                <h2 class="text-xl font-bold">💳 Comment calculer les frais Stripe et PayPal et fixer votre tarif freelance</h2>
-                <p class="text-sm leading-relaxed mt-2 muted">
-                    Chaque paiement reçu via Stripe ou PayPal est réduit par des frais de traitement. Pour une facture de 100 $, Stripe prélève environ 3,20 $ et PayPal environ 3,98 $ par transaction, ce qui peut représenter une somme importante sur une année. Ce calculateur indique les frais, le montant net reçu et le montant à facturer pour atteindre votre objectif. Le deuxième onglet calcule le tarif horaire nécessaire pour atteindre le revenu mensuel ou annuel souhaité.
-                </p>
-                <p class="text-sm leading-relaxed mt-3 muted">Pour comprendre les frais de paiement et la tarification freelance, consultez notre <a href="/fr/blog-freelance-finance.html" class="font-semibold underline" style="color: var(--primary);">guide des frais et tarifs freelance</a>.</p>
+                <h2 class="text-xl font-bold">💳 Comment calculer les frais Stripe et PayPal aux États-Unis</h2>
+                <p class="text-sm leading-relaxed mt-2 muted">Estimez les frais standards de traitement des paiements nationaux aux États-Unis avant d’envoyer une facture. Pour un paiement national de 100 $ par carte en ligne, les frais standards de Stripe sont de 3,20 $ (2,9 % + 0,30 $). Pour un paiement national de 100 $ via PayPal, les frais standards sont de 3,98 $ (3,49 % + 0,49 $). Ce calculateur estime les frais, le versement net et le montant à facturer en USD. Le calculateur distinct des revenus contractuels vous aide à planifier un tarif horaire ou un objectif de revenu.</p>
+                <p class="text-sm leading-relaxed mt-3 muted">Pour mieux comprendre les frais de paiement et la tarification freelance, consultez notre <a href="/fr/blog-freelance-finance.html" class="font-semibold underline" style="color: var(--primary);">guide des frais et tarifs freelance</a>.</p>
             </div>
 
             <div class="space-y-4">
                 <h3 class="text-lg font-bold">Comment fonctionne le calculateur de frais</h3>
-                <p class="text-sm muted leading-relaxed">
-                    Le calculateur applique les tarifs standards américains pour les deux plateformes : <strong>Stripe applique 2,9 % + 0,30 USD</strong> par paiement réussi et <strong>PayPal Commercial applique 3,49 % + 0,49 USD</strong>. Il permet deux types de calcul :
-                </p>
+                <p class="text-sm muted leading-relaxed">Le calculateur utilise les tarifs nationaux standards des États-Unis : cartes en ligne nationales Stripe : 2,9 % + 0,30 $ par transaction réussie et paiements PayPal nationaux : 3,49 % + 0,49 $. Il s’agit d’estimations en USD, et non de tarifs universels applicables à tous les pays, moyens de paiement ou comptes. Consultez les tarifs actuels sur les pages officielles de <a href="https://stripe.com/pricing" target="_blank" rel="noopener">tarification Stripe</a> et <a href="https://www.paypal.com/business/paypal-business-fees" target="_blank" rel="noopener">frais professionnels PayPal</a>.</p>
                 <ul class="space-y-2 text-sm muted">
-                    <li class="flex items-start gap-2"><span class="brand font-bold">1.</span><span><strong>Je facture X</strong> : saisissez le montant brut de votre facture. L’outil affiche les frais et le montant net reçu.</span></li>
-                    <li class="flex items-start gap-2"><span class="brand font-bold">2.</span><span><strong>Je veux recevoir X</strong> : saisissez le montant net souhaité. L’outil calcule le montant brut à facturer pour que, après déduction des frais, vous receviez exactement cette somme.</span></li>
+                    <li class="flex items-start gap-2"><span class="brand font-bold">1.</span><span>Saisissez le montant brut en USD pour estimer les frais et le versement net.</span></li>
+                    <li class="flex items-start gap-2"><span class="brand font-bold">2.</span><span>Saisissez le montant net souhaité en USD pour calculer le montant brut à facturer.</span></li>
                 </ul>
             </div>
 
@@ -459,11 +459,19 @@
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Que signifie « Montant à demander ou facturer » ?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Il s’agit du calcul inversé des frais : il indique le montant à facturer pour recevoir exactement le montant net souhaité après déduction des frais de paiement. Si vous facturez X, vous recevez X moins les frais. L’outil calcule le montant brut nécessaire.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Il s’agit du montant brut à facturer pour recevoir le montant net souhaité après déduction des frais de paiement estimés.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
-                    <h3 class="text-sm font-bold mb-1">Le sélecteur de devise s’applique-t-il aux deux calculateurs ?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Oui. Modifiez la devise une seule fois en haut du panneau : les résultats des frais de paiement et des revenus contractuels seront immédiatement mis à jour.</p>
+                    <h3 class="text-sm font-bold mb-1">Quelle devise utilise le calculateur de frais de paiement ?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Le calculateur de frais de paiement utilise uniquement l’USD et ne convertit pas les devises. Le sélecteur de devise s’applique uniquement au calculateur distinct des revenus contractuels.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">Ces frais sont-ils exacts pour tous les comptes Stripe ou PayPal ?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Non. Il s’agit d’estimations standards pour les paiements nationaux aux États-Unis. Les frais réels peuvent varier selon le pays, le moyen de paiement, le type de carte, le contrat du compte, les paiements internationaux et la conversion de devises. Consultez les tarifs actuels du fournisseur pour votre compte.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">Puis-je utiliser ces tarifs pour des paiements hors des États-Unis ?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Non. Le calculateur n’estime pas les tarifs des autres pays ni les paiements transfrontaliers. Consultez les tarifs locaux du fournisseur et ajoutez les éventuels frais internationaux ou de conversion.</p>
                 </div>
             </div>
         </section>
@@ -739,8 +747,8 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         window.toggleTheme = toggleTheme;
 
         var GATEWAYS = {
-            stripe: { rate: 0.029,  fixed: 0.30, label: 'Frais : 2,9 % + 0,30 USD (tarif standard)' },
-            paypal: { rate: 0.0349, fixed: 0.49, label: 'Frais : 3,49 % + 0,49 USD (tarif standard)' }
+            stripe: { rate: 0.029, fixed: 0.30, label: 'Frais : 2,9 % + 0,30 $ (cartes nationales aux États-Unis)' },
+            paypal: { rate: 0.0349, fixed: 0.49, label: 'Frais : 3,49 % + 0,49 $ (paiements PayPal nationaux aux États-Unis)' }
         };
 
         function money(n) {
@@ -789,11 +797,11 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             if (mode === 'net') {
                 netBtn.style.background = 'var(--card)'; netBtn.style.color = 'var(--text)'; netBtn.style.boxShadow = '0 1px 2px rgba(0,0,0,0.05)'; netBtn.setAttribute('aria-pressed', 'true');
                 grossBtn.style.background = 'transparent'; grossBtn.style.color = 'var(--text-muted)'; grossBtn.style.boxShadow = 'none'; grossBtn.setAttribute('aria-pressed', 'false');
-                lbl.textContent = 'Montant que vous facturez';
+                lbl.textContent = 'Montant facturé (USD)';
             } else {
                 grossBtn.style.background = 'var(--card)'; grossBtn.style.color = 'var(--text)'; grossBtn.style.boxShadow = '0 1px 2px rgba(0,0,0,0.05)'; grossBtn.setAttribute('aria-pressed', 'true');
                 netBtn.style.background = 'transparent'; netBtn.style.color = 'var(--text-muted)'; netBtn.style.boxShadow = 'none'; netBtn.setAttribute('aria-pressed', 'false');
-                lbl.textContent = 'Montant net souhaité';
+                lbl.textContent = 'Montant net souhaité (USD)';
             }
             calcPaymentFee();
         }
@@ -827,7 +835,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
 
         function calcPaymentFee() {
             var gw = document.getElementById('feeGateway').value;
-            var sym = getCurrency();
+            var sym = '$';
             var amt = num('feeAmount');
             var cfg = GATEWAYS[gw] || GATEWAYS.stripe;
 
