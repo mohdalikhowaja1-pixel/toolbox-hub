@@ -214,30 +214,28 @@ GSC Wizard reports no Bing Webmaster API key configured, so Bing traffic/backlin
 
 | Priority | Action | Status |
 |---|---|---|
-| P0 | Verify /index.html status, redirect and canonical; audit homepage links | Pending |
+| P0 | Normalize English homepage links to canonical root; preserve Google-recognized canonical behavior | Completed on development branch: 385 anchors across 56 pages; no redirect/canonical changes |
 | P1 | Monitor 168 URL indexing after launch | Monitoring |
 | P1 | Inspect Fee Calculator rates/formulas and official sources | Pending |
 | P1 | Review CV Maker intent and PDF export QA | Pending |
-| P1 | Review Text Suite guide title/content without tool-page cannibalization | Pending |
+| P1 | Review Text Suite guide title/content without tool-page cannibalization | Completed in EN/ES/FR; informational intent and Google word-count guidance corrected |
 | P1 | Confirm owner/control of DEV article and correct broad privacy claims if authorized | Owner confirmation required |
 | P1 | Design useful GA4 success/export events without collecting user content | Design only |
 | P2 | Submit to a small number of relevant directories and communities | Not submitted |
-| P2 | Build editorial backlink prospect tracker and outreach assets | Not started |
+| P2 | Build editorial backlink prospect tracker and outreach assets | Prepared: MYTOOLX-BACKLINK-OUTREACH-TRACKER.md; no submissions yet |
 | P2 | Research Spanish/French keyword clusters after post-launch data arrives | Awaiting data |
 | P2 | Configure Bing API/IndexNow only if owner chooses | Not configured |
 
 ## Next-session checklist
 
-1. Verify /index.html and / over HTTP, including status, redirect and canonical.
-2. Audit homepage links in all 56 English pages; prepare a development-only normalization proposal if justified.
-3. Inspect Fee Calculator presets/formulas against official provider fee pages.
-4. Draft a more descriptive Text Suite guide title that does not compete with the tool page.
-5. Confirm ownership of the DEV article and prepare accurate replacement copy if authorized.
-6. Recheck GSC indexing after Google has had time to crawl new language URLs.
-7. Build a backlink prospect tracker: target, relevance, cost, link qualification, referral potential, status and next action.
-8. Wait for OpenSEO credits before any paid keyword/backlink metrics.
-9. Prepare implementation proposals on multilingual-expansion only after research is complete.
-10. Obtain explicit approval before any publishing/production action.
+1. Continue remaining source-level SEO corrections on `multilingual-expansion`; preserve the existing keyword ownership map and avoid keyword stuffing.
+2. Review remaining tool and guide page clusters for useful contextual links, ensuring each page keeps one distinct search intent.
+3. Keep Fee Calculator implementation for the next phase after the remaining SEO development batch is complete, as requested.
+4. Complete the prepared backlink outreach plan only after owner approval for external submissions; check for existing profiles before creating any listing.
+5. Confirm ownership/control of the DEV article before changing its broad privacy claims.
+6. Defer Search Console indexing checks and the next OpenSEO audit until the development work is complete, then allow time for production changes to be crawled.
+7. Wait for OpenSEO credits before any paid keyword/backlink metrics; do not invent search-volume or difficulty figures.
+8. Complete final static validation, prepare a consolidated change report, and request explicit approval before any production merge or deployment.
 
 ## References
 
