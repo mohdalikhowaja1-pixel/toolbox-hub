@@ -2324,3 +2324,18 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 2. Inspect inline application scripts for logic drift without changing intentional localized UI text.
 3. Perform browser-based functional, responsive, theme and accessibility checks using the local HTTP preview.
 4. Keep production release blocked until all remaining checks pass and Ali explicitly approves deployment.
+
+
+## AI and text-tool structural parity — 2026-12-01
+
+- Compared English, Spanish and French DOM ID sets and external script source sets for AI Bio Generator, Article Outline, Prompt Studio, Text Suite and Text Summarizer.
+- All five triplets passed: DOM IDs matched exactly across EN/ES/FR, and external script source sets matched exactly. Per-page ID counts were 27, 26, 33, 34 and 27 respectively.
+- Combined deep static structure sampling now covers 17 triplets (51 HTML files) across calculators/converters, utilities, games/typing and AI/text tools. Every sampled triplet retained identical DOM ID sets and external script dependencies across locales.
+- This is static structural parity only. It does not validate AI provider/API responses, generated output quality, quota/error handling, copy/download controls or live browser behavior.
+- No page source or app logic was modified. No Actions workflow, merge, deployment, publishing-branch change or `main` modification occurred.
+
+### Next QA actions
+1. Extend structural parity checks to CV Maker and remaining tool families.
+2. Inspect inline application scripts for logic drift while preserving localized UI strings.
+3. Complete real-browser interaction, responsive, theme, keyboard/focus and console/network checks using localhost HTTP.
+4. Keep production unchanged until all QA is complete and Ali explicitly approves release.
