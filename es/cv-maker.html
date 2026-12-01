@@ -439,7 +439,7 @@
                 <!-- LEFT: FORM -->
                 <div class="cv-editor space-y-6 min-w-0">
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">1. Datos personales</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">1. Datos personales</h2>
                         <div class="space-y-3">
                             <input type="text" id="inpName" oninput="updateCV()" aria-label="Nombre completo" placeholder="Nombre completo" class="input-field w-full p-3 rounded-xl text-sm font-bold" autocomplete="name">
                             <input type="text" id="inpTitle" oninput="updateCV()" aria-label="Cargo profesional" placeholder="Cargo profesional (p. ej., contador sénior)" class="input-field w-full p-3 rounded-xl text-sm" autocomplete="organization-title">
@@ -453,7 +453,7 @@
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">2. Perfil profesional</h3>
+                            <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">2. Perfil profesional</h2>
                             <button type="button" data-fix-for="inpSummary" onclick="fixWithAI('inpSummary', this)" class="text-[10px] font-bold text-indigo-500 hover:text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md border border-indigo-100 flex items-center gap-1">✨ Corrección rápida</button>
                         </div>
                         <textarea id="inpSummary" oninput="updateCV()" rows="3" aria-label="Perfil profesional" placeholder="Breve resumen de tu experiencia..." class="input-field w-full p-3 rounded-xl text-sm" autocomplete="off"></textarea>
@@ -461,7 +461,7 @@
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">3. Experiencia laboral</h3>
+                            <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">3. Experiencia laboral</h2>
                             <button type="button" aria-label="Añadir experiencia laboral" onclick="addExperience()" class="btn-3d btn-chip px-2 py-1 text-[10px] font-bold">+ Añadir</button>
                         </div>
                         <div id="experienceContainer" class="space-y-4"></div>
@@ -469,29 +469,29 @@
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">4. Formación académica</h3>
+                            <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">4. Formación académica</h2>
                             <button type="button" aria-label="Añadir formación académica" onclick="addEducation()" class="btn-3d btn-chip px-2 py-1 text-[10px] font-bold">+ Añadir</button>
                         </div>
                         <div id="educationContainer" class="space-y-4"></div>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">5. Habilidades</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">5. Habilidades</h2>
                         <textarea id="inpSkills" oninput="updateCV()" rows="2" aria-label="Habilidades, separadas por comas" placeholder="p. ej., gestión de proyectos, análisis de datos, Python" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">6. Certificaciones</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">6. Certificaciones</h2>
                         <textarea id="inpCerts" oninput="updateCV()" rows="2" aria-label="Certificaciones, separadas por comas o líneas nuevas" placeholder="p. ej., certificación PMP (2022)" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">7. Idiomas</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">7. Idiomas</h2>
                         <input type="text" id="inpLangs" oninput="updateCV()" aria-label="Idiomas, separados por comas" placeholder="p. ej., inglés (nativo), español (fluido)" class="input-field w-full p-3 rounded-xl text-sm">
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">8. Referencias</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">8. Referencias</h2>
                         <textarea id="inpRefs" oninput="updateCV()" rows="2" aria-label="Referencias" placeholder="p. ej., disponibles a solicitud" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
                 </div>
