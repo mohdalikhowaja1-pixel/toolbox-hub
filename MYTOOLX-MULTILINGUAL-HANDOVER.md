@@ -2391,3 +2391,11 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Added the sitemap status (168 URLs, downloaded, 0 warnings/errors), query-anonymization analysis, no visible query cannibalization, and the low-volume ranking-opportunity result to `MYTOOLX-SEO-RESEARCH-HANDOVER.md`.
 - Reused the existing OpenSEO keyword map and technical SEO audit instead of repeating those jobs. The November 27 audit snapshot reported 12 backlinks from 6 referring domains; treat as historical, not current.
 - The SEO research file is the authoritative resume point for future SEO work. No production files or settings were changed.
+
+
+## SEO follow-up checkpoint — 2026-12-01
+
+- Read MYTOOLX-SEO-RESEARCH-HANDOVER.md for the completed English homepage-link audit (56 pages, 385 relative index.html anchors), Spanish/French link audit (112 pages, no relative index.html links), and Fee Calculator source issue confirmed across EN/ES/FR.
+- The live / versus /index.html redirect observation is conflicting across browser automation and fetch extraction. Do not modify canonical or hosting redirect until raw HTTP headers/configuration are verified.
+- Recommended development-only work after that verification: normalize English homepage anchors to / and scope the payment-fee calculator to USD domestic pricing while separating contract-currency selection. Preserve formulas/design; test all three languages.
+- No source files or live site were changed. Continue on multilingual-expansion only; no merge or deployment without explicit permission.
