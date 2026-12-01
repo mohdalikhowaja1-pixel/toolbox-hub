@@ -2294,3 +2294,18 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 2. Begin deeper English-versus-localized functional parity review for calculators, converters, generators and games, preserving all application logic.
 3. Complete real-browser responsive, theme, keyboard/focus and console/network checks using the local HTTP preview.
 4. Recheck production routes before release. Keep production unchanged until all checks pass and Ali explicitly approves deployment.
+
+
+## Functional-structure parity sampling — 2026-12-01
+
+- Compared English, Spanish and French source structure for four calculator/converter triplets: Fee Calculator, Loan EMI, SIP Calculator and Unit Converter.
+- All four triplets had identical sets of HTML element IDs across the three locales. Their external script source sets also matched exactly, including the shared language switcher, analytics and advertising scripts. Per-page ID counts were 56, 31, 31 and 26 respectively.
+- Repeated the comparison for QR Code Generator, Image Compressor, Base64 Tool and JSON Formatter. All four triplets again had identical ID sets and identical script source sets across EN/ES/FR. Per-page ID counts were 29, 35, 28 and 26 respectively.
+- This is a static parity check. It supports that translated pages retain the same DOM hooks and script dependencies as English originals; it does not execute or prove the underlying app functions, external CDN availability, download/copy behavior or runtime console health.
+- No page source or application logic was modified. No Actions workflow, merge, deployment, publishing-branch change or `main` modification occurred.
+
+### Next QA actions
+1. Extend DOM-ID and script-source parity checks to games and text tools.
+2. Review inline application scripts for unintended logic changes while excluding localized UI strings from the comparison.
+3. Complete browser-based interaction, responsive, theme and accessibility tests on the local HTTP preview.
+4. Keep production release blocked until the remaining checks pass and Ali explicitly approves deployment.
