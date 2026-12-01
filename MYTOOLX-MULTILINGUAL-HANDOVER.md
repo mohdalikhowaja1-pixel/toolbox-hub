@@ -2506,3 +2506,11 @@ Corrected `blog-grammar-guide.html` on the development branch. The updated parag
 The Spanish and French guides already disclose LanguageTool/optional AI processing; they were not changed in this batch. CV Maker quick proofreading was inspected: the relevant quick-proofread implementation is local and the observed fetch in that file belongs to the voluntary feedback form, not the CV text proofreading flow. No CV privacy wording change was needed.
 
 No app logic, calculations, form behavior, user data handling, canonical, hreflang or visual design was changed. No OpenSEO audit or live-site recheck was run. Production and `main` remain unchanged.
+
+
+## CV Guide privacy disclosure alignment — 2026-12-01
+
+- The latest development branch commit `75e82c6faaefc603925fd437ddceb1cbefd3f9f1` updates `fr/blog-cv-guide.html` to clarify that CV field content is processed in the browser and is not sent to MyToolX servers, while the separate community feedback form sends its submission to the feedback service for moderation.
+- Re-fetched and compared the English, Spanish and French CV Guide passages. All three now communicate the same scope: CV content stays in the browser and is not sent to MyToolX servers; the separate community feedback form is transmitted for moderation. The wording is localized rather than mechanically copied.
+- No CV builder logic, form behavior, identifiers, canonical, hreflang or visual design was changed in this correction.
+- This is a source-level content accuracy check only. No OpenSEO audit, live-site recheck, merge or deployment was performed. Production and `main` remain unchanged.
