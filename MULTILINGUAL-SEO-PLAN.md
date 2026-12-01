@@ -202,3 +202,8 @@ A source audit of all 168 pages found one H1 and the expected canonical on every
 ## Google indexing follow-up — 2026-12-01
 
 Google URL Inspection confirms the English root and both Spanish/French homepages are submitted and indexed with correct canonicals. The Spanish/French Fee Calculator and CV Maker samples are still unknown to Google. Full results and timestamps are in MYTOOLX-SEO-RESEARCH-HANDOVER.md. The /index.html URL is a Google-recognized alternate canonical to /; do not change canonical or hosting redirects.
+
+
+## Priority page indexing and backlink API note — 2026-12-01
+
+Six English priority pages (Fee Calculator, CV Maker, Text Suite, its guide, Prompt Studio and Image Compressor) all passed Google URL Inspection with matching canonicals. OpenSEO backlink overview/profile calls are credit-consuming and should not be used while the project reports insufficient credits. See MYTOOLX-SEO-RESEARCH-HANDOVER.md for crawl dates and quota.
