@@ -2234,3 +2234,20 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 3. Check desktop and mobile widths, theme toggle coexistence, keyboard operation, focus visibility and dropdown clipping/overlap.
 4. Test app interactions and compare functional behavior with English originals without altering app logic.
 5. Keep production release blocked until all checks pass and Ali explicitly approves deployment.
+
+
+## Representative multilingual shell audit — 2026-12-01
+
+- Continued source-level QA after Ali confirmed that the local HTTP preview displays CSS and the language switcher correctly.
+- Inspected 12 page triplets (36 HTML files) on `multilingual-expansion`: homepage, Grammar Checker, CV Maker, WordStorm, About, Contact, Privacy, Terms, Blog index, Community, Blog Grammar Guide and Giveaway.
+- All 36 checked files had the expected `<html lang>` value for their locale, exactly one `lang-switcher.css` reference, exactly one deferred `lang-switcher.js` reference, a `#themeToggle` element, a site header, four hreflang alternate declarations, and a viewport meta declaration.
+- The check confirms required source markup is consistently present in these 36 sampled files. It does not establish correct runtime behavior on every page, responsive layout quality, CSS load success for every dependency, menu interaction, or mobile visual quality.
+- A broader attempted fetch of additional paths returned 404 because the guessed `blog-index.html` filename does not exist; the repository's blog landing page is `blog.html`. No source files were changed as a result.
+- CSS/JS source review: switcher is inserted immediately after `#themeToggle` (header fallback exists); menu uses explicit hreflang declarations and preserves query/hash; Escape closes the menu and returns focus to the trigger; narrow screens hide the language name but retain flag/caret. Browser keyboard/focus, dropdown clipping and real mobile visual checks are still outstanding.
+- Production routes remain unlaunched at the last verified check. Recheck the current production URLs and HTTP status before any release plan. No production change, workflow dispatch, merge, publishing-branch change, or `main` modification occurred.
+
+### Next QA actions
+1. Continue source checks across additional tool/game and blog page families, focusing on header consistency, switcher asset references, responsive viewport and hreflang.
+2. Run the user's local HTTP preview through representative desktop/mobile widths and test switcher navigation between EN/ES/FR, theme coexistence and keyboard focus.
+3. Continue application behavior regression on calculators, generators, converters, games and PDF/image tools.
+4. Keep all release actions blocked pending full QA and Ali's explicit approval.
