@@ -2375,3 +2375,12 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 2. Continue functional regression for PDF export, calculators, generators, games and API-dependent tools.
 3. Verify all localized sitemap URLs and reciprocal hreflang declarations after launch; monitor Search Console indexing and crawl errors.
 4. Begin multilingual SEO and backlink promotion only after the post-launch technical checks are stable.
+
+
+## SEO research checkpoint — 2026-12-01
+
+- Read `MYTOOLX-SEO-RESEARCH-HANDOVER.md` for the current SEO research report, Search Console and GA4 findings, competitor observations, backlink acquisition plan, implementation backlog and exact resume steps.
+- Read `MULTILINGUAL-SEO-PLAN.md` after this handover as usual; it now links to the SEO research handover.
+- Research only: no production source, account configuration, publishing branch, GitHub Pages source or `main` was changed.
+- OpenSEO keyword research returned `INSUFFICIENT_CREDITS`; do not retry credit-consuming research until credits are available.
+- Next SEO actions: verify `/index.html` normalization, inspect Fee Calculator rates, review Text Suite guide title/content, confirm ownership of the public DEV article's broad privacy claims, and monitor new multilingual indexing.
