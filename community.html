@@ -17,9 +17,6 @@
     <title>MyToolX Community — Reviews, Ratings &amp; Feature Ideas</title>
     <meta name="description" content="Read reviews and ratings of MyToolX free online tools, typing games and productivity tools. Share feedback and feature ideas today.">
     <link rel="canonical" href="https://mytoolx.org/community.html">
-    <link rel="alternate" hreflang="en" href="https://mytoolx.org/community.html">
-    
-
     <!-- OPEN GRAPH & TWITTER -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MyToolX">
@@ -36,6 +33,7 @@
     <meta name="twitter:image" content="https://mytoolx.org/og-image-v2.png">
     <meta name="twitter:image:alt" content="MyToolX Community Hub">
 
+    <!-- HREFLANG -->
     <!-- FAVICON & PWA -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
     <link rel="manifest" href="manifest.json">
@@ -145,8 +143,6 @@
     </style>
 
     <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
 
     <!-- STRUCTURED DATA -->
     <script type="application/ld+json">
@@ -173,12 +169,19 @@
           "mainEntity": [
             { "@type": "Question", "name": "Do I need an account to leave a review?", "acceptedAnswer": { "@type": "Answer", "text": "No. You can submit a rating, review or feature idea in under 30 seconds with zero registration or personal details." } },
             { "@type": "Question", "name": "When will my review appear on this page?", "acceptedAnswer": { "@type": "Answer", "text": "All submissions enter a moderation queue first. Once verified by our team, your review is published automatically and updates the community statistics." } },
-            { "@type": "Question", "name": "Does using normal MyToolX tools upload my files?", "acceptedAnswer": { "@type": "Answer", "text": "Never. Your images, PDFs, resumes and text stay 100% on your device. Only the feedback you voluntarily submit through this form is sent to our moderation board." } }
+            { "@type": "Question", "name": "Does using normal MyToolX tools upload my files?", "acceptedAnswer": { "@type": "Answer", "text": "Many tools process files and text locally in your browser, but some features send the content needed to external providers. Check each tool's privacy notice before using it. Only feedback you voluntarily submit through this form is sent to our moderation board." } }
           ]
         }
       ]
     }
     </script>
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/community.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/community.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/community.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/community.html">
+
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -408,7 +411,7 @@
                             <span>Does using normal MyToolX tools upload my files?</span>
                             <span class="chev" aria-hidden="true">▾</span>
                         </summary>
-                        <p class="text-xs muted mt-2 leading-relaxed">Never. Your images, PDFs, resumes and text stay 100% on your device. Only the feedback you voluntarily submit through this form is sent to our moderation board.</p>
+                        <p class="text-xs muted mt-2 leading-relaxed">Many tools process files and text locally in your browser, but some features send the content needed to external providers. Check each tool's privacy notice before using it. Only feedback you voluntarily submit through this form is sent to our moderation board.</p>
                     </details>
                 </div>
             </article>
@@ -631,5 +634,6 @@ MyToolX provides free browser-based tools for writers, freelancers and developer
       });
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

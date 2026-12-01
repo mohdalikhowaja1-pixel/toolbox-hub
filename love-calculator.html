@@ -19,6 +19,12 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/love-calculator.html">
 
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/love-calculator.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/love-calculator.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/love-calculator.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/love-calculator.html">
+
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
 
@@ -70,7 +76,7 @@
           "featureList": [
             "Numerology name matching",
             "Instant compatibility score",
-            "100% client-side processing"
+            "Local name processing"
           ]
         },
         {
@@ -96,7 +102,7 @@
               "name": "Is my personal data or name saved on your server?", 
               "acceptedAnswer": { 
                 "@type": "Answer", 
-                "text": "Absolutely not. This entire tool runs locally in your web browser. We never see, store, or transmit the names you enter. Your privacy is completely protected." 
+                "text": "The calculator processes the names locally in your browser and does not send them to MyToolX. Basic site analytics may still process general usage information, as explained in our Privacy Policy." 
               } 
             },
             { 
@@ -236,8 +242,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -397,11 +402,11 @@
         <article class="surface rounded-3xl shadow-md p-6 sm:p-10 mb-10 space-y-6">
             <h2 class="text-xl sm:text-2xl font-bold border-b pb-3" style="color: var(--text); border-color: var(--card-border);">Understanding Love Compatibility & Numerology</h2>
             <p class="text-sm muted leading-relaxed">
-                Throughout history, humans have sought ways to understand the subtle energetic dynamics between romantic partners. From ancient Chaldean numerology to modern psychometrics, analyzing name vibrations provides fascinating insights into interpersonal chemistry.
+                This calculator uses a playful numerology tradition to turn two names into an entertainment score. It does not measure real compatibility, personality, psychology or relationship quality.
             </p>
             <h3 class="text-lg font-bold mt-4" style="color: var(--text);">How Name Vibrations Work</h3>
             <p class="text-sm muted leading-relaxed">
-                In Pythagorean numerology, every letter corresponds to a unique numerical frequency. When two names are brought together in a relationship, their numerical values create either constructive or frictional energy. Our calculator processes these letter vibrations deterministically to evaluate natural harmony.
+                In Pythagorean numerology, each letter is assigned a number according to a traditional chart. This is a symbolic belief system, not a scientific measurement. The calculator applies a fixed rule to those letter values to produce a playful score, not a prediction about a relationship.
             </p>
 
             <!-- NEW FAQ SECTION -->
@@ -414,7 +419,7 @@
                 </details>
                 <details class="faq-item">
                     <summary>Is my personal data or name saved on your server?</summary>
-                    <div class="faq-answer">Absolutely not. This entire tool runs locally in your web browser. We never see, store, or transmit the names you enter. Your privacy is completely protected.</div>
+                    <div class="faq-answer">The calculator processes the names locally in your browser and does not send them to MyToolX. Basic site analytics may still process general usage information, as explained in our Privacy Policy.</div>
                 </details>
                 <details class="faq-item">
                     <summary>Can a low score mean my relationship is doomed?</summary>
@@ -1109,5 +1114,6 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
     </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

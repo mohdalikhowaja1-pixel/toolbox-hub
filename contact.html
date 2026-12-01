@@ -17,7 +17,13 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/contact.html">
 
-    <!-- Favicon (inline SVG) -->
+    
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/contact.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/contact.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/contact.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/contact.html">
+<!-- Favicon (inline SVG) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📬</text></svg>">
 
 <link rel="manifest" href="manifest.json">
@@ -120,8 +126,7 @@
         ::selection { background: rgba(79,70,229,0.25); }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -588,7 +593,7 @@
                 authorName: authorName,
                 country: country,
                 recommendation: "",
-                language: "en"
+                language: document.documentElement.lang || "en"
             };
 
             if (formType === "suggestion") {
@@ -723,5 +728,6 @@
     }
     </script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

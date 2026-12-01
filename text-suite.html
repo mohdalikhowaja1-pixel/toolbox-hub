@@ -19,6 +19,12 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/text-suite.html">
 
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/text-suite.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/text-suite.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/text-suite.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/text-suite.html">
+
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
 
@@ -78,7 +84,7 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "Does this tool save or store my text on a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. All word counting and case conversions take place 100% locally inside your browser to ensure complete privacy." } },
+            { "@type": "Question", "name": "Does this tool save or store my text on a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Word counting and case conversion run locally in your browser, and this tool does not upload the text you enter. Basic website analytics may still process usage information; see our Privacy Policy." } },
             { "@type": "Question", "name": "How is the estimated reading time calculated?", "acceptedAnswer": { "@type": "Answer", "text": "Reading time is calculated based on the standard average reading speed of 200 words per minute." } }
           ]
         }
@@ -202,8 +208,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -345,7 +350,7 @@
                     </a>
                     <a href="ai-bio-generator.html" class="related-card block rounded-2xl p-4">
                         <div class="text-2xl mb-1">✨</div>
-                        <div class="font-bold text-sm" style="color: var(--text);">AI Bio Generator</div>
+                        <div class="font-bold text-sm" style="color: var(--text);">Bio Template Generator</div>
                         <div class="text-xs muted">LinkedIn &amp; Social Bios</div>
                     </a>
                 </div>
@@ -357,7 +362,7 @@
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Does this tool save or store my text on a server?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. All word counting and case conversions take place 100% locally inside your browser to ensure complete privacy.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. Word counting and case conversion run locally in your browser, and this tool does not upload the text you enter. Basic website analytics may still process usage information; see our Privacy Policy.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">How is the estimated reading time calculated?</h3>
@@ -452,7 +457,7 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                         
                         <!-- Row 8 -->
                         <a href="article-outline.html">Article Outline</a>
-                        <a href="ai-bio-generator.html">AI Bio Generator</a>
+                        <a href="ai-bio-generator.html">Bio Template Generator</a>
                         
                         <!-- Row 9 -->
                         <a href="love-calculator.html">Love Calculator</a>
@@ -460,7 +465,7 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
  
                         
                         <!-- Row 10 (Extra space filled) -->
-                         <a href="text-summarizer.html">AI Summarizer</a>
+                         <a href="text-summarizer.html">Text Summarizer</a>
                         <a href="color-converter.html">Color Converter</a>
 			<a href="math-sprint.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Math Sprint Game</a>
                         <a href="wordstorm.html" class="footer-game-link"><span aria-hidden="true">⭐</span> WordStorm Game</a>
@@ -901,5 +906,6 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
     </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

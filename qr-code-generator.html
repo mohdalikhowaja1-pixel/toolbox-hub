@@ -19,6 +19,12 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/qr-code-generator.html">
 
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/qr-code-generator.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/qr-code-generator.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/qr-code-generator.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/qr-code-generator.html">
+
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
 
@@ -197,8 +203,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -269,7 +274,7 @@
             
             <div class="flex items-center justify-between gap-3 flex-wrap mb-4 pb-4 border-b" style="border-color: var(--card-border);">
                 <h1 class="text-xl sm:text-2xl font-black flex items-center gap-2" style="color: var(--text);">
-                    📱 Free QR Code Generator — High-Res &amp; 100% Private
+                    📱 Free Static QR Code Generator — High Resolution
                 </h1>
                 <button type="button" onclick="clearQR()" class="btn-3d btn-chip px-3.5 py-2 text-xs font-bold">Clear</button>
             </div>
@@ -294,7 +299,7 @@
 
         <article class="surface rounded-3xl shadow-md p-6 sm:p-8 mb-10 space-y-6">
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
-                <h2 class="text-xl font-bold">Fast &amp; Private QR Code Creation</h2>
+                <h2 class="text-xl font-bold">Fast QR Code Creation in Your Browser</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
                     Quick Response (QR) codes have become an essential link between the physical and digital worlds. From sharing website URLs, restaurant menus, and plain text, QR codes provide instant, friction-free access for mobile users without manual typing.
                 </p>
@@ -307,8 +312,8 @@
                     <p class="text-xs muted">Generates clean matrix codes optimized for quick camera focusing across Android and iOS smartphone devices.</p>
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                    <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🔒 100% Static &amp; Permanent</h3>
-                    <p class="text-xs muted">All generated QR codes store encoded data directly in the matrix image. They never expire and contain zero tracking redirects.</p>
+                    <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🔒 Static Codes with Direct Data</h3>
+                    <p class="text-xs muted">All generated QR codes store encoded data directly in the matrix image. A static code does not rely on a redirect service and the code itself does not expire. Any website or file linked by it must remain available.</p>
                 </div>
             </div>
 
@@ -345,7 +350,7 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Do the generated QR codes ever expire?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. These are static QR codes where the destination data or URL is embedded directly inside the code matrix. As long as your destination link or text remains active, the QR code will work forever.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. These are static QR codes that store the destination directly. The code itself does not expire, but a linked website or file must remain available.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Are my target URLs or QR inputs saved on any server?</h3>
@@ -917,5 +922,6 @@ MyToolX offers free browser-based tools for writers, freelancers and developers.
     </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

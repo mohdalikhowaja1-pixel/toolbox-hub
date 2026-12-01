@@ -19,6 +19,12 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/color-converter.html">
 
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/color-converter.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/color-converter.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/color-converter.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/color-converter.html">
+
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
 
@@ -195,8 +201,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -354,7 +359,7 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Are my custom color codes saved or tracked anywhere?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. All rendering and string conversions happen entirely on your local device via JavaScript, ensuring zero data transmission or logging.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Color conversions run locally in your browser, and this tool does not send the values you enter to a server. Basic site analytics may still process general usage information, as described in our Privacy Policy.</p>
                 </div>
             </div>
         </section>
@@ -930,5 +935,6 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
     </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

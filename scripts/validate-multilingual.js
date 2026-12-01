@@ -1,0 +1,190 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const ROOT = process.cwd();
+const BASE = 'https://mytoolx.org';
+const errors = [];
+const stats = { urls: 0, en: 0, es: 0, fr: 0, blogArticles: 0, identifierTriplets: 0 };
+const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
+const fail = message => errors.push(message);
+function attr(tag, name) {
+  const match = tag.match(new RegExp('(?:^|\\s)' + name + '=["\\x27]([^"\\x27]*)["\\x27]', 'i'));
+  return match ? match[1] : null;
+}
+function langOf(p) { return p === '/es' || p.startsWith('/es/') ? 'es' : p === '/fr' || p.startsWith('/fr/') ? 'fr' : 'en'; }
+function relativeOf(p) { const lang = langOf(p); return p === '/' || p === '/es/' || p === '/fr/' ? '' : lang === 'en' ? p.slice(1) : p.replace(/^\/(es|fr)\//, ''); }
+function localized(relative, lang) { return BASE + (!relative ? (lang === 'en' ? '/' : '/' + lang + '/') : (lang === 'en' ? '/' + relative : '/' + lang + '/' + relative)); }
+function htmlFile(p) { return p === '/' ? 'index.html' : p === '/es/' || p === '/fr/' ? p.slice(1) + 'index.html' : p.slice(1); }
+function sequence(s, re) { return [...s.matchAll(re)].map(m => m[1]); }
+function walkJson(v, visit) {
+  if (Array.isArray(v)) return v.forEach(x => walkJson(x, visit));
+  if (!v || typeof v !== 'object') return;
+  visit(v); Object.values(v).forEach(x => walkJson(x, visit));
+}
+function checkLocalTargets(source, file) {
+  const baseUrl = new URL(file, BASE + '/');
+  const refs = [...source.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)];
+  for (const match of refs) {
+    const value = match[1].trim();
+    if (!value || /^(?:#|mailto:|tel:|javascript:|data:|blob:)/i.test(value)) continue;
+    let target;
+    try { target = new URL(value, baseUrl); } catch (error) { fail(file + ': invalid local reference ' + value); continue; }
+    if (target.hostname !== new URL(BASE).hostname) continue;
+    let pathname;
+    try { pathname = decodeURIComponent(target.pathname); } catch (error) { fail(file + ': invalid encoded path ' + value); continue; }
+    if (pathname === '/es' || pathname === '/fr') pathname += '/';
+    if (pathname.endsWith('/')) pathname += 'index.html';
+    let local = path.resolve(ROOT, '.' + pathname);
+    if (local !== ROOT && !local.startsWith(ROOT + path.sep)) { fail(file + ': target escapes repository root ' + value); continue; }
+    if (fs.existsSync(local) && fs.statSync(local).isDirectory()) local = path.join(local, 'index.html');
+    if (!fs.existsSync(local)) fail(file + ': missing local target ' + value);
+  }
+}
+
+function compareTriplet(relative) {
+  const files = [relative, 'es/' + relative, 'fr/' + relative];
+  const sources = files.map(read);
+  const checks = [
+    ['id', /\bid=["\x27]([^"\x27]+)["\x27]/g],
+    ['function', /\bfunction\s*\*?\s+([\p{ID_Start}_$][\p{ID_Continue}$]*)\s*\(/gu],
+    ['handler', /\b(on(?:click|input|change|submit|keyup|keydown|load|error))=/gi]
+  ];
+  for (const [label, re] of checks) {
+    const base = sequence(sources[0], re);
+    for (let i = 1; i < 3; i++) if (JSON.stringify(base) !== JSON.stringify(sequence(sources[i], re))) fail(files[i] + ': ' + label + ' sequence differs from English');
+  }
+  const namedControls = source => [...source.matchAll(/<(?:form|input|select|textarea|button|fieldset|output)\b[^>]*>/gi)]
+    .map(match => attr(match[0], 'name')).filter(Boolean);
+  const baseNames = namedControls(sources[0]);
+  for (let i = 1; i < 3; i++) if (JSON.stringify(baseNames) !== JSON.stringify(namedControls(sources[i]))) fail(files[i] + ': form-control name sequence differs from English');
+  stats.identifierTriplets++;
+}
+const sitemap = read('sitemap.xml');
+const blocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+const locs = [];
+const pageRows = [];
+for (const m of blocks) {
+  const block = m[1], lm = block.match(/<loc>([^<]+)<\/loc>/);
+  if (!lm) { fail('Sitemap URL block missing loc'); continue; }
+  const loc = lm[1].trim(), u = new URL(loc), p = u.pathname, lang = langOf(p), relative = relativeOf(p), file = htmlFile(p);
+  locs.push(loc); stats[lang]++;
+  if (!fs.existsSync(path.join(ROOT, file))) fail('Missing sitemap page ' + file);
+  const alts = [...block.matchAll(/<xhtml:link\b([^>]*)\/?\s*>/g)].map(x => ({lang: attr(x[1], 'hreflang'), href: attr(x[1], 'href')}));
+  const expected = { en: localized(relative, 'en'), es: localized(relative, 'es'), fr: localized(relative, 'fr'), 'x-default': localized(relative, 'en') };
+  if (alts.length !== 4) fail(loc + ': expected 4 sitemap hreflang links');
+  for (const code of Object.keys(expected)) if (!alts.some(a => a.lang === code && a.href === expected[code])) fail(loc + ': incorrect sitemap hreflang ' + code);
+  pageRows.push({loc, file, lang, relative});
+}
+stats.urls = locs.length;
+if (new Set(locs).size !== locs.length) fail('Duplicate sitemap loc URL');
+if (stats.urls !== 168 || stats.en !== 56 || stats.es !== 56 || stats.fr !== 56) fail('Sitemap must contain 56 URLs per language (168 total)');
+
+// Ensure the sitemap covers the complete public English page inventory and its
+// Spanish/French counterparts, rather than merely containing 56 URLs per locale.
+const sitemapSet = new Set(locs);
+for (const loc of locs) {
+  const url = new URL(loc);
+  if (url.protocol !== 'https:' || url.hostname !== new URL(BASE).hostname) {
+    fail('Sitemap URL must use the production HTTPS origin: ' + loc);
+  }
+  if (url.pathname === '/es' || url.pathname === '/fr') fail('Localized sitemap URL must end with a slash: ' + loc);
+}
+const expectedSitemap = new Set();
+for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
+  if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+  const file = entry.name;
+  const source = read(file);
+  const head = source.match(/<head\b[\s\S]*?<\/head>/i);
+  const headSource = head ? head[0] : source.slice(0, 5000);
+  if (/name=["\x27]robots["\x27][^>]*content=["\x27][^"\x27]*noindex/i.test(headSource) ||
+      /content=["\x27][^"\x27]*noindex[^"\x27]*["\x27][^>]*name=["\x27]robots["\x27]/i.test(headSource)) continue;
+  const canonicalTag = [...source.matchAll(/<link\b[^>]*>/gi)].map(m => m[0]).find(tag => attr(tag, 'rel') === 'canonical');
+  if (!canonicalTag) continue; // e.g. the Google site-verification file
+  const canonical = attr(canonicalTag, 'href');
+  if (!canonical) continue;
+  const relative = file === 'index.html' ? '' : file;
+  for (const lang of ['en', 'es', 'fr']) {
+    const localizedFile = lang === 'en' ? file : lang + '/' + file;
+    if (!fs.existsSync(path.join(ROOT, localizedFile))) fail('Missing public language counterpart ' + localizedFile);
+    expectedSitemap.add(localized(relative, lang));
+  }
+}
+for (const expectedUrl of expectedSitemap) if (!sitemapSet.has(expectedUrl)) fail('Public page missing from sitemap: ' + expectedUrl);
+for (const actualUrl of sitemapSet) if (!expectedSitemap.has(actualUrl)) fail('Unexpected or non-public URL in sitemap: ' + actualUrl);
+for (const row of pageRows) {
+  if (!fs.existsSync(path.join(ROOT, row.file))) continue;
+  const source = read(row.file);
+  checkLocalTargets(source, row.file);
+  const scriptTags = [...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  scriptTags.forEach((match, index) => {
+    const tag = '<script ' + match[1] + '>';
+    const type = (attr(tag, 'type') || '').toLowerCase();
+    const src = attr(tag, 'src');
+    if (type === 'module' || /json|template/.test(type)) return;
+    if (type && !/(java|ecma)script/.test(type)) return;
+    if (!src) {
+      try { new vm.Script(match[2], { filename: row.file + ':inline-' + index }); }
+      catch (error) { fail(row.file + ': inline JavaScript syntax error: ' + error.message); }
+    } else if (!/^https?:|^\/\//i.test(src)) {
+      const local = src.startsWith('/') ? src.slice(1) : path.posix.normalize(path.posix.join(path.posix.dirname(row.file), src));
+      if (fs.existsSync(path.join(ROOT, local))) {
+        try { new vm.Script(read(local), { filename: local }); }
+        catch (error) { fail(local + ': JavaScript syntax error: ' + error.message); }
+      }
+    }
+  });
+  const html = source.match(/<html\b[^>]*>/i);
+  if (!html || attr(html[0], 'lang') !== row.lang) fail(row.file + ': wrong html lang');
+  const links = [...source.matchAll(/<link\b[^>]*>/gi)].map(x => x[0]);
+  const canonical = links.find(x => attr(x, 'rel') === 'canonical');
+  if (!canonical || attr(canonical, 'href') !== row.loc) fail(row.file + ': canonical mismatch');
+  const titles = [...source.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)];
+  if (titles.length !== 1 || !titles[0][1].trim()) fail(row.file + ': expected exactly one non-empty title element');
+  const descriptions = [...source.matchAll(/<meta\b[^>]*>/gi)]
+    .map(match => match[0])
+    .filter(tag => (attr(tag, 'name') || '').toLowerCase() === 'description');
+  if (descriptions.length !== 1 || !attr(descriptions[0], 'content')?.trim()) fail(row.file + ': expected exactly one non-empty meta description');
+  const h1Count = [...source.matchAll(/<h1\b[^>]*>/gi)].length;
+  if (h1Count !== 1) fail(row.file + ': expected exactly one H1, found ' + h1Count);
+  if ((source.match(/href=["\x27]\/lang-switcher\.css["\x27]/g) || []).length !== 1) fail(row.file + ': switcher CSS must be linked exactly once');
+  if ((source.match(/src=["\x27]\/lang-switcher\.js["\x27]/g) || []).length !== 1) fail(row.file + ': switcher JS must be linked exactly once');
+  const header = source.match(/<header\b[\s\S]*?<\/header>/i);
+  if (!header) fail(row.file + ': header element required for language switcher placement');
+  else if (!/\bid=["']themeToggle["']/i.test(header[0])) fail(row.file + ': themeToggle anchor missing from header; language switcher cannot be inserted beside it');
+  const alternates = links.filter(x => attr(x, 'rel') === 'alternate' && attr(x, 'hreflang'));
+  if (alternates.length !== 4) fail(row.file + ': expected 4 HTML hreflang links');
+  const expected = { en: localized(row.relative, 'en'), es: localized(row.relative, 'es'), fr: localized(row.relative, 'fr'), 'x-default': localized(row.relative, 'en') };
+  for (const code of Object.keys(expected)) if (!alternates.some(x => attr(x, 'hreflang') === code && attr(x, 'href') === expected[code])) fail(row.file + ': incorrect HTML hreflang ' + code);
+}
+const blogPages = fs.readdirSync(ROOT).filter(x => /^blog-[^/]+\.html$/.test(x)).sort();
+stats.blogArticles = blogPages.length;
+if (blogPages.length !== 24) fail('Expected 24 blog article pages');
+for (const relative of blogPages) {
+  for (const lang of ['en', 'es', 'fr']) {
+    const file = lang === 'en' ? relative : lang + '/' + relative, source = read(file);
+    const links = [...source.matchAll(/<link\b[^>]*>/gi)].map(x => x[0]);
+    const canonicalTag = links.find(x => attr(x, 'rel') === 'canonical');
+    const canonical = canonicalTag && attr(canonicalTag, 'href');
+    let article = false, breadcrumb = false;
+    const jsonBlocks = [...source.matchAll(/<script\b[^>]*type=["\x27]application\/ld\+json["\x27][^>]*>([\s\S]*?)<\/script>/gi)];
+    for (const block of jsonBlocks) {
+      try {
+        walkJson(JSON.parse(block[1]), object => {
+          const types = Array.isArray(object['@type']) ? object['@type'] : [object['@type']];
+          if (types.includes('Article') || types.includes('BlogPosting')) article = object.url === canonical && object.inLanguage === lang;
+          if (types.includes('BreadcrumbList')) breadcrumb = true;
+        });
+      } catch (e) { fail(file + ': invalid JSON-LD ' + e.message); }
+    }
+    if (!article) fail(file + ': Article schema url/inLanguage mismatch');
+    if (!breadcrumb) fail(file + ': BreadcrumbList missing');
+  }
+}
+for (const row of pageRows) if (row.lang === 'en') compareTriplet(row.relative || 'index.html');
+if (errors.length) {
+  console.error('FAILED: ' + errors.length + ' issue(s)');
+  errors.forEach(x => console.error(' - ' + x));
+  process.exit(1);
+}
+console.log('PASSED: multilingual static validation');
+console.log(JSON.stringify(stats, null, 2));

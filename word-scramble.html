@@ -26,6 +26,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
 
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/word-scramble.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/word-scramble.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/word-scramble.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/word-scramble.html">
+
     <!-- FAVICON -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
 
@@ -90,7 +96,7 @@
           "mainEntity": [
             {"@type": "Question", "name": "Is Word Scramble free to play?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is completely free. There is no sign up, no download and no paywall."}},
             {"@type": "Question", "name": "Does it work on mobile phones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is built for phones first, and it also works on tablets and desktop. You can tap the letters on a touch screen or type them on a keyboard."}},
-            {"@type": "Question", "name": "Is my score saved?", "acceptedAnswer": {"@type": "Answer", "text": "Your personal best is stored in your browser only. It never leaves your device and is never sent to any server."}},
+            {"@type": "Question", "name": "Is my score saved?", "acceptedAnswer": {"@type": "Answer", "text": "Your personal best is stored in your browser's local storage and is not uploaded by the game. Basic website analytics may still process usage information; see our Privacy Policy."}},
             {"@type": "Question", "name": "How many words are in the game?", "acceptedAnswer": {"@type": "Answer", "text": "There are more than 800 words across every word length. Each round is shuffled so you rarely see the same order twice."}},
             {"@type": "Question", "name": "Can I play more than once a day?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no daily limit. You can play as many rounds as you like, whenever you like."}}
           ]
@@ -738,8 +744,7 @@
         .star-click svg { width: 32px; height: 32px; fill: currentColor; }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -978,7 +983,7 @@
 
             <h2>What Is Word Scramble?</h2>
             <p>Word Scramble is a quick word puzzle. You get a set of letters that spell a real word, but the letters are shown in a mixed up order. Your job is to put them back into the right order before the timer hits zero.</p>
-            <p>Every word you solve moves you to the next one. As your streak climbs, the words get longer and a little less common, so the game keeps pace with you. There is no account, no download, and no ad breaking up the game. You open the page, you press start, and you play.</p>
+            <p>Every word you solve moves you to the next one. As your streak climbs, the words get longer and a little less common, so the game keeps pace with you. There is no account or download required. Open the page, press Start, and play.</p>
 
             <h3>How the Words Get Harder</h3>
             <p>The game quietly adjusts as you play. Early on you get short, everyday words. After a few solves, longer words start to appear. This keeps the loop fresh without ever feeling unfair.</p>
@@ -1026,7 +1031,7 @@
             </details>
             <details class="faq-item">
                 <summary>Is my score saved?</summary>
-                <div class="faq-answer">Your personal best is saved in your browser only. It stays on your device, and it is never sent to any server.</div>
+                <div class="faq-answer">Your personal best is saved in your browser's local storage and is not uploaded by the game. Basic website analytics may still process usage information; see our Privacy Policy.</div>
             </details>
             <details class="faq-item">
                 <summary>How many words are in the game?</summary>
@@ -2085,5 +2090,6 @@
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

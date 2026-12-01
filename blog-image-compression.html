@@ -12,10 +12,16 @@
 </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>🖼️ Compress Images Without Losing Quality | MyToolX</title>
+    <title>🖼️ Compress Images and Reduce File Size | MyToolX</title>
     <meta name="description" content="Speed up your website and boost Core Web Vitals by shrinking your images safely. Learn how browser based compression works with zero uploads.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/blog-image-compression.html">
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-image-compression.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-image-compression.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-image-compression.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-image-compression.html">
+
 
     <!-- Favicon (inline SVG) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖼️</text></svg>">
@@ -34,10 +40,10 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/blog-image-compression.html">
-    <meta property="og:title" content="🖼️ Compress Images Without Losing Quality | MyToolX">
+    <meta property="og:title" content="🖼️ Compress Images and Reduce File Size | MyToolX">
     <meta property="og:description" content="Speed up your website and boost Core Web Vitals by shrinking your images safely. Learn how browser based compression works with zero uploads.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
-    <meta property="og:image:alt" content="Compress Images Without Losing Quality">
+    <meta property="og:image:alt" content="Compress Images and Reduce File Size">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
@@ -46,10 +52,10 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/blog-image-compression.html">
-    <meta name="twitter:title" content="🖼️ Compress Images Without Losing Quality | MyToolX">
+    <meta name="twitter:title" content="🖼️ Compress Images and Reduce File Size | MyToolX">
     <meta name="twitter:description" content="Speed up your website and boost Core Web Vitals by shrinking your images safely. Learn how browser based compression works with zero uploads.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
-    <meta name="twitter:image:alt" content="Compress Images Without Losing Quality">
+    <meta name="twitter:image:alt" content="Compress Images and Reduce File Size">
 
     <link rel="stylesheet" href="styles.css">
 
@@ -185,8 +191,7 @@
 </style>
 
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -233,7 +238,7 @@
 
         <article class="surface rounded-3xl shadow-xl p-6 sm:p-10 mb-10">
             
-            <h1 class="text-3xl sm:text-4xl font-black mb-4" style="color: var(--text);">🖼️ Compress Images Without Losing Quality</h1>
+            <h1 class="text-3xl sm:text-4xl font-black mb-4" style="color: var(--text);">🖼️ Compress Images and Reduce File Size</h1>
             
             <div class="flex items-center gap-2 text-xs font-bold muted mb-8 pb-6 border-b" style="border-color: var(--card-border);">
                 <span>By MyToolX Team</span>
@@ -594,31 +599,33 @@
 
     <!-- Article JSON-LD Schema -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Compress Images Without Losing Quality",
-      "description": "Speed up your website and boost Core Web Vitals by shrinking your images safely. Learn how browser based compression works with zero uploads.",
-      "author": {
-        "@type": "Organization",
-        "name": "MyToolX Team"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "MyToolX",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://mytoolx.org/og-image.png"
-        }
-      },
-      "datePublished": "2026-11-08",
-      "dateModified": "2026-11-08",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://mytoolx.org/blog-image-compression.html"
-      }
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Compress Images and Reduce File Size",
+  "description": "Speed up your website and boost Core Web Vitals by shrinking your images safely. Learn how browser based compression works with zero uploads.",
+  "author": {
+    "@type": "Organization",
+    "name": "MyToolX Team"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MyToolX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mytoolx.org/og-image.png"
     }
-    </script>
+  },
+  "datePublished": "2026-11-08",
+  "dateModified": "2026-11-08",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mytoolx.org/blog-image-compression.html"
+  },
+  "url": "https://mytoolx.org/blog-image-compression.html",
+  "inLanguage": "en"
+}
+</script>
 <!-- ============================================================ -->
 <!-- FEEDBACK MODAL JS -->
 <!-- ============================================================ -->
@@ -725,7 +732,7 @@
             authorName: authorName,
             country: country,
             recommendation: "",
-            language: "en"
+            language: document.documentElement.lang || "en"
         };
 
         if (formType === "suggestion") {
@@ -783,5 +790,32 @@
     }
 </script>
 
+    <script src="/lang-switcher.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mytoolx.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://mytoolx.org/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "🖼️ Compress Images and Reduce File Size | MyToolX",
+      "item": "https://mytoolx.org/blog-image-compression.html"
+    }
+  ]
+}
+</script>
 </body>
 </html>

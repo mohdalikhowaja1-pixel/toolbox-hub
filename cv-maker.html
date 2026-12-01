@@ -366,8 +366,7 @@
     </style>
     
     <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -540,13 +539,13 @@
             </p>
 
             <p>
-                Whether you're a fresh graduate writing your first <strong>entry-level resume</strong>, a mid-career professional updating your <strong>LinkedIn CV</strong>, or a freelancer pitching for international clients, this tool gives you a modern two-column layout, live PDF preview, and one-click AI-powered grammar correction - all inside your browser.
+                Whether you're a fresh graduate writing your first <strong>entry-level resume</strong>, a mid-career professional updating your <strong>LinkedIn CV</strong>, or a freelancer pitching for international clients, this tool gives you a modern two-column layout, live PDF preview, and built-in quick proofreading for common typos and formatting issues - all inside your browser.
             </p>
 
             <h2>Why Use MyToolX Resume Builder?</h2>
             <ul>
                 <li><strong>100% free, no hidden paywalls.</strong> Unlike Canva, Zety, or Resume.io, MyToolX never asks for a credit card, and there are no premium templates locked behind a paywall.</li>
-                <li><strong>Complete privacy.</strong> Every keystroke stays in your browser's memory. Your name, address, phone number, and work history are <em>never</em> transmitted to any server perfect for privacy-conscious job seekers.</li>
+                <li><strong>Local CV data processing.</strong> Your name, contact details and work history are processed in your browser and are not uploaded by the CV builder. Basic website analytics may still process general usage information; see our Privacy Policy.</li>
                 <li><strong>Live A4 PDF preview.</strong> See exactly how your resume will print in real time, with page-break protection so your experience blocks never split awkwardly.</li>
                 <li><strong>Built-in quick proofreading.</strong> A one-click "Quick Proofread" button cleans up common typos, repeated words, punctuation spacing, and capitalization in your summary and bullet points entirely offline in your browser.</li>
                 <li><strong>ATS-conscious formatting.</strong> The clean two-column layout uses semantic text, no images, no text boxes, and no tables in the content area designed with parsers like Workday, Greenhouse, Taleo, Lever, and iCIMS in mind. Always test your final PDF with your target system.</li>
@@ -724,7 +723,7 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                         
                         <!-- Row 8 -->
                         <a href="article-outline.html">Article Outline</a>
-                        <a href="ai-bio-generator.html">AI Bio Generator</a>
+                        <a href="ai-bio-generator.html">Bio Template Generator</a>
                         
                         <!-- Row 9 -->
                         <a href="love-calculator.html">Love Calculator</a>
@@ -1587,7 +1586,7 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                 authorName: authorName,
                 country: country,
                 recommendation: "",
-                language: "en"
+                language: document.documentElement.lang || "en"
             };
 
             if (formType === "suggestion") {
@@ -1657,5 +1656,6 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

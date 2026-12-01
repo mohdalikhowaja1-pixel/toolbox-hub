@@ -17,7 +17,13 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/blog-word-scramble.html">
 
-    <!-- Favicon (inline SVG) -->
+    
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-word-scramble.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-word-scramble.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-word-scramble.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-word-scramble.html">
+<!-- Favicon (inline SVG) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
 
 <link rel="manifest" href="manifest.json">
@@ -180,34 +186,35 @@
 
     <!-- Article JSON-LD Schema -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "How Word Scramble Games Boost Memory, Spelling, and Vocabulary",
-      "description": "Discover why 60-second word scramble puzzles sharpen pattern recognition, expand vocabulary, and improve focus.",
-      "author": {
-        "@type": "Organization",
-        "name": "MyToolX Team"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "MyToolX",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://mytoolx.org/og-image.png"
-        }
-      },
-      "datePublished": "2026-11-14",
-      "dateModified": "2026-11-14",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://mytoolx.org/blog-word-scramble.html"
-      }
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How Word Scramble Games Boost Memory, Spelling, and Vocabulary",
+  "description": "Discover why 60-second word scramble puzzles sharpen pattern recognition, expand vocabulary, and improve focus.",
+  "author": {
+    "@type": "Organization",
+    "name": "MyToolX Team"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MyToolX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mytoolx.org/og-image.png"
     }
-    </script>
+  },
+  "datePublished": "2026-11-14",
+  "dateModified": "2026-11-14",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mytoolx.org/blog-word-scramble.html"
+  },
+  "url": "https://mytoolx.org/blog-word-scramble.html",
+  "inLanguage": "en"
+}
+</script>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
     <header class="surface sticky top-0 z-50 shadow-sm" style="background: var(--card); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
@@ -701,7 +708,7 @@
             authorName: authorName,
             country: country,
             recommendation: "",
-            language: "en"
+            language: document.documentElement.lang || "en"
         };
 
         if (formType === "suggestion") {
@@ -759,5 +766,32 @@
     }
 </script>
 
+    <script src="/lang-switcher.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mytoolx.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://mytoolx.org/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Word Scramble: Boost Memory & Vocabulary 🔤 | MyToolX",
+      "item": "https://mytoolx.org/blog-word-scramble.html"
+    }
+  ]
+}
+</script>
 </body>
 </html>

@@ -16,6 +16,12 @@
     <meta name="description" content="Base64 transmits binary data over text protocols. See how to encode strings and URL safe text instantly in your browser without sending data to a server.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/blog-base64.html">
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-base64.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-base64.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-base64.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-base64.html">
+
 
     <!-- Favicon (inline SVG) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
@@ -184,8 +190,7 @@
 </style>
 
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -262,7 +267,7 @@
 
                 <div class="cta-box">
                     <h3 class="text-xl font-bold mb-2" style="color: var(--text);">Encode and decode instantly</h3>
-                    <p class="text-sm muted mb-4">Our Base64 tool supports Unicode and URL safe encoding. It runs entirely in your browser, so your API tokens stay safe.</p>
+                    <p class="text-sm muted mb-4">The MyToolX Base64 Tool supports Unicode and URL-safe encoding. It performs encoding and decoding locally in your browser using JavaScript. Text entered into this tool is not sent to a processing server. Other site features and analytics may use external services; see our Privacy Policy for details.</p>
                     <a href="base64-tool.html" class="btn-3d btn-primary inline-flex px-6 py-3 rounded-xl text-sm font-bold" style="text-decoration: none !important; color: #FFFFFF !important;">Try Free Base64 Tool →</a>
                 </div>
 
@@ -270,7 +275,7 @@
                 <p>Because Base64 is often used for API keys and authentication tokens, it is extremely sensitive data. If an attacker gets your API key, they can access your database or run up massive bills on your cloud account.</p>
                 
                 <p>Most online Base64 converters send your string to a server to process it. You are essentially handing your API keys to a stranger. </p>
-                <p>Our <a href="base64-tool.html">Base64 Tool</a> runs 100% in your browser using JavaScript. The encoding and decoding happen on your device. Your tokens are never transmitted over the internet.</p>
+                <p>Our <a href="base64-tool.html">Base64 Tool</a> performs encoding and decoding locally in your browser using JavaScript. Text entered into this tool is not sent to a processing server. Other site features and analytics may use external services; see our Privacy Policy for details.</p>
 
                 <h2>Base64 is not Encryption</h2>
                 <p>A common mistake beginners make is thinking Base64 secures their data. It does not. Anyone can decode a Base64 string in seconds. If you need to secure data, use encryption algorithms like AES-256, not Base64. Use Base64 only for formatting and data transport.</p>
@@ -585,31 +590,33 @@
 
     <!-- Article JSON-LD Schema -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Base64 Encoding & Decoding",
-      "description": "Base64 transmits binary data over text protocols. See how to encode strings and URL safe text instantly in your browser without sending data to a server.",
-      "author": {
-        "@type": "Organization",
-        "name": "MyToolX Team"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "MyToolX",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://mytoolx.org/og-image.png"
-        }
-      },
-      "datePublished": "2026-11-08",
-      "dateModified": "2026-11-08",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://mytoolx.org/blog-base64.html"
-      }
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Base64 Encoding & Decoding",
+  "description": "Base64 transmits binary data over text protocols. See how to encode strings and URL safe text instantly in your browser without sending data to a server.",
+  "author": {
+    "@type": "Organization",
+    "name": "MyToolX Team"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MyToolX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mytoolx.org/og-image.png"
     }
-    </script>
+  },
+  "datePublished": "2026-11-08",
+  "dateModified": "2026-11-08",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mytoolx.org/blog-base64.html"
+  },
+  "url": "https://mytoolx.org/blog-base64.html",
+  "inLanguage": "en"
+}
+</script>
 <!-- ============================================================ -->
 <!-- FEEDBACK MODAL JS -->
 <!-- ============================================================ -->
@@ -716,7 +723,7 @@
             authorName: authorName,
             country: country,
             recommendation: "",
-            language: "en"
+            language: document.documentElement.lang || "en"
         };
 
         if (formType === "suggestion") {
@@ -772,6 +779,33 @@
             submitBtn.textContent = "🚀 Submit Feedback";
         }
     }
+</script>
+    <script src="/lang-switcher.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mytoolx.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://mytoolx.org/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "🔤 Base64 Encoding & Decoding | MyToolX Guide",
+      "item": "https://mytoolx.org/blog-base64.html"
+    }
+  ]
+}
 </script>
 </body>
 </html>

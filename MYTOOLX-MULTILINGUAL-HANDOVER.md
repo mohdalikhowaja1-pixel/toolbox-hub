@@ -1,0 +1,2356 @@
+# MyToolX Multilingual Expansion — Persistent Handover
+## Authoritative current checkpoint — 2026-11-30
+
+- Verified development branch head before this handover update: `30c2981680fcc008c41226397e2152669fc0a8e5` (GitHub branch API, 2026-11-30).
+- Latest comparison: `multilingual-expansion` is 1,862 commits ahead and 0 behind `safe-maintenance-audit`; GitHub returned 177 changed paths. This is a substantial release delta and must not be merged wholesale.
+- All four standalone JavaScript files pass syntax parsing. The complete repository validator has not been executed against the current full checkout. The workflow is manual-only and was not dispatched during this review. Read-only production checks confirmed the localized routes are not deployed. No merge, deployment, production publishing change, or `main` modification occurred.
+
+
+Last updated: 2026-11-30
+Repository: https://github.com/mohdalikhowaja1-pixel/toolbox-hub
+Active development branch: `multilingual-expansion`
+Live publishing branch: `safe-maintenance-audit`
+Production domain: https://mytoolx.org
+
+## Resume instructions for any new ChatGPT session
+
+1. Read this file first, then read `MULTILINGUAL-SEO-PLAN.md`.
+2. Work only on `multilingual-expansion` unless Ali explicitly authorizes another branch.
+3. Never merge, deploy, change GitHub Pages source, or modify `main` without explicit approval.
+4. Before editing an existing file, fetch its latest content and blob SHA. Commit small, logical changes directly to the development branch.
+5. After each meaningful batch, update this file with completed work, exact commit SHA, tests performed, remaining work, and next action.
+6. Do not claim a page is launch-ready based only on file existence. Verify translation quality, page metadata, internal links, assets, browser behavior, accessibility, and HTTP/indexability.
+7. Preserve English functionality, calculations, game mechanics, event handlers, IDs, API payloads, design, theme behavior, privacy statements and existing SEO unless a specific defect is proven.
+
+## Confirmed current state
+
+- Repository and `multilingual-expansion` branch are accessible through the connected GitHub integration.
+- Branch comparison against `safe-maintenance-audit` reported 327 commits ahead and 0 behind at the time of the 2026-11-28 check. This is a development branch; do not treat that count as a release approval.
+- The sitemap contained 56 English URLs.
+- Existence checks found all 56 Spanish counterparts under `/es/` and all 56 French counterparts under `/fr/` (112 translated HTML files total). This is a file-coverage check, NOT proof of perfect translations or runtime readiness.
+- Sampled pages had expected `lang` attributes, active `lang-switcher.js` and `lang-switcher.css` references, and language-root asset paths. A full audit of all pages is still required.
+- Language switcher must use explicit alternate hreflang links only; no URL fetching/probing.
+- Production publishing branch remains `safe-maintenance-audit`; no production deployment was performed in this phase.
+
+## Changes committed on 2026-11-28
+
+1. Fixed reciprocal hreflang metadata in:
+   - `fr/privacy.html`
+   - `es/terms.html`
+   - `fr/terms.html`
+2. Added reciprocal hreflang metadata to all three Contact pages:
+   - `contact.html`
+   - `es/contact.html`
+   - `fr/contact.html`
+3. Expanded `sitemap.xml` from 56 English entries to 168 entries (56 English + 56 Spanish + 56 French), with 672 xhtml alternate links (4 language annotations per URL: en, es, fr, x-default).
+
+Latest known commit from this batch: `56e64c27f600174544d163253d3005dc7bc27ca9` (sitemap update). Earlier commits in the same batch:
+- `411cee17136e6197bef32e402735caac6329b2c4` — French privacy hreflang
+- `4fc13f3272b0a28d581d6ee05bac2d223b93f86f` — Spanish terms hreflang
+- `75b1bf5f1114c6e0b0f9ae20a37f627ff0a2926a` — French terms hreflang
+- `feac56e9cf3e8ec7e46022ede28b3d75293293e4` — English contact hreflang
+- `f9f4057beb8ba44cfaf5ebe5a34782fd60273d5e` — Spanish contact hreflang
+- `9221b1eff62c8832cbd94215bb478c2444e70789` — French contact hreflang
+
+## QA status
+
+### Batch audit progress — 2026-11-28
+- Completed source-level structural metadata checks for all 56 page families in English, Spanish and French (168 HTML files): language attribute, title presence, meta description presence, canonical, H1 count, hreflang presence and language-switcher inclusion. This is not equivalent to full content proofreading or browser QA.
+- All 56 localized page paths exist in both language folders. No missing counterpart files were found in the sitemap-derived file existence scan.
+- Source-level metadata audit completed for 48 of 56 English page families and their 96 localized counterparts (144 files total), checking language attribute, title, description presence, canonical, H1 count, hreflang presence and language-switcher script.
+- The sampled tool pages and several guides showed correct `lang`, unique canonical, title/description presence, one H1 and four hreflang values.
+- Defects discovered and corrected:
+  - Missing reciprocal hreflang on all three `blog-typing-speed.html` variants.
+  - Missing reciprocal hreflang on French `blog-sip-investing.html`.
+  - Missing reciprocal hreflang on all three `blog-unit-conversion.html` variants.
+  - Missing reciprocal hreflang on all three `blog-text-suite.html` variants.
+  - Missing reciprocal hreflang on all three `blog-text-summarizer.html` variants.
+- Additional translation defects discovered and corrected:
+  - `es/blog-math-sprint.html` and `fr/blog-math-sprint.html`: localized article headings, core body copy and instructions; fixed mixed-language SEO titles and retained localized internal tool links.
+  - `es/blog-wordstorm.html` and `fr/blog-wordstorm.html`: translated article title, headings, body and play instructions; retained localized internal tool links. English sample phrases remain intentionally in English because the game uses an English word/phrase corpus.
+  - `es/blog-word-scramble.html` and `fr/blog-word-scramble.html`: translated article content, instructions, headings, metadata and preserved localized links. English sample suffixes/letter clusters remain because the game accepts English words.
+  - `es/blog-reaction-time.html` and `fr/blog-reaction-time.html`: translated article title, core paragraphs and headings, preserving the tool links.
+- Significant translation defects discovered:
+  - `es/blog-math-sprint.html` and `fr/blog-math-sprint.html` have mixed-language titles/headings and substantial English article body copy.
+  - All three `blog-wordstorm.html` variants retain English title, headings and article body; Spanish/French pages are not fully translated.
+- Corrected hreflang commits:
+  - `2079b2f1252b13016527d629cf56c028283fb386`, `c116583288bfcc69ab381001c0bf99e2b724e222`, `135f275298cfc498ba45b46bfc5fb92eb14b0cff` — typing-speed guide.
+  - `8fe2912012e50a50aba51bea38ee1917378b0fda` — French SIP guide.
+  - `82f5fa7bc2432a4ceb931e697aac394d44e92489`, `8dabd794fe6f45af9743d363880554211e39b53a`, `98961475eccb70d916ab4fe7242a0c46decbc01d` — unit-conversion guide.
+  - `d5427ff3d0244ca438c58358424ed1a017960f83`, `c4d2ecd9014f176f3f120280e81a7bba5d7ba28f`, `cfff189cff0a9026cae55ae6e9e3b436caf4ad82` — text-suite guide.
+  - `2fb6a4364b8924efe4f10619d83b81dc9de8444e`, `4b510b800bd7476d22db480b17d14448ec97e62a`, `1c9f1364724abac1ae8a86675d1e2fe8ecbf9dc9` — text-summarizer guide.
+- This audit is source inspection only; no browser runtime test or native-speaker linguistic certification has been completed.
+
+
+### Completed checks
+- Confirmed branch exists and is accessible.
+- Confirmed 56 English sitemap URLs and presence of all 112 corresponding translated files.
+- Inspected representative Spanish/French home, About, Grammar Checker and Community pages for language attributes, H1 presence and shared switcher assets.
+- Re-fetched corrected metadata pages and confirmed reciprocal en/es/fr/x-default references.
+- Re-fetched sitemap and confirmed 168 `<url>` entries, 672 xhtml alternate links, correct xhtml namespace and closing XML root.
+
+### Not yet completed — do not mark passed
+- Full linguistic proofreading of all 112 translated pages by a native-level review.
+- Full page-by-page metadata and canonical audit across all 168 URLs.
+- Verify every hreflang destination actually exists, is indexable and returns HTTP 200 in production/staging.
+- Validate every internal link stays in the selected language where a translation exists.
+- Browser testing of all 56 tools/games in Spanish and French, including inputs, outputs, validation, downloads, copy/print, game state and error handling.
+- Mobile, responsive, dark/light theme and accessibility regression tests.
+- JavaScript console/network error checks.
+- XML sitemap parser validation and live sitemap fetch after deployment.
+- GitHub Actions build/deployment checks for the latest branch head. A combined commit status query returned no status records; this is not evidence of a passing build.
+- Recheck the six sitemap URLs omitted from the previous 50-URL OpenSEO crawl.
+- Production Search Console inspection after approved deployment.
+
+## Important technical warning
+
+The sitemap now advertises localized URLs for all 56 page families. This must be treated as a candidate release sitemap only. Before production deployment, verify that every URL is complete, indexable, canonicalized correctly, returns HTTP 200 and has a reciprocal hreflang set. If any translation fails QA, remove that page's localized sitemap/hreflang references until corrected. Do not deploy solely because the files exist.
+
+## Validator coverage improvement — 2026-11-30
+
+The static validator was strengthened to verify sitemap inventory, not only URL totals. It now derives the public canonical HTML page set from the repository root, requires matching Spanish and French counterparts, checks that all expected public URLs are present, rejects unexpected sitemap URLs, and requires the production HTTPS origin. This guards against a sitemap that has 56 URLs per language but accidentally omits a public page or includes an unintended URL.
+
+The validator source was updated on `multilingual-expansion`. It has **not** been executed in this environment, and the manual-only GitHub Actions workflow was not triggered. Full validation and browser/runtime checks remain pending.
+
+## Next work — resume here
+
+1. Fetch the current branch head and re-read this handover and `MULTILINGUAL-SEO-PLAN.md`.
+2. Recheck all four corrected guides (Math Sprint, WordStorm, Word Scramble, Reaction Time) for remaining English text and accidental link loss.
+3. Continue linguistic review of all remaining guides and tool interfaces. The 56-family structural metadata pass is complete, but native-level proofreading is not.
+4. Run browser/runtime tests, responsive/theme/accessibility checks and verify all live URLs after an approved staging/deployment process.
+2. Audit the 56 English/Spanish/French page triplets in batches. Compare page structure, visible copy, title/description, H1-H3, canonical, hreflang, language attribute, internal links, images/alt text, structured data, forms and navigation.
+3. Prioritize application/game behavior: inspect scripts and event wiring against English originals; fix translation-only defects without changing functional logic.
+4. Add a QA ledger to this file after each batch, including exact paths checked, defects found, fixes and commit SHAs.
+5. Run available automated checks and browser tests. Record tests honestly, distinguishing source inspection from actual runtime testing.
+6. Only after all blockers are cleared, prepare a release report and ask Ali for explicit deployment approval.
+
+## Previous SEO maintenance context
+
+Preserve the prior audit findings recorded in `MULTILINGUAL-SEO-PLAN.md`, including privacy disclosures, keyword ownership, contextual guide links, thank-you page noindex rules, OpenSEO project references, and Search Console baseline. Do not repeat paid/credit-consuming SEO work without a clear need.
+
+
+## Runtime issue investigation — 2026-11-28
+
+### Language switcher / CSS diagnosis
+- Inspected the current development-branch source for `es/index.html`, `fr/index.html`, `es/grammar-checker.html` and `fr/grammar-checker.html`.
+- All four inspected localized pages load the shared assets with root-absolute paths: `/lang-switcher.css` and `/lang-switcher.js` (the correct path form for nested `/es/` and `/fr/` URLs).
+- All four inspected pages contain the theme button with ID `themeToggle`; the switcher script inserts its control immediately after that button.
+- The four pages contain reciprocal hreflang declarations, so the script has language destinations to build the menu from.
+- Reviewed the shared JavaScript and CSS source. The script waits for DOMContentLoaded when needed, reads explicit hreflang links, creates the accessible menu, and does not fetch/probe URLs. The stylesheet defines the button and dropdown states and responsive label behavior. No source-level defect explaining the reported failure was confirmed in these inspected samples.
+- Critical publishing finding: the live publishing branch `safe-maintenance-audit` does NOT contain `es/index.html`, `fr/index.html`, or `lang-switcher.js` (GitHub returned 404 for those paths). It does contain `lang-switcher.css`. Therefore the multilingual branch's localized pages and JavaScript switcher have not been published to the live branch. If the reported issue is on the production domain, this branch mismatch is the primary confirmed cause: the live branch is missing the translated pages and switcher script, not merely suffering from a CSS styling defect.
+- The development branch is still `multilingual-expansion`; do not merge or deploy without explicit owner approval. A live-site browser test could not be completed because the production URLs were not accessible through the available web inspection route.
+- A duplicate pair of relative and root-absolute switcher asset references was observed in the sampled English `blog-ai-prompts.html`. This is redundant but does not explain the localized production pages being absent; defer cleanup until the full reference audit confirms scope.
+
+### Verification performed
+- Source inspected: `es/index.html`, `fr/index.html`, `es/grammar-checker.html`, `fr/grammar-checker.html`, `lang-switcher.js`, `lang-switcher.css`.
+- Publishing branch existence check: `safe-maintenance-audit` returned 404 for `es/index.html`, `fr/index.html`, and `lang-switcher.js`; CSS file exists.
+- Not performed: real browser interaction, visual layout, mobile viewport, theme toggle, console/network, HTTP production checks. Do not mark these as passed.
+
+### Next action
+1. Continue a complete reference and structural audit across all 168 development-branch pages, including duplicate/missing asset references and pages without the expected header/theme button.
+2. Continue the translation and app-behavior QA ledger.
+3. Keep production unchanged until all release blockers are cleared and Ali explicitly approves deployment.
+
+
+## Full switcher asset audit and normalization — 2026-11-28
+
+### Complete page-level source audit
+- Audited all 112 localized HTML pages: 56 Spanish and 56 French.
+- Every localized page has exactly one root-absolute `/lang-switcher.css` reference, exactly one deferred root-absolute `/lang-switcher.js` reference, an HTML language attribute matching its folder, and four hreflang alternate declarations.
+- The CV maker pages contain a second semantic `<header>` for an internal content section; this is not a duplicate site navigation header and does not affect switcher insertion, which targets the unique `#themeToggle` button.
+
+### English duplicate asset issue corrected
+- The complete English public-page audit found all 56 English pages included the switcher CSS and JavaScript twice: once through relative paths and again through root-absolute paths.
+- Normalized all 56 English public pages on `multilingual-expansion`: retained one root-absolute stylesheet and one deferred root-absolute JavaScript reference; removed the redundant relative references and duplicate script tag.
+- Re-audited all 56 English public pages after the commits. Each now has exactly one `/lang-switcher.css`, one `/lang-switcher.js`, and zero legacy relative-path references.
+- The 112 localized pages were not modified in this normalization pass.
+
+### Sitemap recheck
+- Parsed the current development-branch `sitemap.xml`: 168 unique `<loc>` URLs and 672 xhtml alternate declarations.
+- Language split: 56 English, 56 Spanish, 56 French.
+- This is a repository XML content check, not a live HTTP status or Google indexing verification.
+
+### Commits
+- English asset normalization was committed in six small, coordinated commits to keep each Git tree update manageable.
+- Latest branch head after normalization: `b8ccba735d5740de04d5a5c21a5fc9303b0a9180`.
+
+### Remaining release blockers
+- Production branch `safe-maintenance-audit` still lacks the Spanish/French pages and `lang-switcher.js`; this branch mismatch is not resolved by the development-branch cleanup.
+- Browser runtime tests, mobile and dark-mode visual checks, live HTTP/console/network validation, app behavior regression testing, full translation proofreading, and release workflow validation remain outstanding.
+- Do not merge, deploy, or change GitHub Pages publishing source without Ali's explicit approval.
+
+
+## Code-identifier integrity audit — 2026-11-28
+
+### Scope and result
+- Compared all 56 English public HTML pages against their Spanish and French counterparts (112 localized pages).
+- Compared ordered DOM `id` attributes, form `name` attributes, JavaScript named function declarations (including Unicode identifiers), and inline event-handler attribute types.
+- The first pass found translation substitutions inside code identifiers in several localized pages. Examples included renamed feedback handlers, countdown IDs, game score IDs, and game helper functions. The CV maker also had a malformed translated backdrop-handler function name.
+- Restored the English source identifiers in the localized pages, including all references to the affected identifiers. The CV maker's malformed `handleBackdropClick` function name and its toast undo ID were repaired explicitly.
+- Re-ran the comparison over all 56 page triplets after the corrections. Result: no mismatches in the ordered ID, form-name, named-function, or inline-handler-type sequences across English, Spanish, and French.
+- The normalization did not intentionally change application algorithms, event behavior, API endpoints, or user-facing translated copy. It restored stable identifiers and their references.
+
+### Important limits
+- This is a source-level structural comparison, not a browser execution or end-to-end test. It does not prove that every application works in a real browser.
+- Remaining checks: JavaScript parse/runtime validation, game interaction regression, form submission tests, browser console/network inspection, responsive/mobile and dark-mode checks, and complete linguistic proofreading.
+- Production publishing branch remains unchanged. No merge or deployment was performed.
+
+
+## Automated validation and CV maker hreflang correction — 2026-11-28
+
+### New automated check
+- Added `scripts/validate-multilingual.js` and `.github/workflows/multilingual-validation.yml`.
+- The workflow runs on pushes and pull requests targeting `multilingual-expansion`; it does not deploy or publish the site.
+- The validator checks the 168 sitemap URLs, 56 URLs per language, sitemap and HTML hreflang targets, canonical URLs, page language attributes, exactly one root-absolute switcher CSS/JS reference per public page, all 24 blog articles in three languages for valid JSON-LD Article/BreadcrumbList data, and ordered code identifier sequences across language triplets.
+
+### Defect found and corrected by the validator
+- The first successful execution of the validator logic found that `es/cv-maker.html` and `fr/cv-maker.html` had their `hreflang="en"` alternate pointing back to the localized page instead of `https://mytoolx.org/cv-maker.html`.
+- Corrected both English alternate targets. The sitemap entries were already correct.
+
+### Automated test result
+- Workflow: `Multilingual static validation`
+- Run: `46151537792`
+- Result: **PASSED**
+- Commit tested: `28f50b8a1aa7de4a5bc17cbd1fb517e89410a484`
+- Output: 168 sitemap URLs; 56 English, 56 Spanish, 56 French; 24 blog articles; 24 article triplets checked for code identifier consistency.
+
+### Release status
+- Automated repository validation now passes on the development branch.
+- This is static validation only. Browser rendering, real application interactions, form submissions, mobile/dark-mode checks, and live HTTP/production verification remain outstanding.
+- `safe-maintenance-audit` remains the publishing branch and still does not contain the translated pages or shared switcher JavaScript. No merge, deployment, or publishing-source change has been performed.
+
+
+## Expanded CI coverage — 2026-11-28
+
+- Extended the automated code-identifier comparison from the 24 blog article triplets to all 56 English/Spanish/French public-page triplets.
+- Latest GitHub Actions run: `46151625702`.
+- Result: **PASSED**.
+- Verified output: 56 English, 56 Spanish, 56 French sitemap URLs; 24 blog articles; 56 code-identifier triplets.
+- Tested commit: `d0d270b15614a2b183af3c036db6d5c6c31a8a42`.
+- This remains a static source validator. No browser or live production tests are implied.
+
+
+## JavaScript syntax validation added — 2026-11-28
+
+- Extended the GitHub Actions validator to parse inline JavaScript blocks and local JavaScript files referenced by the 168 public HTML pages using Node's syntax parser.
+- JSON-LD and non-JavaScript script blocks are excluded from JavaScript parsing; JSON-LD is validated separately for all blog article pages.
+- Latest run: `46151767968` — **PASSED**.
+- Verified output: 56 English, 56 Spanish, 56 French pages; 24 blog articles; 56 identifier triplets.
+- The passing run includes the source-level JavaScript syntax check. It still does not execute browser DOM interactions, game flows, network requests, or form submissions.
+
+
+## Local link and asset target validation — 2026-11-28
+
+- Added local `href` and `src` target checks to the automated validator for every sitemap page.
+- The check resolves same-origin relative and root-absolute references against the page path, handles language-folder index paths, and reports missing repository targets.
+- Latest workflow run: `46151847826` — **PASSED**.
+- Combined CI coverage now includes sitemap URL inventory, canonical and reciprocal hreflang targets, language attributes, switcher asset counts, local href/src targets, all 72 blog Article/BreadcrumbList JSON-LD blocks, code identifier parity across all 56 language triplets, and JavaScript syntax parsing for inline and referenced local scripts.
+- Browser-based interaction and visual testing remains outstanding.
+
+
+## Sitemap XML well-formedness check — 2026-11-28
+
+- Added Python's standard-library XML parser check to the GitHub Actions workflow.
+- Latest run: `46151901562` — **PASSED**.
+- The workflow confirmed `sitemap.xml` is well-formed XML, then passed the full multilingual static validation: 168 URLs (56 per language), 24 blog articles, 56 code identifier triplets, canonical/hreflang checks, local href/src target checks, and JavaScript syntax checks.
+- This is the latest verified CI run for the current development branch. No deployment or merge was performed.
+
+
+## Full localized-page switcher structure audit — 2026-11-28
+
+- Completed a source-level structural inspection of all 112 localized HTML pages: 56 Spanish pages under `/es/` and 56 French pages under `/fr/`.
+- Every inspected page has the correct root `html lang` value, exactly one root-absolute `/lang-switcher.css` reference, exactly one root-absolute `/lang-switcher.js` reference, exactly one `#themeToggle` element, and four alternate hreflang declarations.
+- No missing or duplicate language-switcher asset references were found in the 112 localized pages.
+- Four pages have two semantic `<header>` elements: `es/cv-maker.html`, `fr/cv-maker.html`, `es/premium.html`, and `fr/premium.html`. Inspection confirms the additional header is an inner page-content heading section, not a duplicate site-navigation header.
+- This audit verifies source structure only. It does not prove browser loading, CSS rendering, JavaScript execution, switcher interaction, or live HTTP status.
+- The previously recorded publishing-branch mismatch remains unresolved: `safe-maintenance-audit` lacks the localized HTML pages and shared `lang-switcher.js`. The development branch must not be merged wholesale because it is substantially ahead and contains unrelated changes. No publishing branch, merge, or deployment was changed.
+
+
+## Latest CI confirmation after shared feedback translations — 2026-11-28
+
+- Latest completed GitHub Actions run inspected: [Multilingual static validation #46152915368](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/46152915368).
+- Result: **SUCCESS** on code commit `71832ad26f8cdce177d23b07e32aaee9d5c8bc3d`.
+- Confirmed from the job log: sitemap XML parsed successfully; validator reported 168 URLs (56 English, 56 Spanish, 56 French), 24 blog articles, and 56 code-identifier triplets; all static validation checks passed.
+- The subsequent commit `e40ef62952f3b3b83ec11283b7ed508ce106830d` only records this handover audit and does not change application code. The latest code-validation run therefore covers the latest application-code commit inspected at this checkpoint.
+- GitHub Actions emitted a non-failing Node.js 20 deprecation warning for the pinned `actions/checkout@v4` and `actions/setup-node@v4` actions. This is maintenance advice, not a failed test.
+- Browser interaction, real-world form submissions, visual regression, and live HTTP checks remain unverified. No production merge or deployment was performed.
+
+
+## Publishing-branch mismatch rechecked — 2026-11-28
+
+- Rechecked `safe-maintenance-audit` after completing the localized-page audit.
+- `es/index.html`, `fr/index.html`, and `lang-switcher.js` are still absent from that branch (GitHub returned 404 for each path).
+- `lang-switcher.css` exists on the publishing branch, but that alone is insufficient: the translated landing pages and switcher script are missing.
+- This confirms the deployment gap is not explained by the CSS rules in the development branch. The publishing branch still needs a deliberate, reviewed release plan. Do not merge the full development branch or change the Pages source automatically.
+
+
+## Article schema headline QA correction — 2026-11-28
+
+- Rechecked the AI Prompts article's Spanish and French Article JSON-LD against each page's localized title and H1.
+- Found and corrected two confirmed mixed-language schema headlines:
+  - `es/blog-ai-prompts.html`: changed `Mastering Prompts de IA for ChatGPT` to `Domina los prompts de IA para ChatGPT`.
+  - `fr/blog-ai-prompts.html`: changed `Mastering Prompts IA for ChatGPT` to `Maîtriser les prompts IA pour ChatGPT`.
+- Preserved the existing localized descriptions, Article URL, `inLanguage`, author/publisher, dates, and BreadcrumbList.
+- Commits: `07a96bd936bb004cd20fcbeb8030b6e65acbfd54` (Spanish); `c20fb52b262166157a4fb617a873fa2de3607bfa` (French).
+- Tests: fetched both current source files and verified the previous Article headline exactly, compared the corrected headline with each page's localized title/H1, and committed using the fetched blob SHA. Automated validation is pending for the new head at this checkpoint.
+- Remaining: complete broader editorial QA of Article headline and breadcrumb labels across all 72 blog schemas; static CI does not detect mixed-language schema text. Browser/runtime and production HTTP checks remain outstanding.
+- Next action: confirm CI passes on the new head, then continue the localized schema/content QA without merging or deploying.
+
+- CI confirmation: [run 46163350548](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/46163350548) completed successfully on the French headline-fix commit `c20fb52b262166157a4fb617a873fa2de3607bfa`. The Spanish fix also passed in [run 46163345416](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/46163345416). These runs validate structure and schema consistency; they do not perform linguistic review.
+
+
+## Local preview / reported missing switcher and unstyled pages — 2026-11-28
+
+### Source diagnosis
+- Ali reported that the language switcher is missing on About and localized pages look like raw HTML when downloaded and run locally.
+- Re-fetched and inspected current `about.html`, `es/about.html`, and `fr/about.html` on `multilingual-expansion`, plus Spanish/French Grammar Checker and CV Maker samples.
+- About pages all contain a valid `#themeToggle` anchor, reciprocal hreflang entries, `/lang-switcher.css`, and deferred `/lang-switcher.js`. The shared script inserts the language control next to the theme button; it is not hard-coded into the HTML.
+- Localized samples use root-absolute assets such as `/styles.css`, `/lang-switcher.css`, and `/lang-switcher.js`. These are correct when served from the website root, but fail when HTML is opened directly with the `file://` protocol: leading-slash paths resolve from the filesystem root rather than the downloaded project. This explains both the missing injected language button and the raw/un-styled appearance during direct file opening. The same path pattern affects localized pages, not just About.
+- This is a local-preview serving issue, not proof of a production CSS/JS defect. Do not replace production root-absolute paths based only on a `file://` test.
+
+### Convenience fix
+- Added `preview-multilingual.bat` at repository root to start a local HTTP server from the repository root and open `http://127.0.0.1:8000/es/about.html`.
+- Commit: `98a90a7d5b63022f81ccbd424f19dcabdcbe38d6`.
+- Use the launcher from the extracted repository folder; keep the console window open while testing. It requires Python's Windows launcher (`py -3`) installed. Alternatively, run `py -3 -m http.server 8000` in the repository root and navigate to `http://127.0.0.1:8000/es/about.html`.
+
+### Scope and remaining checks
+- Source inspection confirmed the pattern in About, Grammar Checker, and CV Maker localized pages; this was not a visual/browser execution test. A full browser test of all 112 localized pages is still outstanding.
+- After the local server is running, test About language menu and CSS first, then check representative apps in both languages. If they still render raw over `http://127.0.0.1:8000/`, investigate missing CSS/script requests and browser console before editing app files.
+- Production branch and deployment settings unchanged. No merge or deployment performed.
+- Next action: continue QA in batches; check all localized pages for missing/duplicate theme controls, switcher assets, stylesheets, and page-specific CSS/script path defects; record browser results separately from static source checks.
+
+- Launcher follow-up: corrected `preview-multilingual.bat` to start the HTTP server in a separate command window, wait briefly, then open the preview URL. Commit: `40b0af7a6c2fade93d6e5502ff8058e9fd52e159`.
+
+
+## Local preview language-switcher routing fix — 2026-11-28
+
+- Ali confirmed the local HTTP preview now loads CSS and JavaScript, but selecting another language navigated to the production domain.
+- Root cause: the shared switcher used absolute production URLs from the page's hreflang links directly.
+- Updated `lang-switcher.js` to detect localhost/127.0.0.1/IPv6 loopback and `.localhost` hosts, then map language-menu destinations to the current local origin while preserving the target pathname, query, and hash.
+- Production hosts continue to use the original production hrefs. SEO canonical and hreflang markup is not changed.
+- Commit: `ba572e61474e356914fd2042e90733ee87a215a3`.
+- Validation: fetched the current script and confirmed the exact replacement block was applied. The expected local routing maps `https://mytoolx.org/fr/about.html` to `http://127.0.0.1:8000/fr/about.html` when previewing on port 8000; production behavior remains unchanged by the host check. Ali should confirm the menu navigation in the local browser.
+- Remaining: verify language switching on local Spanish and French pages, then continue broader static and browser QA. No merge or deployment performed.
+
+- CI follow-up: multilingual static validation passed on switcher code commit `ba572e61474e356914fd2042e90733ee87a215a3` in [run 46168069084](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/46168069084). This is static CI, not a live browser test.
+
+## New-session checkpoint — 2026-11-28
+
+### Owner-confirmed local preview
+- Ali confirmed the local HTTP preview is now working overall: CSS/styling, JavaScript loading, and language switching behave correctly when served from the repository root at `http://127.0.0.1:8000/`.
+- The local server is started from the project root with `py -3 -m http.server 8000`. The Command Prompt window must remain open during testing.
+- Local language switching stays within the local preview origin. The shared switcher local-host adaptation remains in `lang-switcher.js`; production href behavior and SEO canonical/hreflang markup are intended to remain unchanged.
+- This is user-confirmed testing of the local preview and language switcher, not a full browser QA pass across all 112 localized pages.
+
+### Spanish inverted question mark investigation
+- Ali noticed the Spanish opening question mark `¿` appearing before headings and asked whether it could be removed globally.
+- Inspected heading elements in five representative Spanish pages on this branch: `es/index.html`, `es/about.html`, `es/premium.html`, `es/blog.html`, and `es/grammar-checker.html`.
+- Every sampled heading beginning with `¿` was a grammatically valid Spanish question, including feedback prompts, FAQ questions, and a question-based article heading.
+- No bulk deletion or replacement was performed. Do NOT remove `¿` globally: it is required Spanish punctuation for interrogative headings and FAQ questions. Continue checking only headings that are clearly statements or labels; preserve opening punctuation on actual questions.
+- A suggested VS Code regex was provided for targeted use, but owner should not run a broad replacement without reviewing matches. Automated linguistic review should distinguish interrogative headings from declarative headings before any edits.
+
+### Branch and repository checkpoint
+- Active development branch remains `multilingual-expansion`; publishing branch remains `safe-maintenance-audit`.
+- Compared `safe-maintenance-audit` to `multilingual-expansion`: development branch is ahead by 624 commits and behind by 0 at this checkpoint. This count is a branch comparison only and is NOT release approval.
+- Compared known checkpoint `5ad68dec96b1adaccfc1def4c7e68b718705d035` to `multilingual-expansion`: development branch is ahead by 11 commits and behind by 0. The exact current branch-head SHA was not returned by the available comparison response; resolve it at the start of the next session before further edits.
+- Re-read this handover and `MULTILINGUAL-SEO-PLAN.md` during this checkpoint.
+- No source code was changed in this checkpoint. No merge, deployment, GitHub Pages source change, or modification to `main` was performed.
+
+### Release and QA strategy reaffirmed
+1. Continue automated linguistic and editorial QA for all 56 Spanish and 56 French pages, comparing each page with its English source. Ali cannot independently proofread Spanish/French, so do not ask him to validate translations manually.
+2. Prioritize page title, meta description, H1-H3, visible body copy, navigation, labels, buttons, FAQs, alt text, breadcrumbs, and JSON-LD text. Flag mixed-language remnants, mistranslations, unnatural phrasing, duplicate copy, and incorrect punctuation.
+3. Preserve legitimate Spanish punctuation, including `¿` and `¡`, where grammatically required. Never perform global character deletion.
+4. Keep application logic, calculations, identifiers, form names, API payloads, game mechanics, event handlers, privacy disclosures, English content, design, and theme behavior unchanged unless a specific defect is proven.
+5. For each verified defect, fetch the latest file content and blob SHA, make a targeted correction, compare the localized page with its English source, and commit a logical batch to `multilingual-expansion`.
+6. Update this handover after each meaningful QA/fix batch with exact paths, findings, commits, tests, and remaining blockers.
+7. Complete static validation, JavaScript syntax checks, local link/asset checks, XML validation, browser interactions, responsive/mobile, dark/light, accessibility, console/network, and live HTTP/indexability checks. Clearly distinguish automated source checks from real browser tests and native-speaker certification.
+8. Prepare a controlled release from the development branch to the live publishing branch. Do not merge the full development branch blindly: it is substantially ahead and contains unrelated history. Identify and review the minimal safe release set, preserve current live functionality, and provide rollback instructions.
+9. Do not merge, deploy, change GitHub Pages publishing source, or modify `main` until Ali gives explicit approval after receiving the release report.
+
+### Next action for the next chat
+- Re-resolve the exact head SHA of `multilingual-expansion` and inspect the 11 commits after `5ad68dec96b1adaccfc1def4c7e68b718705d035` to determine whether they contain any unrecorded QA or code changes.
+- Then resume systematic automated linguistic QA. Start with the remaining blog/article structured data and visible heading/body copy, then move through tool/application page families in batches. Do not ask Ali to identify translation mistakes; use source comparison and report only when human input or an approval is genuinely required.
+
+
+## Editorial QA batch — reaction-time and WordStorm articles — 2026-11-28
+
+### Branch checkpoint
+- Confirmed the user's handover commit `5b1df099dcc77f8428c9834b34c280a2dc631bb1` is the exact current head of `multilingual-expansion` (compare result: identical, 0 ahead / 0 behind).
+- Re-read this handover and `MULTILINGUAL-SEO-PLAN.md` before continuing.
+- No changes to `main`, `safe-maintenance-audit`, GitHub Pages publishing settings, or production were made.
+
+### Files reviewed and corrections committed
+- Reviewed English, Spanish and French versions of `blog-math-sprint.html`, `blog-wordstorm.html`, `blog-word-scramble.html`, and `blog-reaction-time.html`.
+- Corrected clear mixed-language SEO metadata, social descriptions/titles, headings, Article schema headline/description, performance table labels, call-to-action text, article navigation labels and feedback button labels in:
+  - `es/blog-reaction-time.html`
+  - `fr/blog-reaction-time.html`
+  - `es/blog-wordstorm.html`
+  - `fr/blog-wordstorm.html`
+- Commits:
+  - `575c0ef34a16104d172c8c1fdbae4fb196e26cf5` — Spanish Reaction Time editorial corrections.
+  - `664780a3846f3334bed11f7ac27d16eca0d47db2` — French Reaction Time editorial corrections.
+  - `f8b0ceb9a72c3fe054764e902d21be5b47ebc40e` — Spanish WordStorm editorial corrections.
+  - `b580e93ee7c1bbeb368fd5ca43c5a949adfb365e` — French WordStorm editorial corrections.
+
+### QA findings still open
+- The first comparison exposed further English remnants not fully corrected in this batch, including some list/table cell text, procedural instructions, CTA/navigation strings and feedback/privacy text. Continue exact source-level review before marking these pages complete.
+- `es/blog-math-sprint.html` and `fr/blog-math-sprint.html` still have English meta description, Open Graph/Twitter descriptions and Article schema description, plus the English CTA label "Play Math Sprint Now".
+- Both localized WordStorm pages still need a second pass over the five world-description list items and related-article link text; the first replacement pass did not match those HTML fragments because the source wraps parts of the text in markup.
+- Both localized Reaction Time pages need a second pass for any procedural list items, Article schema text and related-link labels that remain English. Verify exact current content before editing.
+- Both localized Word Scramble pages still contain substantial English text in the body, headings, table/instruction labels, schema headline/description, and calls to action. This is a high-priority unfinished translation batch.
+- The four reviewed page triplets were source-inspected, not browser-tested. No linguistic native-speaker certification is claimed.
+
+### Tests and release status
+- Each edited file was fetched immediately before its update and committed using its current blob SHA.
+- Automated CI has not yet been confirmed for the four new editorial commits. Check the latest validation workflow result after the current batch.
+- Static multilingual validator, browser interaction, local runtime, accessibility, mobile/theme, console/network and live HTTP/indexability checks remain separate outstanding work.
+- Do not merge, deploy, or change publishing settings without Ali's explicit approval.
+
+### Next action
+1. Re-fetch and finish the English-remnant pass on the four reviewed triplets, starting with Math Sprint metadata/CTA and the remaining Reaction Time/WordStorm fragments.
+2. Complete Spanish/French Word Scramble body, headings, table labels, calls to action and Article schema using English source comparison.
+3. Run/inspect the latest CI validation on the new branch head and record the exact result.
+4. Continue page-family editorial QA in small batches and update this ledger after each batch.
+
+
+## Editorial QA batch — Math Sprint and Word Scramble articles — 2026-11-28
+
+### Files reviewed and corrections committed
+- Compared English source pages with both localized versions for `blog-math-sprint.html` and `blog-word-scramble.html`.
+- Math Sprint corrections:
+  - Localized Spanish/French meta descriptions, Open Graph/Twitter descriptions and the visible "Play Math Sprint Now" call to action.
+  - Commits: `ca194d5f52db107ea5b8cabe908f4abf5a0a7f3a` (Spanish), `b22646bc7286595463828bb76aa4d156969b1daa` (French).
+- Word Scramble corrections:
+  - Localized Spanish/French meta descriptions, Open Graph/Twitter titles and descriptions, mixed-language H2 headings, the autocorrect/spelling paragraph, play CTA, initial game instruction, related article links and cross-tool recommendation paragraph where exact source fragments matched.
+  - Commits: `ddb0a97309a8455dba168c1f6e383fb6fd9558c0` (Spanish), `f509852fe25011b3f89e4537d567739eab9b267b` (French).
+
+### QA findings still open
+- Some Word Scramble English remnants were not matched because HTML markup splits the text nodes. Re-fetch current content and translate the remaining spelling paragraph, game-start instruction, cross-tool paragraph and related article labels at the DOM text-node level.
+- Review Math Sprint related-article link labels and JSON-LD description after the metadata replacements; do not assume all structured data or link text is fixed merely because visible headings are translated.
+- WordStorm world descriptions and related article links still require exact markup-aware corrections.
+- Reaction Time still needs a second pass for any remaining mixed-language procedural text, Article schema content and related links.
+- The current four article families have been source-reviewed but are not fully certified. Preserve the distinction between translation QA and runtime QA.
+
+### Commits in the preceding editorial batch
+- `575c0ef34a16104d172c8c1fdbae4fb196e26cf5` — Spanish Reaction Time.
+- `664780a3846f3334bed11f7ac27d16eca0d47db2` — French Reaction Time.
+- `f8b0ceb9a72c3fe054764e902d21be5b47ebc40e` — Spanish WordStorm.
+- `b580e93ee7c1bbeb368fd5ca43c5a949adfb365e` — French WordStorm.
+
+### Validation and release status
+- Each changed HTML file was re-fetched immediately before its update and committed with the current blob SHA.
+- CI status for the new commits has not yet been confirmed. Static content inspection is not browser/runtime validation.
+- No merge, deployment, change to GitHub Pages publishing settings, or modification to `main`/ `safe-maintenance-audit` was made.
+
+### Next action
+1. Finish markup-aware English-remnant QA for Math Sprint, WordStorm, Word Scramble and Reaction Time.
+2. Check all 24 Article JSON-LD objects for localized headline/description parity with the visible page title and content.
+3. Inspect the latest branch-head CI run and record its result.
+4. Continue with the next article/tool page family batch.
+
+
+## Editorial QA batch — Word Scramble residual cleanup — 2026-11-28
+
+### Corrections committed
+- Completed a markup-aware second pass on the Spanish and French Word Scramble article pages.
+- Corrected the remaining English body paragraph about autocorrect and spelling, the game-start instruction, the related-tools paragraph, mixed-language Article JSON-LD headlines, and visible feedback-form select labels/category labels.
+- Preserved option values, form field names, API payload structure, URLs, game mechanics, and JavaScript behavior; edits were limited to user-facing text and schema headline text.
+- Commits:
+  - `fcaf73bda0eba8956f37bc91fa2e31a0419309ca` — `es/blog-word-scramble.html`
+  - `5f68be3af5e5d39c16029753400c8d80f6229ceb` — `fr/blog-word-scramble.html`
+
+### Remaining QA notes
+- These edits are a targeted editorial cleanup, not a complete certification of either page. Continue checking the full feedback modal, every option label, Article and Breadcrumb JSON-LD, related links, and page-wide language consistency.
+- The French fee-calculator footer label typo was corrected from “fraiss” to “frais”. Spanish “comisioness” was corrected to “comisiones”.
+- Other reviewed article families (WordStorm, Reaction Time, Math Sprint) still require the second-pass checks recorded above. No browser/runtime or native-speaker certification is claimed.
+- No merge, deployment, GitHub Pages publishing change, or modification to `main` was performed.
+
+### Next action
+1. Run a complete structured-data audit on all 24 article variants (8 English sources plus 8 Spanish and 8 French translations): verify Article headline/description/date/language and BreadcrumbList names/URLs match the actual localized page.
+2. Finish the remaining WordStorm, Reaction Time, and Math Sprint markup-aware copy corrections.
+3. Continue page-family linguistic QA and validate all internal localized links and form labels without changing application logic.
+4. Inspect CI/Actions results separately; an empty combined status response is not a passing test.
+
+
+## Structured-data audit batch — localized Article schema — 2026-11-28
+
+### Scope and findings
+- Audited the JSON-LD blocks in all 72 article pages: 24 English source articles, 24 Spanish translations, and 24 French translations.
+- Parsed the JSON-LD blocks in all inspected pages successfully. Each inspected page contained an Article object and BreadcrumbList; the Article `inLanguage` values matched the page language (en/es/fr). Breadcrumb labels were localized on the Spanish and French pages in the audit.
+- Found a broad SEO localization defect: numerous Spanish/French Article schema `headline` values were still English or mixed-language even though visible H1s and breadcrumb names were translated. Replaced these Article headlines with the corresponding localized H1 text in 37 localized pages, preserving all other schema properties and page functionality.
+- Also found English Article schema descriptions on the Spanish and French Grammar Guide and Password Security pages. Replaced those four descriptions with localized Spanish/French copy.
+- Localized headline corrections covered Base64, color tools, content outline, CV guide, freelance finance, grammar guide, image compression, JSON tools, LinkedIn bio, loan EMI, love calculator, Math Sprint/Reaction Time where needed, password security, premium bundles, QR codes, SIP investing, Text Suite, text summarizer, typing speed, unit conversion, and other previously identified variants. Only pages with a confirmed mismatch were edited.
+
+### Validation notes
+- All JSON-LD blocks in the inspected 72-page set parsed during the audit; no JSON syntax errors were detected.
+- Article `inLanguage` values were present and matched the expected locale in the inspected set.
+- BreadcrumbList objects were present, and localized breadcrumb labels were observed in Spanish/French pages.
+- The headline comparison exposed the mismatch and was corrected by matching Article `headline` to the localized H1 text. The four English schema descriptions were corrected as noted above.
+- This is a static source-level JSON-LD audit only. It does not prove rendered DOM correctness, Google Rich Results eligibility, live HTTP status, indexability, or browser/runtime behavior.
+
+### Commits
+- Article schema headline corrections were committed individually to `multilingual-expansion` during this batch. The current branch history is the authoritative record; each update was based on a freshly fetched file SHA.
+- Grammar Guide description commits: `1c08e0931bf3fcdf608440003e3862afa64269d4` (ES), `06619a337c2c1ff842076f173d5e50689e7666e6` (FR).
+- Password Security description commits: `8662e0092a305dc9473540c7661ee4e1f64c2b3c` (ES), `91ca0a1e6c67631c3a8c84e786f135140f8297e9` (FR).
+
+### Correction to earlier scope wording
+- Earlier handover notes referred to “24 Article JSON-LD objects”. The correct audit scope is 24 article families × 3 languages = 72 localized/source article pages and their JSON-LD blocks.
+
+### Next actions
+1. Continue markup-aware body-copy and UI-label QA for WordStorm, Reaction Time, and Math Sprint, then proceed through the remaining 20 article families.
+2. Re-run a machine-readable schema consistency check after all editorial edits: Article headline vs H1, description vs localized metadata, `inLanguage`, canonical URL, and BreadcrumbList URLs/names.
+3. Validate all internal links, reciprocal hreflang, sitemap URLs, browser behavior, responsive layout, theme, accessibility, console/network and live HTTP/indexability before release.
+4. Check CI/Actions independently; empty combined status and no returned workflow runs do not constitute a pass.
+5. Keep branch isolated. No merge, deployment, Pages source change, or modification to `main` without explicit approval.
+
+
+## Editorial QA batch — WordStorm, Reaction Time and Math Sprint follow-up — 2026-11-28
+
+### Corrections committed
+- WordStorm Spanish/French: translated all five remaining world-description sentences. The actual in-game world names and example target phrases remain in English where they are game labels/content, avoiding a mismatch with the unchanged game UI.
+  - `86f2c89d54f504074f00ab1702b5973b2d5a6438` — Spanish WordStorm.
+  - `4b340183a13a532a2de097047f229474cad99d74` — French WordStorm.
+- Reaction Time Spanish/French: translated the remaining English test-start instruction, reflex/mental-agility recommendation, and concluding paragraph. Corrected the mixed-language MyToolX test link label.
+  - `f250f0b30a92b9616c786b0af032d658c7dbbb75` — Spanish Reaction Time.
+  - `a9b0475e591a6c632c452695ec20f099d53b515d` — French Reaction Time.
+- WordStorm and Reaction Time Spanish pages: localized the remaining English footer heading “Legal” to “Información legal” (French pages already used a localized heading).
+  - `931ee8b81b96455e2a3a0d4316702489485eb8f7` — Spanish WordStorm footer.
+  - `f25dbf3709ad421834f123f6649e224c950e7382` — Spanish Reaction Time footer.
+  - `1756bcc954c2b0a3e2b65a4080b67bf2ea25f3b5` — Spanish Math Sprint footer.
+- Math Sprint body copy was re-inspected in Spanish and French. No comparable English procedural paragraphs remained in the sampled main article body; branded game name and product/UI labels were retained.
+
+### QA limitations and next work
+- This is a markup-aware editorial pass on the three named article families, not a complete page certification. Recheck footer/form labels and related-article cards across all 24 article families.
+- English phrases shown as actual WordStorm in-game target text were intentionally retained as examples of unchanged game content.
+- Continue through the remaining article families and then the application/tool pages. Keep checking functional UI labels separately from editorial copy.
+- No application/game logic, identifiers, calculations, API payloads, or event handlers were changed.
+- No merge, deployment, GitHub Pages publishing change, or modification to `main` was made.
+
+### Immediate next action
+1. Audit all Spanish/French article footers and feedback forms for English remnants (especially “Legal”, “Rate & Review”, “Suggest a New Tool”, and category labels).
+2. Continue source-vs-translation QA for the remaining article families, then begin the 56 tool/application page families.
+3. Re-run JSON-LD consistency and internal-link checks after editorial work; then perform browser/runtime, responsive, accessibility, console/network and live HTTP/indexability validation.
+
+
+## Editorial QA batch — all 24 localized article feedback forms and footers — 2026-11-28
+
+### Scope and corrections
+- Completed a targeted footer, community-feedback card, feedback-modal and accessibility-label localization pass across all 24 Spanish and all 24 French article pages (48 localized HTML files total).
+- Localized the visible review/suggestion choices, tool/game selector labels, optgroup names, rating label, five suggestion categories, name/country/comment labels, example placeholders, submit/cancel controls, privacy note and the shared footer privacy sentence.
+- Localized the remaining Spanish footer heading “Legal” to “Información legal”; French pages use “Informations légales”.
+- Localized category suffixes such as “(Games)”, “(Free Tools)” and “(Premium Products)” inside selector options.
+- Localized the feedback-modal close control and MyToolX footer/home/social accessibility labels, including the Premium Store link label.
+- Preserved option `value` attributes, form `name` attributes, IDs, event-handler names, submit handler, and feedback submission payload structure. Changes were limited to user-facing labels, placeholders, footer copy and accessibility text.
+
+### Verification performed
+- Re-fetched all 48 localized article files after the edits.
+- Ran a targeted exact-string scan over all 48 files for the English footer/form labels and accessibility phrases addressed in this batch. No targeted English strings remained in the checked set.
+- All 24 Spanish/French article pairs were included in the scan: CV Guide, Typing Speed, Image Compression, Grammar Guide, Freelance Finance, SIP Investing, Loan EMI, QR Codes, Password Security, Unit Conversion, JSON Tools, Base64, Color Tools, AI Prompts, LinkedIn Bio, Content Outline, Text Suite, Text Summarizer, Love Calculator, Premium Bundles, Math Sprint, WordStorm, Word Scramble and Reaction Time.
+- This was a targeted source-text check, not a complete translation proofread, whole-page English-remnant scan, browser test, or form-submission runtime test.
+- Latest development-branch content commit in this batch: `97a5dcc7bc7e27e2ef10f1d211e7e15cb2737a5d` (French Reaction Time footer/accessibility labels).
+- Branch comparison against baseline `5b1df099dcc77f8428c9834b34c280a2dc631bb1`: 109 commits ahead, 0 behind at the time of check.
+- Combined status and the workflow-run lookup returned no status records and no workflow runs for the latest content commit. Do not describe this as a passing CI run.
+
+### Remaining work and next action
+1. Continue editorial QA of the remaining article body copy, related-article cards, FAQ content, metadata and structured data against each English source. Do not assume a clean footer/form scan certifies the entire page.
+2. After article copy review, begin the remaining 56 tool/application page families, comparing visible UI text and SEO metadata against English while preserving functional logic and identifiers.
+3. Re-run the repository's static multilingual validator after the next cohesive batch and record an actual workflow result if one is returned.
+4. Continue internal-link, hreflang, sitemap, responsive/theme/accessibility and browser/runtime validation. No merge, deployment, Pages source change or production-branch edit has been performed.
+
+
+## Editorial QA batch — six article families, Spanish and French — 2026-11-28
+
+### Pages reviewed and corrected
+- Completed a direct English-source versus Spanish/French body-copy review for six article families (12 localized HTML pages):
+  - Base64
+  - Color Tools
+  - AI Prompts
+  - LinkedIn Bio
+  - Content Outline
+  - Text Suite
+- Corrected mixed-language sentences and translation defects, including the Spanish Base64 JWT typo (“L encabezado”), English “Our” fragments before translated tool names, mixed-language tool names, and the French/Spanish Content Outline generator labels.
+- Translated the example professional bio content on LinkedIn Bio pages rather than leaving all sample copy in English; preserved the example email placeholder.
+- Translated both sample prompts on the AI Prompts pages into Spanish and French so the article examples are usable in the selected language.
+- Localized related-article card titles for the next guide on each reviewed page.
+- Localized Open Graph and Twitter image alt text where it contained mixed-language or untranslated page titles.
+- Preserved technical identifiers and examples where they must remain exact, including Base64 strings, HEX/RGB/HSL syntax, CSS color names, JWT/API terms, and the R-T-C-F framework. No application logic, URLs, form payloads, IDs or event handlers were modified.
+
+### Verification
+- Re-fetched all 12 localized files after edits.
+- Parsed both JSON-LD blocks on each page successfully (24 blocks total).
+- Verified each Article JSON-LD headline matches the visible H1 after normalizing leading decorative emoji.
+- Ran targeted residual-string checks for the specific English/mixed-language defects identified during this pass; no checked target phrases remain in the 12 pages.
+- This is source-level editorial and JSON-LD syntax validation. It is not a full page-wide language audit, browser/runtime test, native-speaker certification, or live Rich Results test.
+
+### Key commits in this batch
+- Base64 ES: `55d27f1bc83682259e5b4349d7013c1d3c464ac1`
+- Base64 FR: `c7bd0748e7c5688543dcaf32f831e5b5894008f4`
+- Color Tools ES: `55425cb24ab409853750304fade65629a62ad48b`
+- Color Tools FR: `fbab8de700b9064df3608de9bbee336c60ed675c`
+- AI Prompts ES: `f5bafee5fb24a9c177e775d8a8afae63ba8ff2ea`
+- AI Prompts FR: `e56991eb0fe187af7b307f65abb96c24dec8c9b8`
+- LinkedIn Bio ES: `f7b8caf1723d0b4d1b090e147765e70fbca76309`
+- LinkedIn Bio FR: `122c7d5e9784889ca169df052ec89525d2a7ca76`
+- Content Outline ES: `61d54863a657c857eb613c63236834ce4a794b79`
+- Content Outline FR: `ef4238affc8ce8008910c4bfa130697985c7b566`
+- Text Suite ES: `857f5b7eceaeab8384683936af1a6849b1084cd6`
+- Text Suite FR: `ef88ea5fd536bfd405b0e660c1755e6e3faee0f6`
+
+### Next action
+1. Continue the same source-comparison editorial QA on the remaining 18 article families, including body copy, examples, related cards, metadata alt text and FAQ content.
+2. Re-run article-wide structured-data and internal-link checks after editorial review.
+3. Then begin the 56 tool/application page families, with functional logic and identifiers protected.
+4. Continue to keep the development branch isolated; no merge, deployment or production-branch modification is authorized.
+
+
+## Editorial QA batch — four article families, Spanish and French — 2026-11-28
+
+### Pages reviewed and corrected
+- Completed direct English-source comparison for four additional article families (eight localized HTML pages):
+  - CV Guide
+  - Grammar Guide
+  - Typing Speed
+  - Image Compression
+- CV Guide:
+  - Translated the example achievement bullets that had remained in English.
+  - Repaired the Spanish browser-processing sentence, which had lost the phrase describing client-side execution.
+  - Corrected the French client-side sentence and removed duplicated punctuation.
+  - Removed stray punctuation from both localized links to the CV Maker.
+- Grammar Guide:
+  - Repaired a French sentence accidentally embedded in the Spanish article.
+  - Aligned the Spanish privacy explanation with the actual behavior: basic processing is local, while online checking sends text to LanguageTool and optional AI processing may send it to an external AI service. This avoids the inaccurate blanket claim that no text is ever transmitted.
+  - Corrected Spanish and French social image alt text.
+- Typing Speed:
+  - Localized keyboard shortcut descriptions while preserving the actual key combinations.
+  - Repaired untranslated shared footer copy, localized social image alt text, and translated the related Image Compression guide card title.
+- Image Compression:
+  - Localized the related Grammar Guide card title, social image alt text and shared footer copy.
+- Corrected the recurring Spanish feedback-modal typo “Cancelarar” to “Cancelar” on the affected localized pages.
+- Preserved page structure, localized internal destination paths, functional code, identifiers, form values, event handlers and JSON-LD data types.
+
+### Verification performed
+- Re-fetched all eight localized pages after the edits.
+- Parsed both JSON-LD blocks on each page successfully (16 blocks total).
+- Confirmed each Article JSON-LD headline matches its visible H1 after ignoring the leading decorative emoji.
+- Targeted residual scans for the specific English/mixed-language defects addressed in this batch returned no matches in the eight pages.
+- Checked the localized pages for the specific related-card titles corrected in this batch.
+- This is source-level editorial and JSON-LD syntax validation. It is not browser/runtime testing, full-page linguistic certification, native-speaker review, live HTTP/indexability verification, or a form-submission test.
+
+### Key latest content commits in this batch
+- Spanish CV Guide: `425e7a7f560308ffb9d3f288b71510b6973942c6`
+- French CV Guide: `856e2cdcbe414cc47e2f1ebd28c7223b0e9a7691`
+- Spanish Grammar Guide: `049917705bf0d298e70d2bb4119d398a22f18402`
+- French Grammar Guide: `0342861358bbb62cca6be8f2b23f6861f6a3112e`
+- Spanish Typing Speed: `73fd8efbac509ba66a4492ac4dc99a16fa3bca5f`
+- French Typing Speed: `013a8681899435fb366861d9d4e312e6837d210b`
+- Spanish Image Compression: `e4ae9dec1214b847e16e7a6739ca59c36dd627d3`
+- French Image Compression: `89f430ad95b7443011c07d3c00a4372e91ea81da`
+
+### Branch and CI status
+- Comparison against baseline `5b1df099dcc77f8428c9834b34c280a2dc631bb1` reported 198 commits ahead and 0 behind before this handover update.
+- Combined status and workflow-run lookup for the latest content commit returned no records. CI is therefore unknown, not passed.
+- No merge, deployment, GitHub Pages publishing-source change, or production-branch modification was performed.
+
+### Next action
+1. Continue English-source comparison on the remaining 14 article families, including body copy, examples, related cards, metadata alt text and FAQ content.
+2. Re-run article-wide structured-data and internal-link validation after the article editorial pass.
+3. Then begin the 56 tool/application page families, protecting application logic and identifiers.
+4. Keep production isolated until all release blockers are cleared and explicit deployment approval is given.
+
+
+## Editorial QA batch — three financial article families, Spanish and French — 2026-11-28
+
+### Pages reviewed and corrected
+- Completed direct English-source comparison for three additional article families (six localized HTML pages):
+  - Freelance Finance / Fee Calculator
+  - SIP Investing
+  - Loan EMI
+- Freelance Finance:
+  - Corrected mixed-language “Our” fragments before the Spanish and French Fee Calculator links.
+  - Localized percentage and currency formatting for Stripe, PayPal and ACH examples while preserving the numeric fee values.
+  - Translated related SIP guide cards, social image alt text, shared footer copy and the recurring Spanish feedback-modal typo.
+- SIP Investing:
+  - Corrected mixed-language calculator-link labels in both locales.
+  - Localized related Loan EMI guide cards, social image alt text and shared footer copy; corrected the Spanish feedback-modal typo.
+  - Preserved investment examples and added/retained risk qualifications in translated explanatory copy; no calculator logic was changed.
+- Loan EMI:
+  - Repaired malformed translated tool names (“préstamoulator” and “prêtulator”) and the mixed-language “Our” sentence.
+  - Localized social image alt text and shared footer copy; corrected the Spanish feedback-modal typo.
+- Preserved calculations, financial values, tool links, identifiers, form values, event handlers and application behavior.
+
+### Verification performed
+- Re-fetched all six localized files after the edits.
+- Parsed both JSON-LD blocks on each page successfully (12 blocks total).
+- Confirmed each Article JSON-LD headline matches its visible H1 after ignoring the leading decorative emoji.
+- Targeted residual scans for the mixed-language phrases, untranslated metadata/card titles and malformed calculator labels addressed in this batch returned no matches.
+- Confirmed localized OG/Twitter image alt text is present on all six pages.
+- This is source-level editorial and JSON-LD syntax validation only. It is not financial fact-checking of changing provider fees, browser/runtime testing, full-page linguistic certification, native-speaker review, live HTTP/indexability verification or a form-submission test.
+
+### Key latest content commits in this batch
+- Spanish Freelance Finance: `ff990d9d430e63e48a3409f30b0d5590b46142ff`
+- French Freelance Finance: `b36a28edc7d30c3dbab248c96db055890c5226f0`
+- Spanish SIP Investing: `be7037f9431f787666065c7ce1ff58605a9436ff`
+- French SIP Investing: `684b585d9070f3bf3d6203638ab6cdbf9dcd578e`
+- Spanish Loan EMI: `44b7b23f87e161f9d613b585c930ab417dd9f7e0`
+- French Loan EMI: `04537e1b3b8b95252425632115bead3a82a6ae5d`
+
+### Next action
+1. Continue direct source comparison on the remaining 11 article families.
+2. Re-run article-wide structured-data, localized related-card and internal-link validation after editorial review.
+3. Then begin the 56 tool/application page families, protecting all functional logic and identifiers.
+4. Keep the development branch isolated; no merge, deployment or publishing-source change is authorized.
+
+
+## Editorial QA batch — QR Codes, Password Security and Unit Conversion — 2026-11-28
+
+### Pages reviewed and corrected
+- Completed direct English-source comparison for three more article families (six localized HTML pages):
+  - QR Codes
+  - Password Security
+  - Unit Conversion
+- QR Codes:
+  - Repaired malformed Spanish/French generator link text and the mixed-language “Our” sentence.
+  - Translated the remaining English “Free” benefit label.
+  - Localized social image alt text, the related Password Security guide card, shared footer copy and the Spanish feedback-modal typo.
+- Password Security:
+  - Repaired malformed Spanish/French password-generator link text and the mixed-language “Our” sentence.
+  - Translated the English SEO descriptions in both locales (meta description, Open Graph description and Twitter description).
+  - Localized social image alt text and shared footer copy; corrected the Spanish feedback-modal typo.
+- Unit Conversion:
+  - Replaced paragraphs accidentally left in the opposite language (French inside Spanish and Spanish inside French).
+  - Repaired the mixed-language “More importantly, our” sentence and corrected grammatical agreement around the localized converter link.
+  - Localized social image alt text and shared footer copy; corrected the Spanish feedback-modal typo.
+- Preserved technical terms, unit names, formulas, QR/password generation logic, localized tool URLs, IDs, event handlers and form payloads.
+
+### Verification performed
+- Re-fetched all six localized files after edits.
+- Parsed both JSON-LD blocks on each page successfully (12 blocks total).
+- Confirmed each Article JSON-LD headline matches its visible H1 after ignoring the leading decorative emoji.
+- Checked targeted mixed-language and malformed generator strings; no addressed defects remain.
+- Confirmed localized social image alt text on all six pages and translated Password Security SEO descriptions.
+- This is source-level editorial and JSON-LD syntax validation. It is not a full-page language certification, native-speaker review, browser/runtime test, end-to-end tool test, or live HTTP/indexability verification.
+
+### Key latest content commits in this batch
+- Spanish QR Codes: `ca9f96bc3964c4f98a2aaa5acfa1f00e9866cb51`
+- French QR Codes: `76ea04bcec290892aa270bc328bacaaaa0fa42b4`
+- Spanish Password Security: `e00d9cd8ccb7e7b85b57b8d5ed7514ab7c879bcb`
+- French Password Security: `34bec882e142f5cf4eede62b14ff523003305504`
+- Spanish Unit Conversion: `3732439279be421678a47729488606e6b47d4425`
+- French Unit Conversion: `83d1022fe6fee6d5ccf8b65f32e7a691f7d33b93`
+
+### Next action
+1. Continue direct source comparison on the remaining eight article families.
+2. Re-run article-wide structured-data, metadata, related-card and internal-link checks after the editorial pass.
+3. Then begin the 56 tool/application page families, preserving all functional logic and identifiers.
+4. Keep the development branch isolated; no merge, deployment or publishing-source change is authorized.
+
+
+## Editorial QA batch — JSON Tools, Text Summarizer and Love Calculator — 2026-11-28
+
+### Pages reviewed and corrected
+- Completed direct English-source comparison for three additional article families (six localized HTML pages):
+  - JSON Tools
+  - Text Summarizer
+  - Love Calculator
+- JSON Tools:
+  - Repaired the mixed-language “At MyToolX, our” paragraph in both locales.
+  - Localized social image alt text, shared footer copy and the Spanish feedback-modal typo.
+  - Preserved JSON code examples and syntax exactly.
+- Text Summarizer:
+  - Repaired the mixed-language “At MyToolX, our” paragraph in both locales.
+  - Localized social image alt text, shared footer copy and the Spanish feedback-modal typo.
+  - Preserved NLP terminology, algorithm descriptions and code-related content.
+- Love Calculator:
+  - Translated the mixed-language related Premium Bundles card title.
+  - Localized social image alt text and shared footer copy; corrected the Spanish feedback-modal typo.
+  - Preserved the playful framing and the explanatory caveat that numerology scores are not scientific relationship assessments.
+- Preserved tool links, IDs, event handlers, forms and functional logic.
+
+### Verification performed
+- Re-fetched all six localized files after edits.
+- Parsed both JSON-LD blocks on each page successfully (12 blocks total).
+- Confirmed each Article JSON-LD headline matches its visible H1 after ignoring the leading decorative emoji.
+- Targeted residual scans for mixed-language fragments, English footer copy, old image alt text, and the specific related-card title returned no matches.
+- Confirmed localized social image alt text on all six pages.
+- This is source-level editorial and JSON-LD syntax validation only. It is not a full-page language certification, native-speaker review, browser/runtime test, end-to-end tool test or live HTTP/indexability verification.
+
+### Key latest content commits in this batch
+- Spanish JSON Tools: `510ffdcd5957033be81f423c31eb08f737fab8ea`
+- French JSON Tools: `2b99efd1b1e6d49da1503357ef99f130d62a64cd`
+- Spanish Text Summarizer: `e5a7a7e669c015cf21debd230cebbe8e298bc33a`
+- French Text Summarizer: `704017564e904706c8095981a709c7ceac063a06`
+- Spanish Love Calculator: `499207890698ae0b6f648ab0a09313d10fb2537b`
+- French Love Calculator: `9be9223af9948e992934023d21373d03f57fa4e1`
+
+### Next action
+1. Continue direct source comparison on the remaining five article families: Premium Bundles, Math Sprint, WordStorm, Word Scramble and Reaction Time.
+2. Re-run article-wide structured-data, metadata, related-card and internal-link checks after editorial review.
+3. Then begin the 56 tool/application page families, preserving all functional logic and identifiers.
+4. Keep the development branch isolated; no merge, deployment or publishing-source change is authorized.
+
+
+## Editorial QA batch — final five article families and article milestone completion — 2026-11-28
+
+### Pages reviewed and corrected
+- Completed direct English-source comparison for the final five article families (ten localized HTML pages):
+  - Premium Bundles
+  - Math Sprint
+  - WordStorm
+  - Word Scramble
+  - Reaction Time
+- Premium Bundles:
+  - Localized the remaining Spanish/French social image alt text and shared footer privacy sentence.
+  - Corrected the Spanish feedback-modal typo “Cancelarar”.
+- Math Sprint:
+  - Localized the remaining English feedback form category label.
+  - Added localized Open Graph and Twitter image alt text.
+- WordStorm:
+  - Localized the feedback form category label and related Math Sprint guide card title.
+  - Added localized Open Graph and Twitter image alt text.
+  - Preserved English in-game sample phrases and world names where they are part of the English game content.
+- Word Scramble:
+  - Localized the feedback form category label and remaining English shared footer statements.
+  - Added localized Open Graph and Twitter image alt text.
+  - Preserved English letter-cluster examples and target-word examples because the game uses an English word corpus.
+- Reaction Time:
+  - Localized the feedback form category label.
+  - Added localized Open Graph and Twitter image alt text.
+- Corrected two French Article JSON-LD headline mismatches so the schema headline matches the visible H1: Word Scramble and Reaction Time.
+- Preserved game mechanics, game prompts/word corpus, calculations, identifiers, form values, event handlers and internal tool links.
+
+### Verification performed
+- Re-fetched all ten localized pages after edits.
+- Parsed both JSON-LD blocks on each page successfully (20 blocks total).
+- Confirmed Article JSON-LD headline matches the visible H1 on all ten pages after ignoring leading decorative emoji.
+- Targeted scans for the remaining English feedback category label, malformed Spanish cancel label, English shared footer copy and untranslated related-card title returned no matches.
+- Confirmed localized social image alt text is present on all ten pages with Open Graph images.
+- This is source-level editorial, metadata and JSON-LD validation. It is not browser/runtime testing, end-to-end game testing, full native-speaker certification, accessibility testing or live HTTP/indexability verification.
+
+### Key latest content commits in this batch
+- Spanish Premium Bundles: `42ef7186e4783f8021946275ca615f89b66c652b`
+- French Premium Bundles: `0b8175d889f276067177b492039311e00dd7faad`
+- Spanish Math Sprint: `e180672a82456d64ca1cd51c0f0b2dd9b6a190b3`
+- French Math Sprint: `edcf14254d80a21d8c46acd20f3bd6a7c4d751ef`
+- Spanish WordStorm: `fed144e46f1378dbb8578aae1af71fa15251cd0a`
+- French WordStorm: `4699a974c7c9246d364a7e34719d25150dfa651d`
+- Spanish Word Scramble: `17a12121da0f19715665c4682bd22f36bd6bd380`
+- French Word Scramble: `ca7ed052c59b1b532d7fad6650e81e9703fdda51`
+- Spanish Reaction Time: `555c681405837ef3dd73e5beb3131954622f1d6d`
+- French Reaction Time: `29a6a18b96ff8d7a1abf42a40a61c8ad179eaa8d`
+
+### Article editorial milestone
+- Direct English-source comparison has now been completed for all 24 article families in Spanish and French (48 localized article pages).
+- This milestone covers article body copy, examples, related cards, metadata/alt text, feedback form labels, shared footer copy and Article JSON-LD headline consistency.
+- It remains a source-level editorial review, not native-speaker certification or runtime/release approval.
+- Next major phase: begin the 56 tool/application page families, reviewing translated interface copy and SEO metadata while protecting all functional logic and identifiers.
+- Keep the development branch isolated. No merge, deployment or publishing-source change is authorized.
+
+
+## Tool/application page QA batch 1 — Homepage, Premium Store and CV Maker — 2026-11-28
+
+### Pages reviewed and corrected
+- Began the 32 non-article site/tool page families after completing the 24 article families.
+- Completed English-source comparison for the Homepage, Premium Store and CV Maker in Spanish and French (six localized pages).
+- Homepage:
+  - Translated the remaining English giveaway prize/no-purchase copy, mixed category and tool labels, feedback prompt and feedback selector label.
+  - Repaired malformed Spanish/French Loan EMI, QR Generator and password-generator labels.
+  - Localized the “Why we built MyToolX” privacy explanation, footer description and footer privacy note.
+  - Localized Open Graph/Twitter image alt text and the ItemList structured-data name/description entries. All 23 tool names in the ItemList are now localized.
+- Premium Store:
+  - Localized the remaining “New” badge, shared footer privacy note, social image alt text, and Open Graph/Twitter title and description metadata.
+  - Corrected the Spanish feedback-modal “Cancelarar” typo.
+- CV Maker:
+  - Repaired duplicated/malformed Spanish and French introductory copy and privacy wording.
+  - Translated remaining English ATS guidance, resume achievement examples, PDF download FAQ, related-guide descriptions and footer navigation.
+  - Localized the WebApplication structured-data description and all FAQPage question/answer text.
+  - Localized social image alt text and Open Graph/Twitter metadata.
+  - Preserved the CV builder interface IDs, form controls, event handlers, PDF print behavior, preview logic and app code.
+
+### Verification performed
+- Re-fetched all six localized pages after edits.
+- Homepage: both JSON-LD blocks parse successfully; ItemList contains 23 localized tool names in each language; targeted mixed-language scan returned no matches.
+- Premium Store: both JSON-LD blocks parse successfully; metadata and social image alt text are localized; targeted English-fragment scan returned no matches.
+- CV Maker: all three JSON-LD blocks parse successfully; WebApplication description and FAQPage answers are localized; targeted English-fragment scan returned no matches.
+- Confirmed localized Open Graph and Twitter image alt metadata on all six pages.
+- These are source-level editorial, metadata and structured-data checks only. Browser/runtime, responsive/theme, form submission, CV preview/print, payment checkout, accessibility, console/network and live HTTP/indexability testing remain outstanding.
+
+### Key latest content commits in this batch
+- Spanish Homepage: `99cd5361d9565fd480d974cab35e1d657f31f99a`
+- French Homepage: `d63baa13bb85035e034dd94df0f27ce4295b64f2`
+- Spanish Premium Store: `595e1e8c835ce77428801ea9a64ccb38d9d5e959`
+- French Premium Store: `3d569ab8bbd06a7bb6e2729fd61103109185882c`
+- Spanish CV Maker: `fb054711984d2a5e3121ad2cf7eb4f2e0b6290a1`
+- French CV Maker: `ecbe8a9f7de2d7bf44a8335246160b7988c9f8b8`
+
+### Next action
+1. Continue the remaining site/tool page families in controlled batches, comparing each localized page with English and preserving all app logic.
+2. Prioritize the Blog index, Community, About, Contact, Privacy, Terms and Giveaway pages, then the remaining tool interfaces.
+3. Complete full technical/runtime validation after all translations are reviewed.
+4. Keep the development branch isolated; no merge, deployment or publishing-source change is authorized.
+
+
+## Translation QA continuation — 2026-11-29
+
+### Branch checkpoint
+- Verified active branch `multilingual-expansion`; current head after this batch: `9d000f924e6634d0441516b1fe1ab1a9c540eebd`.
+- Production/live branch was not changed. No merge or deployment performed.
+
+### Corrected in this batch
+- `fr/blog-cv-guide.html`: replaced Spanish “Weak/Strong” CV examples with idiomatic French; translated the next-guide link to French.
+- `es/blog-cv-guide.html`: translated the next-guide link to Spanish.
+- `es/blog-grammar-guide.html`: translated the next-guide link to Spanish.
+- `fr/blog-grammar-guide.html`: translated the next-guide link to French.
+- Commits: `e9251a82d50209e3d5e402447c324657a81d1f47`, `32c158f13ebd225293ed4144acaa61018bdd85cb`, `0004dba804af0f844a084defccc36e38f369752f`, `9d000f924e6634d0441516b1fe1ab1a9c540eebd`.
+
+### QA performed
+- Re-fetched all four edited files from the branch after committing and verified the new localized phrases are present.
+- Confirmed localized `og:image:alt` and `twitter:image:alt` values in the sampled CV and Grammar Guide pages are in the correct language.
+- Found no French sentence in the currently fetched source of `es/blog-grammar-guide.html` during this targeted scan; user-reported contamination still needs a more precise comparison / continued inspection before declaring resolved.
+- The broad all-page social-image-alt audit could not be completed in this tool-call batch; continue by auditing localized page families in smaller batches.
+- No browser/runtime testing performed. Changes are text-only; page structure and tool logic were not intentionally changed.
+
+### Next action
+- Continue exact English/Spanish/French comparison for the remaining CV and Grammar Guide content, then audit social image alt text across localized page families and log any source-level fixes.
+
+
+### Follow-up correction — 2026-11-29
+- A post-commit check found that the first exact replacement attempt had not changed the two French CV example sentences (the source markup differed from the expected markup). Corrected the actual paragraph in `fr/blog-cv-guide.html` in commit `a3aa987b4d0836c677e9d0270425eab59e7ce68c`.
+- Re-fetched the French CV guide after this correction; the French “Faible/Fort” examples and localized next-guide link are now confirmed present: PASS.
+- This correction supersedes the earlier handover note that said all four files’ localized phrases were verified in the first check. The first check was not fully passing; the missing French example correction is now recorded here.
+
+
+## GitHub Actions email loop and validation repairs — 2026-11-29
+
+### Immediate notification protection
+- The multilingual validation workflow was changed from automatic `push` and `pull_request` triggers to `workflow_dispatch` only. This prevents each development-branch commit from automatically creating another failed-run email while the QA repair is in progress.
+- This is a temporary safety pause, not a deletion of the validation workflow. Automatic triggers must remain paused until the checks are verified green.
+- Workflow file: `.github/workflows/multilingual-validation.yml`
+- Pause commit: `5f07b57ed59ff17d269e626a47116c9007100aee`
+
+### Root causes from the failure run
+- The reported six function-sequence failures were genuine identifier mismatches. Spanish and French translations had changed the JavaScript function name `submitCommunityFeedback` into translated identifiers. Restored the shared identifier and its references in `es/cv-maker.html`, `fr/cv-maker.html`, `es/about.html`, `fr/about.html`, `es/contact.html`, and `fr/contact.html`.
+- Fix commits: `60e2b58d202ad076de301a01d54ccb5c9c207414`, `142c770156f98d6f3795216629228d9b278b47e9`, `ae2b97c219f508a63e0c8ae4a3c1f0c076a563b7`, `23feaaa881ff8d310d0738ddb76d3be5fcb702d6`, `b76eeb3888c16f9c5ac19dcc39fee14ef045f780`, `aa49829fd9fb1d0fc64fca4070cb0b928ef9067c`.
+- The eight blog name-sequence failures were false positives. The validator had compared every HTML `name` attribute, including metadata. Localized pages correctly include `twitter:image:alt`, which is absent from the English pages. Updated `scripts/validate-multilingual.js` to compare `name` attributes only on actual form controls (`form`, `input`, `select`, `textarea`, `button`, `fieldset`, `output`) while retaining ID, function and event-handler checks.
+- Validator update commits: `32c8e1a96eb27da5d291da34f039798efac8bab0`, `0e9460e9f6dddfa62927e95248c06168ac43ca60`.
+
+### Targeted source validation
+- Rechecked all seven affected page families: CV Maker, About, Contact, Math Sprint, WordStorm, Word Scramble and Reaction Time.
+- Compared English/Spanish/French sequences for IDs, declared functions, inline event-handler attributes and form-control names. All targeted triplets passed after repairs.
+- Full repository validator has NOT yet been executed against the complete branch. A local clone attempt was blocked by the execution environment's unavailable DNS, and the connected GitHub tool does not expose workflow dispatch. Do not claim the full workflow is green yet.
+- Keep workflow automatic triggers paused until the complete validation can be run and passes.
+
+### Current next action
+1. Continue translation and structural QA without reintroducing automatic failed-run emails.
+2. Obtain a complete validation run when repository execution/Actions dispatch is available; inspect the result before restoring `push`/`pull_request` triggers.
+3. Re-enable automatic validation only after it passes, then verify the resulting run is green.
+4. Continue the remaining language QA and update this handover with each meaningful batch.
+
+
+## Social image metadata and targeted translation QA — 2026-11-29
+
+### Branch checkpoint
+- Verified active branch: `multilingual-expansion`.
+- Content changes in this batch are on the development branch only. No merge or deployment.
+- Latest content checkpoint before this handover update: `510ae9f564c196e1cc3bc2664d2985c9c4d7f246`.
+
+### Spanish and French social image alt audit
+- Audited Open Graph and Twitter image alt descriptions across all 56 Spanish and all 56 French HTML pages.
+- Corrected remaining English or mixed-language social image descriptions in Spanish and French for AI Bio Generator, Article Outline, Base64 Tool and Base64 guide, LinkedIn Bio guide, Text Suite guide, Color Converter, Community, Image Compressor, JSON Formatter, Loan EMI calculator, Love Calculator, Password Generator, Prompt Studio, QR Code Generator, SIP Calculator, Typing Test, Unit Converter and Reaction Time pages.
+- Added missing Open Graph/Twitter image alt descriptions to English, Spanish and French Giveaway, Math Sprint and WordStorm pages where the paired pages lacked these descriptions.
+- Fixed malformed Spanish Loan EMI alt text and polished Spanish/French Reaction Time, WordStorm and related tool image descriptions.
+- Rechecked the audited page source for the corrected values after updates where feasible.
+
+### Targeted content QA
+- Re-read English, Spanish and French CV Guide and Grammar Guide paragraphs and headings.
+- Spanish CV Guide content is present and coherently translated; the French CV example sentences in the French CV Guide are confirmed correct.
+- The previously reported French sentence in `es/blog-grammar-guide.html` was not present in the fetched current source. This exact user-reported issue remains marked as not reproduced rather than falsely claiming it was located.
+- Found a French heading accidentally left in `es/wordstorm.html` ("Étape par étape (ordinateur)") and corrected it to Spanish ("Paso a paso (ordenador)") in commit `510ae9f564c196e1cc3bc2664d2985c9c4d7f246`.
+- Corrected stale English Open Graph/Twitter titles and descriptions on Spanish/French Math Sprint and WordStorm pages. Replaced mixed-language 80% accuracy phrases with fully localized text.
+- Spanish/French localized social metadata for those game pages is now consistent with their localized page titles and descriptions.
+
+### Validation status and limitations
+- Automatic workflow remains manual-only to prevent repeated failure emails during ongoing QA.
+- Targeted source checks are passing for the previously reported identifier triplets and the reviewed metadata/content fixes.
+- Full repository validation still needs an actual full run. Do not restore automatic `push`/`pull_request` triggers until that run passes.
+- Browser/runtime testing, all-page visual review, language-switcher checks on every route, responsive/mobile checks, console/network checks, accessibility checks, and final SEO/canonical/hreflang live checks remain outstanding.
+- No merge, production deployment, or publishing-source change was performed.
+
+### Next steps
+1. Run the full static validator and sitemap/JSON-LD checks when workflow dispatch or a reliable repository execution environment is available; inspect every result.
+2. Continue systematic page-by-page Spanish/French translation QA beyond social metadata, especially visible tool UI, FAQs, footer, and mixed-language leftovers.
+3. Recheck all localized social image alt tags and the corrected WordStorm/Math Sprint metadata.
+4. Continue runtime/accessibility/SEO checks and update this handover with the verified results.
+5. Keep workflow automatic triggers paused until the full validation passes, then restore them and confirm a green run before considering release.
+
+
+## Visible navigation and shared fee-tool label QA — 2026-11-29
+
+### Current development checkpoint
+- Branch: `multilingual-expansion`
+- Content fixes remain isolated to the development branch. No merge or deployment.
+- Checkpoint before this handover update: `cbc229495f6da6414e6728073860de2222b3c915`.
+
+### Corrections completed
+- Audited all 56 Spanish and all 56 French localized HTML pages for recurring fee-calculator navigation spelling defects.
+- Corrected the recurring Spanish typo `comisioness` to `comisiones` across the affected Spanish pages.
+- Corrected the recurring French typo `fraiss` to `frais` across the affected French pages.
+- Fixed visible English category suffix `Free Tools` in the Spanish and French tool selectors on the home, contact and privacy pages to `Herramientas gratuitas` and `Outils gratuits`.
+- Corrected malformed fee calculator labels and shortened/incorrect article-outline labels found in Spanish and French contact/privacy selectors.
+- Targeted samples of fee calculator, grammar checker, prompt studio, text suite, CV Maker and premium page headings/buttons did not reveal further obvious English UI labels in the extracted button/heading scan. This was a targeted source scan, not browser verification.
+
+### Remaining work
+1. Continue page-by-page visible text review for all 112 localized pages, including FAQ answers, placeholders, dynamic JS-generated UI strings, footer and error/success states.
+2. Verify language switcher and CSS/JS asset paths across every localized URL.
+3. Run the full static validator, sitemap and JSON-LD checks in an actual execution environment or via a supported Actions dispatch path. The connected GitHub actions integration currently exposes run inspection and rerun operations but no workflow-dispatch operation.
+4. Complete browser/runtime, responsive, accessibility, canonical/hreflang and link checks.
+5. Keep the workflow manual-only until the full validation has passed. Do not restore automatic triggers or merge/deploy before a verified green result.
+
+### Email protection
+- The validation workflow remains manual-only during QA to prevent every content commit from generating another automatic failed-run email.
+
+
+## Shared language-switcher accessibility QA — 2026-11-29
+
+- Audited representative Spanish and French home, Grammar Checker, CV Maker and Prompt Studio pages.
+- Confirmed these sampled pages declare the correct document language, self-referencing canonical URL, reciprocal English/Spanish/French hreflang URLs, and root-relative shared `/styles.css`, `/lang-switcher.css` and `/lang-switcher.js` assets.
+- Reviewed the shared language-switcher implementation. The visible language names were already localized, but its button accessible name was hard-coded in English on all language versions.
+- Updated `lang-switcher.js` to provide localized accessible labels: English "Change language", Spanish "Cambiar idioma", French "Changer de langue".
+- Post-update source verification: PASS — localized labels and current-language binding are present.
+- Change commit: `f320dd2a7aebdcbc81f9db48e4e3f424246ef928`.
+- This source-level verification does not replace keyboard/screen-reader testing in a browser.
+
+### Next
+1. Continue route-by-route validation of all 112 localized pages for shared asset paths, language declarations, canonical and hreflang tags.
+2. Test the language switcher in browser at desktop and mobile sizes, including keyboard operation and theme compatibility.
+3. Continue checking dynamic JavaScript UI messages, placeholders, FAQ content and localized internal links.
+4. Run the full static validator and JSON-LD checks before restoring any automatic workflow triggers.
+
+
+## Repository scope and exclusion audit — 2026-11-29
+
+- Reconfirmed development branch head before this audit: `d41c24b1ec8b2e451dfce2a6540e588007f98ce5`.
+- Git tree contains 210 tracked files, including 174 HTML files: 62 at repository root, 56 under `es/`, and 56 under `fr/`.
+- The sitemap intentionally covers 168 public language pages (56 per language). Six additional root-level HTML files are not in the sitemap: five purchase/thank-you utility pages and one Google site-verification file.
+- Inspected the five thank-you pages (`thank-budget.html`, `thank-you-ai.html`, `thank-you-contract.html`, `thank-you-cv.html`, `thank-you-excel.html`): each declares `noindex, nofollow`. Their exclusion from the public multilingual sitemap is appropriate based on their current purpose.
+- The Google verification file `google029c471afb34e549.html` is a 53-byte verification token file, not a content page; it is appropriately outside the multilingual sitemap.
+- Re-fetched `.github/workflows/multilingual-validation.yml`: it is configured with `workflow_dispatch` only, so normal pushes do not trigger this workflow. Keep this protection until a successful full validation run is confirmed.
+- Re-fetched `scripts/validate-multilingual.js` and confirmed its intended scope is the 168 sitemap pages plus 24 blog article triplets, including local-target, JavaScript syntax, canonical, hreflang, and Article/Breadcrumb JSON-LD checks. The script has NOT yet been executed successfully against this checkpoint.
+- This was a repository/source audit only. No live HTTP, browser, mobile, visual, or runtime test was performed. No code changes, merge, or deployment were made in this audit.
+
+
+## Full source-level SEO and link audit — 2026-11-29
+
+### Scope
+- Audited all 56 English public sitemap pages, all 56 Spanish pages and all 56 French pages: 168 page variants in total.
+- Audited every Spanish and French page's local `href` and `src` references against tracked repository files (112 localized pages).
+- Audited all 24 blog article triplets (72 article pages) for parseable JSON-LD, Article/BlogPosting URL and `inLanguage` matching each page's canonical/language, and BreadcrumbList presence.
+- Rechecked the previous validator mismatch categories: function sequence across all 24 blog triplets; named form-control sequences on the previously failing Math Sprint, WordStorm, Word Scramble and Reaction Time articles; CV Maker function sequence; and About/Contact function and named-control sequences.
+
+### Results
+- All 168 public sitemap pages passed source-level checks for correct document language, canonical URL, four expected hreflang links (en/es/fr/x-default), exactly one root-relative language-switcher CSS reference, exactly one root-relative language-switcher JS reference, title, meta description and exactly one H1.
+- All 112 localized pages passed the local-reference scan: no missing same-origin local href/src target was found among repository-tracked files. This checks source references and repository existence, not HTTP responses or runtime network success.
+- All 24 blog article triplets (72 pages) passed JSON-LD parsing, Article/BlogPosting canonical URL and language matching, and BreadcrumbList presence.
+- The prior named-control sequence mismatches reported for Math Sprint, WordStorm, Word Scramble and Reaction Time were not reproduced in current source.
+- Prior function-sequence mismatches in CV Maker, About, Contact and the blog article triplets were not reproduced in current source.
+- The root-level sitemap exclusions remain intentional: five noindex/no-follow purchase confirmation pages and one Google site-verification token file.
+
+### Important validation limitation
+- The GitHub Actions workflow is still configured as `workflow_dispatch` only. The available GitHub connector supports run inspection but does not expose a workflow-dispatch operation.
+- The full `scripts/validate-multilingual.js` has NOT been executed as a complete Node process against this commit. The checks above independently reproduce major validator checks at source level, but they are not a substitute for a green run of the actual script.
+- No browser, mobile, screen-reader, live HTTP, production network, or real tool-interaction testing was performed. Native-level Spanish/French linguistic proofreading of every paragraph and dynamic message is also still outstanding.
+- No production changes, merge, or deployment were made.
+
+### Next actions
+1. Obtain a real successful Actions run for the latest development branch commit when workflow dispatch is available.
+2. Continue detailed linguistic QA, including visible labels, placeholders, FAQs, dynamic JavaScript messages and game instructions.
+3. Complete browser/runtime, mobile/responsive, accessibility, and live HTTP/indexability checks.
+4. Keep production isolated until all release gates are satisfied and Ali explicitly approves deployment.
+
+
+## Localized feedback categories and homepage structured data — 2026-11-29
+
+- Reconfirmed the development branch before this batch; all changes remained on `multilingual-expansion`.
+- Corrected residual English category labels `(Games)` in `es/contact.html` and `fr/contact.html` to `(Juegos)` and `(Jeux)`.
+- Localized the homepage JSON-LD on `es/index.html` and `fr/index.html`: WebSite URL and SearchAction target now point to the matching language homepage; ItemList URL and its 23 item URLs now point to the matching localized pages. French WebSite description was translated rather than retaining the English source description.
+- Post-change verification: all four JSON-LD blocks parsed successfully; Spanish/French homepage structured-data URLs resolve to their respective language paths; the inspected contact-page visible text no longer contains the `Games` label.
+- Changes were committed in:
+  - `eb047616a3e00881024bc3e8a400ced758cf5d06` — Spanish feedback categories.
+  - `79ecc57bb98000293b6b10ff4e8dc6d01ef7e90d` — French feedback categories.
+  - `994c0d7e88733fde1018e5455c828c7df13c12bf` — Spanish homepage JSON-LD.
+  - `a3d3bed53b58d6f90df63143eda6676d9fd9d81d` — French homepage JSON-LD.
+- Additional French sitewide metadata/feedback copy commits appeared after this batch; the branch was rechecked and those commits were present at the time of the next handover refresh.
+- Validation limits: this batch used source inspection and JSON parsing only. It did not run the full repository validator or browser tests. The latest visible Actions failures still relate to older commits; there is no successful Actions run for the current branch head.
+- No production branch changes, merge, or deployment were made.
+
+
+## Full localized internal HTML navigation audit — 2026-11-29
+
+- Rechecked current development head before this audit: `46946b8f1b3b2c2b996beda2af12d6f077456ae4`.
+- Fetched and inspected all 112 localized HTML files (56 Spanish + 56 French) in batches.
+- Checked each page's HTML `href` and `src` attributes for same-origin root-level HTML links where a matching localized counterpart exists. This specifically catches navigation that would unexpectedly send Spanish/French visitors back to an English page.
+- Result: no such root-level English HTML navigation targets were found in the 112-page scan. Shared root-level assets (stylesheets, manifest, icons, language-switcher files) and external links were not treated as translation-navigation defects.
+- The recent commit `46946b8f1b3b2c2b996beda2af12d6f077456ae4` also corrected Spanish AI Bio Generator navigation and related/footer links to remain under `/es/`; the current source was included in the scan.
+- Sitemap verification was independently repeated against the current branch: 168 unique URLs, exactly 56 each for en/es/fr, each URL has the four expected reciprocal hreflang links (en/es/fr/x-default), and all 168 sitemap page paths exist in the tracked tree. No sitemap consistency errors were found.
+- This is a static source audit only. It does not prove external/live HTTP responses, browser routing, or dynamically generated navigation strings. Live website pages remain inaccessible through the current web-checking environment.
+- No source page was changed in this audit. No merge, deployment, or production branch modification was performed.
+
+## Consolidated localization heading QA — 2026-11-29
+
+### Scope checked
+- Re-read the development-branch sitemap and confirmed 168 URL entries: 56 English, 56 Spanish and 56 French. The localized sitemap contains 56 Spanish and 56 French URLs, including each language homepage.
+- Inspected the H1 and H1-H3 heading text in all 56 Spanish and all 56 French localized page files, including `es/index.html` and `fr/index.html`.
+- Reviewed every Spanish heading containing the opening inverted question mark `¿`. The occurrences found are genuine interrogative headings or question titles (including FAQ headings and the reaction-time article title). No incorrect opening `¿` was found on a declarative heading in this source-level sweep. Do not remove `¿` globally: it is required Spanish punctuation for questions.
+- French headings were also inspected for corresponding localized H1 and heading structure. This was a heading-level linguistic screen, not full native-speaker proofreading of every paragraph, label or dynamic message.
+
+### Defects corrected on `multilingual-expansion`
+1. `es/image-compressor.html`: changed the H1 from a misleading “compress without losing quality” promise to “Reduce el tamaño y ajusta la calidad”. The tool encodes the result as JPEG with a user-adjustable quality value, so the earlier wording could imply lossless compression.
+2. `fr/image-compressor.html`: changed the equivalent H1 to “Réduisez la taille et ajustez la qualité” for the same accuracy reason.
+3. `es/password-generator.html`: translated the mixed-language H1 to “Generador de contraseñas seguras — 100 % privado”.
+4. `fr/password-generator.html`: translated the mixed-language H1 to “Générateur de mots de passe sécurisés — 100 % privé”.
+5. `es/unit-converter.html`: translated the mixed-language H1 to “Conversor de unidades gratuito — rápido y preciso”.
+
+### Verification
+- Re-fetched all five changed files from `multilingual-expansion` after their updates and confirmed the revised H1 values.
+- Latest confirmed development-branch commit from this batch: `26953e0f34d455e4f574650db6bd017d6660661f` — `es/unit-converter.html` H1 correction. The preceding commits in this batch are:
+  - `f7bbca17ed7111c6cc9acb36501bcee5164b8b7d` — Spanish Image Compressor H1 accuracy correction.
+  - `abe0a6da87e0015a01ba932658e2a7fb7fffdc14` — French Image Compressor H1 accuracy correction.
+  - `f394eba3d5b80f6176714fa77f7c35278a16b4ab` — Spanish Password Generator H1 translation correction.
+  - `74ffe713b8fffd384f15dd7ab069c5411575bfcd` — French Password Generator H1 translation correction.
+- These are source-level edits and source re-fetch verification only. They do not establish browser/runtime, accessibility, HTTP or production readiness.
+
+## User's future SEO and promotion instructions — 2026-11-29
+- User wants the assistant to own the future backlink education and promotion workflow: explain what backlinks are, how to identify safe/relevant opportunities, how to earn/place links, how to use outreach, and how to promote MyToolX. User has limited SEO/backlink experience and wants step-by-step practical guidance and assistance, not just a list of tools.
+- Do not begin the paid backlink campaign until the multilingual technical audit is complete and launch readiness has been assessed.
+- User plans to consider a one-month OpenSEO subscription (quoted by user as USD 8) after the audit and when launch is approved. Do not purchase, activate, or spend credits without explicit user approval. Verify current price, included limits and credit costs at that time rather than assuming the quoted plan remains unchanged.
+- Planned next SEO phase after audit: keyword mapping and search-intent alignment across English, Spanish and French; competitor gap research; backlink profile review; qualified outreach prospects; safe, relevant link acquisition; and a practical promotion calendar.
+- Do not promise high rankings or guaranteed backlinks. Prioritize relevant editorial/contextual links, genuine citations, useful partnerships and audience distribution; avoid paid link schemes, spam directories and automated link blasts.
+
+## Current resume point — after 2026-11-29 heading QA
+1. Continue one consolidated, non-repetitive audit of the remaining localized page content, including visible text, metadata, internal links, structured data, assets, language switcher and application-specific UI. Record each finding once and correct it once.
+2. Recheck corrected pages and compare their functional identifiers, event handlers and application logic against the English source; do not change behavior while correcting copy.
+3. Confirm current development branch head and available GitHub Actions validation evidence. The validation workflow is manual-only (`workflow_dispatch`); do not change its trigger or create noisy push-triggered emails.
+4. Run the complete validator against the exact latest development commit if an authorized execution path becomes available. Do not report it as passed until actual output is available.
+5. Browser/runtime, mobile, theme, keyboard/accessibility, console/network and live HTTP/indexability checks remain outstanding unless separately evidenced.
+6. Keep all changes on `multilingual-expansion`. Do not merge, deploy, change GitHub Pages source or modify the publishing branch without the user's explicit approval.
+
+## Dynamic interface and localization corrections — 2026-11-29
+
+### Scope and confirmed corrections
+- Completed a sitemap-driven scan of all 110 localized `.html` files (55 Spanish and 55 French files) for selected high-risk untranslated interface strings. The two language homepages were inspected separately as `es/index.html` and `fr/index.html`.
+- Localized the visible dark-mode toggle text in 11 Spanish/French page pairs: image compressor, AI bio generator, article outline, text summarizer, SIP calculator, QR code generator, password generator, unit converter, JSON formatter, Base64 tool and color converter. Follow-up exact-string scan found no remaining `text.textContent = 'Dark Mode'` assignments in the sitemap-listed localized HTML files.
+- Localized the generic feedback suggestion placeholder “e.g. PDF Merger or Invoice Generator” in 12 Spanish/French page pairs: premium, blog, love calculator, word scramble, reaction-time test, math sprint, typing test, text suite, community, privacy, terms and contact. A subsequent sitemap scan found no remaining exact English placeholder.
+- Localized the password-generator character counter (`CHARS`) in Spanish and French.
+- Localized the Image Compressor runtime messages in both languages: oversized-file warning, processing state, original-width placeholder, image decode error, unavailable canvas error, compression failure and retry guidance. The H1 accuracy correction from the prior section remains in place.
+- Localized WordStorm feedback and result UI in Spanish and French: suggestion category visible label, suggestion-title placeholder, result-modal close label, default result message, copy/share fallbacks, copied-link confirmation and suggestion modal title. Existing submitted category values and game logic were preserved.
+- Localized Math Sprint result-modal close labels and default result message in both languages.
+- Localized Text Summarizer processing status and empty-result placeholder in both languages. Crucially, updated the internal empty-placeholder comparison guard to the same translated string so the copy/empty-state guard remains synchronized with the visible placeholder.
+- Corrected mixed-language SIP Calculator currency-selector accessibility labels in Spanish and French.
+- Localized Prompt Studio's primary generation buttons, role/tone labels, example placeholders, empty output text, aspect-ratio validation guidance and generated-title accessible labels in both languages. The generator's generated-content templates, metadata checklist and some explanatory output text still contain English and require a separate, careful language-output review; do not claim the entire Prompt Studio generated output is fully localized yet.
+- Localized Premium Store JSON-LD collection name and description, product purchase email subjects/bodies, custom-project email template, and section/button accessibility labels in Spanish and French. All six mailto links per language were decoded after update and checked for the intended localized subject/body and preserved recipient/prices.
+- Re-checked the Spanish opening question-mark issue across all 56 Spanish pages. Every heading occurrence found is a genuine question or question title; no opening `¿` was found on a declarative heading in this sweep. Correct punctuation remains intact.
+
+### Functional safety and verification boundaries
+- Updates were limited to visible text, placeholders, accessibility labels, mailto templates, JSON-LD text and the Text Summarizer placeholder guard. No application calculations, DOM IDs, event handlers, API endpoints, form field names, submitted category values, or core processing algorithms were intentionally changed.
+- Verification was by exact source fetch, targeted string checks, decoded mailto checks and sitemap-driven scans. This is not a substitute for executing the full validation script or testing the pages in real browsers.
+- The source-only fixes do not prove JavaScript runtime correctness, responsive layout, keyboard/screen-reader behavior, network behavior, live HTTP responses or production indexing.
+
+## Latest development checkpoint — 2026-11-29
+- Confirmed development commit before this handover update: `bf4fec400cd723aa85f4e1aa4123b95b8ceb61e2` — localized French Premium Store metadata, purchase email templates and accessibility labels. This commit includes the preceding localized code corrections in its branch history.
+- Continue work only on `multilingual-expansion`. Keep the manual-only validation workflow unchanged to avoid repeated notification emails.
+- The full Node validator has still not been run against this exact checkpoint, and no browser/runtime or live HTTP test has been evidenced. Do not label the site launch-ready until those checks are completed.
+- Prompt Studio generated output language is a remaining localization review item, especially Social Media Post and YouTube SEO output templates and their explanatory notes. Preserve algorithms and validate any text-only edits carefully.
+- Continue reviewing localized visible text and accessibility strings in a single consolidated pass. Do not repeat already completed scans unless a change makes a targeted regression check necessary.
+- User's future backlink/promotion instruction remains active: after technical audit and launch approval, teach and help execute a practical, safe backlink and promotion workflow. User plans to consider one month of OpenSEO (quoted as USD 8) at that stage. No purchase or paid-credit use without explicit approval.
+
+## Accessibility attributes and form-control language sweep — 2026-11-29
+
+### Findings corrected
+- Spanish and French homepage search UI: localized the search placeholder, search aria-label, clear-search aria-label and premium-bundle browse aria-label. Also localized the shared homepage feedback suggestion placeholder.
+- Spanish and French Math Sprint: localized the timer-duration accessibility label.
+- Spanish and French Text Suite: localized the tool-type accessibility label and both text-entry placeholders.
+- Spanish and French Community pages: localized the review-search placeholder.
+- Spanish and French Contact pages: localized the feedback/bug-report and message-entry placeholders.
+- Replaced English modal close tooltips `title="Close"` with `Cerrar` in the affected Spanish pages and `Fermer` in the affected French pages, including app, blog and About pages.
+- Kept established French SEO wording such as “premium” where it is used naturally as a common product/market term; the English UI labels and instructions were the items corrected.
+
+### Post-fix exact-string regression check
+- Re-scanned all 56 Spanish and 56 French sitemap page files, plus `es/index.html` and `fr/index.html`.
+- Confirmed none of the targeted old strings remain: English modal-close tooltip, homepage search placeholder/labels, Math Sprint timer label, Text Suite tool-type label/placeholders, community review placeholder, contact form placeholders, dark-mode UI assignment, generic English feedback placeholder, and the selected untranslated Prompt Studio/WordStorm/Image Compressor strings.
+- This was a targeted exact-string regression scan, not a claim that every English word in every page is an error. Product names, technical terms, code identifiers, brand wording and intentionally English generated content need context-based review.
+
+## Updated resume point — after accessibility sweep
+1. Continue review of visible page copy and dynamic UI output, especially Prompt Studio generated output labels, guidance, and whether Social Media / YouTube output language should follow the localized page. Do not alter generator algorithms without a clear behavior-preserving plan and validation.
+2. Recheck any text-only changes that also affect internal placeholder comparisons, form values or generated filenames. The Text Summarizer placeholder guard has already been synchronized with its localized empty-state text.
+3. Run the full Node validator against the exact current branch head when an authorized execution path is available. Current GitHub integration is read-only for workflow dispatch; the workflow remains manual-only and should not be changed to push-triggered.
+4. Browser/runtime testing remains outstanding: Spanish/French pages, language switching, dark/light theme, all tool interactions, feedback forms, mailto links, responsive layout, keyboard behavior, console/network errors and live HTTP status.
+5. Do not merge or deploy. Keep all changes on `multilingual-expansion` until the user explicitly approves the release.
+6. Once the technical audit and launch approval are complete, move to the planned one-month OpenSEO phase and provide step-by-step backlink education, safe prospecting, outreach and website promotion. No subscription purchase or paid-credit use without explicit user approval.
+
+- Latest confirmed development commit before this handover update: `a4c9037672c8d9afc8f995fae23cffb18a41246f` — localized French homepage feedback placeholder. The Spanish homepage equivalent immediately precedes it.
+
+## Final targeted regression checkpoint — 2026-11-29
+- A final exact-string scan covered the 110 sitemap-listed localized HTML pages plus both localized homepages.
+- The homepages initially retained the shared English feedback suggestion placeholder “e.g. PDF Merger or Invoice Generator”; corrected both `es/index.html` and `fr/index.html` to their localized examples.
+- Repeated the exact-string scan after this correction. No remaining occurrences were found for the targeted English search controls, modal close tooltips, timer/tool-type labels, community/contact placeholders, dark-mode label assignment, shared feedback placeholder or the previously corrected dynamic Image Compressor, Text Summarizer, Password Generator, WordStorm, Math Sprint and Prompt Studio interface strings.
+- Latest confirmed development commit before this handover update: `a4c9037672c8d9afc8f995fae23cffb18a41246f` — French homepage feedback suggestion placeholder. The Spanish homepage correction is the immediately preceding commit.
+- This completes the targeted source-level language/UI string correction pass described above. It does not certify every paragraph as native-speaker reviewed, and it does not replace full script execution, browser/runtime testing or live HTTP testing.
+
+
+
+## Free connected-plugin review and SEO checkpoint — 2026-11-30
+
+### Tools used without spending OpenSEO credits
+- Confirmed the MyToolX Search Console property is readable and active through GSC Wizard.
+- OpenSEO project context, project list, account balance and suggested keyword shortlist were read using free calls.
+- OpenSEO balance remains 9 credits. No paid keyword metrics, backlink overview, domain overview or keyword research calls were made. Do not spend credits or buy a subscription without Ali's explicit approval.
+- The existing 50-page OpenSEO crawl and prior source audit were reused rather than rerun, to avoid repetitive checks. The crawl was on the live English site, not the unlaunched Spanish/French branch.
+
+### First-party SEO evidence from Google Search Console
+- Latest settled data currently available: 2026-11-28.
+- Last 90 days (2026-08-30 to 2026-11-27): 4 clicks, 72 impressions, 5.56% CTR and average position 27.56. This is a very small sample; do not infer stable traffic trends or guaranteed gains.
+- Fee Calculator URL, 2026-08-24 to 2026-11-27: 16 impressions, 0 clicks, average position 16.81.
+- Queries mapped to the Fee Calculator include:
+  - “tool fee” — 3 impressions, average position 7
+  - “fees tool” — 1 impression, average position 9
+  - “fee calculation” — 2 impressions, average position 11
+  - “fee calculator” — 5 impressions, average position 22
+  - “calculating fees” and “payment cost simulation tool” — currently weak positions
+- OpenSEO's free suggested-keyword feature surfaced “fee calculation” and “create ATS” as striking-distance queries. These are suggestions from existing Search Console data, not newly purchased keyword-volume research.
+- This supports preserving and strengthening the Fee Calculator's intent cluster: payment processing fees, Stripe/PayPal fees, fee calculation, net payout and freelancer pricing. Do not combine these into one broad, keyword-stuffed title.
+- The natural multilingual intent map to carry through the launch review:
+  - English: fee calculator, payment processing fees, Stripe fees, PayPal fees, net payout, freelance rate
+  - Spanish: calculadora de comisiones, calculadora de tarifas, comisiones de Stripe/PayPal, pago neto, tarifa freelance
+  - French: calculateur de frais, calculateur de tarifs freelance, frais Stripe/PayPal, montant net, tarif freelance
+  - ATS CV intent: free ATS resume/CV builder in English; creador de currículum compatible con ATS in Spanish; créateur de CV compatible ATS in French
+- This is a semantic intent map, not a claim that search volumes are equal across languages. Spanish and French volume/difficulty remain unmeasured until the approved OpenSEO subscription/credits stage.
+
+### Sitemap and language-launch status from Search Console
+- The live Search Console sitemap is currently https://mytoolx.org/sitemap.xml, last downloaded 2026-11-29, with 56 submitted URLs, 0 errors and 1 warning. The warning detail was not returned by this list endpoint and has not yet been diagnosed.
+- GSC page-performance filters returned no Spanish /es/ or French /fr/ URLs with impressions for 2026-08-30 to 2026-11-27. This is consistent with the multilingual branch not yet being launched; it does not prove live HTTP availability or index status.
+- Do not submit or resubmit a 168-URL multilingual sitemap before the corresponding pages are approved and published. The connected Search Console permission is read-only, so sitemap submission cannot be performed through this connection anyway.
+- After approved launch: confirm the published sitemap contains the 168 intended canonical pages, inspect the sitemap warning, submit/update sitemap through a full-permission account if needed, then monitor indexing and hreflang coverage.
+
+### Current technical boundary
+- The development branch remains multilingual-expansion; no production merge or deployment was performed.
+- Manual-only validation workflow remains unchanged to prevent repeated failed-run email notifications.
+- Full Node validator execution against the exact current branch head, browser/mobile/tool smoke tests, and live HTTP checks remain outstanding. Do not call the multilingual release launch-ready until those are completed.
+- Backlink audit is not yet measured: OpenSEO backlink overview requires more than the 9 available credits. At the approved one-month OpenSEO stage, perform the backlink profile/competitor review and build the safe outreach/promotion plan. No paid credits or subscription were used in this checkpoint.
+
+
+### Sitemap performance refinement — 2026-11-30
+- GSC sitemap performance confirmed the currently submitted live sitemap contains 56 URLs; 42 of those URLs received impressions during 2026-08-30 to 2026-11-27. This is a lower-bound visibility measure, not a count of all indexed pages.
+- The live sitemap had 0 errors and 1 warning. The connected GSC endpoint returns only the warning count, not its diagnostic text; investigate in the Search Console Sitemaps report after launch preparation, without resubmitting prematurely.
+- The 168-page multilingual sitemap remains a development-branch target and is not currently the live submitted sitemap.
+
+
+## Remaining localized output audit — 2026-11-30
+
+- Inspected the dynamic Social Post and YouTube Metadata generator code in both Spanish and French Prompt Studio pages.
+- The surrounding form labels and examples are localized, but several generated post/title/description templates, section labels, chapter-validation messages, and metadata-checklist explanations still emit English text.
+- This is not a missing CSS or route issue; it is a localized output-quality gap. Fixing it properly requires a locale-aware text layer for the generated Social/YouTube content while preserving character-count logic, chapter validation, hashtags, copy-all behavior and output structure.
+- Do not apply a broad search-and-replace. Do not claim Prompt Studio is fully localized until this is resolved and tested.
+- Decision needed before modifying this feature: whether Spanish/French Prompt Studio should automatically generate Social/YouTube text in the page language, or whether it should add an explicit output-language selector. The current generic Prompt generator already has a response-language field, but Social/YouTube do not.
+- This is a user-visible launch-quality issue to resolve before release; it was found during this focused audit and is not a repeated check.
+
+## Checkpoint confirmation — 2026-11-30
+- Handover update commit: 8e09713d059a3684c9f893e3a70333ea850da026.
+- The development branch was compared against this commit and returned identical (no unrecorded branch changes at that check).
+- No production merge, deployment, paid OpenSEO research, or subscription purchase was performed.
+
+
+## Prompt Studio generated-output localization — 2026-11-30
+
+### Corrections committed
+- Completed the previously pending Spanish/French Prompt Studio Social Post and YouTube Metadata output localization in `es/prompt-studio.html` and `fr/prompt-studio.html`.
+- Social output now uses locale-specific hooks, default calls to action, section labels and guidance for Spanish and French. Character fitting and X post/thread limits remain unchanged.
+- YouTube output now localizes title patterns, descriptions, calls to action, pinned comments, chapter validation messages, checklist items, section labels and copy-all headings.
+- Localized how-to topic recognition for Spanish `cómo/como` and French `comment`, and adjusted localized title capitalization to sentence case.
+- Restored the stable English feedback handler identifier `submitCommunityFeedback` in both localized pages and its references; no handler logic was changed.
+- Preserved DOM IDs and named function declaration sequences compared with the English Prompt Studio source.
+
+### Source and function-level verification
+- Compiled the inline JavaScript in both localized pages; syntax check passed. JSON-LD script content was excluded from JavaScript compilation as expected.
+- Executed isolated generator smoke tests for Spanish and French social post and YouTube metadata generation. Both generated localized section labels, sample titles and guidance; the targeted English checklist phrases were absent.
+- Rechecked English-versus-localized DOM ID sequence and named function declaration sequence: both match for Spanish and French.
+- These are source and generator-function checks only. Full browser interaction, copy-all behavior in the browser, mobile/theme/accessibility, console/network and live HTTP checks remain outstanding.
+- No production merge, deployment, GitHub Pages source change, paid OpenSEO research or subscription purchase was performed.
+
+### Commits
+- Spanish Prompt Studio final correction: `e2d83b3269ef804b1dc0f2bb5d4dcef4e746f81d`
+- French Prompt Studio final correction / latest content commit: `ba336468db1e2060fa362f6c8683a027ce7aa2c0`
+- Continue with the remaining consolidated audit. Keep the manual-only validation workflow unchanged and do not deploy without Ali's explicit approval.
+
+
+## Resume point after Prompt Studio localization — 2026-11-30
+
+- Latest verified content commit before this handover update: `f69f587381d683d9aa0b87352cfad71c90791cac`.
+- Prompt Studio's Spanish/French generated Social and YouTube content has been localized and passed source syntax plus isolated generator smoke tests. See the preceding QA section for detail.
+- Next audit task: continue the remaining consolidated localized tool/application page review, focusing on dynamic output and visible UI text not covered by prior targeted string sweeps. Do not repeat completed page-existence, switcher-asset, hreflang, identifier or article JSON-LD checks without a specific regression reason.
+- The full project Node validator has not been run against this exact checkpoint. The available GitHub integration exposes repository reads but no workflow-dispatch action; keep the validation workflow manual-only to prevent notification spam. Do not report CI as passing without a recorded successful run for the exact current commit.
+- Browser/runtime testing, all-tool interaction regression, mobile/responsive, dark/light theme, keyboard/accessibility, console/network and live HTTP/indexability checks remain release blockers.
+- Keep work on `multilingual-expansion`. Do not merge, deploy, change GitHub Pages source or modify the publishing branch without Ali's explicit approval.
+
+
+## Spanish Privacy Policy localization correction — 2026-11-30
+
+- Reviewed the English, Spanish and French About, Contact and Privacy Policy page copy at the current development branch. The Spanish Privacy Policy contained an accidentally French section heading: “4. Commandes et paiements premium”. Corrected it to natural Spanish: “4. Pedidos y pagos prémium”.
+- Corrected the Spanish privacy page's Open Graph and Twitter title/description, which still contained English wording; localized its WebPage JSON-LD description and Spanish breadcrumb home URL; and localized the dynamic light-theme label from “Light Mode” to “Modo claro”.
+- Preserved application logic, form values, identifiers, submission endpoint and other functional content.
+- Updated file: `es/privacy.html`. Content commit: `dfa42644ce5094dc9a8a15f4d6ab51ab2676a971`.
+- Validation: exact source-string replacements were confirmed before write; all eight targeted corrections applied in one update. This is source-level QA only, not browser or live URL testing.
+- Current branch remains `multilingual-expansion`. No merge, deployment, publishing-source change or production modification was performed.
+- Next: continue editorial comparison of the remaining informational page families (Blog index, Community, About, Contact, Terms and Giveaway), then review the remaining tool/application interfaces. Continue updating this handover after meaningful batches.
+
+
+## Informational pages and community/giveaway QA — 2026-11-30
+
+- Compared source copy and localized titles, descriptions, headings, and representative body/form text across English, Spanish and French About, Contact, Privacy Policy, Terms, Community, Giveaway and Blog index pages.
+- The About, Contact, Terms and Blog index samples reviewed had no blocking translation defect in the checked headings and representative article/card copy. This was not a full line-by-line review of every page element.
+- Additional corrections committed:
+  - `es/privacy.html`: corrected the French section 4 heading, English social metadata, English JSON-LD description, breadcrumb destination and dynamic “Light Mode” label. Commit: `dfa42644ce5094dc9a8a15f4d6ab51ab2676a971`.
+  - `es/community.html`: translated the “All” category filter and remaining mixed-language footer labels. Commit: `d456f9de69cb3be7bfd8b0c9d368597d2d408935`.
+  - `fr/community.html`: translated the “All” category filter. Commit: `409ba5f2efc92c0ca1049a99835ebe9ee19d303f`.
+  - `es/giveaway.html`: repaired the missing text in the social-sharing sentence (“100 % opcional”) and clarified the meta description to say the tools respect privacy rather than calling them “private tools”. Commits: `dea75b316f6ba6777f4dfdfa58144a29b2709b5e` and `5ec033412750880fa92f7ff6bbae79c25208b94e`.
+  - `fr/giveaway.html`: removed duplicate punctuation from the optional social-sharing sentence. Commit: `f0b243092233cc3bc4e10a0c286850dd1836fdbc`.
+- The Spanish community footer’s “Empresa & Legal” was corrected to “Empresa e información legal”; remaining footer labels in that section were localized. Functional category values and submission payloads were preserved.
+- Validation: targeted exact-string corrections applied only after confirming the expected source text and current blob SHA. Source-level QA only; no browser, form-submission or live HTTP test was performed.
+- Current work remains isolated on `multilingual-expansion`. No merge, deployment, publishing-source change or production modification was performed.
+- Next: continue the 56 tool/application page families in manageable batches, prioritizing visible interface text, SEO/social metadata, structured-data copy, accessibility labels and translation-only defects. Revisit the Community privacy FAQ claim that all files/text always remain on-device; reconcile it with the accurate external-service disclosures before release.
+
+
+## Tool page QA checkpoint — Fee Calculator, Image Compressor and QR Generator — 2026-11-30
+
+- Compared English, Spanish and French titles, meta descriptions, H1-H3, selected explanatory paragraphs and Open Graph descriptions for `fee-calculator.html`, `image-compressor.html` and `qr-code-generator.html`.
+- Corrected localized Fee Calculator defects:
+  - Spanish page had an entire French sentence in its guide link paragraph.
+  - Spanish and French rate explanations contained the untranslated English word “at” before gateway rates.
+  - Spanish Open Graph and Twitter titles/descriptions and WebPage structured-data description still contained English copy. These were localized without changing the stated fee values or calculation logic.
+- Commits: Spanish content `23c770bef0eca77bf296e74555463e2d222ea601`, final Spanish metadata `06e72a7837841a7ad7ba786bd3f90347b4956576`, French copy `f992346c6b6d6e6bbda7797387d0661b34dca7e0`.
+- Image Compressor and QR Generator sampled page copy and metadata were generally localized in the reviewed fields. No code or calculation changes were made.
+- Validation: exact source phrases were checked before each update. No browser interaction, compression download, QR generation, calculator boundary test or live URL check was performed in this batch.
+- Keep the Community FAQ privacy wording under review: localized pages currently repeat an absolute “all files/text stay on device” statement that may conflict with the documented external-service features. Resolve this against the actual tool behavior and privacy policy before release.
+- Current branch remains `multilingual-expansion`; no production changes, merge or deployment.
+- Next: continue tool/application page source QA, then run the automated validator and browser/regression suite when supported. Record only actual test results; deployment still requires explicit owner approval.
+
+
+## Template-based generator accuracy and blog article QA — 2026-11-30
+
+- Reviewed English/Spanish/French versions of `ai-bio-generator.html`, `article-outline.html` and `base64-tool.html`, plus selected localized blog articles (`blog-cv-guide.html`, `blog-freelance-finance.html`, `blog-grammar-guide.html`). Compared page titles, meta descriptions, headings and representative body text.
+- Corrected misleading AI labeling on the template-based Bio Generator and Article Outline Generator. Their explanatory copy states that they use predefined templates and do not connect to a live AI model, so “AI” was removed from English Bio Generator title/social titles/H1 and English Article Outline title/social titles/H1, and from Spanish and French Article Outline H1. This was a copy/SEO accuracy correction only; templates, output logic, handlers, IDs and page layout were not changed.
+- Commits: English Bio Generator `f6304f9756aa1d03891f455dafcc376eb5a8d429`; English Article Outline `6ff4747b17f32844dfdc11b9e84e78405b24e216`; Spanish Article Outline `2b411181bbe9627ef7761167c8c8b002e73ec0ae`; French Article Outline `982a5d7353b15cf794d9c0eef2b92c0ba53c8e5a`.
+- Base64 pages sampled as correctly localized for the checked UI and explanatory copy. Blog CV guide and freelance finance pages sampled as generally localized in the checked fields. Blog Grammar Guide disclosures were checked: Spanish and French now disclose that online checking sends text to LanguageTool and optional AI service; French distinguishes MyToolX server handling from external processing.
+- Static validator source inspected at `scripts/validate-multilingual.js`. It checks 168 sitemap URLs and language counts, sitemap and HTML hreflang, canonical URLs, local links/assets, switcher CSS/JS inclusion, inline and local JS syntax, language attributes, triplet ID/function/handler/control-name sequences, and 24 blog article schema/canonical/breadcrumb triplets.
+- Validator has not been executed on a complete local checkout in this session. No successful CI run for the exact branch head is claimed. Existing workflow remains manual-only to avoid repeated failure email notifications.
+- Current branch was confirmed at `f5563e82f6dd833b03f9534a5c45f8e1df730a16` before this batch. Latest edits are isolated to `multilingual-expansion`; update the handover and verify branch head after the documentation commit.
+- No browser testing, deployment, merge or publishing-source change was performed.
+- Next: continue source QA across remaining blog articles and tool triplets, then run a full validator/browser regression from a local repository checkout when available. Keep the Community FAQ absolute on-device claim and final live HTTP/indexability checks as release blockers until resolved and verified.
+
+
+## Blog article translation and claim accuracy QA — 2026-11-30 (continued)
+
+- Compared English, Spanish and French `blog-ai-prompts.html`, `blog-image-compression.html` and `blog-qr-codes.html` titles, descriptions, headings and representative body copy. The sampled AI prompts article is naturally localized in the checked sections.
+- Corrected a misleading “without losing quality” claim in the Image Compression blog title, headings, social image alt text and Article JSON-LD headline/name across English, Spanish and French. The article itself explains lossy and lossless compression, and the tool can use lossy output; the new titles accurately describe reducing image file size without guaranteeing zero quality loss. Commits: English `d10c0dc69acca8b29a936908416f1cbc8b913383`, Spanish `0edced6dd2c2f3d6add7fb292b2a82b780fa446e`, French `fc09e6de3da34dc15bd1dd9fec1e396d72506fbf`.
+- Corrected the English QR Codes guide’s “Completely offline” claim to “generated locally in your browser,” which avoids promising offline operation when the page may load external assets. Commit: `61de228f07568b9453f2816384935227af591d92`.
+- Reviewed blog CV guide, freelance finance guide and grammar guide samples in the previous batch. Spanish and French Grammar Guide copy discloses online text processing by LanguageTool and optional AI service; no change to that behavior was made.
+- Source-level QA only. No browser, external-service request, actual QR scan or image-compression test was run.
+- Continue reviewing remaining blog articles and tool page families. Full static validator, browser/runtime regression, local link/assets, mobile/theme and live HTTP/indexability checks remain outstanding. Do not state release readiness until these checks are completed.
+- No merge, deployment or publishing-source change.
+
+
+## Blog article QA sample — Typing Speed, WordStorm and Word Scramble — 2026-11-30
+
+- Compared English, Spanish and French `blog-typing-speed.html`, `blog-wordstorm.html` and `blog-word-scramble.html` titles, descriptions, headings and representative body copy.
+- The reviewed Spanish and French sections are generally localized and preserve game names, WPM terminology and key instructions appropriately. No source changes were required in this sample.
+- The static extraction displayed apparent spaces before punctuation in linked phrases, but source inspection confirmed the punctuation is adjacent to the closing anchor; no unnecessary edits were made.
+- This remains a source-text sample review, not a complete proofreading of all 24 blog articles or browser/functional verification.
+- Current branch remains `multilingual-expansion`; no merge or production action.
+- Next: continue remaining blog article families and then finish the application/tool translation review. After source QA, execute the full static validator from a local checkout and complete browser/runtime, responsive, theme, accessibility, console/network and live URL checks. Release remains on hold until these are verified.
+
+
+## Blog editorial QA — JSON Tools, Loan EMI and Love Calculator — 2026-11-30
+
+- Reviewed English, Spanish and French versions of `blog-json-tools.html`, `blog-loan-emi.html` and `blog-love-calculator.html` for title, meta description, H1-H3 hierarchy and representative article copy.
+- The reviewed JSON Tools pages correctly emphasize browser-side formatting and avoiding disclosure of sensitive API keys. Loan EMI pages use localized headings and examples; the checked Spanish copy clarifies that example figures are illustrative and exclude taxes/other costs. Love Calculator pages consistently frame the result as compatibility entertainment rather than a scientific relationship decision.
+- Continued a focused sample review of `blog-password-security.html`, `blog-premium-bundles.html` and `blog-sip-investing.html`. Their checked Spanish/French headings and opening paragraphs are localized. The Premium Bundle copy avoids the prior unsupported guarantee that ATS templates “pass perfectly” and states that no template can guarantee passage through every ATS.
+- No source edits were justified in this batch; the French SIP title and H1 were confirmed in French on direct source recheck. This is an editorial sample, not complete proofreading of the full articles or financial-advice certification.
+- No browser, runtime, purchase-flow, financial-calculation or live HTTP tests were performed. Existing release blockers remain: full linguistic review, full static validator execution on exact head, browser/tool regression, mobile/theme/accessibility, console/network, and live HTTP/indexability checks.
+- Work remains on `multilingual-expansion`; no merge, deployment or publishing-source change.
+- Next: continue remaining blog article source review and tool/application dynamic-output QA; preserve functional logic and update the handover after the next meaningful batch.
+
+
+## Blog editorial QA — Color Tools, Article Outline and Freelance Finance — 2026-11-30
+
+- Compared English, Spanish and French versions of `blog-color-tools.html`, `blog-content-outline.html` and `blog-freelance-finance.html`, reviewing titles, meta descriptions, H1-H3 headings and representative opening paragraphs.
+- The reviewed Color Tools and Article Outline copy is consistently localized across the three languages, with HEX/RGB/HSL and H1/H2/H3 terminology appropriately retained. The reviewed Freelance Finance content is localized and keeps the stated Stripe/PayPal fee examples consistent across languages.
+- No confirmed translation or factual defect was found in the checked portions, so no page source was modified.
+- This is a source-level sample review, not full article proofreading, current payment-provider fee verification, or browser/runtime testing. No calculation, external payment or live HTTP test was performed.
+- Work remains on `multilingual-expansion`; no merge, deployment or publishing-source change. Continue remaining article families and tool/application interfaces, then complete static and browser regression checks. Do not mark release-ready until all outstanding checks are completed.
+
+
+## Blog editorial QA — LinkedIn Bio, Text Summarizer and Unit Converter — 2026-11-30
+
+- Reviewed English, Spanish and French versions of `blog-linkedin-bio.html`, `blog-text-summarizer.html` and `blog-unit-conversion.html`, comparing page titles, meta descriptions, heading hierarchy and representative body copy.
+- Confirmed and corrected a factual product-description mismatch in all three LinkedIn Bio articles: the linked Bio Generator uses predefined templates, not a live AI model. Updated the English title/description/social descriptions and CTA wording, and corrected the corresponding Spanish and French article copy to describe template-based generation. No generator code, templates, handlers or app logic were changed.
+- The reviewed Text Summarizer articles accurately describe local extractive analysis rather than generative AI. The linked tool's copy states that submitted text is processed locally; site analytics and selected external services remain separately disclosed in the site footer/privacy messaging. No change was made to these pages in this sample.
+- The reviewed Unit Converter article samples are localized across English, Spanish and French and accurately describe the listed distance, mass and temperature categories. No source change was justified in the checked sections.
+- This is a focused source-level editorial sample, not complete article proofreading, live URL verification, browser testing, or full app functionality testing. Full static validator execution, browser/runtime regression, responsive/mobile, theme, accessibility, console/network and live HTTP/indexability checks remain release blockers.
+- Commits for the LinkedIn Bio corrections: `a6b1181421a480906ab49a6f40d94945ca2e8648`, `b46754ee3f1e047356c54f3f77a629fe8584e471`, `d0b9e6e2e0d716baf154f9409ba7e8c039cd923d`. Current branch head before this handover update: `d0b9e6e2e0d716baf154f9409ba7e8c039cd923d`.
+- Work remains on `multilingual-expansion`; no merge, deployment or publishing-source change.
+- Next: continue remaining blog article families and application/tool pages, then run the full static validator and the required browser/runtime checks from the exact final candidate head. Preserve functional logic and keep release on hold until verification is complete.
+
+
+## Blog editorial QA — Math Sprint, QR Codes and Reaction Time — 2026-11-30
+
+- Reviewed English, Spanish and French versions of `blog-math-sprint.html`, `blog-qr-codes.html` and `blog-reaction-time.html`, including titles, descriptions, headings, article copy and Article/BreadcrumbList JSON-LD.
+- Corrected the QR Codes articles in all three languages to avoid presenting dynamic QR codes as inherently unsafe or static QR codes as guaranteed to work forever. The revised copy explains that dynamic codes can support editable destinations and scan analytics but depend on the provider's redirect service; static codes embed the destination directly, while the destination page/file must remain available. Updated meta, Open Graph, Twitter and Article JSON-LD descriptions consistently. Commits: `677841701f71f0330a5101ed98aa90ac7faf7e9d`, `faf677528974dc23937db031512b779f72926b4e`, `a3a6c44aa166db5f170a200a2120a2e5ad9c6606`, `24778bbf57eee145736988b24060f523f62fa493`, `7ae667acafc5e35b7096a73acd46da61fa6b1284`, `d775fe33fc6126da23f4de32f72e6a178b34f6cb`.
+- Corrected the English Math Sprint article's unsupported direct claim that mental arithmetic directly improves working memory and removed the unsubstantiated dopamine-boost claim. The wording now describes exercising working memory and taking a short active break. Commit: `5ef929ded24da9f9ff31539cd47807ac60811aa6`.
+- Corrected the Reaction Time articles in English, Spanish and French by removing an unsupported claim about tens of millions of browser tests and clarifying that 250–270 ms is a browser-test result range, not a universal human benchmark. The revised copy notes that results vary by test method, display, input device, browser, age and alertness. Commits: `9b6a2b92ab2d7402c6b0b88a1d0b83cf610dfe71`, `60c9120d20e99b1ede0fd29a46648b272043008b`, `7625c336f945e6dfd0035c14232e47c12135f058`.
+- Rechecked the nine pages' title/H1 presence, canonical URLs, four hreflang alternates and valid Article/BreadcrumbList JSON-LD parse. This is source inspection only; it does not confirm live responses, structured-data eligibility, browser rendering or tool behavior.
+- Research basis for reaction-time caveats: NASA Human Integration Design Handbook notes that reaction time depends on stimulus type and test complexity; Harvard's BioNumbers summary reports different typical values for visual, auditory and tactile stimuli. No external source was used to claim that MyToolX has a particular user-test dataset.
+- Full article proofreading, static validator execution, browser/runtime regression, responsive/mobile, theme, accessibility, console/network and live HTTP/indexability checks remain outstanding. No merge, deployment or publishing-source change.
+- Current work remains on `multilingual-expansion`; continue remaining tool/application pages and then complete the release validation sequence. Do not mark release-ready until all required checks pass.
+
+
+## Application-page editorial and claim QA — 2026-11-30
+
+- Reviewed the English, Spanish and French application pages for Bio Generator, Article Outline, Base64, Color Converter, CV Maker, Fee Calculator, Grammar Checker, Image Compressor, JSON Formatter, Loan EMI, Love Calculator and Password Generator. The pass compared titles, descriptions, H1/H2/H3, visible explanatory copy, privacy claims, FAQ text and selected implementation details. This is a focused source review, not complete proofreading of every page element.
+- Bio Generator: clarified that it creates editable drafts from predefined templates and user-entered details, not live AI-generated content. Removed inaccurate AI labels from its English, Spanish and French descriptions, image alt text, breadcrumb and related-tool labels. Kept the existing URL and generator logic. Article Outline: removed the inaccurate English AI-generator description and corrected related-tool labels across locales; the tool's template-based description is retained.
+- CV Maker: replaced inaccurate claims of one-click AI grammar correction with accurate built-in proofreading language in EN/ES/FR. Updated related Bio Generator labels. Resume data processing and PDF export logic were not changed.
+- Base64: corrected an untranslated English sentence in the Spanish and French articles; updated the English related-tool label for the template-based Bio Generator.
+- Grammar Checker: clarified in EN/ES/FR that MyToolX does not store submitted text, while online checks send text to LanguageTool and the optional AI feature sends text to the configured AI provider only when the user enables it. This aligns the short privacy notice with the longer FAQ disclosure.
+- Image Compressor: removed the English claim that images can be compressed without losing quality. The heading now describes adjustable quality. Reworded privacy copy to distinguish local image processing from site analytics and avoid absolute claims such as “100% private” or “no logs”. The image files are processed locally and are not uploaded by this tool. Output remains JPG as implemented.
+- JSON Formatter: removed “zero tracking” wording that conflicted with site analytics. The revised EN/ES/FR copy accurately states that entered JSON is processed locally and is not uploaded by this tool.
+- Loan EMI: clarified the monthly rate conversion as annual percentage rate divided by 12 and 100 (equivalent to dividing the percentage rate by 1,200) in EN/ES/FR. Formula and calculator logic were not changed.
+- Love Calculator: removed pseudo-scientific claims about psychometrics, energetic dynamics and letter frequencies. The EN/ES/FR article now describes the score as a symbolic entertainment result, not a scientific assessment or relationship prediction.
+- Password Generator: corrected security overclaims in EN/ES/FR. Replaced “100% safe”, “mathematically immune” and hardware-level randomness claims with accurate Web Crypto API/CSPRNG language. Clarified that generated passwords are created locally and not uploaded by this tool, while overall account security still depends on password uniqueness, length, device security and safe storage. No password generation logic was changed.
+- Targeted source checks confirmed canonical tags and four hreflang alternates on the reviewed 27-page subset, and JSON-LD blocks parsed without errors on the 27-page subset sampled. These checks do not replace the complete static validator, live HTTP checks, structured-data validation, or browser/runtime testing.
+- Latest per-page correction commits include: Bio Generator EN `e022ed18b9d8ad4a716f0203e5abd044f3811259`, ES `4814a6b62b2e2a4b5793ae2efce1aae29998a1ba`, FR `cb9284a9408ddf91ccd1429473b4de3f6fb25944`; Article Outline EN `b14fbdf2c69b103f29d518235fe936a593a46720`, ES `5baf2f50eb468004bde1a0688b2a33d91a854db2`, FR `cb8956f5be11531be37d75fb3fbd07aa200648ad`; CV Maker EN `0c62151baef30932943507df1c04cf7a91336526`, ES `ea2072e3a94005eb82a2fc981e675ff4f71b507a`, FR `932fdd9ee77c33c1ed67876bd0f987d5fe99f9cb`; Base64 ES `7fd73849855dad73e5936b82823052101e945db6`, FR `b506a91444c6078a21227429952519ef580c1e3a`, EN `e9c0f43de05ee539c578d49dd9b385fb17de916b`; Grammar Checker EN `d10d9fe1566e7cc76bc3aad8430a9076f8195091`, ES `bf0272a3b49ed266d3999caea3004b35e991e214`, FR `210a66ac914b835c77c2c3fa632955b436e31c09`; Image Compressor EN `726874b6d733a271c949e1320dea199c2753aa40`, ES `7e7cb1ad3558a31d79157a6e118a7dd7c452277f`, FR `991e8d013e5ba02c0948a6273e1ba7cca36009a3`; JSON Formatter EN `cca2badb9bdd84fa61900929ef98fe73283b0976`, ES `a01536c94349f39bdbebced5321cfc4f8b22264b`, FR `5d51eac6b07208b32c2caa18037ddd8d4c6f3386`; Loan EMI EN `b1791fd2e1ebc1bf951c71748bcb5fcba0a41835`, ES `4e64c46f3c3d7f7f50a8769bb168a2d8201c8588`, FR `dbd9fef0af0ca28a0166692a8e566987eb9c7999`; Love Calculator EN `847ce7c58e1656655256188bf69d0fb60b997d73`, ES `42bc64fdb72355bc64e0d54781ce371e00248d8c`, FR `41e95648146dfa7ab3e563ba19d8e29818ca0609`; Password Generator EN `090f9d1b892dbfe5654a9f0537e6c3efe685b81b`, ES `22f07d307919067daf7d0c9cef6cad2c37b067f2`, FR `aa69916e39016d3882e3d2a91397a25bc6d40cdd`.
+- Branch head before this handover update: `e9c0f43de05ee539c578d49dd9b385fb17de916b`. All work remains on `multilingual-expansion`. No merge, deployment or publishing-source change.
+- Remaining release blockers: complete page-by-page translation QA for all 56 tools and article pages; run `scripts/validate-multilingual.js` on the exact final candidate checkout; verify all local links/assets and schema; perform browser/mobile/runtime, theme, accessibility, console/network, PDF and calculator boundary testing; verify live HTTP 200, indexability, sitemap and reciprocal hreflang; then prepare a release report. Do not publish until the user explicitly approves.
+
+
+## Application-page editorial QA — Math Sprint, Premium, Prompt Studio, QR Generator, Reaction Time and SIP Calculator — 2026-11-30
+
+- Reviewed the English, Spanish and French application pages for Math Sprint, Premium, Prompt Studio, QR Code Generator, Reaction Time Test and SIP Calculator. Compared metadata, heading hierarchy, explanatory copy, privacy statements and selected feature descriptions.
+- Math Sprint: checked the timer, score/streak/accuracy, five difficulty tiers, localStorage and question-history descriptions against the visible page. No confirmed defect in the sampled copy; no source change made.
+- Premium: reviewed bundle descriptions, price framing and offline-use claims in the visible copy. No source change made in this sample; actual downloadable file behavior and purchase flow remain unverified.
+- Prompt Studio: copy clearly distinguishes prompt preparation from real AI responses and states that prompt inputs are processed locally, not sent to MyToolX or AI providers. No change made in this sample; continue to verify the generated prompt templates and any external calls during runtime testing.
+- QR Code Generator: removed absolute “100% private” and “100% static/permanent” promotional wording. Clarified that static QR data is embedded directly and the code itself does not expire, but a linked website/file must remain available. Updated EN/ES/FR descriptions in the page copy; corrected untranslated English footer text in the Spanish page. Commits: EN `14e0f90da6ff04688548fa52f6c7c011f3a5fca7`, ES `a59220daa0fd756301b2fcfe579fbf199556c39e`, FR `080b018d2eacff869fcf697de8aca785788a3954`.
+- Reaction Time Test: qualified the 250 ms figure as a rough reference for simple visual tests, not a universal human benchmark; noted variation by test method, display, input device, age and alertness. Clarified that reaction results are processed locally and not uploaded by the test, while basic site analytics may still process usage data. Updated the visible FAQ and matching structured FAQ answer in all three languages. Latest commits: EN `9554bc7b31618db0a632c77232e5b50f42151381`, ES `faef386fc0e31b0f7046739830247d2f3f0405e8`, FR `be5a00587d0c1d461cf7e688d06b90e5f32c33f2`.
+- SIP Calculator: added an explicit estimate-only disclaimer in EN/ES/FR. The copy now states that assumed monthly compounding is illustrative, not a guarantee, and actual mutual fund returns fluctuate and can be negative. Calculator formulas and behavior were not changed. Commits: EN `771ac9a8643f8df8f51c56fd21d1d3ddaa49b978`, ES `54bf3efc7476c298ba70a32d2b0c21cd43229eb8`, FR `c21526a3b2ef4f3e406064c7fba4ca748ac0020b`.
+- Targeted source checks on the nine pages confirmed canonical tags, four hreflang alternates and JSON-LD parse validity. This is not full schema validation, live URL testing or browser regression.
+- Branch head before this handover update: `be5a00587d0c1d461cf7e688d06b90e5f32c33f2`. All changes remain on `multilingual-expansion`; no merge, deployment or publishing-source change.
+- Continue remaining tool families and blog pages, then run the complete static validator, link/asset checks, browser/mobile/runtime and accessibility checks, PDF and calculator boundary tests, and live HTTP/indexability/sitemap/hreflang verification. Keep release on hold until all checks pass and the user explicitly approves publishing.
+
+
+## Application-page editorial QA — Text Suite, Text Summarizer and Typing Test — 2026-11-30
+
+- Reviewed English, Spanish and French versions of Text Suite, Text Summarizer and Typing Test, including metadata, headings, explanatory copy, privacy notices, related-tool labels and structured data.
+- Text Suite: corrected the FAQ's absolute “complete privacy” wording to distinguish local text processing from basic site analytics. The text entered into the tool is processed locally and is not uploaded by this tool. Updated related-tool labels so the template-based Bio Generator and extractive Text Summarizer are not incorrectly labelled as AI tools. Applied to EN/ES/FR.
+- Text Summarizer: removed inaccurate AI branding from the English title, descriptions and heading, and from the Spanish and French headings and body copy. The tool uses local extractive analysis, not a generative AI model. Replaced absolute “100% private / data never leaves your device” claims with an accurate explanation that the entered text is processed locally and not uploaded by the summarizer, while basic website analytics may still process usage information. Updated related-tool labels in all locales.
+- Typing Test: replaced broad “100% private / no tracking” statements with precise keystroke handling disclosures. Typed text and reaction/typing inputs are processed locally and are not sent by the test; basic website analytics may still process general usage information. Updated FAQ copy and related-tool labels in EN/ES/FR.
+- No tool logic, calculations, handlers, IDs, input names or UI structure were changed in this batch; changes were limited to copy and labels.
+- Targeted checks confirmed canonical tags, four hreflang alternates and valid JSON-LD parsing on all nine pages. This does not constitute full live URL, browser, accessibility or functionality testing.
+- Latest page commits: Text Suite EN `ce009991fb77069441c22bbdefc77347a28a32f2`, ES `d14a324dcf09204c95acf6285e3b56710fb09980`, FR `d7790deb15b41a01ffcdc39b45e36937d86e0655`; Text Summarizer EN `de256bea9ece5e172196c960c67277a3f2c03568`, ES `fb6806a76e9f5b5ede152eaa8cc1ac1c5fc3aafb`, FR `22b78ce21038041e7ee88a8faece8bd2744d2f4f`; Typing Test EN `c9e9c590b90ac609c1cb4460626270a0684be910`, ES `0e738935a28743676b58fec8d588b056896cceb1`, FR `a7c3a703e953c55e555caccb8eb7ec7e1328db09`.
+- Branch head before this handover update: `22b78ce21038041e7ee88a8faece8bd2744d2f4f`. All work remains on `multilingual-expansion`; no merge, deployment or publishing-source change.
+- Continue remaining tool families and blog pages, then run the complete static validator, link/asset checks, browser/mobile/runtime and accessibility checks, PDF and calculator boundary tests, and live HTTP/indexability/sitemap/hreflang verification. Keep release on hold until all checks pass and the user explicitly approves publishing.
+
+
+## Application-page QA — Unit Converter, Word Scramble and WordStorm; game identifier consistency — 2026-11-30
+
+- Reviewed EN/ES/FR Unit Converter, Word Scramble and WordStorm pages for localization, privacy statements, game descriptions and selected source-level behavior.
+- Unit Converter: corrected an untranslated English category-description sentence in both Spanish and French. Reworded privacy claims in all three languages to clarify that entered conversion values are processed locally and are not uploaded by this tool, while basic website analytics may still process general usage information. Commits: EN `5a24d38f1017dabb061db04edb956c5211960d16`, ES `6e3114bdc03c418f6ce6200ec7cafd17901817fb`, FR `4765b51c5057bf6d3159ce25b390fb84302a2a94`.
+- Word Scramble: removed the unsupported promise that no ads interrupt gameplay because the page includes an AdSense loader. This source presence does not prove ads are currently served, so the copy no longer guarantees an ad-free experience. Updated EN/ES/FR game copy. Commits: EN `6bd32a817251978695e9928d279ef0aff78046f8`, ES `acfe683aae7e5ee10eb7f329f38c3b6af7b808ac`, FR `6911817c6b499821f675bb1f36b26f7e0e786c8b`.
+- WordStorm: clarified that saved game records remain local and are not uploaded by the game, while basic website analytics may still process usage information. Commits: EN `28dace82e013ed184e501ef6bd27dbfa7e93c8c9`, ES `f5252e5923849089352a43118eceddec30d54c67`, FR `64eef7c1b5a4c38c71d7b474931a9708f475ecf2`.
+- Game identifier consistency: restored translated internal state-property names to the original English identifiers in localized game scripts, without changing calculations or game behavior. WordStorm ES/FR now use the same state-property names as EN; Math Sprint ES/FR now use the same state-property names as EN; Word Scramble ES/FR now use the same state-property names as EN. Also verified matching declared function-name sets across EN/ES/FR for WordStorm, Math Sprint, Word Scramble, Reaction Time Test and Typing Test. This is source-level comparison only, not browser runtime testing. Latest identifier-restoration commits: WordStorm ES `c903c91b2e4301031f4e7c173852ea720b510403`, FR `b11fe3777ccd755c0020f3638d2b33a1970d6e53`; Math Sprint ES `a1f0ef90bf1212807cf64e9809396700bd8af5bc`, FR `383358d0d0cf1e7d859a68aa76412fa8cb149541`; Word Scramble ES `c4645b7fafd2bb91d46bad7962931634b66d61c1`, FR `3737b5a3c69b84e288cc561a9d65bd313651f63d`.
+- Targeted source checks confirmed canonical tags and four hreflang alternates on the game pages sampled. Full validator and runtime checks remain outstanding.
+- Branch head before this handover update: `383358d0d0cf1e7d859a68aa76412fa8cb149541`. All work remains on `multilingual-expansion`; no merge, deployment or publishing-source change.
+- Continue the remaining application families and article QA, then run the complete static validator, link/asset checks, browser/mobile/runtime and accessibility checks, PDF and calculator boundary tests, and live HTTP/indexability/sitemap/hreflang verification. Keep release on hold until all checks pass and the user explicitly approves publishing.
+
+
+## Site-level page QA — Blog Index, Privacy, Terms, About and Community — 2026-11-30
+
+- Reviewed EN/ES/FR site-level pages for Blog Index, Privacy Policy, Terms of Service, About, Contact, Community and Giveaway, focusing on metadata, headings, privacy statements and representative body/footer copy.
+- Blog Index: updated the EN/ES/FR image-compression article title so it no longer promises compression without quality loss; it now describes adjustable quality. Commits: EN `18890a540d1219f7a9e6521cc917856d7285b859`, ES `a51930e948daf812e739a62495ba287549d75c71`, FR `60b4bce31726ba37e5696a7e4ddd2f117a235f01`.
+- Privacy Policy: changed the section-one heading in EN/ES/FR from an absolute statement that all files remain on the device to a more accurate heading describing local processing in many tools. The body already explains that selected features send submitted content to external providers. Commits: EN `886864f953e4f310e78bfcd0cceb0c3242fc30e6`, ES `4cbabc34ec2e5bf3d26b77821e32a426b12c47d5`, FR `38a87696927dddfea5f63640c3045a0383c06f4e`.
+- Terms of Service: corrected the English footer paragraph that remained untranslated in the Spanish page. Commit: ES `30711d80dafafe50dd15c38606a99ad4896fffd6`.
+- About: corrected the English heading, body paragraph and structured-data description that claimed all files and personal details never leave the device. The revised copy now distinguishes local processing from features that use LanguageTool or optional AI/external providers. Commit: EN `13649b7d0629eb2851be87304c1ab1f8fc183d67`.
+- Community: corrected the EN/ES/FR FAQ answer that said all files always remain local; it now explains that many tools process locally while some features send content to external providers, and distinguishes this from voluntary feedback submissions. Corrected untranslated English footer paragraphs in ES/FR. Commits: EN `8c3e95aab7e4615d753896c59ff1eaab761c2159`, ES `9a5168e261ee52b6dc821d1124f84abc1f036ad9`, FR `24af5873dad9d35ebb450f63eb82e5ba8fd71e45`.
+- Contact and Giveaway pages were reviewed at the title, description, heading and representative-copy level; no confirmed correction was made in this sample. This does not constitute complete page-by-page translation proofreading or campaign workflow verification.
+- No design, layout, app/game logic, form payloads or handlers were changed in this batch. Full canonical/hreflang/JSON-LD verification for all site-level pages is still outstanding, along with complete validator and browser/runtime checks.
+- Branch head before this handover update: `24af5873dad9d35ebb450f63eb82e5ba8fd71e45`. All work remains on `multilingual-expansion`; no merge, deployment or publishing-source change.
+- Continue remaining site-level and application audits, then run the full static validator on the exact final checkout, link/asset/schema checks, browser/mobile/runtime and accessibility tests, PDF and calculator boundary tests, and live HTTP/indexability/sitemap/hreflang verification. Keep release on hold until all checks pass and the user explicitly approves publishing.
+
+
+## Application editorial QA — Password Generator, Math Sprint and Love Calculator — 2026-11-30
+
+- Password Generator: removed the absolute “100% Private” claim from the English H1. The page continues to state precisely that passwords are generated locally with the browser Web Crypto API and are not uploaded by this tool. No password-generation logic or UI identifiers were changed.
+- Math Sprint: localized the Spanish and French WebApplication structured-data descriptions instead of leaving the English description in translated pages. Restored the Spanish CSS animation keyframe identifier to the stable English identifier `newRecordPulse`, matching the English and French source. No game calculations, state, handlers or timer behavior were changed.
+- Love Calculator: localized the Spanish Open Graph and Twitter titles. In all three languages, changed the structured feature label from an absolute “100% client-side processing” statement to a precise local-name-processing description. Updated the visible FAQ and matching FAQ structured-data answer to explain that names are processed locally and are not sent to MyToolX, while basic site analytics may process general usage information. French social titles were already localized and were left unchanged.
+- Source validation: one JSON-LD block on each of the seven checked pages parsed successfully. The Math Sprint Spanish CSS keyframe and animation reference now use the same stable identifier as English and French. The three Love Calculator social title pairs are localized. The Password Generator H1 no longer makes an absolute privacy claim.
+- Scope was limited to editorial copy, metadata, structured data and one CSS identifier. No design, calculations, game mechanics, form payloads, event handlers, IDs, or backend behavior were changed.
+- Latest verified content commit in this batch: `dd2e4f87743bc3e55af30f10cb9bb41e8ef9deef` — French Love Calculator local-processing disclosure. Earlier small file updates in this batch were committed sequentially on `multilingual-expansion`; this final commit is the latest content change verified directly.
+- These are source-level checks only. Browser runtime, full functional regression, responsive/theme/accessibility, console/network, live HTTP/indexability and native-level linguistic checks remain outstanding.
+- Continue the remaining application families and blog pages. Re-run the full static validator and cross-language identifier, link, asset, metadata and schema checks after the editorial batches. Keep release on hold; do not merge, deploy, change GitHub Pages publishing source, or modify `main` without Ali's explicit approval.
+
+
+## Application editorial and structural QA — Image Compressor, Grammar Checker and Prompt Studio — 2026-11-30
+
+- Reviewed all three language versions of Image Compressor, Grammar Checker and Prompt Studio (nine HTML pages).
+- Image Compressor: checked localized title/description, H1, local image-processing disclosure, FAQ and JSON-LD. The copy correctly states that image files are processed locally and are not uploaded by this tool, while basic site analytics may process general usage information. No correction was needed in this batch.
+- Grammar Checker: replaced the potentially misleading “Privacy-First Architecture” heading with “Transparent Data Handling” and localized equivalents. The page's existing FAQ and disclosure correctly explain that text is sent securely to LanguageTool for online checking and to an AI provider only when the user explicitly enables the AI option. No provider or app behavior was changed.
+  - `d2fe18115d0e927eb79c79b041874507667254b7` — English heading.
+  - `0f16b2e4db4292dc5e25583c728fb3f7219f6115` — Spanish heading.
+  - `4572656e50df43b4cbca53554d11689f824fdbeb` — French heading.
+- Prompt Studio: corrected the malformed CSS comment `./* --- MEGA FOOTER --- */` in all three language files to a valid CSS comment. This removes an invalid CSS token without changing styling rules or layout.
+  - `36296fc29c6e05aa8d52c4161b732536b938b0c1` — English.
+  - `4677ebbf49a316bd93a380ccc9d2452a6bfa3be7` — Spanish.
+  - `88ab7632fab25685414668736a1a32d5a76be930` — French.
+- Structural validation across all nine pages: correct `lang` attributes; one canonical; four hreflang declarations; one language-switcher CSS and JS reference; one valid JSON-LD block per page; no duplicate IDs; matching ordered ID sequences, form-name sequences, named function sequences and inline-handler types across each EN/ES/FR triplet.
+- Latest content commit in this batch: `4572656e50df43b4cbca53554d11689f824fdbeb`. All changes remain on `multilingual-expansion`.
+- Source-level validation only. Browser rendering, live HTTP/indexability, runtime functionality, responsive/theme/accessibility and console/network checks remain outstanding.
+- Continue remaining tool/application page families and blog article families. Run the full validator and final cross-language link, asset, metadata, schema and identifier checks after editorial work. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without Ali's explicit approval.
+
+
+## Validation workflow and CI status check — 2026-11-30
+
+- Rechecked `.github/workflows/multilingual-validation.yml` on `multilingual-expansion`. Its only trigger is `workflow_dispatch`; there are no automatic push or pull-request triggers. This confirms that ordinary development commits will not automatically generate repeated validation-failure emails.
+- The workflow still validates sitemap XML and runs `scripts/validate-multilingual.js`, including sitemap counts and alternates, local internal targets, HTML language/canonical/hreflang, switcher asset references, inline/local JavaScript syntax, blog Article/BreadcrumbList data and cross-language identifier sequences.
+- Queried combined commit status for the latest handover commit before this note (`4a12da4266a020b84edd7d3c4d1355bb5ba8b58d`); no status records were returned. This is not a pass. The manual workflow has not been dispatched from this session.
+- Do not enable push or pull-request triggers just to obtain a test run. Keep the manual-only configuration to protect the user's inbox; run it deliberately at the final validation checkpoint.
+
+
+## Application editorial and structural QA — QR Code Generator, JSON Formatter and Base64 Tool — 2026-11-30
+
+- Reviewed EN/ES/FR versions of QR Code Generator, JSON Formatter and Base64 Tool (nine pages).
+- QR Code Generator: reviewed localized metadata, FAQ, local QR generation and privacy disclosure. The pages correctly distinguish local QR input processing from basic Google Analytics usage data. No correction was required in this batch.
+- JSON Formatter: replaced broad “free and private” social descriptions and absolute statements that “nothing” is transmitted with precise copy: JSON content is processed locally and is not uploaded by the formatter, while basic site analytics may process general usage information. Updated visible FAQs and matching FAQ structured data in EN/ES/FR.
+  - `850f97396d61fd95fdbd70a6e220b3b3a11af304` — English.
+  - `c04a306701d885c195deee3915c5b9d15e44ab8e` — Spanish.
+  - `c94589b7614342583ae283f2b7d33d277d82407f` — French.
+- Base64 Tool: replaced the absolute “100% privacy” feature heading with “Local Base64 Processing” and localized equivalents. Updated the visible FAQ and matching FAQ structured data to clarify that Base64 input is processed locally and not uploaded by the tool, while basic site analytics may process general usage information.
+  - `1ad9463de8749733f005a0cf5b46b3324e396474` — English.
+  - `9c5f480a49ec947677ceb9922dbc3d662e1e0125` — Spanish.
+  - `6b93e604a402ac6bbb6b0fb792c6cd5b3fabf2d7` — French.
+- Structural validation across all nine pages: one valid JSON-LD block per page, one canonical, four hreflang declarations, one language-switcher CSS and JS reference, no duplicate IDs, and matching ordered IDs, form-control names and named JavaScript function sequences across each EN/ES/FR triplet.
+- Latest content commit in this batch: `6b93e604a402ac6bbb6b0fb792c6cd5b3fabf2d7`. No tool logic, encoding/decoding algorithms, QR generation behavior, form payloads, or identifiers were changed.
+- Source-level validation only. Browser interaction, large-input/boundary testing, mobile/theme/accessibility, console/network and live HTTP/indexability checks remain outstanding.
+- Continue remaining application families and article families, then run the full manual static validator and final release checks. Keep release on hold; do not merge, deploy, change GitHub Pages publishing source, or modify `main` without Ali's explicit approval.
+
+
+## Application editorial and structural QA — Color Converter, Bio Template Generator and Article Outline — 2026-11-30
+
+- Reviewed EN/ES/FR versions of Color Converter, Bio Template Generator and Article Outline (nine pages).
+- Color Converter: translated the remaining English introductory paragraph in the Spanish page. Updated the EN/ES/FR privacy FAQ wording to state that color values are processed locally and are not sent to a server by this tool, while basic site analytics may still process general usage information.
+  - `c882a3632d4aba82994ef5d63082ab7920587e39` — English disclosure.
+  - `642fa815542682fa5356d7a18167037a0124b071` — Spanish paragraph and disclosure.
+  - `b9875cfec6eef6280ec323bb23e0c9cc80f91852` — French disclosure.
+- Bio Template Generator: reviewed localized copy and confirmed that all three pages accurately explain that the tool uses predefined editable templates and does not connect to a live AI model. No correction was required.
+- Article Outline: reviewed localized copy and confirmed that all three pages accurately explain that the tool creates outlines from predefined templates and does not connect to a live AI model. No correction was required.
+- Structural validation across all nine pages: one valid JSON-LD block per page, one canonical, four hreflang declarations, one switcher CSS and JS reference, no duplicate IDs, and matching ordered IDs, form-control names and named JavaScript function sequences across each EN/ES/FR triplet.
+- Latest content commit in this batch: `b9875cfec6eef6280ec323bb23e0c9cc80f91852`. No color-conversion logic, template generation, article-outline generation, form payloads, or application identifiers were changed.
+- Source-level validation only. Browser interaction, input boundary tests, mobile/theme/accessibility, console/network and live HTTP/indexability checks remain outstanding.
+- Continue remaining application families and blog article families. Run the full manual validator and release checks after editorial QA is complete. Keep release on hold; do not merge, deploy, change GitHub Pages publishing source, or modify `main` without Ali's explicit approval.
+
+
+## Spanish heading punctuation sweep — all 56 Spanish pages — 2026-11-30
+
+- Scanned every Spanish HTML page in the 56-page sitemap set (56/56) for heading text beginning with the inverted question mark `¿`.
+- Every occurrence was part of a genuine Spanish question heading, such as FAQ questions or question-form article headings, and each retained its closing question mark. No ordinary descriptive heading was found with an accidental leading `¿`.
+- No punctuation was removed. Removing the opening question mark from genuine Spanish questions would make the Spanish punctuation incorrect; the current source does not show the previously reported symbol appearing before every heading.
+- This was a source scan of H1-H6 text, not a browser visual check. If the symbol still appears before non-question headings in the user's local copy, compare that copy with the latest development branch before editing further.
+- All work remains isolated on `multilingual-expansion`; no merge, deployment, publishing-source change or modification to `main`.
+
+
+## Financial calculator source review — Fee Calculator, SIP Calculator and Loan EMI — 2026-11-30
+
+- Reviewed EN/ES/FR source structure for Fee Calculator, SIP Calculator and Loan EMI (nine pages), including localized title/description/H1, JSON-LD parsing, canonical/hreflang declarations, switcher assets, duplicate IDs, ordered IDs, form-control names and named JavaScript functions.
+- All nine pages had one valid JSON-LD block, one canonical, four hreflang declarations, one switcher CSS/JS reference, no duplicate IDs, and matching identifier/form/function sequences across each language triplet.
+- SIP Calculator explanatory copy in EN/ES/FR clearly states that the projection is an estimate based on assumed monthly compounding, not a guarantee, and that actual fund returns fluctuate and can be negative.
+- No confirmed defect requiring a source edit was found in this targeted review. No calculator formulas, financial assumptions, labels, or UI behavior were changed.
+- This was a source-level check, not independent financial fact-checking or boundary testing of calculator outputs. Formula, zero-rate, rounding, extreme-input and browser interaction tests remain pending.
+
+
+## Application localization and structured-data QA — Reaction Time Test and Text Suite — 2026-11-30
+
+- Reviewed the English, Spanish and French source pages for Reaction Time Test and Text Suite (six pages), plus the three-language Text Summarizer family (reviewed for metadata and localized application schema).
+- Corrected Spanish Reaction Time Test Open Graph and Twitter titles/descriptions that contained English copy. Localized its WebApplication description and all HowTo structured-data names, descriptions and steps; the visible FAQ and breadcrumb data were already localized.
+  - Spanish page commit: `137c7463d15da8aa83bffdd701b3979ec138bd1a`.
+- Corrected French Reaction Time Test HowTo structured-data name and all five step names/instructions, which had remained partly in English. French social metadata and WebApplication description were already localized.
+  - French page commit: `337825027a74ee2a44e2a208bbfc4f63066447c6`.
+- Corrected Spanish Text Suite Open Graph and Twitter titles/descriptions, which were still in English. The visible page copy and application/FAQ structured data were already localized.
+  - Spanish page commit: `c751ee13e673231b764e00f6c58bcf498dcf9bce`.
+- Text Summarizer EN/ES/FR metadata and WebApplication descriptions reviewed; the three language versions use localized title, description, social metadata and application descriptions. No edit was required in this targeted review.
+- Post-edit checks on all three corrected pages: one JSON-LD block parsed successfully; one canonical; four hreflang declarations; correct language attribute; one language-switcher CSS and JS reference; targeted English-remainder scan returned zero matches.
+- No app/game logic, scoring, algorithms, IDs, form names, event handlers or UI design were changed.
+- Source-level review only. Runtime/browser interaction, game timing and scoring tests, mobile/theme/accessibility, console/network and live HTTP/indexability remain outstanding.
+- Continue remaining application page families and complete the global 168-page static validation. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without Ali's explicit approval.
+
+
+## Application localization and structural QA — Typing Test, Unit Converter and Word Scramble — 2026-11-30
+
+- Reviewed EN/ES/FR versions of Typing Test, Unit Converter and Word Scramble (nine pages).
+- Typing Test: corrected the Spanish Open Graph and Twitter titles, which mixed Spanish and English, and localized the remaining English WebApplication description in JSON-LD.
+  - Spanish page commit: `f2e6a320f60334206ecb784136ddb460b049870c`.
+- Unit Converter: reviewed localized title/description/social metadata, application schema, canonical/hreflang and language-switcher references. No correction was required in this targeted review.
+- Word Scramble: corrected Spanish Open Graph and Twitter titles and localized the remaining English WebApplication description plus HowTo description and all five instruction steps. Corrected the corresponding English step names/instructions in the French HowTo schema, including the one mixed-language first step.
+  - Spanish page commit: `7ae6b54b808cc26940a1e022896bed5cd7c9c40c`.
+  - French page commit: `a6b11da37f5dae462e8edaeda72bde534e13e1af`.
+- Post-edit checks on corrected pages and the reviewed Spanish/French Unit Converter and French Typing Test: one JSON-LD block parsed successfully per page, one canonical, four hreflang declarations, correct language attribute, and one language-switcher CSS and JS reference. Targeted residual English strings in the corrected localized schema returned zero matches.
+- No typing-test or word-game logic, scoring, timing, word corpus, identifiers, form names, event handlers, conversion formulas or UI design were changed.
+- Source-level checks only. Browser interaction, typing WPM calculations, word-game scoring/timing, unit-conversion boundary tests, mobile/theme/accessibility, console/network and live HTTP/indexability remain outstanding.
+- Continue remaining application page families, then run the full static validator and global cross-language checks. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without Ali's explicit approval.
+
+
+## WordStorm localization, FAQ schema and privacy-consistency QA — 2026-11-30
+
+- Reviewed EN/ES/FR WordStorm pages, including metadata, WebApplication/FAQ structured data and visible FAQ copy.
+- Spanish: translated the remaining English Twitter description, WebApplication description and the mixed-language answer about the five worlds. Corrected the FAQ structured-data privacy answer so it matches the visible disclosure: scores remain local and are not uploaded by the game, while basic website analytics may process general usage information.
+  - Latest page commit: `d902318252b12f4a20497bbeba29836849d98001`.
+- French: translated the mixed-language answer about the five worlds and aligned the FAQ structured-data privacy answer with the visible disclosure about local game scores and general website analytics.
+  - Latest page commit: `291dc4135907ac566039e7d8b4e35c1e43515b4f`.
+- English: aligned the FAQ structured-data answer with the visible FAQ's more precise disclosure that game scores are not uploaded by the game, while basic website analytics may process usage information. Aligned the world-count schema answer with the visible instruction that 10 phrases must be cleared to advance.
+  - Latest page commit: `e5a91bda89320d9c4fa5f90f3686bbc756a4dd70`.
+- Post-edit checks: one JSON-LD block parsed successfully on each page; one canonical; four hreflang declarations; correct language attribute; one language-switcher CSS and JS reference. Targeted English-copy remainder scan returned zero matches in Spanish and French structured data. English page naturally retains English copy.
+- No game mechanics, phrase sets, worlds, scoring, timing, lives, multipliers, IDs, event handlers or visual design were changed.
+- Source-level checks only. Runtime game play, mobile/touch, keyboard input, browser storage, responsive/theme/accessibility, console/network and live HTTP/indexability remain outstanding.
+- Continue remaining page families and global static validation. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without explicit approval.
+
+
+## Sitemap and release-validator source audit — 2026-11-30
+
+- Parsed the current development-branch sitemap entries and compared them with the recursive Git tree.
+- Sitemap contains 168 unique URLs: 56 English, 56 Spanish and 56 French. All 168 URL blocks contain exactly four hreflang alternates (en, es, fr and x-default), and each alternate points to the expected language counterpart. All corresponding HTML files exist in the branch tree. This targeted sitemap consistency check returned zero discrepancies.
+- The five thank-you pages and Google Search Console verification HTML are present in the repository but intentionally outside the 168-page sitemap set; they are not counted as localized indexable page families.
+- Inspected `.github/workflows/multilingual-validation.yml` and `scripts/validate-multilingual.js`. The workflow remains manual-only (`workflow_dispatch`) and the validator checks sitemap XML, 168-page counts, sitemap/HTML hreflang and canonical values, local internal targets, switcher assets, JavaScript syntax, blog Article/BreadcrumbList data and cross-language identifier sequences.
+- The GitHub connector available in this session supports reading workflow runs and logs but does not expose a workflow-dispatch action. The manual validator has therefore not been run from this session. Do not report it as passed; keep the workflow manual-only to avoid automatic failure-email noise. The user can run it from GitHub Actions when a dispatch-capable session is available.
+- This source-level sitemap audit does not replace XML parser execution, full local-link/asset validation, browser tests or live HTTP/indexability checks.
+- No production changes, merge, deployment, publishing-source change or modification to `main`.
+
+
+## Site and application page QA — AI Bio Generator, Giveaway and Contact — 2026-11-30
+
+- Reviewed EN/ES/FR versions of AI Bio Generator (Bio Template Generator), Giveaway and Contact (nine pages).
+- AI Bio Generator: localized title/description/social metadata, visible headings and WebApplication/FAQ/BreadcrumbList structured data are consistent with the predefined editable-template behavior. No live AI-generation claim was found in the reviewed localized page copy. No correction was required.
+- Giveaway: localized page titles, descriptions, Open Graph/Twitter metadata and WebApplication structured data were reviewed. The 2027 holiday campaign wording is consistent across languages; no source correction was required in this targeted review.
+- Contact: localized titles, descriptions, social metadata and contact-page headings reviewed. These pages do not contain JSON-LD blocks; no structured-data requirement for this general contact page was identified in this pass.
+- Structural comparison across all three language triplets: ordered ID sequences, named JavaScript function sequences, inline-handler types and named form-control sequences match English for all three families.
+- Each page has the expected language attribute, one canonical, four hreflang declarations and one language-switcher CSS/JS reference. Existing JSON-LD on the Bio Template Generator and Giveaway pages parsed successfully.
+- No design, template-generation behavior, giveaway mechanics, contact form logic, identifiers, event handlers or form payload names were changed.
+- Source-level checks only. Contact form submission, giveaway entry flow, runtime/browser behavior, responsive/theme/accessibility, console/network and live HTTP/indexability remain outstanding.
+- Continue remaining site pages and final static/browser checks. Keep release on hold; no merge, deployment, publishing-source change or modification to `main` without explicit approval.
+
+
+## Audit report synchronization — 2026-11-30
+
+- Updated `MULTILINGUAL-AUDIT-REPORT.md` to distinguish the historical successful workflow runs from the current branch validation state.
+- Corrected the historical description of the workflow: it was push/PR-triggered during the earlier 2026-11-28 runs, but is now intentionally manual-only (`workflow_dispatch`) to prevent repeated failure-email noise.
+- Added a current release checkpoint recording the fresh 168-URL sitemap/tree comparison (56 EN, 56 ES, 56 FR; four correct alternates per URL; zero counterpart mismatches), the fact that the latest branch head has not passed the manual validator, and remaining browser/runtime/live-production checks.
+- Latest audit-report commit: `70a825d7e19143e623e9229e07b2a0703698bbe2`.
+- Do not treat the historical passing workflow runs as validation of the current branch head. No production merge, deployment, publishing-source change or modification to `main`.
+
+
+## Investigation of the latest historical failed workflow — 2026-11-30
+
+- Retrieved the actual job log for the latest historical automatic validation run (`46249785697`, commit `25e573428a688f2089aef60ba08635dbd4b35974`, 2026-11-29). Sitemap XML parsing passed; the multilingual validator reported 14 sequence mismatches: function sequences in ES/FR CV Maker, About and Contact, plus form-control name sequences in ES/FR versions of blog Math Sprint, WordStorm, Word Scramble and Reaction Time.
+- Rechecked every reported sequence directly against the current `multilingual-expansion` branch using the same regular expressions and named-control extraction as the validator.
+  - CV Maker EN/ES/FR: function declaration sequences now match exactly.
+  - About EN/ES/FR: function declaration sequences now match exactly.
+  - Contact EN/ES/FR: function declaration sequences now match exactly.
+  - Blog Math Sprint, WordStorm, Word Scramble and Reaction Time EN/ES/FR: named form-control sequences now match exactly in all four triplets.
+- Result: all 14 historical findings are no longer reproducible on the current branch. No further code correction was necessary for these items. These are targeted checks of the exact previously failing sequences, not a full run of the validator.
+- The historical failure was on the 2026-11-29 commit before subsequent fixes. The workflow is now manual-only; no new automatic push-triggered runs should be generated by ordinary development commits.
+- The latest branch head has not passed a full automated validation run. Keep this status explicit; do not call the validator passed until a manual run completes successfully.
+
+
+## Latest branch-head verification — 2026-11-30
+
+- Confirmed current development branch head: `b7ce928a8b65af9c5e1065b81cc5d849194554ba` (audit-report update). The handover and audit report are both present on this branch.
+- Re-fetched `.github/workflows/multilingual-validation.yml`: its only trigger remains `workflow_dispatch`; no push or pull-request trigger is present.
+- The latest GitHub Actions runs returned for this branch are still the historical 2026-11-29 push-triggered failures on earlier commits. No run exists for the current branch head. The current workflow's manual-only setting is therefore intact, and no current automated pass should be inferred.
+- Current targeted checks: sitemap counterpart/alternate audit passed; all 14 historical sequence findings were rechecked and not reproduced. Full validator, browser/runtime, live HTTP/indexability and production checks remain pending.
+- Production remains untouched. Explicit permission will be required before any merge, deployment or publishing-source change.
+
+
+## Legal-page privacy and retention consistency review — 2026-11-30
+
+- Reviewed EN/ES/FR Privacy Policy and Terms pages for local processing, third-party service disclosures, analytics/advertising, community submissions, campaign data, premium orders and deletion wording.
+- The Privacy Policy clearly distinguishes local browser processing from features that transmit data to external providers, and explains that analytics/advertising may process usage information.
+- On 2026-11-30, the campaign-retention timeline was confirmed by the project owner: digital prizes are to be emailed to verified winners within 30 days after a campaign closes; after all prizes have been delivered, campaign-specific entry records are to be manually deleted within a further 30 days. These deadlines apply only when an optional campaign is actually run.
+- The English, Spanish and French Privacy Policy, Terms and active Giveaway pages were aligned to this timeline. The Terms now describe campaigns as optional and typically annual rather than promising a fixed annual schedule. The active Giveaway pages specify prize delivery within 7 days after the Jan 10 draw and in any case no later than 30 days after the campaign closes; campaign-specific data deletion is due within 30 days after all prizes are delivered.
+- This is a source-text alignment, not verification that the external form, spreadsheet or file-storage provider has been configured to perform deletion. Before campaign launch, the operator must manually delete campaign records from each relevant account/workspace and confirm completion. Browser link checks, legal review and verification of actual external-service behavior remain outstanding.
+
+
+## Repository report synchronization — 2026-11-30
+
+- Latest audit report includes the 2026-11-30 targeted recheck of the 14 historical workflow findings and the legal campaign-retention consistency item.
+- Audit report commit: `a5cb6a43ba0be109c9eeaec638254cb735edb40c`.
+- Branch head before this handover update: `a5cb6a43ba0be109c9eeaec638254cb735edb40c`.
+- No source, application or production publishing changes were made in this report synchronization. Continue from the current `multilingual-expansion` branch head after this commit.
+
+
+## Campaign privacy and retention alignment — 2026-11-30
+
+- Project-owner decision: campaign participation remains optional; campaigns may be run at the owner's discretion, typically once a year. No campaign-specific collection or retention process applies when no campaign is being run.
+- Delivery commitment: verified winners receive digital prizes by email within 30 days after the campaign closes. The active 2027 Giveaway page sets the tighter operational target of 7 days after the Jan 10 draw, and states that delivery will in all cases occur no later than 30 days after campaign close.
+- Deletion commitment: only after all prizes have been delivered, campaign-specific records are manually deleted within 30 days. The Privacy Policy, Terms and Giveaway privacy notices now express this sequence in English, Spanish and French.
+- Nine page updates were made on the development branch: privacy.html, es/privacy.html, fr/privacy.html, terms.html, es/terms.html, fr/terms.html, giveaway.html, es/giveaway.html and fr/giveaway.html. No main-branch, merge or deployment action was taken.
+- Before operating the campaign, manually carry out the deletion in every relevant external form, spreadsheet and file-storage account/workspace. Source wording does not itself delete external records or backups.
+
+## Blog Base64 guide localization and privacy QA — 2026-11-30
+
+- Reviewed the previously unlisted English, Spanish and French Base64 guide triplet: `blog-base64.html`, `es/blog-base64.html` and `fr/blog-base64.html`.
+- Corrected an untranslated English footer paragraph in the Spanish and French pages.
+- Replaced absolute privacy claims in all three versions with precise wording: Base64 encoding and decoding run locally in the browser; text entered into this tool is not sent to a processing server; other site features and analytics may use external services, with a Privacy Policy reference.
+- Re-fetched all three pages after editing. Confirmed the new processing disclosure, removal of the former absolute claims, correct HTML language values, one canonical per page, one language-switcher CSS and JS reference each, and valid Article and BreadcrumbList JSON-LD blocks.
+- Compared ordered IDs, named function declarations, inline-handler types and named form-control sequences across EN/ES/FR; all matched.
+- No tool logic, event handlers, form payload names, article structure, canonical URLs or schema types were changed.
+- This is targeted source-level QA only. It does not replace the full manual validator, browser/runtime checks, live HTTP checks or native-speaker review.
+
+
+## Premium Store delivery and product-claim wording QA — 2026-11-30
+
+- Re-reviewed the English, Spanish and French Premium Store pages: `premium.html`, `es/premium.html` and `fr/premium.html`.
+- Corrected the five product cards' misleading “instant digital delivery” implication. The visible wording now accurately says that digital products are delivered by email after purchase confirmation, consistent with the current email-based purchase inquiry flow.
+- Replaced the overly strong ATS claim “Optimized to pass ATS resume parsers” with “Designed to be ATS-friendly”; Spanish and French equivalents were updated to avoid implying guaranteed parser success.
+- Preserved all five product names, prices, original-price display, email inquiry links, purchase email content, identifiers, named functions, form names, handlers and page design.
+- Re-fetched all three pages after edits. Confirmed correct language attributes, canonical URLs, exactly one shared language-switcher CSS and JS reference, and parseable CollectionPage and BreadcrumbList JSON-LD. CollectionPage language and URL match each page; each collection still lists five products.
+- Source-level review only. Purchase email delivery, payment processing, fulfilment timing after payment and browser behavior have not been tested. The strikethrough reference prices should be retained only if they represent genuine regular prices and comply with applicable pricing rules.
+- No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Tool-page editorial QA — Article Outline, Image Compressor and Fee Calculator — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets: `article-outline.html`, `image-compressor.html` and `fee-calculator.html` (nine pages).
+- Article Outline: confirmed all three locales clearly state that the tool uses predefined templates and does not connect to a live AI model. Visible instructions, explanatory copy, FAQ and related-guide links are localized. No correction required in this pass.
+- Image Compressor: corrected the Spanish and French feature badge from an overly broad “100% private/confidential” claim to the more precise “local file processing” wording. The English, Spanish and French pages describe image processing as local to the browser/device. The source uses the HTML5 Canvas workflow; no image-upload endpoint was identified in this page review.
+- Fee Calculator: reviewed localized interface labels, currency choices, payment gateway options, calculation modes, contract/hourly/annual sub-calculators, explanatory copy and FAQ. The Spanish and French interface copy is localized. Current provider fee assumptions and calculation edge cases still require independent verification and runtime testing; this source review does not certify current Stripe/PayPal fee schedules.
+- Re-fetched all nine pages after edits. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. All pages have the correct HTML language, canonical URL, four hreflang references, exactly one shared switcher CSS/JS reference, and parseable JSON-LD (one block per page).
+- No calculation algorithms, image processing behavior, file limits, event handlers, form names, or page layout were changed.
+- Source-level QA only. Browser/runtime, file-format edge cases, large-image behavior, calculator numerical boundaries, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Tool-page editorial QA — JSON Formatter, Loan EMI and QR Code Generator — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets: `json-formatter.html`, `loan-emi.html` and `qr-code-generator.html` (nine pages).
+- JSON Formatter: corrected a French word accidentally embedded in the Spanish instruction (“pour” to “para”). Clarified the large-file FAQ in all three languages: practical limits depend on browser memory and device capacity, and very large JSON files may take longer and use substantial memory. This avoids implying guaranteed handling of arbitrarily large files.
+- Loan EMI: reviewed localized input labels, currency/tenure controls, formula explanation, zero-interest behavior and FAQ. Spanish and French copy is aligned with the English calculation concepts. Numerical boundary and amortization tests remain pending.
+- QR Code Generator: aligned Spanish and French lead benefit headings with the English explanation that generation occurs in the browser, rather than adding a broad “private/confidential” claim. Reviewed static-code behavior and the caveat that the linked destination must remain available; privacy FAQ distinguishes local QR generation from general site analytics.
+- Re-fetched all nine pages. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. All pages have correct HTML language and canonical URL, four hreflang references, exactly one shared switcher CSS/JS reference and one parseable JSON-LD block.
+- No formatter logic, EMI formula, currency handling, QR encoding/download/share behavior, identifiers, event handlers, form names or page layout was changed.
+- Source-level QA only. Browser/runtime tests, malformed/large JSON tests, loan calculator numerical edge cases, QR scan/download/share tests, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Game-page privacy and localization QA — Math Sprint, WordStorm and Word Scramble — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets for `math-sprint.html`, `wordstorm.html` and `word-scramble.html` (nine pages).
+- Math Sprint: aligned both the feature explanation and FAQ in all three languages so localStorage game records are described as not uploaded by the game, while basic site analytics may still process general usage information. Removed the broader wording that implied nothing was ever sent to any server.
+- Word Scramble: aligned the visible FAQ and structured-data FAQ answer in all three languages to distinguish local game-score storage from general site analytics. Removed the old absolute “never leaves your device / never sent to any server” wording from the English structured data and localized pages.
+- WordStorm: reviewed desktop typing mode, mobile tap mode, worlds, hearts, multipliers, scoring and FAQ. Its existing privacy disclosure already distinguishes local game records from general site analytics; no copy correction was needed.
+- Re-fetched all nine pages. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. Each page has the correct language attribute and canonical, four hreflang declarations, one switcher CSS/JS reference and one parseable JSON-LD block. Targeted residual checks found no remaining absolute game-score/server privacy claims in these triplets.
+- Preserved English word/phrase gameplay content where the game uses an English vocabulary corpus; translated instructions and interface text remain localized. This source review does not certify that every player-facing string in active game states is localized.
+- No game mechanics, scoring, word banks, timers, storage keys, event handlers, identifiers, form names or layouts were changed.
+- Source-level QA only. Actual gameplay, keyboard/touch interaction, score persistence, share links, mobile rendering, accessibility and browser console/network checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Text tools and typing/game language disclosure QA — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets for `text-suite.html`, `text-summarizer.html`, `typing-test.html`, `math-sprint.html`, `wordstorm.html` and `word-scramble.html` (18 pages).
+- Text Suite: reviewed word/character counting, case conversion, reading-time explanation and local-processing disclosure. Localized interface and FAQ copy is aligned; no source correction was required in this pass.
+- Text Summarizer: clarified the privacy FAQ in all three languages. The summarizer does not transmit entered text to MyToolX or third-party AI providers; basic website analytics may still process general usage information. Updated visible FAQ and matching structured-data wording where present. Confirmed both JSON-LD blocks remain parseable in each language.
+- Typing Test: confirmed the sample passages in the EN/ES/FR files are all English-language passages. Added a clear notice in the Spanish and French interfaces so visitors know the practice texts are in English. Keystroke privacy disclosures already distinguish local test processing from general analytics.
+- WordStorm and Word Scramble: confirmed the game phrase/word content uses an English vocabulary corpus. Added short Spanish and French notices explaining that the game phrases/word list are in English, avoiding the impression that the game corpus itself has been translated.
+- Math Sprint: no language-specific question corpus issue identified; the game is arithmetic-based. The previously updated score-storage privacy wording remains aligned with the analytics disclosure.
+- Re-fetched and structurally checked the six triplets. Ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. Correct language attributes, canonical URLs, four hreflang declarations, one switcher CSS/JS reference and parseable JSON-LD were confirmed. The Text Summarizer has two valid JSON-LD blocks per locale; other pages in this batch have one each.
+- No text-processing algorithms, game word banks, scoring, timers, keyboard/touch mechanics, storage keys, event handlers, identifiers, form names or layouts were changed. Only privacy wording and explanatory language notices were updated.
+- Source-level QA only. Browser/runtime checks, typing speed scoring, actual game play, keyboard/touch interaction, score persistence, share links, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Tool-page QA — Password Generator, SIP Calculator and Color Converter — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets for `password-generator.html`, `sip-calculator.html` and `color-converter.html` (nine pages).
+- Password Generator: reviewed Web Crypto API explanation, character-set controls, password-length guidance and local-generation disclosures. The localized pages accurately describe browser-side generation and avoid claiming that password generation alone guarantees overall account security. No correction required in this pass.
+- SIP Calculator: reviewed currency options, optional initial deposit, monthly contribution, expected annual return, time horizon, future-value explanation and FAQ. The English, Spanish and French pages all state that the result is an estimate based on an assumed return, not a guarantee, and that mutual fund returns fluctuate and can be negative. Numerical calculation tests and current financial suitability review remain pending.
+- Color Converter: localized the English abbreviation “e.g.” in the Spanish and French HEX examples to their respective local forms. Reviewed HEX/RGB inputs, standard CSS color-name examples, live preview, copy controls and local-processing/privacy wording.
+- Re-fetched all nine pages. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. All pages have correct language attributes and canonical URLs, four hreflang declarations, one switcher CSS/JS reference and one parseable JSON-LD block.
+- No cryptographic generation method, password options, SIP formulas, currency handling, color parsing, preview/copy behavior, identifiers, handlers, form names or layout were changed.
+- Source-level QA only. Browser/runtime, entropy behavior, calculator boundary cases, color parser edge cases, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Tool-page QA — Grammar Checker, Prompt Studio and Bio Template Generator — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets for `grammar-checker.html`, `prompt-studio.html` and `ai-bio-generator.html` (nine pages).
+- Grammar Checker: verified that all three locales disclose that online checking sends entered text to LanguageTool, while optional AI processing is disabled by default and occurs only when the user enables it. The 300-word per-check limit is consistently disclosed. The copy advises users not to paste sensitive content when they need complete privacy. Runtime provider behavior and external retention remain unverified.
+- Prompt Studio: confirmed that it prepares prompts and social/YouTube drafts but does not provide live AI answers. The localized pages disclose browser-side processing and no submission of entered text to MyToolX or AI services. The documentation correctly explains that some generated prompts use English phrasing for compatibility with target AI tools.
+- Bio Template Generator: confirmed that it uses predefined editable templates and user-selected details rather than a live AI model. LinkedIn, Upwork, X and Instagram limits/features are described consistently across the three locales.
+- Re-fetched all nine pages. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. All pages have the correct language attribute and canonical URL, four hreflang declarations, one switcher CSS/JS reference and one parseable JSON-LD block.
+- No grammar-checking provider calls, optional AI toggle, prompt generation, template logic, character limits, identifiers, event handlers, form names or page layouts were changed.
+- Source-level QA only. Browser/runtime, external provider behavior, optional AI consent flow, prompt output quality, generated bio limits, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Tool-page QA — Unit Converter, Reaction Time Test and Love Calculator — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets for `unit-converter.html`, `reaction-time-test.html` and `love-calculator.html` (nine pages).
+- Unit Converter: reviewed all supported length, weight and temperature conversions, localized unit labels, live-update behavior descriptions and the local-processing/analytics disclosure. The three locales describe the same conversion categories and units. Runtime numeric precision and edge-case tests remain pending.
+- Reaction Time Test: reviewed the localized test instructions, local result processing, analytics disclosure and score interpretation. The 250 ms reference is consistently presented as an approximate guide rather than a universal benchmark, with factors affecting results explained.
+- Love Calculator: reviewed the localized name-entry interface, result labels, explanatory numerology content and entertainment-only caveat. The pages preserve the distinction that name numerology is not a scientific assessment of relationship compatibility.
+- Re-fetched all nine pages. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. All pages have correct language attributes and canonical URLs, four hreflang declarations, one switcher CSS/JS reference and one parseable JSON-LD block.
+- No conversion factors, reaction timing logic, score handling, numerology mapping, identifiers, event handlers, form names or page layouts were changed.
+- Source-level QA only. Browser/runtime, numerical edge cases, reaction timing device variability, share functionality, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
+
+
+## Tool-page QA — Base64 Tool, CV Maker and Community — 2026-11-30
+
+- Reviewed the English, Spanish and French triplets for `base64-tool.html`, `cv-maker.html` and `community.html` (nine pages).
+- Base64 Tool: corrected the use-case heading that could imply Base64 provides API security. The English, Spanish and French wording now describes Base64 as a text-compatibility encoding for representing binary/configuration data in text-based payloads. The FAQ already states clearly that Base64 is not encryption and provides no data security or privacy.
+- CV Maker: replaced the overly broad “complete/total privacy” claim with a precise statement that CV details are processed in the browser and are not uploaded by the CV builder, while basic website analytics may still process general usage information. This also fixes the malformed English sentence that previously lacked punctuation between “server” and “perfect”. The Spanish and French equivalents were aligned.
+- Community: corrected the Spanish guideline typo “Partage” to “Comparte”. The localized moderation guidance, sorting labels, category filters and voluntary feedback explanation were otherwise consistent in this pass.
+- Re-fetched all nine pages. For each triplet, ordered IDs, named function declarations, inline-handler types and named form-control sequences match English. All pages have correct language attributes and canonical URLs, four hreflang declarations, one switcher CSS/JS reference and valid JSON-LD (three blocks per CV Maker page; one per other page).
+- No Base64 encoding/decoding behavior, CV field handling, PDF/print logic, proofread behavior, community filtering/moderation flow, identifiers, handlers, form names or layout were changed.
+- Source-level QA only. Browser/runtime, CV pagination and PDF rendering, print output, community form moderation and external endpoint behavior, responsive/theme/accessibility and live HTTP/indexability checks remain pending.
+- No production, publishing branch or main-branch changes; no merge or deployment.
+
+## Source-level multilingual editorial QA milestone — 2026-11-30
+
+- The source-level editorial review ledger now covers all 56 public page families across English, Spanish and French: 24 blog article families plus 32 non-article site/tool families (168 HTML pages in total).
+- This milestone includes the earlier 24-article editorial review, the homepage and site/legal page reviews, and the 2026-11-30 follow-up tool-page batches recorded above. The 2026-11-30 batches include Premium Store, Article Outline, Image Compressor, Fee Calculator, JSON Formatter, Loan EMI, QR Code Generator, Math Sprint, WordStorm, Word Scramble, Text Suite, Text Summarizer, Typing Test, Password Generator, SIP Calculator, Color Converter, Grammar Checker, Prompt Studio, Bio Template Generator, Unit Converter, Reaction Time Test, Love Calculator, Base64 Tool, CV Maker and Community.
+- The latest targeted source checks on these batches re-fetched corrected files, compared ordered IDs, named JavaScript function declarations, inline-handler types and named form-control sequences, checked page language/canonical/hreflang and switcher asset references, and parsed the applicable JSON-LD blocks. No application algorithms, game mechanics, calculation formulas, storage keys, API payload names or form names were intentionally changed in these editorial corrections.
+- Important distinction: this milestone means source-level editorial/structural review is complete across the 56 families; it does not mean the multilingual release has passed full automated validation or browser QA. The current validator has not been run on the latest branch head. The GitHub Actions workflow remains manual-only (workflow_dispatch) to avoid repeat failure-email noise.
+- Remaining release blockers: run the full manual validator on the final candidate commit when a safe notification plan is in place; perform browser/runtime tests across all 56 families in EN/ES/FR; verify responsive/mobile, dark/light theme, accessibility, console/network, form submissions, PDF/print, calculator boundary cases, game controls and external integrations; verify live HTTP 200 responses, canonical/hreflang and sitemap behavior on the actual publishing environment; complete native-speaker review where available.
+- Production publishing branch remains safe-maintenance-audit. No merge, deployment, publishing-source change or modification to main has been made. Explicit owner approval remains mandatory for release actions.
+
+
+
+## Release-checkpoint follow-up — 2026-11-30
+
+- At that earlier checkpoint, the development branch head was `d4f3a99290a31031003b9a462d14b6b85ad0dedf`; repository inventory remains 62 English HTML files, 56 Spanish and 56 French. The five English-only thank-you pages are intentionally noindex and excluded from the public 168-URL sitemap.
+- Re-read the full `scripts/validate-multilingual.js` and its workflow. The workflow is still manual-only. It validates sitemap counts/alternates, local href/src targets, inline and local JavaScript syntax, HTML lang/canonical/hreflang, switcher asset counts, Article/BreadcrumbList schema on blog pages and structural identifier triplets. It does not replace browser testing or verify external runtime services.
+- Latest commit has no reported CI status checks. The full validator was not triggered because the manual workflow may generate the unwanted failure notifications previously reported by the owner.
+- Read-only live endpoint checks for the production domain could not resolve DNS from this execution environment. This is an environment access limitation, not proof that the site is down; live HTTP/indexability remains pending.
+- Rechecked the English, Spanish and French Giveaway pages: campaign window is 2026-12-05 through 2027-01-05; prize delivery wording remains within 7 days after the Jan 10 draw and in all cases within 30 days after campaign close; campaign records are deleted within 30 days after all prizes are delivered. The language versions are aligned. No dates or live campaign content were changed.
+- No files were changed in this checkpoint. No workflow was dispatched, no external browser service was connected, and no production/main/publishing branch, merge or deployment action occurred.
+
+Implementation follow-up: reviewed the generated validator source after the first commit and corrected escaping in the newly added regex literals. The correction is committed separately. No workflow run was initiated; execution remains unverified until the user can safely run the manual validation without triggering unwanted notification volume.
+
+Final checkpoint 2026-11-30: the audit report now also records the sitemap inventory validator enhancement. Latest report commit: `2a0098ca27c39e010b2e1df2a658a1f1e30d5163`. The latest validator correction is `805622aed91d72c40fda8914d58c016551470903`; validator/handover correction note commit is `7d49913e09313b1e4a1eae26e7767941e7721a54`. The validator's source was re-fetched and the regex escaping was visually checked. It has not been executed. No Actions run, merge, deployment, or production change was performed.
+
+
+## SEO validator coverage enhancement — 2026-11-30
+
+- Extended `scripts/validate-multilingual.js` to require exactly one non-empty HTML title, exactly one non-empty meta description, and exactly one H1 on every page included in the candidate sitemap.
+- The checks run alongside the existing canonical, HTML language, hreflang, switcher asset, local target, JavaScript syntax, sitemap inventory and blog structured-data checks.
+- Commits:
+  - `deeb1b82e0370ef489c34a454178ae8b8f992218` — added title, description and H1 checks.
+  - `da60b20080a17a9aa00c8755ca7bff04a3aa1579` — corrected regex escaping in title/description checks.
+  - `1315049960b102fce66aa266894667692e8903eb` — corrected H1 regex escaping.
+- Re-fetched the final validator section and visually confirmed all three regular expressions use the intended HTML tag boundaries.
+- **Execution status remains pending.** The validator has not been run against a complete local checkout; this source review is not a passing test. The manual-only GitHub Actions workflow was not triggered, to avoid unwanted failure-email volume.
+- A fresh comparison against `safe-maintenance-audit` reports `multilingual-expansion` 1,799 commits ahead and 0 behind (177 changed paths in the comparison response). This is a commit-history count, not a release-readiness signal. No publishing branch, `main`, Pages source, or production deployment was changed.
+- Next: obtain a safe local validation run without triggering repeated email notifications, then resolve every actual finding before browser/runtime testing.
+
+
+## Release verification results — 2026-11-30 (read-only)
+
+- Reconfirmed development branch head: `f57aee2580c4428ff67dcf818f620016becae89e`.
+- Rechecked development inventory samples directly from the branch: `index.html`, `es/index.html`, `fr/index.html`, and English/Spanish/French About pages exist; each sampled file has the correct `html lang`, canonical, four hreflang alternates, and references both `/lang-switcher.css` and `/lang-switcher.js`. The branch contains the language switcher JS source.
+- Fresh comparison now reports `multilingual-expansion` **1,804 commits ahead and 0 behind** `safe-maintenance-audit`. This is a very large divergence; it is not safe to merge blindly. Comparison lists a broad set of translated files and source edits. Publishing branch and `main` remain untouched.
+- Read-only live browser smoke test visited the English and localized home/About URLs. English home/About loaded; `/es/`, `/fr/`, `/es/about.html`, and `/fr/about.html` returned GitHub Pages 404. No visible language switcher was found on the tested live English pages.
+- Independent live fetch found the published `sitemap.xml` contains **56 English URLs only**, not the candidate 168-URL multilingual sitemap. Live `/lang-switcher.css` is reachable, but live `/lang-switcher.js` returns 404. Live `robots.txt` points to `https://mytoolx.org/sitemap.xml` and allows crawling.
+- The development branch's candidate `sitemap.xml` source contains the English, Spanish and French URL alternates, but those candidate URLs are not currently published. Do not interpret candidate source as live indexing readiness.
+- **Static validator execution remains NOT RUN.** The complete repository checkout was not available in the execution environment. The manual-only GitHub Actions workflow was not dispatched because the owner previously received more than 50 failure emails and no notification-safe execution plan was established. Source inspection is not a passing test.
+- Browser verification was a limited six-page smoke test, not a full 168-page or 56-family runtime regression. PDF/print, calculator boundaries, game controls, forms, mobile/responsive and third-party integrations remain unverified.
+- Release status: **HOLD**. Do not merge, deploy, change GitHub Pages publishing source, or alter `safe-maintenance-audit`/`main` without explicit owner approval. Before release, run the validator safely, complete full runtime QA, reconcile the publishing branch and verify the intended live deployment.
+
+
+## Final audit continuation — 2026-11-30 (read-only)
+
+- Current development branch head independently confirmed from the GitHub branch API: `ca29a8d946d4b074a00c9178373ab5f044372659`.
+- Fresh comparison against `safe-maintenance-audit`: `multilingual-expansion` is 1,805 commits ahead and 0 behind. Do not merge this large delta blindly.
+- **Static validator: NOT EXECUTED.** A direct shallow clone attempt failed because the execution environment could not resolve `github.com`. The manual-only GitHub Actions workflow was not dispatched because the owner previously received more than 50 failure emails and no notification-safe execution plan was established. Validator source review is not a pass.
+- **Production browser smoke test:** English homepage loaded; no visible page or console errors were observed in the tested session. Navigation, category filtering and light/dark theme toggle worked. No visible language selector was found. This was a limited homepage smoke test, not a 168-page runtime regression.
+- **Mobile/responsive check:** viewport meta tag and responsive grid/search CSS were present in the inspected source/DOM. The browser session could not emulate 390×844 or tablet dimensions. The header has no hamburger menu and may feel cramped or overflow on narrow screens; direct device-width validation remains pending. Do not mark mobile testing passed.
+- **Live HTTP and sitemap:** `robots.txt` allows crawling and points to `https://mytoolx.org/sitemap.xml`. The live sitemap currently contains 56 English URLs only. Read-only live fetch returned page-not-found for localized routes with and without trailing slashes and localized About URLs; a separate browser navigation reported `/es` and `/fr` redirecting to the English homepage. Despite this difference in route handling, neither behavior serves the requested localized content. The live publishing environment is therefore still English-only.
+- **Google Search Console (read-only, property `https://mytoolx.org/`):** one sitemap is submitted, last downloaded 2026-11-29, with 56 submitted URLs, 0 errors and 1 warning. The inspection quota was 2,000 remaining before inspection; six URLs were inspected.
+  - English homepage and About page: `PASS`, “Submitted and indexed”; Google-selected canonicals match the declared canonicals.
+  - Spanish homepage, French homepage, Spanish About and French About: `NEUTRAL`, “URL is unknown to Google”; no last crawl or Google canonical was reported.
+  - Sitemap performance for 2026-10-31 through 2026-11-27: 56 sitemap URLs; 40 received Google Search impressions; 16 received none in that window. This is a visibility/performance measure, not a full indexed-URL count.
+- A public search query did not return useful results for Spanish/French URLs; Search Console URL Inspection is the stronger evidence above. Do not interpret empty public search results alone as proof of deindexing.
+- **Release verdict: HOLD.** All three outstanding areas are not fully passed: static validator execution remains blocked, browser/mobile testing is partial, and live multilingual HTTP/indexability is not ready. No merge, deployment, publishing-source change, `safe-maintenance-audit` change, or `main` modification was made. Explicit owner approval remains mandatory before any release action.
+
+
+## Language switcher routing correction — 2026-11-30
+
+- Updated `lang-switcher.js` on `multilingual-expansion` in commit `6e91fd394a76115a0c77b1fe3333d6d11acf5816`.
+- The switcher now identifies the current language from the `/es/` or `/fr/` folder and derives the equivalent page path in the other language folders. It retains explicit same-origin hreflang destinations where available.
+- Before displaying a destination, it sends a same-origin HEAD request. If the matching translated page is unavailable, it checks the relevant language homepage and uses that as a safe fallback. It does not expose a link known to return a missing-page response.
+- Query strings and URL fragments are preserved. Localhost previews remain on their current origin. Existing CSS, page content, SEO metadata, and application logic were not changed.
+- Validation performed: fetched the updated file from GitHub and parsed it with the JavaScript engine successfully. Confirmed the Spanish and French homepages both include the language switcher CSS and JS references.
+- Runtime browser testing of the new switcher and live HTTP verification remain pending. The current production publishing source still does not serve the localized folders, and the live `/lang-switcher.js` was previously found to return 404. This development-branch correction alone cannot fix production until the appropriate files are published through the approved release process.
+- No merge, deployment, publishing-source change, or modification to `safe-maintenance-audit` or `main` was performed. Release remains on hold pending the full audit and explicit owner approval.
+
+
+## Live browser test of language navigation — 2026-11-30
+
+- Ran a read-only browser automation against the live production domain. No forms or settings were changed.
+- Live homepage `https://mytoolx.org/` loaded in English. No language switcher was visible in the header or page UI. The inspected homepage did not expose an HTML `lang` attribute.
+- Browser checks found:
+  - `/es/`: GitHub Pages 404 response followed by navigation to the English homepage; no Spanish content served.
+  - `/fr/`: GitHub Pages 404 response followed by navigation to the English homepage; no French content served.
+  - `/es/about.html`: GitHub Pages 404 at the requested URL.
+  - `/fr/about.html`: GitHub Pages 404 at the requested URL.
+  - `/lang-switcher.js`: GitHub Pages 404; the file is not deployed to production.
+- Conclusion: production remains English-only. The development branch language switcher and translated folders are not deployed. This confirms the existing release hold; it does not authorize or justify deployment.
+- Additional safety correction in development commit `3a7658706c19100bbffc369312fc5cbf4f49e93a`: the switcher now rejects a candidate when the server redirects it to a different path, even if the final response is HTTP 200. This prevents a missing `/es/` or `/fr/` route that redirects to English from being misclassified as an available localized page.
+- JavaScript syntax parsing passed after this additional correction. A full browser runtime test of the unmerged development branch is still pending because an isolated Vercel sandbox could not be created: the connected Vercel team authorization returned 403. No workflow was dispatched, avoiding additional GitHub failure-notification emails.
+- No production, publishing branch, `safe-maintenance-audit`, or `main` changes were made. No merge or deployment was performed.
+
+
+## Header language-switcher anchor audit — 2026-11-30
+
+- Clarification: the language toggle is not hard-coded as a standalone button in each HTML header. The shared `lang-switcher.js` creates `#mtx-lang-switcher` dynamically after the existing header button `#themeToggle`. If that anchor is absent, the script falls back to appending the switcher to the first `<header>`.
+- Inspected the shared switcher implementation and confirmed it looks up `document.getElementById('themeToggle')`, inserts the language control immediately after it with `insertAdjacentElement('afterend', wrapper)`, and has a header fallback.
+- Checked representative pages across all three language folders (English root, `/es/`, `/fr/`), including home, About, blog, community, giveaway, premium, grammar, image compression, AI bio, and Wordstorm pages. Every inspected page had:
+  - A `<header>` element.
+  - A `themeToggle` button inside the header.
+  - Exactly the expected root-absolute `/lang-switcher.css` and `/lang-switcher.js` references in the inspected samples.
+  - An explicit HTML language attribute.
+- Repository tree inventory currently contains 174 HTML files: 62 root HTML files, 56 Spanish files, and 56 French files. The intended translated inventory remains 56 pages per language; six additional root HTML pages are not part of the 56-page translated set.
+- Important: this was a representative source inspection, not a completed per-file audit of all 174 HTML files. To make the exhaustive check enforceable, `scripts/validate-multilingual.js` was updated in commits `9c7cde8` and `3b8ae1e` to require, for each validator inventory page, a header element containing the `themeToggle` insertion anchor in addition to the existing exactly-once CSS/JS reference checks.
+- The validator has not yet been executed against a complete checkout. Do not report the all-page header audit as passed until it is run successfully and its results are reviewed.
+- The live production browser test remains separate: production has not deployed the shared script, so the missing production toggle does not prove the development HTML headers are missing their insertion anchor.
+- No merge, production deployment, publishing-branch change, or `main` modification was made.
+
+
+## 2026-11-30 — Publishing-branch language-switcher diagnosis
+
+- Confirmed the publishing branch is `safe-maintenance-audit`; the live website reflects this English-only publishing state.
+- In `safe-maintenance-audit/index.html`, the global switcher comment, CSS reference, and deferred JavaScript reference already exist in the head (lines 277–279). The references are relative paths, which resolve correctly from the root homepage.
+- `safe-maintenance-audit/lang-switcher.css` exists, but `safe-maintenance-audit/lang-switcher.js` does not exist. This explains the live JavaScript 404.
+- `safe-maintenance-audit/es/index.html` and `safe-maintenance-audit/fr/index.html` do not exist. This explains the live localized homepage 404s and means the switcher cannot provide working destinations even if its JS is copied alone.
+- `main` has the same missing JS and localized homepage files. No publishing branch, `main`, or production changes were made.
+- Development branch `multilingual-expansion` has `lang-switcher.js`, `es/index.html`, and `fr/index.html`. A test-only change was committed to its root `index.html` in commit `0e6beb76cc8c4fcbcc4dbe266b0210f534cebc68`, moving the existing single JS reference into the head beside the CSS. Verified exactly one CSS and one JS reference after commit.
+- Important: a JS-only production patch would still leave the language selector without valid Spanish/French destinations; publishing only the two translated homepages would expose a partial language release with incomplete localized navigation. Do not apply a partial production patch. Complete QA of the multilingual release bundle and publish the JS, CSS, translated pages, sitemap/hreflang, and related assets together after explicit release approval.
+- Live read-only verification: homepage loads; `/lang-switcher.css` loads; `/lang-switcher.js`, `/es/`, and `/fr/` return 404.
+- Release remains on hold. No GitHub Actions workflow was dispatched.
+
+## Language switcher reliability correction — 2026-11-30
+
+- Updated `lang-switcher.js` on `multilingual-expansion` in commit `0c766797bde11cb799d4d97205380af1107d355c`.
+- Removed all `HEAD`/network existence probes. The switcher now reads the page's reciprocal `hreflang` declarations and builds the three language destinations locally.
+- This follows the SEO plan's requirement that the switcher use explicit alternate links rather than fetching/probing URLs. It also removes the failure mode where a host, static preview, or local server handles `HEAD` differently from normal page navigation.
+- Same-origin links are accepted. Canonical MyToolX absolute alternate links are also accepted by hostname, but only their path is used; generated menu links always use the current page origin. This keeps localhost testing on localhost instead of sending users to production.
+- The switcher preserves the current page's query string and fragment, retains the accessible dropdown behavior and Escape-key handling, and still inserts beside `#themeToggle` with a header fallback.
+- Verified the updated file was fetched back from the development branch. JavaScript syntax check with Node.js v22.16.0 passed (no syntax errors).
+- Full DOM/browser interaction testing has NOT yet been completed because a browser automation runtime is not available in the current execution environment. Do not mark runtime or mobile testing passed based on the syntax check.
+- No production files, `safe-maintenance-audit`, `main`, publishing source, or deployment settings were changed. No GitHub Actions workflow was dispatched.
+- Next: perform a DOM/browser test for English, Spanish and French routes (including localhost origin, menu links, query/hash preservation and keyboard behavior), then continue the exhaustive page-reference audit. Keep production release on hold until the complete localized bundle is ready and Ali explicitly approves release.
+
+### Follow-up switcher logic test — 2026-11-30
+
+- Ran a Node.js simulated-DOM test against the revised switcher logic for six routes: English, Spanish and French homepages, plus English, Spanish and French About pages.
+- All six cases created the three expected menu destinations.
+- In every case, generated URLs stayed on the simulated localhost origin rather than switching to `https://mytoolx.org`.
+- Query string and fragment were preserved in all generated destination links.
+- This is a focused logic/unit-style test using a mocked DOM. It is NOT a real browser rendering, visual, mobile, keyboard interaction or end-to-end navigation test. Those remain pending.
+
+### Explicit-alternate safeguard — 2026-11-30
+
+- Refined `lang-switcher.js` again in commit `ad56a51156124ee018da85c9be1bdd188c88b5bb`.
+- The switcher now builds menu entries only from valid, trusted `hreflang` declarations. It no longer assumes all three language destinations exist when a page has not declared them.
+- The current page remains represented as a safe fallback if its own hreflang declaration is missing. This avoids inventing links to unverified translations while still keeping the user in the current language.
+- Re-ran the Node.js syntax check and the six-route simulated-DOM test after this refinement. The six expected routes still produced three same-origin links each, preserving query strings and fragments.
+- Real browser and mobile testing remain pending. Production is unchanged.
+
+## Static validator repair and sitemap consistency check — 2026-11-30
+
+- Identified and fixed a genuine JavaScript parse defect in `scripts/validate-multilingual.js`: the second robots `noindex` detection regex had a missing closing bracket in its final quote character class. This caused Node to report `Invalid regular expression: missing /` before the validator could execute.
+- Re-fetched the latest validator, applied only the missing bracket, and compiled the complete updated source with JavaScript's function parser. Syntax check passed after the repair.
+- Validator commit: `f12fc35d896c2b19f94f1191e0ef95d74533d47b`.
+- Audited the development sitemap contents: 168 URL entries total, exactly 56 English, 56 Spanish and 56 French; no duplicate URLs; every sitemap URL block contains the expected four reciprocal alternate declarations (en, es, fr, x-default). This is a content-level audit; an XML parser run in the repository workflow is still pending.
+- Confirmed the six extra root HTML files are the Google verification file plus five thank-you pages, which are outside the 56-page indexable language inventory. The validator intentionally skips pages without a canonical and pages marked noindex when building the public sitemap inventory.
+- Repository tree inventory remains 174 HTML files: 62 root, 56 Spanish and 56 French. The 168-page public multilingual sitemap is consistent with the intended 56-per-language release set.
+- Workflow remains `workflow_dispatch` only and was not triggered, to avoid another notification burst. No production branch or deployment setting was changed.
+- A full checkout was unavailable in this execution environment (GitHub clone DNS resolution failed), so the complete repository validator has not been executed against all local files. The syntax defect is fixed, but static validation is not yet marked passed.
+
+## Blog structured-data audit — 2026-11-30
+
+- Inspected the JSON-LD in all 24 blog article triplets (24 English + 24 Spanish + 24 French = 72 HTML files).
+- Every checked article contains parseable JSON-LD, an Article/BlogPosting object whose `url` matches that page's canonical URL and whose `inLanguage` matches the page locale, plus a BreadcrumbList object.
+- No malformed JSON-LD or canonical/language mismatches were found in the 72 article pages.
+- Also checked the six non-inventory root HTML files: the five thank-you pages are explicitly `noindex, nofollow`; the Google site-verification HTML has no canonical. This supports their exclusion from the 168-URL public sitemap inventory.
+- Representative homepage and premium page triplets (English, Spanish, French) each have one H1, correct `html lang`, canonical, four hreflang alternates, the global switcher CSS/JS references, and the header `themeToggle` insertion anchor.
+- Full all-page local-link/asset validation and all-page metadata validation are still pending because a complete repository checkout is not available here. The repository's validator source includes those checks, but it has not been executed against a full checkout. Real browser/mobile testing of the development branch also remains pending.
+- GitHub Actions validation remains manual-only and has not been run. Production remains unchanged.
+
+## Branch separation and release-risk check — 2026-11-30
+
+- Compared `multilingual-expansion` against the publishing branch `safe-maintenance-audit` using GitHub's branch comparison.
+- Development branch is reported as 1,823 commits ahead and 0 commits behind; the comparison reports 177 changed files. This is a substantial release delta and must not be merged wholesale without a separately reviewed release plan.
+- The publishing branch head at this check is `391d9a058924f86053f5de6bff66ab8a1be8babe`; development branch head before this handover note was `3078fb8e29381972e493c795a6f146dab846f857`.
+- Development and publishing branches remain separate. No merge, cherry-pick, publishing-branch update, Pages-source change, or deployment was performed.
+- Workflow source confirms only `workflow_dispatch`; no push or pull-request trigger is configured. It was not dispatched.
+- Sitemap structural counts: 168 opening and closing URL blocks, 168 loc elements, and 672 alternate-link elements (four per URL).
+- This confirms branch isolation and source-level sitemap structure only; it does not replace a real XML parser run, complete local-link scan, or browser regression.
+
+
+## Final checkpoint review — 2026-11-30
+
+- Re-read the current development branch API, this handover, `MULTILINGUAL-SEO-PLAN.md`, the full static validator source, the shared language-switcher source, and the workflow definition.
+- Corrected stale checkpoint metadata in this handover. The verified branch head immediately before this documentation commit was `d76350b0e5b0c1f88dfbdfa434f34d552adcaf32`; the branch comparison was 1,824 commits ahead and 0 behind the publishing branch, with 177 changed paths returned.
+- GitHub's recursive tree API returned a complete, non-truncated tree: 174 HTML files total (62 root, 56 Spanish, 56 French). The intended public multilingual inventory remains 168 pages (56 per language); the six additional root HTML files are the five thank-you pages and Google site-verification file.
+- Rechecked the sitemap source: 168 URL blocks, 168 unique locations, split 56 English / 56 Spanish / 56 French. This is source-level counting, not a fresh XML parser run or HTTP availability check.
+- Re-parsed the complete current `scripts/validate-multilingual.js` source and `lang-switcher.js` with JavaScript's function parser. Both syntax checks passed. This does not execute the repository validator against all files or simulate a real browser.
+- Confirmed the current workflow file has only `workflow_dispatch`; there are no `push` or `pull_request` triggers. This prevents automatic runs from ordinary pushes/PRs for this workflow. It does not control notification settings for other workflows.
+- Reviewed recent historical Actions records: GitHub reports 697 runs for this workflow. The 10 most recent returned records were failures from the earlier push-triggered configuration. For run `46249785697` (run number 349, 2026-11-29), the sitemap XML validation step succeeded and the multilingual validator step failed. Detailed step log output was not available through the connected GitHub read interface. The workflow was not dispatched again, so there is no new pass claim.
+- Inspected validator coverage: it checks sitemap inventory and language alternates, canonical and page metadata, H1 count, switcher assets and header anchor, local href/src targets, JavaScript syntax for inline and local non-module scripts, blog Article/BreadcrumbList JSON-LD, and code-identifier parity across all page triplets. Known limitation: source checks cannot prove browser rendering, actual app behavior, network availability, mobile layout, accessibility, or linguistic quality.
+- The 24 blog article triplets (72 pages) were previously source-audited for JSON-LD and canonical/language consistency. The remaining 96 non-blog pages still require complete structured-data review if applicable; the 112 translated pages still require full linguistic review, especially tool UI and residual English copy.
+- Release remains ON HOLD. Outstanding blockers: run the latest validator in a complete checkout or controlled CI run; finish full translated-copy review; complete real browser, mobile, theme, accessibility, console/network and app-interaction tests; verify live HTTP/indexability for all 168 URLs after an approved staging/release process; and prepare a safe, selective release plan rather than merging the 1,824-commit development delta wholesale.
+- Production branch `safe-maintenance-audit`, `main`, GitHub Pages source and live site were not changed. No workflow was triggered during this review.
+- Next action: continue only development-branch QA. Obtain a complete local checkout or a controlled preview environment, resolve the validator failure using its full log, complete runtime and linguistic QA, then present the release report for explicit owner approval. Do not publish without that approval.
+
+
+## Full 168-page structural source review — 2026-11-30
+
+- Reviewed the complete, non-truncated GitHub recursive tree for the current development branch. The public inventory contains 168 HTML pages: 56 English root pages, 56 Spanish pages and 56 French pages. The six additional root HTML files remain outside the public indexable inventory.
+- Fetched and checked all 168 public HTML sources in batches against the current branch tree.
+- Source-level checks across all 168 pages found the expected locale `html lang`, exactly one non-empty title, exactly one non-empty meta description, one H1, canonical URL, four reciprocal HTML hreflang declarations (en/es/fr/x-default), exactly one global language-switcher CSS reference, exactly one JS reference, and the header `themeToggle` anchor.
+- Checked each page's local `href` and `src` references against the complete repository tree. No missing local targets were found in this pass. This is a source/tree existence check; it does not test HTTP status, redirects, MIME types, runtime loading, or browser behavior.
+- The root, Spanish and French homepage canonical URLs were separately checked and confirmed as `https://mytoolx.org/`, `https://mytoolx.org/es/`, and `https://mytoolx.org/fr/`. An early ad-hoc checker reported two homepage canonical warnings because its expected-path calculation treated index.html as a literal filename; the repository's intended canonical URLs were confirmed correct. These were checker false positives, not source defects.
+- Retrieved the detailed log for historical workflow run `46249785697` (checked-out commit `25e573428a688f2089aef60ba08635dbd4b35974`). Sitemap XML parsing passed; the validator then reported 14 triplet-identifier sequence differences: function sequences in Spanish/French CV Maker, About and Contact; form-control name sequences in Spanish/French Math Sprint, WordStorm, Word Scramble and Reaction Time articles.
+- Rechecked all five affected page triplets against the current development branch. IDs, function declarations and inline event-handler sequences match between English, Spanish and French for CV Maker, About and Contact. IDs, function declarations, inline event-handler sequences and form-control name sequences match for Math Sprint, WordStorm, Word Scramble and Reaction Time. The 14 historical findings are no longer reproducible in the current source.
+- The validator source itself is unchanged from the previously syntax-checked version and still contains those identifier parity checks. The full validator has not been executed on the current branch; do not claim a CI pass. The workflow remains `workflow_dispatch` only and was not run again, to avoid additional failure emails.
+- Current branch head before this handover update: `13185f41b0d8fc692ba437a524fa23327c2d9824`. Development vs publishing branch comparison: 1825 commits ahead, 0 behind, 177 changed paths returned. This remains a large release delta and is not suitable for a wholesale merge.
+- Remaining release blockers: full latest validator execution in a controlled checkout; all-page JSON-LD review outside the 72 article pages; detailed linguistic QA of the 112 translated pages, especially all 56 tool/application interfaces; real browser and mobile testing, accessibility, theme, console/network and actual app/form/game interactions; live HTTP/indexability checks after an approved staging/release plan.
+- No production changes, merge, deployment, publishing-branch update, GitHub Pages source change, or `main` modification occurred.
+
+
+## Tool-page editorial QA — first eight page families — 2026-11-30
+
+- Reviewed visible editorial text samples from the English, Spanish and French source pages for CV Maker, Grammar Checker, Image Compressor, QR Code Generator, Fee Calculator, JSON Formatter, Loan EMI Calculator and SIP Calculator.
+- The sampled Spanish and French body copy was substantially localized; technical product names, acronyms (ATS, JSON, EMI, SIP), standards, and API terms were retained where appropriate. This was a targeted source-text review, not a complete line-by-line linguistic certification of these eight pages.
+- Found one locale-formatting inconsistency in the Spanish and French Fee Calculator explanatory paragraph: US percentage and fixed-fee examples were still written with English decimal and currency placement.
+- Corrected only the visible explanatory sentence in `es/fee-calculator.html` and `fr/fee-calculator.html`, changing the amounts to locale-appropriate decimal formatting and explicit USD units. The existing JavaScript fee values, labels, calculation logic, handlers, IDs, and form fields were not changed.
+- Spanish content commit: `4bc2668324d329aa2dee5bd2aafe45a0411f0cea`. French content commit: `c4cd6b113cdfdcda0fd0a93395d6aeda18174a42`.
+- Retrieved both commit diffs and confirmed each changes only the single intended explanatory paragraph. Re-fetched both files from the development branch and confirmed the revised text is present.
+- Next editorial batch: continue source comparison on the remaining tool/application page families, preserving all functional code and identifiers.
+- This work remains on `multilingual-expansion`; no workflow was run and no production changes were made.
+
+
+## Tool-page editorial QA — second batch — 2026-11-30
+
+- Reviewed visible editorial text samples across the English, Spanish and French versions of Unit Converter, Typing Test, Word Scramble, WordStorm, Math Sprint, Reaction Time Test, Password Generator and Text Suite.
+- Confirmed the Typing Test and Word Scramble translations clearly disclose that the practice passages/word list remain in English. This is intentional because the game corpus and typing prompts are functional content and must not be translated without owner approval.
+- Found and corrected a mixed-language sentence in `es/wordstorm.html`: a French countdown instruction had been left inside an otherwise Spanish step-by-step guide.
+- Replaced that sentence with natural Spanish. The commit diff confirms only the single visible text line changed.
+- Rechecked the WordStorm triplet's functional signature after the correction: English, Spanish and French match across 69 IDs, 51 function declarations, 16 inline handler attributes and 8 form-control names. No game logic, phrase corpus, event handlers or identifiers were changed.
+- Correction commit: `1e40a93a4c9b1c56c43965f2d29433358f3029fc`.
+- This remains targeted source-text review, not native-speaker certification or runtime testing. Continue with the remaining tool/application families and retain English game corpora where already intended.
+- No workflow run, merge, deployment or production change was performed.
+- Development branch head before this handover update: `1e40a93a4c9b1c56c43965f2d29433358f3029fc`.
+
+
+## Giveaway, privacy and terms consistency QA — 2026-11-30
+
+- Rechecked the English, Spanish and French Giveaway pages alongside all three Privacy Policy and Terms pages against the owner's campaign decisions: optional seasonal campaign, normally once a year; digital prizes delivered by email within 30 days after campaign close; delete campaign-specific records only after all prizes have been delivered, then within 30 days.
+- Confirmed the English, Spanish and French Privacy Policy and Terms pages already state the 30-day delivery and post-delivery deletion sequence consistently, and state that campaign rules apply only when a campaign is run/announced.
+- Found that all three Giveaway pages had added a faster, unnecessary 7-day prize-delivery promise. Removed that extra promise so all three now state delivery by email within 30 days after campaign close.
+- Corrected residual English date connector `to` in the Spanish and French campaign date-range rules to `al` and `au`, and translated the remaining `Status` label to Spanish `Estado` and French `Statut`.
+- Retrieved each of the three commit diffs and confirmed only the intended visible text lines changed. Rechecked the Giveaway triplet functional signature: English, Spanish and French match across 52 IDs, 11 function declarations, 5 inline handler attributes and 11 form-control names.
+- English Giveaway commit: `afc35f484b76ce7fda27d2ba47ef22ca2e2b6227`; Spanish commit: `3a0382234fabd6e1f313c7b8c122d7df718bbb40`; French commit: `0c340286268450a095be5870d826ab408d4a90cf`.
+- This was source-text consistency QA. It does not verify the external form provider's storage/deletion behavior or the actual delivery process.
+- No workflow run, merge, deployment, or production change was performed.
+- Development branch head before this handover update: `0c340286268450a095be5870d826ab408d4a90cf`.
+
+
+## About and premium-ordering consistency QA — 2026-11-30
+
+- Reviewed the English, Spanish and French About pages and homepage premium teaser against the campaign and premium-ordering terms.
+- Corrected an About-page policy mismatch: the old wording said campaigns ran “a few times a year” / “several times per year,” while the Terms specify an optional campaign, typically once a year. All three About versions now describe a campaign as optional and typically annual.
+- Corrected misleading homepage premium-teaser wording that described an “instant digital download” and “ACH bank transfer checkout.” Premium orders are currently initiated by email, payment instructions are sent by email, and digital files are delivered after payment confirmation. The English, Spanish and French homepage captions now state those actual steps without implying a live checkout.
+- Retrieved the six commit diffs and confirmed each edit changes only its intended visible copy. Rechecked functional signature parity: About triplet matches across 23 IDs, 9 function declarations, 8 inline handlers and 8 form-control names; homepage triplet matches across 34 IDs, 14 function declarations, 16 inline handlers and 8 form-control names.
+- About commits: English `7faf87a146ac0153bfa9aa0a43661ebbb84b986b`, Spanish `8b05243616b88dd8ac08cb8ae5ba6c50f038d66a`, French `d21386dcf5733a955483f03ebe40de07aa46a8`.
+- Homepage commits: English `8bea23f257fadbfdd60baa5a301894cc97693ba5`, Spanish `3c07a293d083454c70e9f6b9a237a58fe2afa04c`, French `3307b19be70e5dfabd839b0c9a35d16732613d6a`.
+- No layout, design, links, mailto actions, product prices, payment processing, or application logic were changed.
+- This was source-level wording and functional-signature review. It does not test the actual email order flow or payment/delivery operations.
+- No workflow run, merge, deployment or production change was performed.
+- Development branch head before this handover update: `3307b19be70e5dfabd839b0c9a35d16732613d6a`.
+
+
+## Contact, Community and Blog page-family QA — 2026-11-30
+
+- Reviewed visible text samples and form-option labels in the English, Spanish and French Contact, Community and Blog page families.
+- The sampled main copy and FAQ content is localized. The Blog pages retain technical names and concepts where appropriate.
+- Found mixed English category labels in the Spanish and French Community and Contact forms: `Browser Games`, `Premium Bundles`, and three `(Games)` suffixes in each Community form.
+- Localized the Spanish/French Community and Contact option-group labels and the remaining game-category suffixes. English values, option `value` attributes, IDs, form field names, handlers and submission behavior were preserved.
+- Rechecked functional signatures: Contact triplet matches across 24 IDs, 10 function declarations, 8 inline handlers and 14 form-control names; Community triplet matches across 48 IDs, 4 function declarations, 18 inline handlers and 8 form-control names.
+- Community option-label commits: Spanish `9cda8abd3f169f9733f6eac4a3ac23062769cff4`, French `85bbe287bad865b8ddcda15cc63729b2f21c6c55`.
+- Contact and Community group-label commits: Spanish Contact `5cf57f626282595bb2d89d6e407f6a90ae1ad757`, French Contact `f8faaf2e21ba1cc24c4d557b6ca8da4a969732c5`, Spanish Community `b8d7537929a81d09c2f349046bfd15993f63b9eb`, French Community `89f0b77e4d336c20308a934279051f215e9d1623`.
+- Re-fetched the current pages and confirmed the localized option-group labels and absence of remaining `(Games)` suffixes in the two Community forms.
+- This was targeted source-text review, not a full native-speaker proofread or browser form-submission test.
+- No workflow run, merge, deployment or production change was performed.
+- Development branch head before this handover update: `89f0b77e4d336c20308a934279051f215e9d1623`.
+
+
+## Localize premium-product options across translated pages — 2026-11-30
+
+- Completed a full option-label scan across all 56 Spanish and 56 French HTML pages for the repeated premium-product list in feedback forms.
+- Found untranslated English product names in the About page and all 25 Blog listing/article page families in both languages. The homepage also retained the English category suffix `Premium Products` on four premium options in each language.
+- Corrected the visible labels in 54 translated files: 26 Spanish/French About and Blog pages (52 files) plus both localized homepages. This updates 260 product names and 8 remaining premium-category labels.
+- Spanish product labels now use: `Paquete de currículum ATS`, `Paquete de Excel`, `Kit de contratos`, `Biblioteca de prompts de IA`, and `Seguimiento mensual del presupuesto familiar`, with the localized `Productos prémium` category.
+- French product labels now use: `Pack de CV ATS`, `Pack Excel`, `Kit de contrats`, `Bibliothèque de prompts IA`, and `Suivi mensuel du budget familial`, with the localized `Produits premium` category.
+- Only the visible text inside the existing `option` elements was changed. Option `value` attributes, form names, IDs, handlers, links, layout, product prices and behavior were preserved.
+- Staged the 54 file changes through Git blobs and a tree overlay, verified the resulting tree was non-truncated and contained exactly 54 changed paths, then committed and advanced only `multilingual-expansion`.
+- Commit: `449c150891f3f5dd225d80fa0e98f80df08839a6`.
+- Re-fetched Spanish and French Blog Grammar Guide and homepage files from the updated branch. Confirmed product labels and category text are localized and no English product names remain in the sampled option list. English/Spanish/French Blog Grammar Guide functional signatures still match across 23 IDs, 10 function declarations, 8 inline handlers and 8 form-control names.
+- The prior full scan showed no matching English product options on the remaining translated tool, Contact, Community, Privacy, Terms and Giveaway pages; Contact and Community already have their own fully localized product-option lists.
+- This was a static source-text correction and structural spot-check, not a browser form-submission test.
+- No workflow run, merge, deployment, publishing-branch update or `main` change occurred.
+- Development branch head before this handover update: `449c150891f3f5dd225d80fa0e98f80df08839a6`.
+
+
+## Exact-text translation scan of all 24 blog article triplets — 2026-11-30
+
+- Compared visible paragraph, list, heading, label, button, option, summary and caption text nodes across all 24 English/Spanish/French blog article triplets (72 pages), looking for long exact English text carried unchanged into localized pages.
+- Found one genuine residual English sentence in both `es/blog-ai-prompts.html` and `fr/blog-ai-prompts.html`: “Leave a quick rating or suggest an improvement right here.”
+- Replaced it with natural Spanish and French wording. The commit diffs confirm only that visible sentence changed.
+- Spanish correction commit: `2e67606195e0ea6626d38005de441f15be1748f6`; French correction commit: `b7a295401d083d78ad22512105de83c16bbbc1b4`.
+- Rechecked the AI Prompts article triplet functional signature after correction: English, Spanish and French match across 34 IDs, 16 function declarations, 9 inline handler attributes and 13 form-control names.
+- The exact-text scan also identified the same JSON example in the English, Spanish and French JSON-tools article. This is intentional code sample content, not untranslated prose. Other long exact text-node matches were not found in the remaining article triplets.
+- This is an automated residual-text screen; it does not replace native-speaker proofreading or semantic accuracy review of every sentence.
+- No workflow run, merge, deployment or production change was performed.
+- Development branch head before this handover update: `b7a295401d083d78ad22512105de83c16bbbc1b4`.
+
+
+## Full structured-data parse review across 168 public pages — 2026-11-30
+
+- Extended the JSON-LD review from the 72 blog article pages to the remaining 96 non-blog pages (32 English/Spanish/French page families).
+- Parsed every `application/ld+json` script block in all 96 additional pages. No malformed JSON-LD blocks were found.
+- Confirmed a BreadcrumbList object is present on all 96 non-blog pages.
+- Where a WebPage object was present (including Community, Privacy and Terms triplets), its `url` matched that page's canonical URL and its `inLanguage` matched the page locale.
+- Combined with the prior audit of all 72 blog article pages, JSON-LD parsing has now been checked across the full 168-page public inventory. All 24 blog article triplets also retain a matching Article/BlogPosting canonical URL and language plus BreadcrumbList.
+- This is source-level JSON parsing and schema-field consistency only. It is not Google's Rich Results Test, Schema.org validator, or a live crawl.
+- No source changes were required in this batch.
+- No workflow run, merge, deployment or production change was performed.
+- Development branch head before this handover update: `a220c7038a6ff2ffa629cb9ed38deb3d87c9bb3f`.
+
+
+## Historical validator failure investigation and current source recheck — 2026-11-30
+
+- Retrieved the full job log for historical GitHub Actions run `46249785697` (run number 349, commit `25e573428a688f2089aef60ba08635dbd4b35974`). The sitemap XML parser passed. The JavaScript validator then reported 14 structural parity mismatches: function-declaration sequence differences in Spanish/French CV Maker, About and Contact pages; and named form-control sequence differences in Spanish/French Math Sprint, WordStorm, Word Scramble and Reaction Time blog pages.
+- Reviewed the current branch versions of all seven affected page families across English, Spanish and French (21 pages). The current ordered named-function sequences and named form-control-name sequences match within each triplet. This is a current source-level spot recheck, not a rerun of the complete validator.
+- The repository history after the failed run includes explicit corrections restoring English game state identifiers in localized pages (including WordStorm and Math Sprint) and subsequent localized page QA. These current parity checks show the historical 14 mismatches are not reproduced in the affected current page-family samples.
+- Re-read the current validator and switcher files. Both pass JavaScript syntax parsing. The validator includes checks for sitemap inventory and alternates, local href/src targets, HTML language/canonical/hreflang, switcher assets, inline and local JavaScript syntax, blog schema, and triplet identifier/function/handler/form-name parity.
+- Confirmed the current workflow is `workflow_dispatch` only. The workflow was not run again, to avoid generating another failure notification before the source recheck was complete. No new pass claim is made for the complete validator.
+- Checked Vercel preview availability for repository `mohdalikhowaja1-pixel/toolbox-hub` and branch `multilingual-expansion`. No Vercel project is linked to this repository/commit, so there is no preview deployment available for browser QA through that integration.
+- Current GitHub recursive tree remains non-truncated and contains 174 HTML files: 62 root, 56 Spanish, 56 French. The public sitemap contains 168 unique URLs, 56 per language.
+- Current development branch head before this documentation update: `8953376c6fb9bdd47c995f12ad6d13563513cf50`. Development branch comparison: 1,856 commits ahead and 0 behind `safe-maintenance-audit`, 177 changed paths returned.
+- Remaining blockers: execute the latest full validator in a complete checkout or controlled CI run; run real browser/mobile and application-interaction QA; obtain a preview or staging environment; complete external HTTP/indexability verification; and prepare a selective release plan. Do not merge/deploy or alter publishing settings without explicit owner approval.
+
+
+## Production route recheck and English About privacy correction — 2026-11-30
+
+- Read-only production fetches confirmed: English homepage and About page return content; live sitemap remains 56 English URLs; `/es/`, `/fr/`, `/es/about.html` and `/fr/about.html` return HTTP 404; `/lang-switcher.js` returns HTTP 404; `/lang-switcher.css` is available.
+- Live homepage still displays the older premium wording about instant downloads and ACH checkout. The development homepage already reflects email-based ordering, emailed payment instructions and digital delivery after payment confirmation. Live About content still contains older campaign-frequency and browser-only privacy statements. These are production/development differences, not a deployment failure; production was not changed.
+- Found an additional source inconsistency in the English development About page: Open Graph, Twitter and JSON-LD descriptions still promised that data never leaves the browser, and one introductory sentence said the tools run entirely in the browser. The main body and Spanish/French equivalents correctly disclosed that selected features use external services.
+- Corrected only the two English social descriptions, the introductory sentence and the JSON-LD description to accurately state that many tools process locally while selected features use external services. Commit: `d68b473b1599f338eefa1305f74fc67a6af442d8`.
+- Re-fetched the EN/ES/FR About triplet after the change. All three retain one H1, correct locale, canonical URL and four hreflang declarations; structural parity matches across 23 IDs, 9 function declarations, 8 inline handler attributes and 8 named form controls.
+- Updated `MULTILINGUAL-AUDIT-REPORT.md` with the historical validator investigation and production check. Report update commit: `3b377a6fcb7e479c2893913cc857fdfb592597ca`.
+- Current branch comparison before this handover update: 1,860 commits ahead and 0 behind `safe-maintenance-audit`, with 177 changed paths returned. This is not a safe wholesale merge candidate.
+- Current remaining blockers: complete validator execution; browser/mobile/accessibility and app runtime testing; a controlled preview/staging environment; final production HTTP/indexability verification after approved deployment; and a selective release plan. No workflow run, merge, deployment, publishing-source change or `main` modification occurred.
+
+
+## Standalone JavaScript syntax pass — 2026-11-30
+
+- Fetched the latest versions of all four repository JavaScript files: `community.js`, `lang-switcher.js`, `scripts/validate-multilingual.js` and `tailwind.config.js`.
+- Parsed all four complete files with JavaScript's function parser; all four passed syntax parsing.
+- Reconfirmed that `lang-switcher.js` contains no `fetch()`, `XMLHttpRequest` or HEAD existence probe. The `fetch()` calls in `community.js` are expected API requests and were not removed or modified.
+- This check does not execute inline JavaScript in all 168 HTML pages, test remote API behavior, or replace browser/app runtime tests.
+- Updated `MULTILINGUAL-AUDIT-REPORT.md` with this syntax check. Report update commit: `30c2981680fcc008c41226397e2152669fc0a8e5`.
+- Remaining blockers and release restrictions remain unchanged: full validator execution, actual browser/mobile/app QA, preview/staging access, production HTTP/indexability after an approved release, and a selective release plan. No workflow run, merge, deployment, publishing-source change or `main` modification occurred.
+
+
+## Non-blog page residual English-text scan — 2026-12-01
+
+- Completed a source-level exact-text scan across all 32 non-blog page families in English, Spanish and French (96 HTML files total). The set included the homepage, blog index, all tool/application pages, Premium Store, CV Maker, Community, Giveaway, About, Contact, Privacy and Terms.
+- For each English page, compared extracted visible text against both localized versions after removing script/style blocks, HTML comments and tags. Checked for unchanged English sentence matches of approximately 40–220 characters.
+- Result: zero exact unchanged long English sentence matches across the 32 page triplets.
+- This is a useful residual-copy screen only. It does not verify semantic translation quality, short labels/phrases, dynamic text generated from JavaScript, accessibility announcements, image text, native-speaker fluency or app runtime behavior. English technical terms and intentionally English functional content may remain.
+- No source page changes were needed in this batch. The check does not establish launch readiness and does not replace full validator execution or browser/app QA.
+- No workflow was dispatched, no merge/deployment/publishing-source change was made, and `main` and production remain unchanged.
+- Next: run the full validator in a complete checkout without generating repeated failure notifications; then arrange a controlled preview for browser, responsive/theme/accessibility and application interaction testing. Continue to hold release until all blockers are cleared and Ali explicitly approves.
+
+
+## Current validator continuation — 2026-12-01
+
+- Read-only GitHub Actions review shows the newest available multilingual validation run is run #349 (46249785697), triggered by a push at commit 25e573428a688f2089aef60ba08635dbd4b35974 on 2026-11-29. The sitemap XML step passed; the then-current validator failed with 14 structural parity findings.
+- The latest development branch head is 2db66c77c608ffd5954388abdd67281ec878018c. No workflow run exists for this latest head because the workflow is now manual-only (workflow_dispatch).
+- Retrieved the full historical job log and independently rechecked current English/Spanish/French source parity for all seven affected page families: CV Maker, About, Contact, Math Sprint, WordStorm, Word Scramble and Reaction Time (21 pages). Ordered DOM IDs, named function declarations, inline handler attribute types and named form-control sequences match across all seven triplets in the current branch.
+- Re-read the current validator and workflow source. The current validator has additional inventory, local-reference, page metadata, JavaScript syntax, blog schema and functional-signature checks compared with the historical failed run.
+- The latest complete validator has NOT been executed. The prior run is not a valid pass for current branch head. Do not claim the full validator passed.
+- To honor Ali's security instruction, no third-party app/browser profile was authorized and no external account access was granted. Available GitHub integration is read-only for workflow dispatch; no run was triggered and no failure notification was generated.
+- Current next action: obtain a safe local full checkout under Ali's control or another already-authorized execution path, run node scripts/validate-multilingual.js and XML parsing against commit 2db66c77c608ffd5954388abdd67281ec878018c, capture complete output, fix any current findings on multilingual-expansion, then re-run. Production, main, and publishing branch remain unchanged.
+
+
+## Local full-validator execution reported by Ali — 2026-12-01
+
+- Ali ran the XML parser and `node scripts/validate-multilingual.js` from the downloaded `toolbox-hub-multilingual-expansion (1)` folder.
+- Reported output: `Sitemap XML passed` and `PASSED: multilingual static validation`.
+- Validator summary: 168 URLs total; 56 English, 56 Spanish, 56 French; 24 blog articles; 56 identifier triplets.
+- This is a successful local static-validator run and closes the previous blocker requiring a full validator execution in a complete local source folder.
+- The preceding `git pull origin multilingual-expansion` command failed with `fatal: not a git repository`, because the extracted ZIP folder has no `.git` directory. Therefore the exact source commit tested cannot be verified from that folder. Do not attribute this result to a specific Git commit until the ZIP's source revision is confirmed.
+- Next: confirm which branch ZIP was downloaded from and its source revision if possible; then proceed with browser/mobile, accessibility/theme and real application-interaction testing. Full linguistic/native-speaker QA and production HTTP/indexability checks remain outstanding.
+- No GitHub Actions workflow was dispatched, no third-party access was authorized, and no merge, deployment, publishing-branch change or `main` modification occurred.
+
+## Critical user-reported layout and language-switcher failure — 2026-12-01
+
+- Ali manually opened the localized app pages and reported that the language-switcher control is absent from the top header across the apps, and the Spanish/French pages do not load the shared CSS correctly when opened from the extracted local folder. The resulting layout is unstructured. Ali requires consistent styling and a visible language toggle on desktop, mobile, local preview and production before release.
+- Initial source inspection of representative EN/ES/FR home, Grammar Checker, CV Maker and WordStorm pages found stylesheet and switcher references present in the HTML, and a themeToggle element in the sampled headers. The shared switcher script inserts its control after #themeToggle, or appends to <header> as a fallback, and requires at least two valid hreflang destinations.
+- Confirmed technical compatibility issue for direct file:// opening: localized pages currently use root-absolute references such as /styles.css, /lang-switcher.css and /lang-switcher.js. Under file://, a leading slash resolves from the filesystem root rather than the extracted project folder, so these assets do not load. This can explain both missing styling and the missing switcher when pages are double-clicked from Windows Explorer. The local static server and production HTTP root resolve these root-absolute paths differently.
+- The current switcher also builds destination URLs using window.location.origin plus root-absolute hreflang paths. That URL construction is not suitable for file:// previews (whose origin is opaque), even if the script itself is loaded. The existing localPath() helper currently returns root-absolute paths and does not solve the file-protocol case.
+- Representative online-style root-relative paths are otherwise present in the sampled localized files; this source inspection does not establish that every one of the 168 pages or every deployed asset works. A bulk 168-file fetch attempt through the connected GitHub interface exceeded the tool-call limit, so a full inventory-level asset report has not yet been completed.
+- No source code was changed in this investigation. Next action: audit all 168 page references in manageable batches; implement a consistent root-relative/local-folder-safe asset strategy and robust switcher destination construction; ensure the switcher is always visible in the shared header on every page; verify CSS/JS asset paths and responsive behavior. Test through a local HTTP server and browser, not only file://, and separately verify production HTTP paths. Preserve existing design, theme and app logic.
+- This is a confirmed release blocker. Do not mark multilingual pages launch-ready. No workflow dispatch, third-party authorization, merge, deployment, publishing-branch change or main modification occurred.
+
+## Local HTTP visual check confirmed by Ali — 2026-12-01
+
+- Ali confirmed that opening the development project through the local HTTP server displays the site CSS and language switcher correctly.
+- This resolves the reported local-preview symptom: the earlier test used Windows Explorer double-click, which opens pages under the `file://` protocol. Root-absolute website asset paths are designed for HTTP hosting and do not resolve correctly from a directly opened file.
+- No CSS or switcher source changes are required based on this specific report. Do not rewrite all asset paths to support `file://`; use the local HTTP server for development preview and HTTP/HTTPS for hosted verification.
+- The successful localhost check is user-confirmed visual evidence for the pages Ali tested, not a complete 168-page desktop/mobile browser regression. Continue with page-family coverage, responsive/mobile, theme, accessibility, console/network and application interaction checks.
+- The current shared switcher uses explicit hreflang links, does not probe URLs, and inserts its control after `#themeToggle` (with a header fallback). Its CSS hides the language name on narrow screens while retaining the flag and caret.
+- Production remains English-only at the last recorded read-only check: localized production routes and `/lang-switcher.js` returned 404. Recheck production HTTP routes before release; no deployment or publishing-branch change is authorized.
+- No source-code changes, workflow dispatch, merge, deployment, publishing-branch change or `main` modification occurred in this batch.
+
+### Next QA batch
+1. Continue runtime testing through localhost HTTP, not `file://`.
+2. Verify switcher visibility and navigation on representative home, tool, guide, blog, About, Contact, Privacy and Terms pages in all three languages.
+3. Check desktop and mobile widths, theme toggle coexistence, keyboard operation, focus visibility and dropdown clipping/overlap.
+4. Test app interactions and compare functional behavior with English originals without altering app logic.
+5. Keep production release blocked until all checks pass and Ali explicitly approves deployment.
+
+
+## Representative multilingual shell audit — 2026-12-01
+
+- Continued source-level QA after Ali confirmed that the local HTTP preview displays CSS and the language switcher correctly.
+- Inspected 12 page triplets (36 HTML files) on `multilingual-expansion`: homepage, Grammar Checker, CV Maker, WordStorm, About, Contact, Privacy, Terms, Blog index, Community, Blog Grammar Guide and Giveaway.
+- All 36 checked files had the expected `<html lang>` value for their locale, exactly one `lang-switcher.css` reference, exactly one deferred `lang-switcher.js` reference, a `#themeToggle` element, a site header, four hreflang alternate declarations, and a viewport meta declaration.
+- The check confirms required source markup is consistently present in these 36 sampled files. It does not establish correct runtime behavior on every page, responsive layout quality, CSS load success for every dependency, menu interaction, or mobile visual quality.
+- A broader attempted fetch of additional paths returned 404 because the guessed `blog-index.html` filename does not exist; the repository's blog landing page is `blog.html`. No source files were changed as a result.
+- CSS/JS source review: switcher is inserted immediately after `#themeToggle` (header fallback exists); menu uses explicit hreflang declarations and preserves query/hash; Escape closes the menu and returns focus to the trigger; narrow screens hide the language name but retain flag/caret. Browser keyboard/focus, dropdown clipping and real mobile visual checks are still outstanding.
+- Production routes remain unlaunched at the last verified check. Recheck the current production URLs and HTTP status before any release plan. No production change, workflow dispatch, merge, publishing-branch change, or `main` modification occurred.
+
+### Next QA actions
+1. Continue source checks across additional tool/game and blog page families, focusing on header consistency, switcher asset references, responsive viewport and hreflang.
+2. Run the user's local HTTP preview through representative desktop/mobile widths and test switcher navigation between EN/ES/FR, theme coexistence and keyboard focus.
+3. Continue application behavior regression on calculators, generators, converters, games and PDF/image tools.
+4. Keep all release actions blocked pending full QA and Ali's explicit approval.
+
+
+## Calculator and utility shell QA — 2026-12-01
+
+- Continued the source-level header/switcher audit on 8 additional page triplets (24 HTML files): Fee Calculator, Loan EMI, SIP Calculator, Unit Converter, QR Code Generator, Image Compressor, Base64 Tool and JSON Formatter.
+- All 24 files passed the same structural shell checks: correct `html lang`, exactly one shared switcher CSS reference, exactly one shared switcher JS reference, `#themeToggle`, site header, four hreflang alternates and responsive viewport meta.
+- Combined representative shell audit so far: 20 page triplets / 60 HTML files checked (12 earlier triplets plus these 8); all checked files have the required shared switcher/header markup and metadata counts.
+- These are source inspections only. No browser execution, mobile viewport screenshots, real calculations, file processing, clipboard, download or game interactions were performed in this batch. No application logic or page source was changed.
+- Latest handover update commit before this batch: `41b9f4c0c0c574ba0185d14c99db87c83f2b9289`. No workflow dispatch, merge, deployment, publishing-branch change or `main` modification occurred.
+
+### Next batch
+- Continue representative shell checks on remaining tool/game pages and article triplets.
+- Then move to deeper functional parity checks for calculators and utilities, prioritizing boundary values, error states, copy/download and browser-only versus external-service behavior.
+- Browser/mobile visual QA still requires a real browser session against the local HTTP preview; localhost confirmation alone does not certify every viewport/page.
+
+
+## Game and typing tool shell QA — 2026-12-01
+
+- Inspected four additional page triplets (12 HTML files): Math Sprint, Word Scramble, Reaction Time Test and Typing Test.
+- All 12 passed the shared shell source checks: correct locale attribute, one switcher CSS reference, one switcher JS reference, theme toggle, site header, four hreflang declarations and viewport meta.
+- Representative shell audit total now stands at 24 page triplets / 72 HTML files checked. All 72 inspected files have the expected header/switcher source structure and metadata counts.
+- This does not certify game behavior, mobile presentation, actual menu operation, browser console cleanliness or the remaining 96 public pages. No source changes were needed and no app logic was altered.
+- No GitHub Actions workflow was run; no merge, deployment, publishing-source change or `main` modification occurred.
+
+### Remaining scope
+- Source shell sampling of additional tool/blog page families.
+- Functional testing of the selected app/game page triplets, including inputs, state transitions, scoring, reset, validation and results.
+- Real browser responsive/theme/accessibility and console/network testing. The user-confirmed localhost check is useful but not a substitute for these checks.
+
+
+## Additional tool and utility shell QA — 2026-12-01
+
+- Inspected 9 additional page triplets (27 HTML files): AI Bio Generator, Article Outline, Color Converter, Password Generator, Prompt Studio, Love Calculator, Premium, Text Suite and Text Summarizer.
+- All 27 files passed the same source shell checks: correct locale-specific `html lang`, exactly one `lang-switcher.css` reference, exactly one `lang-switcher.js` reference, `#themeToggle`, site header, four hreflang alternates (en, es, fr, x-default) and viewport meta.
+- Combined representative shell audit total is now 33 page triplets / 99 HTML files checked. All 99 inspected files passed these source-level checks.
+- This sample does not certify the remaining 69 HTML files, runtime behavior, responsive visual quality, app calculations, downloads, PDF generation, browser console/network health or accessibility. No application source or logic was changed.
+- No GitHub Actions workflow was dispatched; no merge, deployment, publishing-branch change or `main` modification occurred.
+
+### Next QA actions
+1. Continue source-level shell checks across remaining page/article triplets and review shared assets and navigation dependencies.
+2. Begin deeper English-versus-localized functional parity review for calculators, converters, generators and games, preserving all application logic.
+3. Complete real-browser responsive, theme, keyboard/focus and console/network checks using the local HTTP preview.
+4. Recheck production routes before release. Keep production unchanged until all checks pass and Ali explicitly approves deployment.
+
+
+## Functional-structure parity sampling — 2026-12-01
+
+- Compared English, Spanish and French source structure for four calculator/converter triplets: Fee Calculator, Loan EMI, SIP Calculator and Unit Converter.
+- All four triplets had identical sets of HTML element IDs across the three locales. Their external script source sets also matched exactly, including the shared language switcher, analytics and advertising scripts. Per-page ID counts were 56, 31, 31 and 26 respectively.
+- Repeated the comparison for QR Code Generator, Image Compressor, Base64 Tool and JSON Formatter. All four triplets again had identical ID sets and identical script source sets across EN/ES/FR. Per-page ID counts were 29, 35, 28 and 26 respectively.
+- This is a static parity check. It supports that translated pages retain the same DOM hooks and script dependencies as English originals; it does not execute or prove the underlying app functions, external CDN availability, download/copy behavior or runtime console health.
+- No page source or application logic was modified. No Actions workflow, merge, deployment, publishing-branch change or `main` modification occurred.
+
+### Next QA actions
+1. Extend DOM-ID and script-source parity checks to games and text tools.
+2. Review inline application scripts for unintended logic changes while excluding localized UI strings from the comparison.
+3. Complete browser-based interaction, responsive, theme and accessibility tests on the local HTTP preview.
+4. Keep production release blocked until the remaining checks pass and Ali explicitly approves deployment.
+
+
+## Game and typing-tool structural parity — 2026-12-01
+
+- Compared English, Spanish and French DOM ID sets and external script source sets for Math Sprint, Word Scramble, Reaction Time Test and Typing Test.
+- All four game/typing triplets passed: IDs matched exactly across EN/ES/FR, and external script source sets matched exactly. Per-page ID counts were 58, 57, 40 and 35 respectively.
+- Combined deep static structure sampling now covers 12 triplets (36 HTML files): four calculators/converters, four utility tools and four games/typing tools. All 12 triplets retained identical DOM ID sets and external script dependencies across locales.
+- This does not prove runtime game state, scoring, timer behavior, input validation, reset behavior or browser/mobile presentation. Those remain functional browser tests.
+- No source or application logic was changed. No Actions workflow, merge, deployment, publishing-branch change or `main` modification occurred.
+
+### Next QA actions
+1. Continue DOM and dependency parity sampling for remaining AI/text tools and selected content pages.
+2. Inspect inline application scripts for logic drift without changing intentional localized UI text.
+3. Perform browser-based functional, responsive, theme and accessibility checks using the local HTTP preview.
+4. Keep production release blocked until all remaining checks pass and Ali explicitly approves deployment.
+
+
+## AI and text-tool structural parity — 2026-12-01
+
+- Compared English, Spanish and French DOM ID sets and external script source sets for AI Bio Generator, Article Outline, Prompt Studio, Text Suite and Text Summarizer.
+- All five triplets passed: DOM IDs matched exactly across EN/ES/FR, and external script source sets matched exactly. Per-page ID counts were 27, 26, 33, 34 and 27 respectively.
+- Combined deep static structure sampling now covers 17 triplets (51 HTML files) across calculators/converters, utilities, games/typing and AI/text tools. Every sampled triplet retained identical DOM ID sets and external script dependencies across locales.
+- This is static structural parity only. It does not validate AI provider/API responses, generated output quality, quota/error handling, copy/download controls or live browser behavior.
+- No page source or app logic was modified. No Actions workflow, merge, deployment, publishing-branch change or `main` modification occurred.
+
+### Next QA actions
+1. Extend structural parity checks to CV Maker and remaining tool families.
+2. Inspect inline application scripts for logic drift while preserving localized UI strings.
+3. Complete real-browser interaction, responsive, theme, keyboard/focus and console/network checks using localhost HTTP.
+4. Keep production unchanged until all QA is complete and Ali explicitly approves release.
+
+
+## CV, grammar and WordStorm structural parity — 2026-12-01
+
+- Compared English, Spanish and French DOM ID sets and external script source sets for CV Maker, Grammar Checker and WordStorm.
+- All three triplets passed: DOM IDs matched exactly across EN/ES/FR, and external script source sets matched exactly. Per-page ID counts were 46, 36 and 69 respectively.
+- Combined deep static structure sampling now covers 20 triplets (60 HTML files) across calculators/converters, utilities, games/typing, AI/text tools, CV Maker, Grammar Checker and WordStorm. All 20 sampled triplets retained identical DOM ID sets and external script dependencies across locales.
+- This remains a static parity result. CV PDF export, grammar analysis, WordStorm gameplay, responsive layout and runtime errors still require actual browser testing.
+- No application source or logic was changed. No Actions workflow, merge, deployment, publishing-branch change or `main` modification occurred.
+
+### Next QA actions
+1. Review remaining localized page families and shared navigation/footer asset references.
+2. Inspect inline scripts for logic drift, especially PDF generation, game state and API-backed tools.
+3. Complete browser-based app, mobile, theme, accessibility and console/network checks using the local HTTP preview.
+4. Recheck production URLs before release; no production action is authorized without Ali's explicit approval.

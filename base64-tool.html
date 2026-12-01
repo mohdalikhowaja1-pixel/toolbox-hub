@@ -19,6 +19,12 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/base64-tool.html">
 
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/base64-tool.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/base64-tool.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/base64-tool.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/base64-tool.html">
+
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
 
@@ -205,8 +211,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -307,7 +312,7 @@
                     <p class="text-xs muted">Translates obfuscated Base64 strings back into original human-readable plain text format.</p>
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                    <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🔒 100% Client-Side Privacy</h3>
+                    <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🔒 Local Base64 Processing</h3>
                     <p class="text-xs muted">Processes all conversion algorithms locally inside your browser memory using native Javascript.</p>
                 </div>
             </div>
@@ -317,7 +322,7 @@
                 <ul class="list-disc pl-5 text-sm muted space-y-2">
                     <li><strong>Inline Data URIs in Web Development:</strong> Embed small PNG/SVG images, custom fonts, or inline CSS styles directly inside HTML files to reduce external HTTP server requests.</li>
                     <li><strong>Email Attachments (MIME Standard):</strong> Encodes binary email attachments so they pass through legacy text-only SMTP mail servers without character stripping.</li>
-                    <li><strong>Web API Payload Safety:</strong> Transmits binary tokens, API keys, or raw configurations inside JSON and XML payloads safely across web protocols.</li>
+                    <li><strong>Web API Payload Compatibility:</strong> Represents binary data or configuration values as text within JSON and XML payloads for protocols that expect text.</li>
                 </ul>
             </div>
 
@@ -356,7 +361,7 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Are my text inputs saved on your server?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. All Base64 encoding and decoding calculations run 100% locally in your web browser using native client-side JavaScript. Your plain text or Base64 code is never uploaded to any backend server.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. Base64 encoding and decoding are processed locally in your browser, and this tool does not upload your text or Base64 code. Basic site analytics may still process general usage information, as described in our Privacy Policy.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Why does Base64 increase data size?</h3>
@@ -454,7 +459,7 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                         
                         <!-- Row 8 -->
                         <a href="article-outline.html">Article Outline</a>
-                        <a href="ai-bio-generator.html">AI Bio Generator</a>
+                        <a href="ai-bio-generator.html">Bio Template Generator</a>
                         
                         <!-- Row 9 -->
                         <a href="love-calculator.html">Love Calculator</a>
@@ -882,5 +887,6 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
     </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

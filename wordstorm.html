@@ -19,6 +19,12 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/wordstorm.html">
 
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/wordstorm.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/wordstorm.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/wordstorm.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/wordstorm.html">
+
     <!-- FAVICON -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌪️</text></svg>">
 
@@ -37,6 +43,7 @@
     <meta property="og:description" content="Catch the falling words before they hit the ground. Five worlds, three lives, combo multipliers. Type on desktop, tap on mobile.">
 
         <meta property="og:image" content="https://mytoolx.org/og-wordstorm.png">
+    <meta property="og:image:alt" content="MyToolX WordStorm falling words typing game">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
@@ -48,6 +55,7 @@
     <meta name="twitter:title" content="WordStorm: Falling Words Typing Game — 5 Worlds 🌪️🌊 | MyToolX">
     <meta name="twitter:description" content="Catch the falling words before they hit the ground. Five worlds, three lives, combo multipliers.">
     <meta name="twitter:image" content="https://mytoolx.org/og-wordstorm.png">
+    <meta name="twitter:image:alt" content="MyToolX WordStorm falling words typing game">
 
     <!-- STYLESHEET -->
     <link rel="stylesheet" href="styles.css">
@@ -83,8 +91,8 @@
           "mainEntity": [
             { "@type": "Question", "name": "How do you play WordStorm?", "acceptedAnswer": { "@type": "Answer", "text": "Phrases fall from the top of the screen. Type the letters of the phrase before it reaches the bottom. A cleared phrase bursts and earns points. A phrase that reaches the bottom costs you a heart." } },
             { "@type": "Question", "name": "Can I play on a phone or tablet?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. On touch devices, the game switches to Tap Mode. Instead of typing, tap any falling phrase to clear it. Both modes share the same lives, combos, themes, and scores." } },
-            { "@type": "Question", "name": "How many worlds are there?", "acceptedAnswer": { "@type": "Answer", "text": "Five worlds: Ocean, Sky, Mountain, Space, and Night City. Each world has its own phrases, background, and feel. The faster you clear a world, the faster the next one unlocks." } },
-            { "@type": "Question", "name": "Does the game save my high score?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your best score, best combo multiplier, and the highest world you have reached are saved locally in your browser. Nothing is ever sent to a server." } }
+            { "@type": "Question", "name": "How many worlds are there?", "acceptedAnswer": { "@type": "Answer", "text": "There are five worlds: Ocean, Sky, Mountain, Space, and Night City. Each has its own background, phrases, and speed. Clear 10 phrases to move on to the next world." } },
+            { "@type": "Question", "name": "Does the game save my high score?", "acceptedAnswer": { "@type": "Answer", "text": "Your best score, best multiplier, and highest world are saved locally in your browser and are not uploaded by the game. Basic website analytics may still process usage information; see our Privacy Policy." } }
           ]
         }
       ]
@@ -649,8 +657,7 @@
 
 
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -919,7 +926,7 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Does the game save my high score?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Yes. Your best score, best multiplier, and highest world are saved locally in your browser. Nothing is ever sent to a server.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Yes. Your best score, best multiplier and highest world are saved locally in your browser and are not uploaded by the game. Basic website analytics may still process usage information; see our Privacy Policy.</p>
                 </div>
             </div>
         </section>
@@ -2372,5 +2379,6 @@
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

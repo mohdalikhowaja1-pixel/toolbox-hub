@@ -16,6 +16,12 @@
     <meta name="description" content="Discover how a daily mental math workout improves focus and productivity. Read our guide to playing the Math Sprint game and challenge your team.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/blog-math-sprint.html">
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-math-sprint.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-math-sprint.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-math-sprint.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-math-sprint.html">
+
 
     <!-- Favicon (inline SVG) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
@@ -132,31 +138,33 @@
 
     <!-- Article JSON-LD Schema -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Why Daily Mental Math Keeps Your Brain Sharp",
-      "description": "Learn how a simple daily mental math workout keeps your mind fresh and improves daily productivity.",
-      "author": {
-        "@type": "Organization",
-        "name": "MyToolX Team"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "MyToolX",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://mytoolx.org/og-image.png"
-        }
-      },
-      "datePublished": "2026-11-10",
-      "dateModified": "2026-11-10",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://mytoolx.org/blog-math-sprint.html"
-      }
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why Daily Mental Math Keeps Your Brain Sharp",
+  "description": "Learn how a simple daily mental math workout keeps your mind fresh and improves daily productivity.",
+  "author": {
+    "@type": "Organization",
+    "name": "MyToolX Team"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MyToolX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mytoolx.org/og-image.png"
     }
-    </script>
+  },
+  "datePublished": "2026-11-10",
+  "dateModified": "2026-11-10",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mytoolx.org/blog-math-sprint.html"
+  },
+  "url": "https://mytoolx.org/blog-math-sprint.html",
+  "inLanguage": "en"
+}
+</script>
 <style>
     /* --- FEEDBACK MODAL CSS --- */
     .mtx-modal-backdrop {
@@ -209,8 +217,7 @@
 </style>
 
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -273,7 +280,7 @@
                 <p>Think of your brain like a muscle. If you do not use it for heavy lifting, it gets weak. Mental math is one of the easiest and most effective workouts you can do to stay sharp, especially during a busy workday. This is exactly why we built the <a href="math-sprint.html">30 Second Math Sprint</a>. It is a fast, enjoyable game designed to wake up your mind and sharpen your instincts in just a few minutes a day.</p>
 
                 <h2>The Real Life Benefits of Mental Math</h2>
-                <p>Why bother doing math in your head when a calculator is right there on your desk? The answer comes down to cognitive fitness. Quick mental calculations force your brain to hold multiple pieces of information at the same time. This directly improves your working memory.</p>
+                <p>Why bother doing math in your head when a calculator is right there on your desk? The answer comes down to cognitive fitness. Quick mental calculations force your brain to hold multiple pieces of information at the same time. This exercises your working memory.</p>
                 
                 <h3>Better Focus at Work</h3>
                 <p>When you calculate a discount or add up a series of numbers in your head, you are training your brain to filter out distractions. This laser focus translates directly to your daily tasks. You will find it easier to read long documents, code complex software, or stay engaged during a meeting without reaching for your phone.</p>
@@ -282,7 +289,7 @@
                 <p>Financial math is everywhere. Buying a house, negotiating a freelance contract, or choosing the best grocery deal all require fast estimates. If you can spot a bad deal in your head instantly, you save money and time. You become more confident in your daily choices because you trust your own mind.</p>
 
                 <h3>Office Brain Breaks</h3>
-                <p>Sitting at a desk for eight hours drains your mental energy. Scrolling through social media is a passive activity that often leaves you feeling more tired. A quick two minute game is an active brain break. It resets your focus and gives you a small dopamine boost, making the rest of your afternoon much more productive.</p>
+                <p>Sitting at a desk for eight hours drains your mental energy. Scrolling through social media is a passive activity that often leaves you feeling more tired. A quick two minute game is an active brain break. It gives you a short active break and may help you return to your tasks feeling refreshed.</p>
 
                 <div class="cta-box">
                     <h3 class="text-xl font-bold mb-2" style="color: var(--text);">Warm up your brain in 30 seconds</h3>
@@ -713,7 +720,7 @@
             authorName: authorName,
             country: country,
             recommendation: "",
-            language: "en"
+            language: document.documentElement.lang || "en"
         };
 
         if (formType === "suggestion") {
@@ -771,5 +778,32 @@
     }
 </script>
 
+    <script src="/lang-switcher.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mytoolx.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://mytoolx.org/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Why Daily Mental Math Keeps Your Brain Sharp 🧠 | MyToolX",
+      "item": "https://mytoolx.org/blog-math-sprint.html"
+    }
+  ]
+}
+</script>
 </body>
 </html>
