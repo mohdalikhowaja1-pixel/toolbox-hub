@@ -2434,3 +2434,16 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Fee Calculator, CV Maker, Text Suite, Text Suite guide, Prompt Studio and Image Compressor all passed fresh Google URL Inspection with matching canonicals.
 - OpenSEO backlink overview/profile tools cost credits and should not be called while keyword research is returning INSUFFICIENT_CREDITS. Reuse the existing November 27 backlink baseline until credits are restored.
 - Detailed crawl dates and remaining inspection quota are in MYTOOLX-SEO-RESEARCH-HANDOVER.md.
+
+
+
+## SEO metadata correction batch — 2026-12-01
+
+- Completed source-level correction of all 6 title-length and 11 meta-description-length warnings from OpenSEO audit `182f952a-a667-400f-94eb-745b7b90a3b5` on `multilingual-expansion` only.
+- Updated 11 files: `article-outline.html`, `es/index.html`, `es/blog.html`, `es/love-calculator.html`, `es/typing-test.html`, `es/wordstorm.html`, `fr/index.html`, `fr/love-calculator.html`, `fr/math-sprint.html`, `fr/premium.html`, `fr/wordstorm.html`.
+- Semantic keyword intent was preserved from the existing OpenSEO keyword map; exact page-to-keyword mapping and revised metadata are recorded in `MYTOOLX-SEO-RESEARCH-HANDOVER.md`.
+- Post-edit source verification: titles <=60 characters, descriptions <=160 characters, Open Graph/Twitter descriptions synchronized, one canonical and four hreflang declarations per changed page.
+- No app logic, calculations, IDs, API payloads, design, visible H1/body copy, sitemap, canonical, hreflang or production files were changed in this batch.
+- Latest source-code commit: `745fa4fc86d22598c631a7cac6fcf886d996e301`.
+- Remaining: 15 informational heading-order findings require semantic review; OpenSEO crawl reached its 50-page cap and left 119 discovered URLs unchecked; Lighthouse only completed 1/20 tests. Do not treat these as confirmed website defects or hide URLs through robots.txt. No new OpenSEO recrawl or browser QA has yet verified the source corrections.
+- Production publishing branch `safe-maintenance-audit` and `main` remain unchanged. No merge or deployment performed. Continue development-only work and ask for explicit approval before any production step.
