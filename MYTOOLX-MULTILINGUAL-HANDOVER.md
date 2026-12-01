@@ -2427,3 +2427,10 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Spanish/French Fee Calculator and CV Maker samples are still unknown to Google and have not yet been crawled.
 - Google recognizes /index.html as an alternate page with a proper canonical to /. Do not change homepage canonical or add a redirect based on the conflicting browser observation. Normalize internal English links only as a development-only cleanup if desired.
 - Full results, crawl timestamps and remaining inspection quota are recorded in MYTOOLX-SEO-RESEARCH-HANDOVER.md.
+
+
+## Priority page indexing update — 2026-12-01
+
+- Fee Calculator, CV Maker, Text Suite, Text Suite guide, Prompt Studio and Image Compressor all passed fresh Google URL Inspection with matching canonicals.
+- OpenSEO backlink overview/profile tools cost credits and should not be called while keyword research is returning INSUFFICIENT_CREDITS. Reuse the existing November 27 backlink baseline until credits are restored.
+- Detailed crawl dates and remaining inspection quota are in MYTOOLX-SEO-RESEARCH-HANDOVER.md.
