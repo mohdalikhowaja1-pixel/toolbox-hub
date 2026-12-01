@@ -2174,3 +2174,14 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - This check does not execute inline JavaScript in all 168 HTML pages, test remote API behavior, or replace browser/app runtime tests.
 - Updated `MULTILINGUAL-AUDIT-REPORT.md` with this syntax check. Report update commit: `30c2981680fcc008c41226397e2152669fc0a8e5`.
 - Remaining blockers and release restrictions remain unchanged: full validator execution, actual browser/mobile/app QA, preview/staging access, production HTTP/indexability after an approved release, and a selective release plan. No workflow run, merge, deployment, publishing-source change or `main` modification occurred.
+
+
+## Non-blog page residual English-text scan — 2026-12-01
+
+- Completed a source-level exact-text scan across all 32 non-blog page families in English, Spanish and French (96 HTML files total). The set included the homepage, blog index, all tool/application pages, Premium Store, CV Maker, Community, Giveaway, About, Contact, Privacy and Terms.
+- For each English page, compared extracted visible text against both localized versions after removing script/style blocks, HTML comments and tags. Checked for unchanged English sentence matches of approximately 40–220 characters.
+- Result: zero exact unchanged long English sentence matches across the 32 page triplets.
+- This is a useful residual-copy screen only. It does not verify semantic translation quality, short labels/phrases, dynamic text generated from JavaScript, accessibility announcements, image text, native-speaker fluency or app runtime behavior. English technical terms and intentionally English functional content may remain.
+- No source page changes were needed in this batch. The check does not establish launch readiness and does not replace full validator execution or browser/app QA.
+- No workflow was dispatched, no merge/deployment/publishing-source change was made, and `main` and production remain unchanged.
+- Next: run the full validator in a complete checkout without generating repeated failure notifications; then arrange a controlled preview for browser, responsive/theme/accessibility and application interaction testing. Continue to hold release until all blockers are cleared and Ali explicitly approves.
