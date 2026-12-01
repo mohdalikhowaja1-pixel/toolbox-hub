@@ -327,3 +327,17 @@ No OpenSEO audit, live-site recheck, production merge, deployment, publishing-br
 1. Finish remaining SEO development source work and the consolidated static validation pass before any OpenSEO recrawl or live indexing review, as requested.
 2. Run local browser tests for both fee modes, provider switching, all five contract currencies, reset behavior, mobile layout and console errors.
 3. After the full development work is complete, ask for explicit permission before production merge/deployment. Then allow crawling time before the next OpenSEO audit.
+
+
+## Fee Calculator USD-only release — live verified 2026-12-01
+
+- Published through PR #2: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/2
+- Squash merge commit on `safe-maintenance-audit`: `4a97057e00fb1e95675a992956ce6bbac97123f9`.
+- Only these three production files were changed: `fee-calculator.html`, `es/fee-calculator.html`, and `fr/fee-calculator.html`. The wider `multilingual-expansion` branch was not merged. `main` remains untouched.
+- Payment Fee Calculator is USD-only. Its output symbol remains USD regardless of the contract currency selector. Contract Earnings continues to use USD, EUR, GBP, PKR, and INR.
+- Live browser verification passed on all three pages. For a $100 charge: Stripe fee $3.20 and net $96.80; PayPal fee $3.98 and net $96.02. For a $100 net target: Stripe invoice $103.30; PayPal invoice $104.12.
+- Live browser changed contract currency through EUR, GBP, PKR, and INR and confirmed payment fee results remained in USD while contract earnings retained the selected currency.
+- Spanish and French pages loaded and showed localized contract-currency-only labels and USD payment labels. Tabs, payment gateway selection, and reverse calculation worked without visible JavaScript errors. No forms were submitted.
+- Static checks passed: one canonical, four hreflang declarations, one H1, no duplicate IDs, valid JSON-LD, four localized FAQ entries, and expected payment/contract currency separation.
+- Live URLs: https://mytoolx.org/fee-calculator.html, https://mytoolx.org/es/fee-calculator.html, https://mytoolx.org/fr/fee-calculator.html.
+- Do not repeat this calculator audit unless a new issue is reported. Continue remaining SEO development work on `multilingual-expansion`; do not merge that entire branch. Production updates must remain isolated and explicitly approved.
