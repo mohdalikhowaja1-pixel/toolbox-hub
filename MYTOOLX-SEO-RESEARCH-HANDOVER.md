@@ -278,3 +278,86 @@ The prior SEO audit summary recorded 12 backlinks from 6 referring domains at th
 
 ### Updated interpretation
 The strongest safe work remains: verify homepage URL normalization; validate fee calculator presets; refine the Text Suite guide only after reviewing its actual content and hidden query limitations; finish CV Maker export QA; correct the public DEV privacy claim if owner-controlled; and monitor indexing after launch. No bulk keyword, content or backlink campaign is justified by the current data.
+
+
+## Follow-up investigation — homepage links and Fee Calculator — 2026-12-01
+
+### English homepage-link audit: 56 of 56 files checked
+
+The 56 English HTML URLs from the published sitemap were matched to source files on multilingual-expansion and inspected read-only.
+
+- All 56 English files contain relative anchor links to index.html.
+- Across the 56 files, the audit counted 385 anchor links targeting relative index.html.
+- The homepage file itself has 4 such links; other pages generally have 5-8, commonly in the header, navigation and footer.
+- The English homepage canonical is https://mytoolx.org/. The other 55 English page canonicals point to their own canonical page URLs.
+- This means the internal homepage links commonly point to /index.html even though the declared canonical homepage is /. This is an avoidable internal-link inconsistency and likely contributes to GA4's separate / and /index.html reporting.
+
+### Spanish and French homepage-link audit: 112 of 112 files checked
+
+All 56 Spanish and all 56 French source pages were also inspected.
+
+- None of the 112 translated pages contains a relative index.html or ../index.html homepage anchor.
+- Spanish pages link to their localized root /es/; French pages link to /fr/.
+- All Spanish and French canonical tags point to their correct localized page URL.
+- No translated homepage-link normalization defect was found in this audit.
+
+### Live root versus /index.html verification — conflicting observations
+
+The live head extraction returned the same title, metadata and canonical (https://mytoolx.org/) for both / and /index.html. It preserved / as the final URL when fetching the root and preserved /index.html when fetching that path directly.
+
+A separate browser automation run reported that a visit to / ended at /index.html, with direct /index.html returning HTTP 200. Its root navigation timing did not expose the initial HTTP response status or redirect count. The browser automation observation conflicts with the independent fetch result.
+
+Source inspection found no explicit redirect code in index.html or lang-switcher.js. The language switcher does not redirect the page; it only builds same-origin language links. No hosting redirect configuration file was found at the expected root paths in this repository.
+
+Conclusion: do not claim a confirmed server-side redirect. The root and index URL behavior must be verified using raw HTTP response headers / hosting configuration before deciding whether a redirect is required. Until then, preserve the existing canonical root and do not modify production.
+
+### Development-only normalization proposal
+
+Once root behavior is verified, consider replacing only English internal anchor attributes exactly matching href="index.html" (including any known safe query/hash suffixes) with href="/" across the 56 English pages. Do not run a broad text replacement across scripts, structured data or non-anchor content. Re-run link, canonical, hreflang and local-target validation. This is a proposal only; no source changes have been made.
+
+### Fee Calculator source review across all three languages
+
+The English, Spanish and French Fee Calculator pages share the same payment-fee logic:
+
+- Stripe: 2.9% + 0.30, labelled as US standard pricing.
+- PayPal: 3.49% + 0.49, labelled as US standard pricing.
+- The currency selector offers USD, EUR, GBP, PKR and INR.
+- getCurrency() changes the output symbol, but the gateway configuration and fixed fee amounts remain unchanged for every selected currency.
+- The same issue is present in English, Spanish and French.
+
+This can make the calculator show a USD fixed fee amount as though it were EUR, GBP, PKR or INR. For example, choosing PKR changes the displayed symbol to Rs but the Stripe fixed fee remains 0.30 and PayPal remains 0.49. No FX conversion or currency-specific fixed-fee lookup occurs.
+
+Official provider pricing checked on December 1, 2026:
+- Stripe US online domestic card pricing: 2.9% + USD 0.30; international cards add 1.5%, and currency conversion adds 1%. https://stripe.com/pricing
+- PayPal US merchant fee table, last updated November 4, 2026: domestic commercial pricing depends on payment type; PayPal Checkout/Guest Checkout is 3.49% + a fixed fee, while standard credit/debit card payments have a different rate. The fixed fee depends on currency received (USD 0.49, EUR 0.39, GBP 0.39 in the published table). https://www.paypal.com/us/business/paypal-business-fees
+
+The current PayPal label "PayPal Commercial" is broader than a single payment type. The 3.49% + USD 0.49 configuration matches PayPal Checkout/Guest Checkout for US domestic USD transactions, not every PayPal commercial method or market.
+
+Recommended minimal, safer design:
+1. Keep the current payment-fee estimate explicitly scoped to US domestic USD transactions.
+2. Keep contract earnings currency selection separate, because those calculations are generic arithmetic and do not apply provider fees.
+3. Show payment-fee outputs in USD only and make the scope visible beside the gateway selector.
+4. Name the PayPal option precisely (e.g. PayPal Checkout, US domestic) and add official provider pricing source links plus a last-verified date.
+5. If broader markets are needed later, add a separate country/account-market and transaction-type model with official rate tables, currency-specific fixed fees, international and conversion fees, and a maintenance owner. Do not pretend the existing currency selector performs currency conversion.
+
+This is a confirmed source-level accuracy issue across EN/ES/FR. No source code or live page was changed.
+
+### Inspected source blob SHAs
+
+These SHAs identify the versions inspected on multilingual-expansion; always fetch the latest blob SHA again before any edit:
+- index.html: 5bbe91a9d3ebd50600ee03185c8e98e2947d22d4
+- fee-calculator.html: 07baaf12fb9dc112e81e95412e535499b8c8df50
+- es/fee-calculator.html: c330733428238eafb0bdfedf5c048a9d198cb48e
+- fr/fee-calculator.html: 53a12183b1824e18efcc43b5a7ed90f0bef97e83
+- lang-switcher.js: ba8f3906abb98aefff92ccf6e73940578ffd487b
+
+### Updated next actions
+
+1. Verify root versus /index.html using raw HTTP headers / hosting configuration; reconcile the conflicting browser and fetch observations.
+2. Prepare a narrowly scoped development-only English internal-link normalization for 385 homepage anchors if confirmed safe.
+3. Prepare the minimal USD-only Fee Calculator correction consistently in EN/ES/FR; preserve formulas and contract calculator behavior.
+4. Add provider source links and a last-verified date to all three language pages with accurate localized wording.
+5. Add test cases for Stripe and PayPal in net and gross modes, all displayed currency choices, very small amounts, zero, blank and invalid values.
+6. Re-run static validation and browser tests on the development branch before asking for approval to publish.
+
+No live code, publishing branch, GitHub Pages setting, main, or account configuration was changed in this follow-up.
