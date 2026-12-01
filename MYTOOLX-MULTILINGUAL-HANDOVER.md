@@ -2265,3 +2265,17 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Continue representative shell checks on remaining tool/game pages and article triplets.
 - Then move to deeper functional parity checks for calculators and utilities, prioritizing boundary values, error states, copy/download and browser-only versus external-service behavior.
 - Browser/mobile visual QA still requires a real browser session against the local HTTP preview; localhost confirmation alone does not certify every viewport/page.
+
+
+## Game and typing tool shell QA — 2026-12-01
+
+- Inspected four additional page triplets (12 HTML files): Math Sprint, Word Scramble, Reaction Time Test and Typing Test.
+- All 12 passed the shared shell source checks: correct locale attribute, one switcher CSS reference, one switcher JS reference, theme toggle, site header, four hreflang declarations and viewport meta.
+- Representative shell audit total now stands at 24 page triplets / 72 HTML files checked. All 72 inspected files have the expected header/switcher source structure and metadata counts.
+- This does not certify game behavior, mobile presentation, actual menu operation, browser console cleanliness or the remaining 96 public pages. No source changes were needed and no app logic was altered.
+- No GitHub Actions workflow was run; no merge, deployment, publishing-source change or `main` modification occurred.
+
+### Remaining scope
+- Source shell sampling of additional tool/blog page families.
+- Functional testing of the selected app/game page triplets, including inputs, state transitions, scoring, reset, validation and results.
+- Real browser responsive/theme/accessibility and console/network testing. The user-confirmed localhost check is useful but not a substitute for these checks.
