@@ -2339,3 +2339,18 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 2. Inspect inline application scripts for logic drift while preserving localized UI strings.
 3. Complete real-browser interaction, responsive, theme, keyboard/focus and console/network checks using localhost HTTP.
 4. Keep production unchanged until all QA is complete and Ali explicitly approves release.
+
+
+## CV, grammar and WordStorm structural parity — 2026-12-01
+
+- Compared English, Spanish and French DOM ID sets and external script source sets for CV Maker, Grammar Checker and WordStorm.
+- All three triplets passed: DOM IDs matched exactly across EN/ES/FR, and external script source sets matched exactly. Per-page ID counts were 46, 36 and 69 respectively.
+- Combined deep static structure sampling now covers 20 triplets (60 HTML files) across calculators/converters, utilities, games/typing, AI/text tools, CV Maker, Grammar Checker and WordStorm. All 20 sampled triplets retained identical DOM ID sets and external script dependencies across locales.
+- This remains a static parity result. CV PDF export, grammar analysis, WordStorm gameplay, responsive layout and runtime errors still require actual browser testing.
+- No application source or logic was changed. No Actions workflow, merge, deployment, publishing-branch change or `main` modification occurred.
+
+### Next QA actions
+1. Review remaining localized page families and shared navigation/footer asset references.
+2. Inspect inline scripts for logic drift, especially PDF generation, game state and API-backed tools.
+3. Complete browser-based app, mobile, theme, accessibility and console/network checks using the local HTTP preview.
+4. Recheck production URLs before release; no production action is authorized without Ali's explicit approval.
