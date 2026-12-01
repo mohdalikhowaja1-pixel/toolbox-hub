@@ -592,3 +592,49 @@ At the time of the latest quota check, URL Inspection usage was 67 of 2,000, lea
 ### OpenSEO backlink endpoint availability
 
 The connected OpenSEO backlink overview/profile endpoints are credit-consuming (approximately 50 credits for an overview and 30 credits per profile page). Since keyword research already returned INSUFFICIENT_CREDITS, do not call these paid endpoints until the credit balance is restored or the owner explicitly authorizes a paid plan. Reuse the November 27 historical baseline of 12 backlinks from 6 referring domains meanwhile.
+
+
+
+## Metadata and semantic keyword correction batch — 2026-12-01
+
+Development branch: `multilingual-expansion`. Production, `safe-maintenance-audit`, and `main` were not changed. The latest source-code commit in this batch is `745fa4fc86d22598c631a7cac6fcf886d996e301` (French WordStorm metadata); earlier source changes in the same batch are ancestors of this commit.
+
+### OpenSEO audit warnings addressed in source
+
+Corrected all 6 title-length warnings and all 11 meta-description-length warnings from OpenSEO audit `182f952a-a667-400f-94eb-745b7b90a3b5`. All revised titles are 60 characters or fewer and all revised descriptions are 160 characters or fewer. These are practical editorial thresholds, not Google's hard limits.
+
+Files updated (11):
+
+| File | Keyword intent preserved / emphasized |
+|---|---|
+| `article-outline.html` | blog outline generator; article outline; H1/H2/H3 structure |
+| `es/index.html` | herramientas online gratuitas; tareas diarias |
+| `es/blog.html` | guías de herramientas online; productividad |
+| `es/love-calculator.html` | compatibilidad amorosa; nombres; entretenimiento |
+| `es/typing-test.html` | velocidad de escritura online; palabras por minuto (WPM) |
+| `es/wordstorm.html` | juego de mecanografía; palabras que caen |
+| `fr/index.html` | outils en ligne gratuits; tâches quotidiennes |
+| `fr/love-calculator.html` | compatibilité amoureuse; prénoms; divertissement |
+| `fr/math-sprint.html` | calcul mental en ligne; additions; pourcentages |
+| `fr/premium.html` | modèles de CV compatibles ATS; Excel freelance; contrats; prompts IA; budget |
+| `fr/wordstorm.html` | jeu de frappe; mots qui tombent |
+
+The changes retain each page's assigned intent from the November 27 keyword map. No broad keyword stuffing or keyword cannibalization was introduced. Open Graph and Twitter descriptions were synchronized with the revised meta descriptions; social titles were synchronized on pages whose SEO title changed. No application logic, calculations, IDs, API payloads, design, canonical URLs, hreflang destinations, or visible H1/body copy were changed in this batch.
+
+### Post-edit source verification
+
+Re-fetched all 11 changed pages from the development branch. Verified:
+- Every revised title is <=60 characters.
+- Every revised meta description is <=160 characters.
+- Open Graph and Twitter descriptions match the revised meta description on all 11 pages.
+- Each page still has exactly one canonical and four hreflang declarations.
+- No missing title or meta description was introduced.
+
+This is source-level verification, not a fresh OpenSEO recrawl or browser QA. Do not state that OpenSEO has reclassified the warnings until a new audit confirms it.
+
+### Remaining audit items and priority
+
+- 15 heading-order informational findings remain. The crawler shows several tool pages with form-field headings marked H3 immediately after H1, and the blog index uses H3 card titles without an H2 section parent. Inspect the actual semantic DOM and correct only genuine hierarchy defects; avoid changing functional form labels or layout blindly.
+- The 50-page audit stopped at its configured page limit and reported 119 discovered URLs not crawled. This is audit coverage, not evidence of 119 broken pages. Prioritize important pages for a later expanded crawl; do not change robots.txt to hide pages simply to clear the warning.
+- Lighthouse completed only 1 of 20 attempted page tests. Do not use this run as a representative performance assessment.
+- Next: complete heading semantics review, inspect the remaining crawl URLs, then perform keyword/internal-link work using the established keyword ownership map. Re-run OpenSEO only when the correction batch is ready to verify, avoiding unnecessary credits.
