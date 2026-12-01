@@ -2354,3 +2354,24 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 2. Inspect inline scripts for logic drift, especially PDF generation, game state and API-backed tools.
 3. Complete browser-based app, mobile, theme, accessibility and console/network checks using the local HTTP preview.
 4. Recheck production URLs before release; no production action is authorized without Ali's explicit approval.
+
+
+## Multilingual production launch — 2026-12-01
+
+- Ali requested the multilingual hub be launched today. Created PR #1 from `multilingual-expansion` to the designated publishing branch `safe-maintenance-audit`, then merged it with a squash merge. `main` was not modified.
+- PR: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/1
+- Publishing commit: `047683bf3b744c4ad1be1e54f06151115d51a8ab`.
+- GitHub Pages deployment run #349 (ID `46600080610`) completed successfully. Build, deploy and report-build-status jobs all succeeded.
+- Post-deployment live fetch confirmed Spanish homepage `https://mytoolx.org/es/`, French homepage `https://mytoolx.org/fr/`, shared `/lang-switcher.js` and `/lang-switcher.css` are published. Live sitemap now reports 168 URLs (56 EN, 56 ES, 56 FR), with no fetch errors for the tested routes.
+- Live sample pages verified: Spanish Fee Calculator, French CV Maker, Spanish Grammar Guide article, French Privacy Policy and English homepage. Their language-specific page metadata and translated content were returned successfully.
+- Public browser smoke test completed successfully from Spanish homepage: switcher visible next to theme toggle; dropdown offered English, Español and Français; navigation to French worked; switching back to English worked. No issues were reported in this smoke test.
+- User previously confirmed the local HTTP preview displays CSS and switcher correctly. User-run static validator previously passed: 168 URLs, 56 per language, 24 blog articles and 56 identifier triplets. Representative source shell checks passed on 99 HTML files; static DOM-ID and external-script parity passed for 20 locale triplets.
+- Important remaining QA: full-page browser testing across all 168 pages, desktop/mobile viewport coverage, all app calculations and exports, keyboard/focus/accessibility, and browser console/network review have not been completed. The release is live, but these post-launch regression checks should continue. Do not claim full app QA is complete.
+- The multilingual static validation workflow remains manual-only and was not dispatched. The GitHub Pages deployment workflow ran automatically from the publishing branch and succeeded.
+- Production is now live. Future corrections should be made on the development branch and reviewed before publishing. Do not modify `main` without Ali's explicit approval.
+
+### Immediate post-launch actions
+1. Ask Ali to spot-check the live language switcher and one or two important apps on desktop and mobile.
+2. Continue functional regression for PDF export, calculators, generators, games and API-dependent tools.
+3. Verify all localized sitemap URLs and reciprocal hreflang declarations after launch; monitor Search Console indexing and crawl errors.
+4. Begin multilingual SEO and backlink promotion only after the post-launch technical checks are stable.
