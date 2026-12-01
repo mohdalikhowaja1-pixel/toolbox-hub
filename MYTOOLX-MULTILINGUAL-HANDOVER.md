@@ -2185,3 +2185,14 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - No source page changes were needed in this batch. The check does not establish launch readiness and does not replace full validator execution or browser/app QA.
 - No workflow was dispatched, no merge/deployment/publishing-source change was made, and `main` and production remain unchanged.
 - Next: run the full validator in a complete checkout without generating repeated failure notifications; then arrange a controlled preview for browser, responsive/theme/accessibility and application interaction testing. Continue to hold release until all blockers are cleared and Ali explicitly approves.
+
+
+## Current validator continuation — 2026-12-01
+
+- Read-only GitHub Actions review shows the newest available multilingual validation run is run #349 (46249785697), triggered by a push at commit 25e573428a688f2089aef60ba08635dbd4b35974 on 2026-11-29. The sitemap XML step passed; the then-current validator failed with 14 structural parity findings.
+- The latest development branch head is 2db66c77c608ffd5954388abdd67281ec878018c. No workflow run exists for this latest head because the workflow is now manual-only (workflow_dispatch).
+- Retrieved the full historical job log and independently rechecked current English/Spanish/French source parity for all seven affected page families: CV Maker, About, Contact, Math Sprint, WordStorm, Word Scramble and Reaction Time (21 pages). Ordered DOM IDs, named function declarations, inline handler attribute types and named form-control sequences match across all seven triplets in the current branch.
+- Re-read the current validator and workflow source. The current validator has additional inventory, local-reference, page metadata, JavaScript syntax, blog schema and functional-signature checks compared with the historical failed run.
+- The latest complete validator has NOT been executed. The prior run is not a valid pass for current branch head. Do not claim the full validator passed.
+- To honor Ali's security instruction, no third-party app/browser profile was authorized and no external account access was granted. Available GitHub integration is read-only for workflow dispatch; no run was triggered and no failure notification was generated.
+- Current next action: obtain a safe local full checkout under Ali's control or another already-authorized execution path, run node scripts/validate-multilingual.js and XML parsing against commit 2db66c77c608ffd5954388abdd67281ec878018c, capture complete output, fix any current findings on multilingual-expansion, then re-run. Production, main, and publishing branch remain unchanged.
