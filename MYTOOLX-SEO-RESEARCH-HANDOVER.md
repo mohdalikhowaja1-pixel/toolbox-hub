@@ -545,3 +545,28 @@ French:
 Treat the Spanish/French blog metadata outliers as a translation-quality and snippet-clarity batch, not as a reason to truncate every description to a fixed character count. Rewrite naturally while preserving the actual page intent and localized search terms. Prioritize the six long titles per language first, then the longest descriptions and any key tool pages whose short descriptions omit useful supported features.
 
 Do not edit metadata in this research pass. Before a correction batch, compare each candidate with live Search Console queries and page intent, fetch the latest blob SHA, preserve H1/body meaning, and re-run the all-168 static validation. No source or production code was changed.
+
+
+## Google URL Inspection follow-up — December 1, 2026
+
+A fresh Google URL Inspection batch was run after checking the daily quota. Eight inspections were used in total across this follow-up, leaving 1,939 of 2,000 inspections available at the time of the second quota check.
+
+### Homepage canonical result — authoritative Google view
+
+- https://mytoolx.org/ — PASS, Submitted and indexed. Google-selected canonical and user-declared canonical are both https://mytoolx.org/. Last crawl: 2026-11-23 11:43 UTC.
+- https://mytoolx.org/index.html — NEUTRAL, Alternate page with proper canonical tag. Google-selected canonical and user-declared canonical are both https://mytoolx.org/. Last crawl: 2026-11-10 03:44 UTC.
+
+This confirms that Google recognizes the root homepage as canonical and correctly treats /index.html as an alternate. The earlier browser automation's final-URL observation does not represent a Google canonical error. Do not change the homepage canonical or add a hosting redirect on the basis of that browser result. The 385 internal links to relative index.html remain a cleanup opportunity for consistent internal linking and GA4 path reporting only.
+
+### Multilingual launch inspection
+
+- https://mytoolx.org/es/ — PASS, Submitted and indexed. Google-selected and user-declared canonical both match /es/. Last crawl: 2026-12-01 10:57 UTC.
+- https://mytoolx.org/fr/ — PASS, Submitted and indexed. Google-selected and user-declared canonical both match /fr/. Last crawl: 2026-12-01 11:02 UTC.
+- https://mytoolx.org/es/fee-calculator.html — URL is unknown to Google; no crawl or canonical reported.
+- https://mytoolx.org/fr/fee-calculator.html — URL is unknown to Google; no crawl or canonical reported.
+- https://mytoolx.org/es/cv-maker.html — URL is unknown to Google; no crawl or canonical reported.
+- https://mytoolx.org/fr/cv-maker.html — URL is unknown to Google; no crawl or canonical reported.
+
+The Spanish and French homepages being indexed is an encouraging early sign. The four tool-page samples have not yet been discovered/inspected by Google. Continue monitoring the full sitemap and indexing tracker; do not repeatedly request indexing for all URLs.
+
+This inspection result supersedes the earlier uncertainty about Google's homepage canonical choice. It does not prove that all 168 URLs are indexed.
