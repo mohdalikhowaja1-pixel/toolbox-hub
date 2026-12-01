@@ -2447,3 +2447,8 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Latest source-code commit: `745fa4fc86d22598c631a7cac6fcf886d996e301`.
 - Remaining: 15 informational heading-order findings require semantic review; OpenSEO crawl reached its 50-page cap and left 119 discovered URLs unchecked; Lighthouse only completed 1/20 tests. Do not treat these as confirmed website defects or hide URLs through robots.txt. No new OpenSEO recrawl or browser QA has yet verified the source corrections.
 - Production publishing branch `safe-maintenance-audit` and `main` remain unchanged. No merge or deployment performed. Continue development-only work and ask for explicit approval before any production step.
+
+
+### SEO documentation checkpoint — 2026-12-01
+
+The detailed SEO correction log and exact revised metadata are now recorded in `MYTOOLX-SEO-RESEARCH-HANDOVER.md`. Latest SEO research handover commit: `97d39d6e867a56b886bac8a1f35b65e36fd56704`. The latest metadata source-code commit remains `745fa4fc86d22598c631a7cac6fcf886d996e301`. Continue from these records; do not repeat the completed metadata batch.
