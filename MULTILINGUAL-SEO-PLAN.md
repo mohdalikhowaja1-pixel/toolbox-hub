@@ -207,3 +207,15 @@ Google URL Inspection confirms the English root and both Spanish/French homepage
 ## Priority page indexing and backlink API note — 2026-12-01
 
 Six English priority pages (Fee Calculator, CV Maker, Text Suite, its guide, Prompt Studio and Image Compressor) all passed Google URL Inspection with matching canonicals. OpenSEO backlink overview/profile calls are credit-consuming and should not be used while the project reports insufficient credits. See MYTOOLX-SEO-RESEARCH-HANDOVER.md for crawl dates and quota.
+
+
+
+## SEO metadata correction log — 2026-12-01
+
+A development-only metadata correction batch was completed on `multilingual-expansion`, source commit `745fa4fc86d22598c631a7cac6fcf886d996e301`. It addresses the OpenSEO December 1 audit's 6 long-title and 11 long-description findings across English, Spanish and French pages. The 11 updated paths and semantic keyword ownership are recorded in `MYTOOLX-SEO-RESEARCH-HANDOVER.md` under “Metadata and semantic keyword correction batch”.
+
+All changed titles are <=60 characters; all changed meta descriptions are <=160 characters. Open Graph and Twitter descriptions match the new descriptions. Static source re-fetch confirmed one canonical and four hreflang declarations per changed page. No app logic, design, visible H1/body content, canonical, hreflang or production files were changed.
+
+Preserve the existing keyword ownership map: homepage = broad free online tools; Fee Calculator = freelance/payment fees and rate calculations; CV Maker = free ATS resume builder; Image Compressor = online image compression; QR Generator = free QR code generator; Grammar Checker = grammar/spelling/punctuation; Prompt Studio = AI prompt generator; AI Bio Generator = LinkedIn/freelancer bio; Article Outline = blog/article outline generator; Text Suite = word/character counter; Loan EMI, SIP and Unit Converter retain distinct calculator/utility intents. Spanish and French metadata should use natural local-language equivalents rather than literal English translations.
+
+Remaining OpenSEO items: 15 informational heading-order findings, 119 URLs not crawled because the audit was capped at 50 pages, and incomplete Lighthouse coverage (1 of 20 tests completed). Treat these as separate review tasks; do not make broad markup or robots.txt changes merely to silence the audit.
