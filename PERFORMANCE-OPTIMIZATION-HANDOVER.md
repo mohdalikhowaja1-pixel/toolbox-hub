@@ -87,3 +87,42 @@ Combined source size: 2,744,871 bytes (approximately 2.62 MiB), close to the Pag
 No performance change has been made yet. The live website, publishing branch, and `main` remain unchanged. Any proposed performance batch must be committed only to `multilingual-expansion`, validated there, and held for explicit user approval before merge or deployment.
 
 After performance work is complete and approved for release, proceed to Google Search Console and Bing Webmaster sitemap submission, crawl inspection, and indexing checks.
+
+
+## Optimization batch 1 — source and hosting review (2026-12-01)
+
+Branch head was verified before work: `multilingual-expansion` at `1adadc8bd1192d87a44ff42c0b72586c1150c3f3`. No source or production changes were made in this review.
+
+### Homepage image references
+
+The English, Spanish, and French homepage files each reference the same four large cover assets. All twelve image elements currently use `loading="lazy"`, but none declares intrinsic `width`/`height` or a responsive `srcset`.
+
+- Root homepage: `index.html`
+- Spanish homepage: `es/index.html`
+- French homepage: `fr/index.html`
+
+The image references and language-specific alt text were confirmed in all three files. Premium pages and product structured data also reference the original artwork, so originals must remain intact.
+
+### Caching configuration review
+
+The repository root contains no `_headers`, `_config.yml`, `netlify.toml`, `vercel.json`, Cloudflare configuration, or other recognized static-hosting header configuration. The project is published as a static GitHub Pages site.
+
+Do not add a Netlify-style `_headers` file and assume it will work: GitHub Pages does not apply that file as a cache-header configuration. Cache-Control tuning therefore cannot safely be achieved by a simple repository-only header file. First establish whether an existing CDN/proxy controls the domain and whether its cache rules are user-managed. Do not change DNS, nameservers, CDN settings, or hosting provider as part of this batch without explicit approval.
+
+### Work deliberately not applied
+
+- No homepage image references were changed.
+- No image files were overwritten or recompressed.
+- No cache/header files were added.
+- No CSS, JavaScript, advertising, analytics, language-switcher, or app logic was changed.
+- No changes were made to `safe-maintenance-audit`, GitHub Pages publishing configuration, or `main`.
+
+The four original binary image files could not be brought into the working environment in a form that permits a reliable visual quality comparison and generation of verified WebP derivatives during this pass. It would be unsafe to fabricate or substitute assets without that comparison. Image optimization remains pending until the original binaries can be processed and the output visually checked at actual card sizes.
+
+### Next safe actions
+
+1. Determine the active DNS/CDN path and whether a controllable cache policy already exists; do not alter it yet.
+2. Obtain the original four image binaries in a processable working environment, create separate responsive WebP derivatives, and compare each visually against its original at mobile and desktop card sizes.
+3. Add intrinsic image dimensions and responsive image sources to all three homepages only after the derivative assets pass quality review.
+4. Run static validation and browser checks for EN/ES/FR homepages, then repeat mobile and desktop PageSpeed tests.
+5. Keep all changes on `multilingual-expansion`; do not merge or deploy without explicit user approval.
