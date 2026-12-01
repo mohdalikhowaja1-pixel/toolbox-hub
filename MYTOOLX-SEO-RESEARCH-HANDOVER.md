@@ -656,3 +656,25 @@ This is source-level verification, not a fresh OpenSEO recrawl or browser QA. Do
 | `fr/premium.html` | Modèles de CV ATS, Excel et packs IA \| MyToolX | Téléchargez des modèles de CV compatibles ATS, des feuilles Excel pour freelances, des kits de contrats, des prompts IA et des outils de budget. |
 | `fr/wordstorm.html` | WordStorm : jeu de frappe en ligne \| MyToolX | Jouez à WordStorm, un jeu de frappe avec des mots qui tombent. Tapez avant qu’ils touchent le sol et enchaînez les combos sur ordinateur ou mobile. |
 
+
+
+## Heading hierarchy correction batch — 2026-12-01
+
+Reviewed the exact 15 `heading-order-skip` issue rows from OpenSEO audit `182f952a-a667-400f-94eb-745b7b90a3b5`. All 15 affected URLs were the English, Spanish and French versions of the homepage, blog index, CV Maker, Grammar Checker and WordStorm.
+
+Corrected the actual H1-to-H3 jumps on the development branch `multilingual-expansion`:
+- Homepages: no-results alert heading changed from H3 to H2.
+- Blog indexes: article-card titles changed from H3 to H2 because they are direct subsections of the page H1.
+- CV Maker: all eight peer form-section headings changed from H3 to H2, so they are siblings rather than incorrectly nested under Personal Details.
+- Grammar Checker: results-panel heading changed from H3 to H2.
+- WordStorm: game-panel heading changed from H3 to H2.
+
+CSS classes and visual styling were preserved. No IDs, form controls, event handlers, app/game logic, calculations, copy, canonical URLs or hreflang destinations were intentionally changed.
+
+### Verification
+Re-fetched all 15 affected source files after edits. Static heading-sequence check found zero heading-level skips in all 15. Each retained exactly one canonical declaration and four hreflang declarations. The French WordStorm game-panel heading was additionally rechecked after correction; it reads exactly “🌪️ WordStorm”.
+
+This is source-level validation only. No fresh OpenSEO crawl, browser/mobile rendering, accessibility tree check or live production verification has been run yet. Re-run the audit only when the larger batch is ready, to avoid wasting credits.
+
+Latest heading source edit commit: `84a4417cde3f1cbd1ef83d3a2e0cea378dcd9723`.
+Production branch `safe-maintenance-audit` and `main` remain unchanged. No merge or deployment was performed.
