@@ -1,0 +1,261 @@
+# MyToolX SEO Research and Resume Handover
+
+Last updated: 2026-12-01
+Mode: Research only. No production source, website configuration, tracking configuration, account permission, publishing setting or live deployment was changed.
+
+## Resume instructions
+
+1. Read this file first for SEO work, then read MYTOOLX-MULTILINGUAL-HANDOVER.md and MULTILINGUAL-SEO-PLAN.md.
+2. Work only on multilingual-expansion. Never edit safe-maintenance-audit, change GitHub Pages source, merge, deploy or modify main without explicit approval.
+3. Before editing an existing file, fetch its latest content and blob SHA. Make small development-only changes, test them, and update the handover after each meaningful batch.
+4. Do not repeat credit-consuming OpenSEO calls while credits are insufficient. Reuse existing reports and first-party data.
+5. No implementation is authorized by this research report. Prepare recommendations first and request approval before any production action.
+
+## Executive summary
+
+MyToolX has 168 published language URLs (56 English, 56 Spanish, 56 French), connected Google Search Console and GA4 properties, and a useful set of existing tools and guides. Search data is still small. Prioritize evidence-led improvements, accurate trust messaging, page-level intent and measurement rather than mass publishing or generic keyword stuffing.
+
+Best current opportunities from the November 1-28 Search Console sample:
+- Fee Calculator: 13 impressions, average position 17.15.
+- Prompt Studio: 13 impressions, average position 21.69.
+- CV Maker: 9 impressions, average position 19.56.
+- Text Suite guide: 6 impressions, average position 1.67, no clicks.
+- Typing Test: 10 impressions, average position 31.5.
+- Homepage: 17 impressions, 2 clicks, average position 9.71.
+
+Multilingual deployment occurred December 1, after the available November Search Console and GA4 reports. These reports are pre-launch baselines, not evidence of multilingual impact.
+
+## First-party data
+
+### Search Console, November 1-28
+
+- Clicks: 3 (previous period 2).
+- Impressions: 56 (previous period 17).
+- CTR: 5.36% (previous period 11.76%).
+- Average position: 28.14 (previous period 24.06%).
+
+The sample is too small for strong conclusions. Visible query rows cover 39.29% of impressions and none of the clicks; Google hides some query data for privacy.
+
+Visible query clues:
+- tool fee: 3 impressions, position 7.
+- fee calculator: 3 impressions, position 24.33.
+- fee calculation: 2 impressions, position 11.
+- fees tool: 1 impression, position 9.
+- create ats: 1 impression, position 13.
+- compress image toolur: 1 impression, position 22.
+
+Country/device clues: the US had 23 impressions and no clicks (18 desktop, 5 mobile). Pakistan had 13 impressions and 2 clicks; its 10 mobile impressions averaged position 1.4. These are small samples; do not pivot the entire strategy by country.
+
+### Indexing tracker, checked December 1
+
+- 168 tracked URLs.
+- 1 indexed (English Grammar Checker).
+- 10 not indexed: 8 URL unknown to Google, 2 discovered but currently not indexed.
+- 157 pending inspection.
+- 167 had never been crawled at the time of the report.
+- The one indexed URL had last been crawled November 23.
+
+The tracker health score of 20 is driven by new URLs that have not yet been inspected or crawled. It is not a Google penalty or proof that only one URL is indexed overall. The tracker was populated December 1. Wait for crawl/discovery, then recheck Search Console Page Indexing and the tracker. Do not repeatedly request indexing for all 168 URLs. Sitemap submission does not guarantee indexing.
+
+### GA4, November 1-28
+
+- 309 sessions, 170 active users, 1,708 page views.
+- Engagement rate 42.1%.
+- Acquisition channels: Direct 204 sessions, AI Assistant 52, Organic Search 37, Organic Social 9, Referral 4, Unassigned 4.
+- AI assistant report: 53 sessions (about 17.15% of all sessions), ChatGPT 43, Gemini 10, combined engagement rate about 79.2%. The one-session difference from the channel report reflects different attribution/grouping definitions. Google AI Overviews and AI Mode are not separately identified in this report; they are included with Google organic.
+- Only key event: purchase, with zero recorded purchases.
+- Events: page_view 1,708; user_engagement 1,344; scroll 424; session_start 311; first_visit 165; click 56; form_start 4.
+- No custom dimensions or custom metrics are registered.
+
+AI referrals are worth monitoring. Keep tool descriptions and explanatory content clear, useful and crawlable. Do not produce AI-targeted filler.
+
+### GA4 measurement recommendations
+
+Design, but do not implement yet, a small set of meaningful events:
+- tool_use_success after a real successful action, not every keystroke.
+- cv_pdf_export after successful PDF export.
+- download or copy_result only if they help answer a real product question.
+- contact_submit after successful submission.
+- premium_cta_click for premium interest.
+
+Never send user-entered text, CV contents, file names, payment details or other sensitive data as event parameters. Register only useful custom dimensions. Test through GA4 DebugView before marking any event as a key event. Only meaningful outcomes should become key events.
+
+GA4 Realtime returned no events in its 30-minute window when checked. This is not evidence of broken tracking; there were simply no events received during that short window.
+
+## Confirmed URL-normalization clue
+
+GA4 landingPage reports 226 sessions for / and 38 for /index.html. Its separate page dimension reports 294 page views for / and 459 for /index.html.
+
+Source inspection of Fee Calculator, CV Maker, Text Suite and its guide found multiple homepage links using relative href="index.html". This likely contributes to separate URL paths. The actual HTTP redirect and canonical behavior has not been verified.
+
+Next: verify /index.html over HTTP, inspect redirect/status/canonical, and audit homepage links across all 56 English pages. If both paths serve the same homepage, prepare a development-only change to standardize internal homepage links to /. Do not change redirects or canonicals before verification.
+
+## Page and competitor research
+
+### Fee Calculator
+
+Current title: Freelance Fee & Rate Calculator | MyToolX.
+Current H1: Freelance Fee & Rate Calculator.
+The current description already mentions Stripe and PayPal fees, net payouts, invoice amounts and hourly rate targets. The page has a methodology section, FAQ schema and a contextual link to the freelance finance guide.
+
+SERP examples: RealFeeCalc, PercentPoint, InvoiceFeeCalc, SwiftLemon and toolsfor.co. Common competitor content strengths:
+- Clear net payout and reverse gross-up formulas with worked examples.
+- Country/payment-method-specific assumptions.
+- Official source references and a last-checked date for preset rates.
+- Explanations that rates vary by country, account, currency and payment method.
+
+Next: inspect MyToolX preset rates and formulas, verify against official provider pricing pages, then consider adding source/date notes only if rates can be maintained. Clarify supported currencies and exactly what the currency selector changes. Do not copy competitor rates.
+
+### CV Maker
+
+Current title: Free ATS Resume Builder Online | MyToolX.
+Current H1: Free ATS Resume Builder — 100% Private.
+The page includes resume fields, ATS guidance, FAQs, related CV guide and WebApplication/FAQ/Breadcrumb schema.
+
+SERP examples: Lanjut, ez-resume, Verabyte and Oktop. Competitors emphasize free PDF/DOCX export, no signup, local processing, multiple templates, ATS scoring and job-description matching.
+
+Next: verify exact export formats/features; complete PDF export QA; explain ATS-friendly formatting without guaranteeing a CV will pass every ATS; keep privacy language feature-specific. Do not advertise DOCX export or ATS scoring unless MyToolX actually supports it.
+
+### Text Suite and guide
+
+Tool title: Free Word Counter & Character Counter | MyToolX.
+Tool H1: Free Word Counter & Text Case Converter.
+The tool covers word/character counting, reading time and text case conversion.
+
+Guide title and H1: The Power of Word Counting. The guide covers word count for SEO, reading time and related uses. Its title is vague compared with the tool's search intent.
+
+SERP examples: TextTidyTools, ShelfCue, TextAgo, TextLimits and WordWhet. Common themes include live counts, no signup, privacy clarity, reading time, platform character limits and text cleanup.
+
+Next: keep the tool page focused on word counter and character counter. Consider a more descriptive guide title around word count, SEO and reading time, without cannibalizing the tool. Check hidden query data and content depth before changing metadata.
+
+### All-in-one tools market
+
+Public SERP samples include Toolzin, AllTools.app, ToopTools, Toolseq, GetTheToolbox and AllInOneTools. Some advertise 200-590+ tools. Do not compete on tool count alone. Differentiate through reliable task-focused tools, accurate feature/privacy explanations, clear instructions, mobile usability and useful original guides.
+
+Other tool categories sampled:
+- Image compressors: PixiLynx, Vidsembly, ImgKilo and ImgCompress.app. Common features include batch processing, ZIP export, target size, format selection, preview and local processing. Only claim what MyToolX actually supports.
+- Resume builders: Lanjut, ez-resume, Verabyte and Oktop.
+- Payment calculators: RealFeeCalc, PercentPoint, InvoiceFeeCalc, SwiftLemon and toolsfor.co.
+- Text tools: TextTidyTools, ShelfCue, TextAgo, TextLimits and WordWhet.
+
+## Important public privacy-claim review
+
+A public DEV Community article was found:
+https://dev.to/mr_mak_bf87b28e20e6a45b7/why-i-built-mytoolx-a-free-100-client-side-web-utility-suite-no-server-logging-353g
+
+Its title says "100% Client-Side" and its body says user data never leaves the device. That is broader than the project's recorded disclosures: Grammar Checker can use LanguageTool, selected AI processing can use external services, community feedback uses Google Apps Script, contact uses Web3Forms, and analytics are enabled.
+
+Action: confirm who controls this DEV article. If it is an authorized MyToolX profile, revise the title/body to distinguish browser-local tools from features that use external services. If not controlled by the owner, assess whether a public clarification is appropriate. Do not repeat blanket "100% client-side" or "zero server data" claims in future listings or outreach.
+
+## Keyword ownership map
+
+No new keyword volume or difficulty metrics were obtained because OpenSEO returned INSUFFICIENT_CREDITS for all attempted seed calls. Do not invent search volumes or KD scores.
+
+| Page | Primary intent | Supporting themes |
+|---|---|---|
+| Homepage | Free online tools | Free web tools, online utilities |
+| Fee Calculator | Freelance fee calculator | Payment fee calculator, Stripe/PayPal fees, invoice gross-up, net payout, freelance hourly rate |
+| CV Maker | Free ATS resume builder | Online CV maker, resume builder free, ATS-friendly CV |
+| Text Suite | Word counter | Character counter, sentence counter, reading time, text case converter |
+| Text Suite guide | Informational word-count guide | Word count for SEO, reading time, writing length |
+| Image Compressor | Compress images online | JPG, PNG, WebP compressor; exact-size compression only if supported |
+| QR Generator | Free QR code generator | QR code maker, create QR code online |
+| Grammar Checker | Online grammar checker | Spelling checker, punctuation checker |
+| Prompt Studio | AI prompt generator | ChatGPT prompt generator, Gemini prompt generator |
+| Article Outline | Article outline generator | Blog outline generator, content outline |
+
+Treat this as an intent map, not demand data. Do not force every phrase into one page. Localize Spanish and French keywords naturally rather than mechanically translating English phrases.
+
+## Backlink research and safe plan
+
+Google identifies paid links intended to manipulate rankings, excessive link exchanges, automated link creation, low-quality directories and mass-distributed keyword-rich links as link spam. Paid placements should be qualified with rel=sponsored or rel=nofollow.
+
+Official guidance:
+- https://developers.google.com/search/docs/essentials/spam-policies
+- https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+- https://developers.google.com/search/help/site-position-in-search-faq
+
+Prospects to evaluate:
+1. The Tool Directory: https://thetooldirectory.com/submit-a-tool/ . Standard listing is free and reviewed. Approval is not guaranteed. Submit only with accurate feature/privacy copy.
+2. Product Hunt: https://www.producthunt.com/ . Free launch; requires a personal account and genuine community participation. GA4 already recorded a small Product Hunt referral source, so check for an existing MyToolX profile before creating a duplicate. Official guide: https://help.producthunt.com/en/articles/17734306-1-how-product-hunt-works
+3. SaaSHub: https://www.saashub.com/services/submit . Product submission is reviewed and English-language product pages are required. Evaluate relevance and link qualification; treat it as a discovery channel, not guaranteed ranking equity.
+4. DEV Community: https://dev.to/ . Correct the existing privacy claim if owner-controlled, then publish useful technical case studies rather than generic promotion.
+5. Editorial outreach: freelance/payment resources for Fee Calculator; career/job-search resources for CV Maker; writing/student communities for text tools; developer education/open-source tool lists for JSON/Base64/QR utilities; Spanish/French creator communities once localized pages stabilize.
+
+Linkable assets worth considering:
+- Transparent payment-fee methodology with worked examples and official provider sources.
+- Practical ATS resume checklist with verified examples.
+- Reproducible image-compression comparison with format/quality/file-size trade-offs.
+- Word-count and character-limit reference with clear counting rules.
+These must be useful even if they earn no links.
+
+Avoid bulk backlinks, private blog networks, paid guest posts that pass ranking credit, automated submissions, excessive reciprocal links, forum-comment spam and exact-match anchors everywhere.
+
+## Connected-app access limits
+
+### OpenSEO
+- Project ID: a06f3993-de74-440a-865a-0f40f678f61e.
+- Saved default market: United States, English.
+- Project context and research log were read before new research.
+- Keyword seed research for fee calculator, ATS resume builder, word counter, image compressor and free online tools returned INSUFFICIENT_CREDITS.
+- No paid keyword research was completed or charged in that attempt.
+- Do not retry paid keyword, competitor, backlink or domain-overview calls until credits are available or the owner deliberately chooses a paid plan.
+
+### GSC Wizard
+Connected and readable. Completed free/read-only work: site summary, top queries/pages, opportunity scan, country/device and query/country breakdowns, tracker status and indexing report.
+
+### GA4
+Connected and readable. Completed free/read-only work: channel/source/landing-page breakdowns, AI assistant traffic, key events, event names, custom-dimension inventory and realtime check. No GA4 settings were changed.
+
+### Bing Webmaster and IndexNow
+GSC Wizard reports no Bing Webmaster API key configured, so Bing traffic/backlink/quota API reports are unavailable there. The user submitted the first 100 URLs manually and will handle the remaining 68. IndexNow is not configured. Do not generate/publish an IndexNow key without approval; a key file must be published at the exact returned root URL before submissions work. Never ask the owner to paste private API keys into chat.
+
+## Prioritized backlog
+
+| Priority | Action | Status |
+|---|---|---|
+| P0 | Verify /index.html status, redirect and canonical; audit homepage links | Pending |
+| P1 | Monitor 168 URL indexing after launch | Monitoring |
+| P1 | Inspect Fee Calculator rates/formulas and official sources | Pending |
+| P1 | Review CV Maker intent and PDF export QA | Pending |
+| P1 | Review Text Suite guide title/content without tool-page cannibalization | Pending |
+| P1 | Confirm owner/control of DEV article and correct broad privacy claims if authorized | Owner confirmation required |
+| P1 | Design useful GA4 success/export events without collecting user content | Design only |
+| P2 | Submit to a small number of relevant directories and communities | Not submitted |
+| P2 | Build editorial backlink prospect tracker and outreach assets | Not started |
+| P2 | Research Spanish/French keyword clusters after post-launch data arrives | Awaiting data |
+| P2 | Configure Bing API/IndexNow only if owner chooses | Not configured |
+
+## Next-session checklist
+
+1. Verify /index.html and / over HTTP, including status, redirect and canonical.
+2. Audit homepage links in all 56 English pages; prepare a development-only normalization proposal if justified.
+3. Inspect Fee Calculator presets/formulas against official provider fee pages.
+4. Draft a more descriptive Text Suite guide title that does not compete with the tool page.
+5. Confirm ownership of the DEV article and prepare accurate replacement copy if authorized.
+6. Recheck GSC indexing after Google has had time to crawl new language URLs.
+7. Build a backlink prospect tracker: target, relevance, cost, link qualification, referral potential, status and next action.
+8. Wait for OpenSEO credits before any paid keyword/backlink metrics.
+9. Prepare implementation proposals on multilingual-expansion only after research is complete.
+10. Obtain explicit approval before any publishing/production action.
+
+## References
+
+Google guidance:
+- https://developers.google.com/search/docs/essentials/spam-policies
+- https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- https://developers.google.com/search/docs/specialty/international/localized-versions
+- https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+
+Competitor examples:
+- All-in-one tools: https://toolzin.com/ ; https://alltools.app/tools/ ; https://tooptools.com/ ; https://toolseq.com/ ; https://getthetoolbox.com/ ; https://allinonetools.com/
+- Text tools: https://www.texttidytools.com/ ; https://www.shelfcue.com/ ; https://textago.com/tools/word-counter ; https://textlimits.com/ ; https://wordwhet.com/tools/word-counter-tool
+- Resume tools: https://lanjut.org/ ; https://ez-resume.com/ ; https://www.verabytesoftware.com/tools/free-resume-builder ; https://oktop.io/
+- Fee calculators: https://realfeecalc.com/ ; https://percentpoint.com/paypal-fee-calculator/ ; https://invoicefeecalc.com/about/ ; https://swiftlemon.com/tools/fee_calculator/ ; https://vintayz.com/business/payment-fee-calculator/
+- Image compressors: https://pixilynx.com/ ; https://www.vidsembly.com/free-tools/tools/image-compressor ; https://imgkilo.com/ ; https://imgcompress.app/
+- Backlink prospects: https://thetooldirectory.com/submit-a-tool/ ; https://www.producthunt.com/ ; https://www.saashub.com/services/submit
+
+## Safety record
+
+This session was research-only. No production files, account settings, analytics configuration, publishing branch, GitHub Pages source or main were changed. The only intended repository changes are this SEO handover and pointers from the existing project handover documents on the development branch.
