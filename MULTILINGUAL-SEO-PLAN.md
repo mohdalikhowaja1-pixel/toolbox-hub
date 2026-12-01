@@ -277,3 +277,13 @@ No OpenSEO audit, live-site recheck, production merge, deployment, publishing-br
 - Created `MYTOOLX-BACKLINK-OUTREACH-TRACKER.md` with vetted prospects, accurate feature/privacy positioning, submission copy and a status log. No listings or accounts have been created and no payment has been made; external submissions await owner approval.
 - Updated the SEO research backlog to mark the completed items and clarify the remaining sequence. The Fee Calculator remains deferred until the remaining SEO development work is complete, then it is the next planned phase.
 - Do not repeat OpenSEO or live indexing checks until development is complete. Production publishing branch and `main` remain untouched; no merge or deployment occurred.
+
+
+## Contextual tool-to-guide linking expansion — 2026-12-01
+
+- Reviewed 23 matching tool/guide page clusters across English, Spanish and French using the existing keyword ownership map.
+- Twelve clusters already had relevant contextual tool-to-guide links and were retained without duplication: AI Bio Generator, Article Outline, Prompt Studio, CV Maker, Fee Calculator, Grammar Checker, Image Compressor, QR Generator, Loan EMI, SIP Calculator, Text Suite and Unit Converter.
+- Found missing contextual guide links in 11 clusters and added them across EN/ES/FR (33 localized links total): Base64 Tool, JSON Formatter, Typing Test, Color Converter, Love Calculator, Math Sprint, Password Generator, Reaction Time Test, Text Summarizer, Word Scramble and WordStorm.
+- Each new link sits beside relevant explanatory copy, uses localized descriptive anchor text, and points to the matching language version of the guide. The guide-to-tool return links were checked and are present in all 33 corresponding guide pages.
+- All 33 changed tool pages retain exactly one canonical, four hreflang declarations and one H1. No app logic, calculations, game mechanics, controls, IDs, event handlers, CSS classes, schema or metadata were changed.
+- This is source-level link-coverage verification only. No OpenSEO audit, live-site check, merge, deployment, publishing-branch change or `main` modification occurred.
