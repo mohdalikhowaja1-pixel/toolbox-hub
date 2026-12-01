@@ -150,3 +150,26 @@ The earlier repository byte-level inspection reported JPEG magic bytes in files 
 ### Updated diagnosis
 
 The live response-header inspection confirms a short 10-minute cache lifetime on both HTML and image assets. This is a real optimization lead, but GitHub Pages controls the response headers in the current hosting arrangement. The four cover images are validly loading in the browser but remain large in transfer size. Responsive, high-quality derivative assets remain the safest repository-level opportunity. No live files or hosting settings were changed.
+
+
+## Development-only image preview tooling (2026-12-01)
+
+Two files were added to `multilingual-expansion` only. The development branch head is now `9ba9b7b08303fe7e4fe48b95820a0b68b6bb6f2e`.
+
+- `scripts/preview-homepage-image-optimization.cjs` — commit `86841ea6de8d3f177b17aff2935773af1bdf2fd6`.
+- `.github/workflows/homepage-image-optimization-preview.yml` — commit `9ba9b7b08303fe7e4fe48b95820a0b68b6bb6f2e`.
+
+The script reads the four original cover files without writing to them, records Sharp-detected source format, dimensions and signature bytes, and creates separate 480 px and 768 px WebP derivatives at quality 94 in a disposable preview folder. It emits a JSON report with byte counts and percentage reductions. The workflow is manual-only, uses read-only repository permissions, checks out the selected ref, installs Sharp in the runner temporary directory, and uploads the preview folder as a seven-day artifact. It has no commit, deploy, merge, or publishing step.
+
+The workflow was verified in the development branch tree and its source was fetched back from GitHub. A browser attempt to dispatch it could not find the workflow in GitHub Actions. The workflow file exists on `multilingual-expansion`, but GitHub's manual workflow dispatch UI/API requires the workflow to be available from the repository's default branch. It was deliberately not copied to the default or publishing branch because that would exceed the development-only scope. No attempt was made to change branch defaults or production configuration.
+
+### Current status and remaining gate
+
+- Preview script and workflow committed on `multilingual-expansion`.
+- Workflow dispatch is blocked while the workflow exists only on the non-default development branch.
+- No derivative files have yet been generated or visually reviewed.
+- No homepage HTML references, CSS, original image assets, Premium pages, structured data, publishing branch, or `main` were changed in this batch.
+- The original four images remain unchanged.
+- Do not treat the workflow as executed or image optimization as completed.
+
+Safe next route: run the script from a local checkout of `multilingual-expansion` using Node.js and Sharp, or use an explicitly authorized isolated runner that can check out the development branch without modifying the default branch. Review all outputs visually at actual card dimensions and confirm byte signatures before changing any homepage references. Keep the original files intact. Only after review should the three homepage files be updated, tested, and measured. Any later merge/deployment still requires explicit user approval.
