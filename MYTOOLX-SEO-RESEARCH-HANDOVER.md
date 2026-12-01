@@ -361,3 +361,134 @@ These SHAs identify the versions inspected on multilingual-expansion; always fet
 6. Re-run static validation and browser tests on the development branch before asking for approval to publish.
 
 No live code, publishing branch, GitHub Pages setting, main, or account configuration was changed in this follow-up.
+
+
+## Expanded backlink and discovery prospect research — 2026-12-01
+
+This is a manually prioritized prospect list, not a bulk-submission plan. The aim is relevant discovery, referral traffic, reputation and editorial citations. Link attributes are recorded only where a source explicitly verifies them.
+
+### Priority 1 — The Tool Directory
+
+URL: https://thetooldirectory.com/submit-a-tool/
+
+- Standard product listing is free.
+- Every submission is reviewed for legitimacy, clarity, duplication and usefulness; approval is not automatic.
+- The directory supports online tools, SaaS products, AI products and focused web utilities, so MyToolX is relevant.
+- Approved profiles can include a direct website link, pricing, platforms, screenshots, maker details and public user feedback.
+- Paid featured placement is optional and separate from community ratings. The public documentation describes a permanent dofollow link for paid featured plans, but the standard free listing's rel attribute was not verified. Do not pay for placement solely for SEO.
+- Recommendation: first free listing to prepare, with an accurate privacy description and a concise explanation of the most useful tools.
+
+Sources: https://thetooldirectory.com/submit-a-tool/ ; https://thetooldirectory.com/faq/ ; https://thetooldirectory.com/how-it-works/ ; https://thetooldirectory.com/feature-your-tool/
+
+### Priority 2 — Product Hunt
+
+URL: https://www.producthunt.com/
+
+- Launching is free.
+- Requires a personal account and verified email; company/brand accounts cannot submit launches or comment.
+- The maker can submit their own product.
+- A launch needs a clear product page, product URL, name, tagline, description, category/tags, logo and gallery image.
+- Product Hunt is a community launch and discovery channel, not a backlink-only submission. It expects genuine participation and discourages paid or inauthentic upvotes.
+- GA4's earlier report recorded a small Product Hunt referral source. A current exact-name web search did not confirm an existing MyToolX Product Hunt listing. Check the account and product page before creating anything; the search result alone is not proof that no listing exists.
+- Recommendation: prepare one proper launch only after the homepage positioning, screenshots, privacy wording and tool functionality are ready.
+
+Sources: https://help.producthunt.com/en/articles/17734306-1-how-product-hunt-works ; https://help.producthunt.com/en/articles/17734646-8-launch-faq-and-myths ; https://help.producthunt.com/en/articles/17834537-4-build-your-product-page
+
+### Priority 3 — SaaSHub
+
+URL: https://www.saashub.com/services/submit
+
+- Free product submission is available, but approval is required.
+- The form asks for relevant categories and competitors; missing competitor information slows the review.
+- A product-domain email can improve review priority.
+- SaaSHub does not accept unreleased products, free subdomains or non-English product pages. MyToolX has an English homepage, so it meets the language condition.
+- Third-party checks of live listing pages report the outbound vendor link as rel=nofollow. Treat this as a referral and software-discovery opportunity, not a dofollow backlink.
+- Recommendation: submit after preparing a clear list of genuine alternatives and avoid paying for the feature upsell unless referral results justify it.
+
+Sources: https://www.saashub.com/services/submit ; https://www.saashub.com/faq ; third-party link-attribute verification: https://dirpush.com/directories/saashub/
+
+### Priority 4 — AlternativeTo
+
+URL: https://alternativeto.net/
+
+- Free app submission is available through Suggest New Application after signing up and verifying email.
+- The app is reviewed and can enter a long queue; priority review changes review speed, not approval.
+- AlternativeTo prohibits using user profiles simply to advertise a product.
+- Its FAQ says links to app websites are usually nofollow unless editors decide otherwise. New-listing samples also report nofollow links.
+- Useful for discovery by people comparing software alternatives, but not a reliable dofollow-link target.
+- Recommendation: consider only if MyToolX can be positioned clearly as a distinct web utility product with credible alternatives. Do not create multiple near-duplicate listings for individual tools.
+
+Sources: https://alternativeto.net/faq/ ; https://alternativeto.net/about/terms/
+
+### Conditional — DevTools Daily Directory
+
+URL: https://www.devtoolsdaily.com/directory/submit/
+
+- Free submission with editorial review.
+- It accepts real developer tools, libraries, productized developer services and developer-focused learning resources.
+- It explicitly rejects broad directories, SEO directories, link exchanges and off-topic sites.
+- Free submissions are limited to at most 5 new listings per week, with no guaranteed review date. Paid priority is optional and buys speed only, not approval or ranking.
+- MyToolX as a broad multi-tool suite may not qualify under its stated policy. A single focused developer utility page such as JSON Formatter may be relevant, but this needs editorial fit confirmation; do not submit the whole directory as though it were a single developer tool.
+
+Sources: https://www.devtoolsdaily.com/directory/submit/ ; https://www.devtoolsdaily.com/directory/policy/
+
+### Lower priority — Ignlab Launch
+
+URL: https://launch.ignlab.net/
+
+- Free, no-account tool submissions with manual review.
+- Supports developer tools, productivity, finance, AI and other web tools.
+- Third-party checks report the listing link as rel=nofollow and a low domain rating. Those are external estimates and should not be treated as guarantees.
+- Potential value is referral discovery and an additional product citation, not link equity.
+- Recommendation: optional, after the more relevant reviewed directories above.
+
+Sources: https://launch.ignlab.net/ ; third-party link verification: https://dirpush.com/directories/ignlab-launch/
+
+### Lower priority — DevHunt
+
+URL: https://devhunt.org/
+
+- A free permanent listing is available for developer tools and includes a nofollow link.
+- A paid $49 launch provides a dofollow link, weekly launch exposure and a newsletter spot.
+- Recommendation: do not pay for the dofollow link. Consider the free listing only if a single focused developer tool is accepted and the audience is relevant.
+
+Source: https://devhunt.org/faq
+
+### Community exposure — Peerlist Launchpad
+
+URL: https://peerlist.io/launchpad
+
+- Weekly launchpad for makers, developers and designers.
+- The launch page states that the top three projects receive a profile badge and newsletter feature.
+- Submission slots are limited. Link attribute and SEO value were not verified.
+- Recommendation: treat as a community feedback and referral opportunity, not a backlink guarantee.
+
+Source: https://peerlist.io/launchpad
+
+### Directory aggregators
+
+Updated lists such as Website.Show, Submit by Hand, SubmitMyStartup and CircleSaaS can help discover candidates, but their DR/link-type claims are third-party estimates and can change. Use them as research indexes only. Verify every candidate on its own website, check whether it is relevant to MyToolX, and inspect the published outbound link before counting it as a backlink.
+
+Examples:
+- https://www.website.show/directories
+- https://submitbyhand.com/directories
+- https://submitmystartup.com/
+- https://circlesaasboard.com/directories
+
+Do not submit to hundreds of directories. A handful of relevant, maintained profiles are better than a large footprint of thin, unrelated listings.
+
+### Public mention and listing check
+
+A web search for exact MyToolX mentions surfaced the existing DEV Community article, but no confirmed exact-name Product Hunt, AlternativeTo, SaaSHub or Peerlist listing in the returned results. This search is not exhaustive and does not replace a full backlink index. OpenSEO's November 27 report remains the historical quantitative baseline of 12 backlinks from 6 referring domains.
+
+### Recommended submission order
+
+1. The Tool Directory free standard listing.
+2. Product Hunt, once a genuine launch package and community participation are ready.
+3. SaaSHub, for referral discovery and comparison pages.
+4. AlternativeTo, if MyToolX's product positioning and alternatives are clear.
+5. Optional Ignlab Launch.
+6. Conditional DevTools Daily submission for one focused developer tool only, if its editor confirms fit.
+7. DevHunt free listing only; no paid launch package.
+
+No listing has been submitted and no account has been created in this research batch.
