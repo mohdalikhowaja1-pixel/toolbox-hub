@@ -730,3 +730,25 @@ No app logic, calculations, form behavior, user data handling, canonical, hrefla
 - Re-fetched and compared the English, Spanish and French CV Guide passages. All three now communicate the same scope: CV content stays in the browser and is not sent to MyToolX servers; the separate community feedback form is transmitted for moderation. The wording is localized rather than mechanically copied.
 - No CV builder logic, form behavior, identifiers, canonical, hreflang or visual design was changed in this correction.
 - This is a source-level content accuracy check only. No OpenSEO audit, live-site recheck, merge or deployment was performed. Production and `main` remain unchanged.
+
+
+## SEO internal-link and Text Suite guide correction batch — 2026-12-01
+
+### Canonical homepage internal links
+- Completed the previously identified English homepage-link cleanup across all 56 English sitemap pages.
+- Replaced only anchor-tag href attributes whose exact value was `index.html` with the canonical root path `/`. No script strings, structured data, non-anchor content, redirects or canonical declarations were changed.
+- GitHub comparison from the pre-batch checkpoint to the completed batch confirms exactly 56 HTML files changed, with 385 anchor replacements (385 additions and 385 removals in the diff).
+- Spanish and French pages were left unchanged because their 112 localized pages already linked to their localized homepage roots.
+- No change was made to the homepage canonical or hosting redirect behavior.
+- Source batch completed on `multilingual-expansion`; final link-normalization commit: `cdc20f7e42c6b4af74bb4e73965c7934e2390760`.
+
+### Text Suite guide search intent and content accuracy
+- Updated the EN/ES/FR `blog-text-suite.html` triplet so its title, meta description and H1 clearly target the informational intent around word count, SEO, writing and reading time, distinct from the Text Suite tool page's word-counter intent.
+- Synchronized Open Graph and Twitter titles/descriptions and updated Article structured-data headlines to match each localized H1 (excluding decorative emoji where appropriate).
+- Corrected inaccurate SEO statements implying that short content looks thin to search engines or that longer content tends to rank higher. The guide now explains that Google does not recommend a preferred word count and that useful length depends on the topic and reader needs.
+- Removed rigid word-count recommendations for blog posts, product pages and meta descriptions. Replaced them with practical guidance that platform limits vary, page summaries should be concise and specific, and content depth should serve the reader.
+- Added a contextual link in all three languages to Google's official helpful-content guidance: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Source checks on all three files: titles 58/59/52 characters; descriptions 139/136/135 characters; one H1, one canonical and four hreflang declarations per page; both JSON-LD blocks parse; Article headline matches the visible H1 after removing decorative emoji; Open Graph/Twitter metadata is synchronized; outdated word-count ranking claims are absent.
+- Latest localized schema correction commit: `0e95a700014d296f6489f4dcefe2d502b64e79e9`.
+
+No OpenSEO audit, live-site recheck, production merge, deployment, publishing-branch change or `main` modification was performed. These are development-branch source changes only. Continue to defer the calculator work until the remaining SEO development batch and final static validation are complete.
