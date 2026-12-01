@@ -2419,3 +2419,11 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - All 168 source pages have a title, meta description, exactly one H1 and the expected canonical URL.
 - Metadata outliers are concentrated in Spanish/French titles and descriptions, especially several translated blog guides. Exact pages and lengths are recorded in MYTOOLX-SEO-RESEARCH-HANDOVER.md.
 - No metadata/source changes were made. Prioritize natural translation edits only after checking search intent and GSC data.
+
+
+## Google indexing result update — 2026-12-01
+
+- Fresh Google URL Inspection confirms the English root, Spanish homepage and French homepage are submitted and indexed with the expected canonicals.
+- Spanish/French Fee Calculator and CV Maker samples are still unknown to Google and have not yet been crawled.
+- Google recognizes /index.html as an alternate page with a proper canonical to /. Do not change homepage canonical or add a redirect based on the conflicting browser observation. Normalize internal English links only as a development-only cleanup if desired.
+- Full results, crawl timestamps and remaining inspection quota are recorded in MYTOOLX-SEO-RESEARCH-HANDOVER.md.
