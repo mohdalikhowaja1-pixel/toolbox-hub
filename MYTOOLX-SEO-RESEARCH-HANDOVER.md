@@ -570,3 +570,25 @@ This confirms that Google recognizes the root homepage as canonical and correctl
 The Spanish and French homepages being indexed is an encouraging early sign. The four tool-page samples have not yet been discovered/inspected by Google. Continue monitoring the full sitemap and indexing tracker; do not repeatedly request indexing for all URLs.
 
 This inspection result supersedes the earlier uncertainty about Google's homepage canonical choice. It does not prove that all 168 URLs are indexed.
+
+
+### English priority-page Google indexing check — December 1, 2026
+
+A fresh inspection of six English pages with existing Search Console visibility returned PASS for all six, with Google-selected canonicals matching the declared canonicals:
+
+| Page | Google status | Last crawl (UTC) |
+|---|---|---|
+| Fee Calculator | Submitted and indexed | 2026-11-17 03:45 |
+| CV Maker | Submitted and indexed | 2026-10-31 20:56 |
+| Text Suite | Submitted and indexed | 2026-10-27 18:39 |
+| Text Suite guide | Submitted and indexed | 2026-11-09 21:12 |
+| Prompt Studio | Submitted and indexed | 2026-11-16 14:29 |
+| Image Compressor | Submitted and indexed | 2026-11-04 21:25 |
+
+All six are INDEXING_ALLOWED. Their crawl dates are pre-multilingual launch and should not be confused with new localized-page crawl activity.
+
+At the time of the latest quota check, URL Inspection usage was 67 of 2,000, leaving 1,933 remaining. This is Google URL Inspection API quota, not a bulk Request Indexing allowance.
+
+### OpenSEO backlink endpoint availability
+
+The connected OpenSEO backlink overview/profile endpoints are credit-consuming (approximately 50 credits for an overview and 30 credits per profile page). Since keyword research already returned INSUFFICIENT_CREDITS, do not call these paid endpoints until the credit balance is restored or the owner explicitly authorizes a paid plan. Reuse the November 27 historical baseline of 12 backlinks from 6 referring domains meanwhile.
