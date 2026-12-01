@@ -2609,3 +2609,13 @@ No OpenSEO audit, live-site recheck, production merge, deployment, publishing-br
 - Static checks passed: one canonical, four hreflang declarations, one H1, no duplicate IDs, valid JSON-LD, four localized FAQ entries, and expected payment/contract currency separation.
 - Live URLs: https://mytoolx.org/fee-calculator.html, https://mytoolx.org/es/fee-calculator.html, https://mytoolx.org/fr/fee-calculator.html.
 - Do not repeat this calculator audit unless a new issue is reported. Continue remaining SEO development work on `multilingual-expansion`; do not merge that entire branch. Production updates must remain isolated and explicitly approved.
+
+## Fee Calculator currency selector UX refinement (2026-12-01)
+- Updated EN, ES, and FR calculator source pages on `multilingual-expansion` only.
+- Payment Fee tab now starts with USD selected and the currency dropdown disabled. Its label explicitly identifies USD as fixed for payment fees.
+- Contract Earnings tab unlocks the dropdown. Supported contract currency remains selected in a separate `contractCurrency` state and drives all three contract earnings calculations.
+- Switching back to Payment Fee forces the visible selector to USD without losing the user's selected contract currency; switching back to Contract Earnings restores that selection.
+- Payment fee calculations remain hardcoded to USD and are not affected by contract currency changes. No formulas, rates, app logic outside currency-tab state, page layout, canonical, hreflang, or schema were changed.
+- All four inline JavaScript blocks on each of the three pages parsed successfully. Static checks confirmed initial disabled USD state, fixed-USD Payment Fee tab, unlocked Contract Earnings tab, preserved contract currency, and USD-only payment calculations.
+- Development commits: EN `68d9e5b3940b936d461b7b9d6b3c8ec9f6b6f935`; ES `151be019edbacff925cc8db1dcb4ac8db4727cae`; FR `fc6791f66f11786a59e26a9e785dcaa89c8b27b2`.
+- Production has not been changed. Do not merge or deploy this refinement without explicit approval. Browser verification on a preview/local HTTP server remains pending.
