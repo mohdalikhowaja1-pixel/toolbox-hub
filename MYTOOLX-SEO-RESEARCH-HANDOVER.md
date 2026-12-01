@@ -691,3 +691,23 @@ The 119 URLs not crawled are an audit coverage limitation, not 119 broken URLs. 
 Fresh production audit link: https://app.openseo.so/p/a06f3993-de74-440a-865a-0f40f678f61e/audit?auditId=43b86229-6f86-4841-ae39-77a619cdcda3&tab=issues
 
 No production change, merge, deployment, robots.txt change or URL removal was made.
+
+
+## Contextual internal-link batch — 2026-12-01
+
+Implemented 12 development-only contextual links across EN/ES/FR in the following related tool journeys:
+- Article Outline → AI Prompt Studio, with localized copy explaining that users can prepare a structured prompt before drafting.
+- AI Prompt Studio → Article Outline, with localized copy explaining how to organize H1/H2/H3 headings for a blog article.
+- AI Bio Generator → Grammar Checker, recommending a spelling and grammar review before publishing a bio.
+- Grammar Checker → Text & Word Suite, recommending a word and character count after proofreading.
+
+The links were inserted into relevant explanatory paragraphs, not merely the shared footer or tool-navigation area. Anchor text is localized and descriptive. Existing guide links, CSS classes, canonical tags, hreflang declarations and app functionality were preserved.
+
+Files changed:
+`article-outline.html`, `prompt-studio.html`, `ai-bio-generator.html`, `grammar-checker.html` and their `es/` and `fr/` counterparts (12 total).
+
+Source re-fetch verification confirmed each new localized destination link is present, each page retains exactly one canonical and four hreflang declarations. Existing keyword ownership remains distinct: Article Outline owns outline planning, Prompt Studio owns prompt creation, AI Bio Generator owns bio drafting, Grammar Checker owns proofreading, and Text Suite owns word/character counting.
+
+Existing contextual links in the other priority clusters were reviewed and retained: Fee Calculator ↔ freelance finance guide; CV Maker ↔ ATS CV guide and Text Suite; Image Compressor ↔ image compression guide; Text Suite ↔ its usage guide. No redundant duplicate links were added to those pages.
+
+No OpenSEO audit, live-site recheck, merge or deployment was performed, per the user's instruction to defer audit checks until all development work is complete. Production and `main` remain unchanged.
