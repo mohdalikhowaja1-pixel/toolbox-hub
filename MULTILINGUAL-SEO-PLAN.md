@@ -187,3 +187,8 @@ The 56-page English homepage-link audit, 112-page Spanish/French link audit, liv
 ## Backlink prospect update — 2026-12-01
 
 The vetted, prioritized free directory and launch prospect list (including link qualification, editorial restrictions, account requirements and submission order) is recorded in MYTOOLX-SEO-RESEARCH-HANDOVER.md. No submissions have been made.
+
+
+## Fee Calculator content review — 2026-12-01
+
+The current EN/ES/FR metadata lengths, lack of official provider pricing links, and misleading currency-selector FAQ are recorded in MYTOOLX-SEO-RESEARCH-HANDOVER.md. Preserve metadata until the calculator's currency scope is corrected and new post-launch query data is available.
