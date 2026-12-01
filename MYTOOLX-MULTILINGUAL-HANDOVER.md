@@ -2217,3 +2217,20 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Representative online-style root-relative paths are otherwise present in the sampled localized files; this source inspection does not establish that every one of the 168 pages or every deployed asset works. A bulk 168-file fetch attempt through the connected GitHub interface exceeded the tool-call limit, so a full inventory-level asset report has not yet been completed.
 - No source code was changed in this investigation. Next action: audit all 168 page references in manageable batches; implement a consistent root-relative/local-folder-safe asset strategy and robust switcher destination construction; ensure the switcher is always visible in the shared header on every page; verify CSS/JS asset paths and responsive behavior. Test through a local HTTP server and browser, not only file://, and separately verify production HTTP paths. Preserve existing design, theme and app logic.
 - This is a confirmed release blocker. Do not mark multilingual pages launch-ready. No workflow dispatch, third-party authorization, merge, deployment, publishing-branch change or main modification occurred.
+
+## Local HTTP visual check confirmed by Ali — 2026-12-01
+
+- Ali confirmed that opening the development project through the local HTTP server displays the site CSS and language switcher correctly.
+- This resolves the reported local-preview symptom: the earlier test used Windows Explorer double-click, which opens pages under the `file://` protocol. Root-absolute website asset paths are designed for HTTP hosting and do not resolve correctly from a directly opened file.
+- No CSS or switcher source changes are required based on this specific report. Do not rewrite all asset paths to support `file://`; use the local HTTP server for development preview and HTTP/HTTPS for hosted verification.
+- The successful localhost check is user-confirmed visual evidence for the pages Ali tested, not a complete 168-page desktop/mobile browser regression. Continue with page-family coverage, responsive/mobile, theme, accessibility, console/network and application interaction checks.
+- The current shared switcher uses explicit hreflang links, does not probe URLs, and inserts its control after `#themeToggle` (with a header fallback). Its CSS hides the language name on narrow screens while retaining the flag and caret.
+- Production remains English-only at the last recorded read-only check: localized production routes and `/lang-switcher.js` returned 404. Recheck production HTTP routes before release; no deployment or publishing-branch change is authorized.
+- No source-code changes, workflow dispatch, merge, deployment, publishing-branch change or `main` modification occurred in this batch.
+
+### Next QA batch
+1. Continue runtime testing through localhost HTTP, not `file://`.
+2. Verify switcher visibility and navigation on representative home, tool, guide, blog, About, Contact, Privacy and Terms pages in all three languages.
+3. Check desktop and mobile widths, theme toggle coexistence, keyboard operation, focus visibility and dropdown clipping/overlap.
+4. Test app interactions and compare functional behavior with English originals without altering app logic.
+5. Keep production release blocked until all checks pass and Ali explicitly approves deployment.
