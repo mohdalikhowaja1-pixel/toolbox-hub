@@ -259,3 +259,22 @@ Competitor examples:
 ## Safety record
 
 This session was research-only. No production files, account settings, analytics configuration, publishing branch, GitHub Pages source or main were changed. The only intended repository changes are this SEO handover and pointers from the existing project handover documents on the development branch.
+
+
+## Additional connected-app analysis — 2026-12-01
+
+### Search Console sampling, cannibalization and ranking upside
+- Query sampling analysis confirms that 3 of 3 clicks (100%) and 34 of 56 impressions (60.7%) are hidden because of query anonymization, not a row limit. All 17 visible query rows were returned.
+- No visible query had two or more pages ranking for it, even with a one-impression threshold. This is not proof that cannibalization is impossible because anonymized queries are not available to analyze.
+- Six visible queries fell between positions 4 and 30, but each had zero clicks and only 1-3 impressions. Estimated additional clicks from moving them to position 3 were zero at this traffic level. This is not a reason to ignore them; it means the current sample cannot quantify meaningful click upside.
+- Google Search Console sitemap status: https://mytoolx.org/sitemap.xml was submitted December 1, downloaded successfully, and showed 0 warnings and 0 errors. It contains 168 submitted web URLs. Search Console no longer reports the sitemap indexed count; do not interpret the null field as zero indexed URLs.
+
+### Existing OpenSEO reports reused
+The free report list was checked before doing new research. Two existing reports were opened and reused rather than recreating them:
+- Keyword map and internal linking plan, November 27, 2026: https://app.openseo.so/p/a06f3993-de74-440a-865a-0f40f678f61e/reports/2f6a7166-8fb9-44fd-9152-a3754503ccf7
+- SEO audit, November 27, 2026: https://app.openseo.so/p/a06f3993-de74-440a-865a-0f40f678f61e/reports/6f55c1df-d734-4760-bc5f-8551e17815eb
+
+The prior SEO audit summary recorded 12 backlinks from 6 referring domains at that time, a technical crawl with 50 successful indexable pages and no critical blocker among those pages, plus 7 discovered URLs not checked due to the crawl cap. Five sampled US head terms did not show MyToolX in the first 20 organic results. This is a November 27 snapshot, not a current backlink count or a complete crawl. The prior keyword map recorded 76 suggestions from one seed but described them as noisy; it recorded 29 credits remaining at that time. The new keyword research call on December 1 returned INSUFFICIENT_CREDITS, so no new paid research was completed.
+
+### Updated interpretation
+The strongest safe work remains: verify homepage URL normalization; validate fee calculator presets; refine the Text Suite guide only after reviewing its actual content and hidden query limitations; finish CV Maker export QA; correct the public DEV privacy claim if owner-controlled; and monitor indexing after launch. No bulk keyword, content or backlink campaign is justified by the current data.
