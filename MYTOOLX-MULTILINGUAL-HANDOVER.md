@@ -2405,3 +2405,10 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 
 - The SEO research handover now contains a vetted submission order: The Tool Directory, Product Hunt, SaaSHub, AlternativeTo, optional Ignlab Launch, conditional DevTools Daily for a single developer tool, and DevHunt free listing only.
 - No listings were submitted and no accounts were created. Avoid bulk directory submissions and paid dofollow links.
+
+
+## Fee Calculator review update — 2026-12-01
+
+- The Fee Calculator metadata is concise across EN/ES/FR; preserve it for now.
+- No official Stripe/PayPal pricing links are present in any of the three pages, and the FAQ about the currency selector is incomplete. Both are recorded in the SEO research handover.
+- Fix currency calculation scope and FAQ/source transparency together in a development-only batch; do not publish without explicit permission.
