@@ -2279,3 +2279,18 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Source shell sampling of additional tool/blog page families.
 - Functional testing of the selected app/game page triplets, including inputs, state transitions, scoring, reset, validation and results.
 - Real browser responsive/theme/accessibility and console/network testing. The user-confirmed localhost check is useful but not a substitute for these checks.
+
+
+## Additional tool and utility shell QA — 2026-12-01
+
+- Inspected 9 additional page triplets (27 HTML files): AI Bio Generator, Article Outline, Color Converter, Password Generator, Prompt Studio, Love Calculator, Premium, Text Suite and Text Summarizer.
+- All 27 files passed the same source shell checks: correct locale-specific `html lang`, exactly one `lang-switcher.css` reference, exactly one `lang-switcher.js` reference, `#themeToggle`, site header, four hreflang alternates (en, es, fr, x-default) and viewport meta.
+- Combined representative shell audit total is now 33 page triplets / 99 HTML files checked. All 99 inspected files passed these source-level checks.
+- This sample does not certify the remaining 69 HTML files, runtime behavior, responsive visual quality, app calculations, downloads, PDF generation, browser console/network health or accessibility. No application source or logic was changed.
+- No GitHub Actions workflow was dispatched; no merge, deployment, publishing-branch change or `main` modification occurred.
+
+### Next QA actions
+1. Continue source-level shell checks across remaining page/article triplets and review shared assets and navigation dependencies.
+2. Begin deeper English-versus-localized functional parity review for calculators, converters, generators and games, preserving all application logic.
+3. Complete real-browser responsive, theme, keyboard/focus and console/network checks using the local HTTP preview.
+4. Recheck production routes before release. Keep production unchanged until all checks pass and Ali explicitly approves deployment.
