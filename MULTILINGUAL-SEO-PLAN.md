@@ -268,3 +268,12 @@ No OpenSEO audit, live-site recheck, merge or deployment was performed, per the 
 - Latest localized schema correction commit: `0e95a700014d296f6489f4dcefe2d502b64e79e9`.
 
 No OpenSEO audit, live-site recheck, production merge, deployment, publishing-branch change or `main` modification was performed. These are development-branch source changes only. Continue to defer the calculator work until the remaining SEO development batch and final static validation are complete.
+
+
+## SEO continuation checkpoint — 2026-12-01
+
+- The English homepage-link cleanup is complete: 385 exact `href="index.html"` anchor values were changed to `href="/"` across all 56 English sitemap pages. Spanish and French homepage links were already correct and were not changed. No redirects or canonical tags were modified.
+- The Text Suite guide has been updated across EN/ES/FR with informational search intent, concise localized metadata, matching Article headlines, and accurate guidance that Google does not recommend a preferred word count. Rigid word-count targets were removed and Google's official helpful-content guidance was linked.
+- Created `MYTOOLX-BACKLINK-OUTREACH-TRACKER.md` with vetted prospects, accurate feature/privacy positioning, submission copy and a status log. No listings or accounts have been created and no payment has been made; external submissions await owner approval.
+- Updated the SEO research backlog to mark the completed items and clarify the remaining sequence. The Fee Calculator remains deferred until the remaining SEO development work is complete, then it is the next planned phase.
+- Do not repeat OpenSEO or live indexing checks until development is complete. Production publishing branch and `main` remain untouched; no merge or deployment occurred.
