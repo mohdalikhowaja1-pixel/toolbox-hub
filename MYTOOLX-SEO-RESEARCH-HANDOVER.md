@@ -507,3 +507,41 @@ All three language versions were checked for title, description, FAQ headings an
 - The existing English title is concise and includes freelance fee/rate intent. Avoid changing it before the tool's currency behavior and query ownership are settled.
 
 Recommendation: preserve the current title/description for now. Correct the functional scope and FAQ wording first, add official source links and a last-verified date, then review GSC query/page data after the launch baseline has matured.
+
+
+## Full multilingual metadata source audit — 168 pages — 2026-12-01
+
+All 168 sitemap HTML pages were checked in the development branch source for title, meta description, H1 count and canonical URL.
+
+### Structural result
+
+- 168/168 pages have a title.
+- 168/168 pages have a meta description.
+- 168/168 pages have exactly one H1.
+- Canonical URLs matched the expected language/page URL across the 168 files.
+- No missing title, missing description, missing H1 or duplicate H1 was found in this pass.
+
+### Metadata length observations
+
+These are review thresholds for likely snippet truncation, not Google hard limits. Google can rewrite titles and descriptions and truncation depends on pixel width and query context.
+
+English:
+- No title exceeded 65 characters in this source audit.
+- Two descriptions exceeded 160 characters: Article Outline (188) and QR Codes guide (190).
+- Most other English titles/descriptions are already concise. Preserve them unless query evidence supports a change.
+
+Spanish:
+- Six titles exceeded 65 characters: homepage (70), WordStorm (73), Math Sprint guide (68), WordStorm guide (79), Word Scramble guide (101), Reaction Time guide (91).
+- 27 descriptions exceeded 160 characters. The longest examples include QR Codes guide (227), SIP guide (198), Password Security guide (195), Text Suite guide (193), Contact (191), and Privacy (189).
+- Some short descriptions may need useful feature clarification rather than padding; examples include Loan EMI (95), Image Compressor (106), Unit Converter (106), QR Generator (104) and Color Converter (109).
+
+French:
+- Six titles exceeded 65 characters: homepage (66), Privacy (71), Math Sprint guide (70), WordStorm guide (82), Word Scramble guide (97), Reaction Time guide (88).
+- 28 descriptions exceeded 160 characters. The longest examples include Base64 guide (228), QR Codes guide (222), Privacy (213), SIP guide (210), Loan EMI guide (210), Password Security guide (207), Love Calculator (202), and homepage (195).
+- Some short descriptions may need useful feature clarification rather than padding; examples include Loan EMI (98), SIP Calculator (101), Text Suite (103), Password Generator (114) and Unit Converter (115).
+
+### Recommendation
+
+Treat the Spanish/French blog metadata outliers as a translation-quality and snippet-clarity batch, not as a reason to truncate every description to a fixed character count. Rewrite naturally while preserving the actual page intent and localized search terms. Prioritize the six long titles per language first, then the longest descriptions and any key tool pages whose short descriptions omit useful supported features.
+
+Do not edit metadata in this research pass. Before a correction batch, compare each candidate with live Search Console queries and page intent, fetch the latest blob SHA, preserve H1/body meaning, and re-run the all-168 static validation. No source or production code was changed.
