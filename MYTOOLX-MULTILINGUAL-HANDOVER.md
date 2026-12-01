@@ -2495,3 +2495,14 @@ Source re-fetch verification confirmed each new localized destination link is pr
 Existing contextual links in the other priority clusters were reviewed and retained: Fee Calculator ↔ freelance finance guide; CV Maker ↔ ATS CV guide and Text Suite; Image Compressor ↔ image compression guide; Text Suite ↔ its usage guide. No redundant duplicate links were added to those pages.
 
 No OpenSEO audit, live-site recheck, merge or deployment was performed, per the user's instruction to defer audit checks until all development work is complete. Production and `main` remain unchanged.
+
+
+## Content accuracy and privacy disclosure correction — 2026-12-01
+
+Reviewed privacy claims in the Grammar Checker guide across EN/ES/FR. The English guide incorrectly stated that submitted text was never uploaded to a server, despite the online checker transmitting text to LanguageTool and the optional AI feature transmitting text to its configured provider when enabled. This was a material accuracy issue.
+
+Corrected `blog-grammar-guide.html` on the development branch. The updated paragraph distinguishes browser-based page logic from external text processing, states that the submitted text is sent securely to LanguageTool for the online check, explains that the optional AI feature may send text to the configured provider when enabled, and states that MyToolX does not store submitted text. It also links to the existing `privacy.html` policy page. Confirmed the old “never uploaded to a server” claim is absent and the destination file exists.
+
+The Spanish and French guides already disclose LanguageTool/optional AI processing; they were not changed in this batch. CV Maker quick proofreading was inspected: the relevant quick-proofread implementation is local and the observed fetch in that file belongs to the voluntary feedback form, not the CV text proofreading flow. No CV privacy wording change was needed.
+
+No app logic, calculations, form behavior, user data handling, canonical, hreflang or visual design was changed. No OpenSEO audit or live-site recheck was run. Production and `main` remain unchanged.
