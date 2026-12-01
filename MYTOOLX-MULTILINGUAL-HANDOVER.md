@@ -2452,3 +2452,13 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 ### SEO documentation checkpoint — 2026-12-01
 
 The detailed SEO correction log and exact revised metadata are now recorded in `MYTOOLX-SEO-RESEARCH-HANDOVER.md`. Latest SEO research handover commit: `97d39d6e867a56b886bac8a1f35b65e36fd56704`. The latest metadata source-code commit remains `745fa4fc86d22598c631a7cac6fcf886d996e301`. Continue from these records; do not repeat the completed metadata batch.
+
+
+### Heading hierarchy correction checkpoint — 2026-12-01
+
+- Reviewed and corrected all 15 heading-order findings from OpenSEO audit `182f952a-a667-400f-94eb-745b7b90a3b5` on `multilingual-expansion`.
+- Affected page groups: EN/ES/FR homepages, blog indexes, CV Maker, Grammar Checker and WordStorm.
+- Static re-fetch of all 15 files confirmed zero skipped heading levels, one canonical and four hreflang declarations per page. CSS classes retained; no app logic, calculations, controls, IDs or event handlers intentionally changed.
+- Latest heading source edit commit: `84a4417cde3f1cbd1ef83d3a2e0cea378dcd9723`.
+- No new OpenSEO crawl or browser/mobile QA has yet been performed. Production and `main` remain unchanged; no merge or deployment.
+- Full detail and next validation steps are recorded in `MYTOOLX-SEO-RESEARCH-HANDOVER.md`.
