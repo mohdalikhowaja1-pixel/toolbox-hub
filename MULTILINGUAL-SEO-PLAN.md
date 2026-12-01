@@ -219,3 +219,10 @@ All changed titles are <=60 characters; all changed meta descriptions are <=160 
 Preserve the existing keyword ownership map: homepage = broad free online tools; Fee Calculator = freelance/payment fees and rate calculations; CV Maker = free ATS resume builder; Image Compressor = online image compression; QR Generator = free QR code generator; Grammar Checker = grammar/spelling/punctuation; Prompt Studio = AI prompt generator; AI Bio Generator = LinkedIn/freelancer bio; Article Outline = blog/article outline generator; Text Suite = word/character counter; Loan EMI, SIP and Unit Converter retain distinct calculator/utility intents. Spanish and French metadata should use natural local-language equivalents rather than literal English translations.
 
 Remaining OpenSEO items: 15 informational heading-order findings, 119 URLs not crawled because the audit was capped at 50 pages, and incomplete Lighthouse coverage (1 of 20 tests completed). Treat these as separate review tasks; do not make broad markup or robots.txt changes merely to silence the audit.
+
+
+## Heading hierarchy correction — 2026-12-01
+
+The 15 OpenSEO heading-order warnings were reviewed and corrected in development across EN/ES/FR homepages, blog indexes, CV Maker, Grammar Checker and WordStorm. Static verification re-fetched all 15 files and found zero skipped heading levels. One canonical and four hreflang declarations remain on each affected page. CSS classes were preserved; no application logic was changed. See `MYTOOLX-SEO-RESEARCH-HANDOVER.md` for exact changes and limitations.
+
+Next: validate rendered pages on desktop/mobile and perform a single fresh OpenSEO crawl after the remaining crawl-coverage work is planned. Production remains unchanged.
