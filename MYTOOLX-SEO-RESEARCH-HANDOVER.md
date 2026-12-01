@@ -215,7 +215,7 @@ GSC Wizard reports no Bing Webmaster API key configured, so Bing traffic/backlin
 | Priority | Action | Status |
 |---|---|---|
 | P0 | Normalize English homepage links to canonical root; preserve Google-recognized canonical behavior | Completed on development branch: 385 anchors across 56 pages; no redirect/canonical changes |
-| P1 | Monitor 168 URL indexing after launch | Monitoring |
+| P1 | Monitor 168 URL indexing after launch | Monitoring; defer next check until development batch is complete |
 | P1 | Inspect Fee Calculator rates/formulas and official sources | Pending |
 | P1 | Review CV Maker intent and PDF export QA | Pending |
 | P1 | Review Text Suite guide title/content without tool-page cannibalization | Completed in EN/ES/FR; informational intent and Google word-count guidance corrected |
@@ -229,7 +229,7 @@ GSC Wizard reports no Bing Webmaster API key configured, so Bing traffic/backlin
 ## Next-session checklist
 
 1. Continue remaining source-level SEO corrections on `multilingual-expansion`; preserve the existing keyword ownership map and avoid keyword stuffing.
-2. Review remaining tool and guide page clusters for useful contextual links, ensuring each page keeps one distinct search intent.
+2. Contextual-link review is complete for 23 matching tool/guide clusters; 33 missing links were added across EN/ES/FR, with reciprocal guide-to-tool links confirmed.
 3. Keep Fee Calculator implementation for the next phase after the remaining SEO development batch is complete, as requested.
 4. Complete the prepared backlink outreach plan only after owner approval for external submissions; check for existing profiles before creating any listing.
 5. Confirm ownership/control of the DEV article before changing its broad privacy claims.
@@ -750,3 +750,13 @@ No app logic, calculations, form behavior, user data handling, canonical, hrefla
 - Latest localized schema correction commit: `0e95a700014d296f6489f4dcefe2d502b64e79e9`.
 
 No OpenSEO audit, live-site recheck, production merge, deployment, publishing-branch change or `main` modification was performed. These are development-branch source changes only. Continue to defer the calculator work until the remaining SEO development batch and final static validation are complete.
+
+
+## Contextual tool-to-guide linking expansion — 2026-12-01
+
+- Reviewed 23 matching tool/guide page clusters across English, Spanish and French using the existing keyword ownership map.
+- Twelve clusters already had relevant contextual tool-to-guide links and were retained without duplication: AI Bio Generator, Article Outline, Prompt Studio, CV Maker, Fee Calculator, Grammar Checker, Image Compressor, QR Generator, Loan EMI, SIP Calculator, Text Suite and Unit Converter.
+- Found missing contextual guide links in 11 clusters and added them across EN/ES/FR (33 localized links total): Base64 Tool, JSON Formatter, Typing Test, Color Converter, Love Calculator, Math Sprint, Password Generator, Reaction Time Test, Text Summarizer, Word Scramble and WordStorm.
+- Each new link sits beside relevant explanatory copy, uses localized descriptive anchor text, and points to the matching language version of the guide. The guide-to-tool return links were checked and are present in all 33 corresponding guide pages.
+- All 33 changed tool pages retain exactly one canonical, four hreflang declarations and one H1. No app logic, calculations, game mechanics, controls, IDs, event handlers, CSS classes, schema or metadata were changed.
+- This is source-level link-coverage verification only. No OpenSEO audit, live-site check, merge, deployment, publishing-branch change or `main` modification occurred.
