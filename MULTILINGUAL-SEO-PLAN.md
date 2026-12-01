@@ -197,3 +197,8 @@ The current EN/ES/FR metadata lengths, lack of official provider pricing links, 
 ## Full metadata audit — 2026-12-01
 
 A source audit of all 168 pages found one H1 and the expected canonical on every page. The main metadata cleanup is concentrated in long Spanish/French titles and descriptions, recorded with page-specific lengths in MYTOOLX-SEO-RESEARCH-HANDOVER.md. No metadata was changed.
+
+
+## Google indexing follow-up — 2026-12-01
+
+Google URL Inspection confirms the English root and both Spanish/French homepages are submitted and indexed with correct canonicals. The Spanish/French Fee Calculator and CV Maker samples are still unknown to Google. Full results and timestamps are in MYTOOLX-SEO-RESEARCH-HANDOVER.md. The /index.html URL is a Google-recognized alternate canonical to /; do not change canonical or hosting redirects.
