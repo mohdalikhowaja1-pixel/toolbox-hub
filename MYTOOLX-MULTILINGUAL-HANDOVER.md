@@ -2462,3 +2462,16 @@ The detailed SEO correction log and exact revised metadata are now recorded in `
 - Latest heading source edit commit: `84a4417cde3f1cbd1ef83d3a2e0cea378dcd9723`.
 - No new OpenSEO crawl or browser/mobile QA has yet been performed. Production and `main` remain unchanged; no merge or deployment.
 - Full detail and next validation steps are recorded in `MYTOOLX-SEO-RESEARCH-HANDOVER.md`.
+
+
+## Fresh OpenSEO verification — 2026-12-01
+
+A fresh OpenSEO audit was run after the development-only heading fixes: audit ID `43b86229-6f86-4841-ae39-77a619cdcda3`. It crawled the public production URL `https://mytoolx.org/`, not the GitHub development branch. It completed 50/50 pages and stopped at the free-plan page cap; Lighthouse was intentionally disabled.
+
+The fresh production audit still reports 33 issue rows: 1 crawl-page-limit warning, 15 heading-order findings, 11 long meta descriptions and 6 long titles. This is expected because no development changes have been merged or deployed. It is not evidence that the development corrections failed. The updated development source was separately re-fetched and statically checked: all 15 affected pages have zero skipped heading levels, one canonical and four hreflang declarations each.
+
+The 119 URLs not crawled are an audit coverage limitation, not 119 broken URLs. OpenSEO's current free-plan limit is 50 pages, so requesting a higher budget does not increase coverage. Do not disallow important site sections in robots.txt just to make the audit warning disappear. For broader verification, use Google Search Console URL Inspection/sitemap data and targeted source checks, or upgrade audit capacity only if the user chooses.
+
+Fresh production audit link: https://app.openseo.so/p/a06f3993-de74-440a-865a-0f40f678f61e/audit?auditId=43b86229-6f86-4841-ae39-77a619cdcda3&tab=issues
+
+No production change, merge, deployment, robots.txt change or URL removal was made.
