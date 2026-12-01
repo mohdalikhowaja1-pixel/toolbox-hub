@@ -638,3 +638,21 @@ This is source-level verification, not a fresh OpenSEO recrawl or browser QA. Do
 - The 50-page audit stopped at its configured page limit and reported 119 discovered URLs not crawled. This is audit coverage, not evidence of 119 broken pages. Prioritize important pages for a later expanded crawl; do not change robots.txt to hide pages simply to clear the warning.
 - Lighthouse completed only 1 of 20 attempted page tests. Do not use this run as a representative performance assessment.
 - Next: complete heading semantics review, inspect the remaining crawl URLs, then perform keyword/internal-link work using the established keyword ownership map. Re-run OpenSEO only when the correction batch is ready to verify, avoiding unnecessary credits.
+
+
+### Exact revised metadata retained for future reference
+
+| Page | Revised title | Revised meta description |
+|---|---|---|
+| `article-outline.html` | Free Article Outline Generator for Blogs \| MyToolX | Create a blog outline with clear H1, H2 and H3 headings. Organize article ideas with this free, template-based outline generator. |
+| `es/index.html` | Herramientas online gratuitas para tareas diarias \| MyToolX | Explora herramientas online gratuitas para texto, imágenes, productividad y finanzas. Úsalas sin cuenta en la mayoría de los casos. |
+| `es/blog.html` | Blog MyToolX: guías de herramientas online | Lee guías prácticas sobre herramientas online, productividad, currículums, escritura y recursos digitales. Aprende a usar MyToolX. |
+| `es/love-calculator.html` | Calculadora de compatibilidad amorosa por nombres \| MyToolX | Calcula una puntuación de compatibilidad amorosa con dos nombres. Es una herramienta de entretenimiento, no una evaluación de relaciones. |
+| `es/typing-test.html` | Prueba gratuita de velocidad de escritura y WPM \| MyToolX | Mide tu velocidad de escritura online en palabras por minuto (WPM). Practica mecanografía, mejora tu precisión y sigue tu progreso. |
+| `es/wordstorm.html` | WordStorm: juego de mecanografía online \| MyToolX | Juega a WordStorm, un juego de mecanografía con palabras que caen. Escribe antes de que toquen el suelo y consigue combos en móvil o PC. |
+| `fr/index.html` | Outils en ligne gratuits pour vos tâches \| MyToolX | Découvrez des outils en ligne gratuits pour le texte, les images, la productivité et la finance. La plupart sont accessibles sans compte. |
+| `fr/love-calculator.html` | Calculateur de compatibilité amoureuse par prénoms \| MyToolX | Calculez un score de compatibilité amoureuse à partir de deux prénoms. Un outil ludique qui n’évalue pas une relation. |
+| `fr/math-sprint.html` | Jeu de calcul mental en ligne \| MyToolX | Entraînez-vous au calcul mental en ligne avec des défis chronométrés d’addition et de pourcentage. Suivez votre score gratuitement. |
+| `fr/premium.html` | Modèles de CV ATS, Excel et packs IA \| MyToolX | Téléchargez des modèles de CV compatibles ATS, des feuilles Excel pour freelances, des kits de contrats, des prompts IA et des outils de budget. |
+| `fr/wordstorm.html` | WordStorm : jeu de frappe en ligne \| MyToolX | Jouez à WordStorm, un jeu de frappe avec des mots qui tombent. Tapez avant qu’ils touchent le sol et enchaînez les combos sur ordinateur ou mobile. |
+
