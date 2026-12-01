@@ -126,3 +126,27 @@ The four original binary image files could not be brought into the working envir
 3. Add intrinsic image dimensions and responsive image sources to all three homepages only after the derivative assets pass quality review.
 4. Run static validation and browser checks for EN/ES/FR homepages, then repeat mobile and desktop PageSpeed tests.
 5. Keep all changes on `multilingual-expansion`; do not merge or deploy without explicit user approval.
+
+
+### Live HTTP delivery and browser confirmation (2026-12-01)
+
+A live HTTP-header inspection was completed for the homepage and all four cover images.
+
+- Homepage and all four images returned HTTP/2 200.
+- Homepage Content-Type: `text/html; charset=utf-8`; Content-Length: 92,005 bytes.
+- Each cover image was delivered with HTTP Content-Type `image/webp`.
+- Image Content-Length values: CV 681,668 bytes; Excel 612,562 bytes; Freelancer Kit 626,322 bytes; AI Vault 824,319 bytes.
+- All five resources reported `Cache-Control: max-age=600` (10 minutes), `Age: 0`, and `x-cache: MISS` in that inspection.
+- Headers identify GitHub Pages (`Server: GitHub.com`) with a Fastly/Varnish edge layer (`Via: 1.1 varnish`, `x-fastly-request-id`, `x-served-by`, `x-cache`).
+- The observed cache MISS values are a snapshot of those requests; they do not prove that repeat requests never become cache hits.
+- The response-header inspection did not reveal a user-controlled cache configuration. The repository itself has no supported header configuration. Do not add an inert `_headers` file. Any cache policy change would require an approved hosting/CDN capability or a hosting change, which is outside the current authorized scope.
+
+A separate live browser inspection confirmed that all four cover images currently render successfully on the homepage, with no broken-image indicators. Each was displayed at approximately 149 × 138 CSS pixels in the inspected layout. The browser inspection could not expose intrinsic naturalWidth/naturalHeight values.
+
+### Image format evidence note
+
+The earlier repository byte-level inspection reported JPEG magic bytes in files whose names end in `.webp`. The live HTTP response headers, however, declare `Content-Type: image/webp`, and the browser inspection showed all four images rendering. These observations are not yet reconciled by a fresh byte-level inspection of the exact live response bodies. Treat the actual encoded format as requiring re-verification before conversion; do not rename or re-encode based only on the filename or header.
+
+### Updated diagnosis
+
+The live response-header inspection confirms a short 10-minute cache lifetime on both HTML and image assets. This is a real optimization lead, but GitHub Pages controls the response headers in the current hosting arrangement. The four cover images are validly loading in the browser but remain large in transfer size. Responsive, high-quality derivative assets remain the safest repository-level opportunity. No live files or hosting settings were changed.
