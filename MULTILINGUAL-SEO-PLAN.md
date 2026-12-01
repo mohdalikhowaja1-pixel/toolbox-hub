@@ -177,3 +177,8 @@ Read `MYTOOLX-MULTILINGUAL-HANDOVER.md` first for the authoritative resume point
 ## SEO research handover — 2026-12-01
 
 The current SEO research, first-party Search Console and GA4 findings, competitor notes, backlink safety plan, implementation priorities and resume checklist are maintained in `MYTOOLX-SEO-RESEARCH-HANDOVER.md`. Read that file before starting a new SEO research or implementation session. Research was read-only; production remains unchanged.
+
+
+## Follow-up research — 2026-12-01
+
+The 56-page English homepage-link audit, 112-page Spanish/French link audit, live root/index verification caveat, and confirmed EN/ES/FR Fee Calculator currency-label issue are documented in MYTOOLX-SEO-RESEARCH-HANDOVER.md. Read its follow-up investigation section before implementation. No source or production changes were made.
