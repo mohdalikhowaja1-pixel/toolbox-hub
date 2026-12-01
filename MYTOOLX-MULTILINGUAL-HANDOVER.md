@@ -2309,3 +2309,18 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 2. Review inline application scripts for unintended logic changes while excluding localized UI strings from the comparison.
 3. Complete browser-based interaction, responsive, theme and accessibility tests on the local HTTP preview.
 4. Keep production release blocked until the remaining checks pass and Ali explicitly approves deployment.
+
+
+## Game and typing-tool structural parity — 2026-12-01
+
+- Compared English, Spanish and French DOM ID sets and external script source sets for Math Sprint, Word Scramble, Reaction Time Test and Typing Test.
+- All four game/typing triplets passed: IDs matched exactly across EN/ES/FR, and external script source sets matched exactly. Per-page ID counts were 58, 57, 40 and 35 respectively.
+- Combined deep static structure sampling now covers 12 triplets (36 HTML files): four calculators/converters, four utility tools and four games/typing tools. All 12 triplets retained identical DOM ID sets and external script dependencies across locales.
+- This does not prove runtime game state, scoring, timer behavior, input validation, reset behavior or browser/mobile presentation. Those remain functional browser tests.
+- No source or application logic was changed. No Actions workflow, merge, deployment, publishing-branch change or `main` modification occurred.
+
+### Next QA actions
+1. Continue DOM and dependency parity sampling for remaining AI/text tools and selected content pages.
+2. Inspect inline application scripts for logic drift without changing intentional localized UI text.
+3. Perform browser-based functional, responsive, theme and accessibility checks using the local HTTP preview.
+4. Keep production release blocked until all remaining checks pass and Ali explicitly approves deployment.
