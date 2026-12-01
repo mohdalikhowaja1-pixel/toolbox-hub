@@ -2196,3 +2196,14 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - The latest complete validator has NOT been executed. The prior run is not a valid pass for current branch head. Do not claim the full validator passed.
 - To honor Ali's security instruction, no third-party app/browser profile was authorized and no external account access was granted. Available GitHub integration is read-only for workflow dispatch; no run was triggered and no failure notification was generated.
 - Current next action: obtain a safe local full checkout under Ali's control or another already-authorized execution path, run node scripts/validate-multilingual.js and XML parsing against commit 2db66c77c608ffd5954388abdd67281ec878018c, capture complete output, fix any current findings on multilingual-expansion, then re-run. Production, main, and publishing branch remain unchanged.
+
+
+## Local full-validator execution reported by Ali — 2026-12-01
+
+- Ali ran the XML parser and `node scripts/validate-multilingual.js` from the downloaded `toolbox-hub-multilingual-expansion (1)` folder.
+- Reported output: `Sitemap XML passed` and `PASSED: multilingual static validation`.
+- Validator summary: 168 URLs total; 56 English, 56 Spanish, 56 French; 24 blog articles; 56 identifier triplets.
+- This is a successful local static-validator run and closes the previous blocker requiring a full validator execution in a complete local source folder.
+- The preceding `git pull origin multilingual-expansion` command failed with `fatal: not a git repository`, because the extracted ZIP folder has no `.git` directory. Therefore the exact source commit tested cannot be verified from that folder. Do not attribute this result to a specific Git commit until the ZIP's source revision is confirmed.
+- Next: confirm which branch ZIP was downloaded from and its source revision if possible; then proceed with browser/mobile, accessibility/theme and real application-interaction testing. Full linguistic/native-speaker QA and production HTTP/indexability checks remain outstanding.
+- No GitHub Actions workflow was dispatched, no third-party access was authorized, and no merge, deployment, publishing-branch change or `main` modification occurred.
