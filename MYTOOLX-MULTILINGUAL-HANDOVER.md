@@ -2399,3 +2399,9 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - The live / versus /index.html redirect observation is conflicting across browser automation and fetch extraction. Do not modify canonical or hosting redirect until raw HTTP headers/configuration are verified.
 - Recommended development-only work after that verification: normalize English homepage anchors to / and scope the payment-fee calculator to USD domestic pricing while separating contract-currency selection. Preserve formulas/design; test all three languages.
 - No source files or live site were changed. Continue on multilingual-expansion only; no merge or deployment without explicit permission.
+
+
+## Backlink prospect research update — 2026-12-01
+
+- The SEO research handover now contains a vetted submission order: The Tool Directory, Product Hunt, SaaSHub, AlternativeTo, optional Ignlab Launch, conditional DevTools Daily for a single developer tool, and DevHunt free listing only.
+- No listings were submitted and no accounts were created. Avoid bulk directory submissions and paid dofollow links.
