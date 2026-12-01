@@ -492,3 +492,18 @@ A web search for exact MyToolX mentions surfaced the existing DEV Community arti
 7. DevHunt free listing only; no paid launch package.
 
 No listing has been submitted and no account has been created in this research batch.
+
+
+### Fee Calculator metadata and content-depth review
+
+All three language versions were checked for title, description, FAQ headings and outbound provider sources.
+
+- English title: 45 characters; description: 154 characters.
+- Spanish title: 55 characters; description: 129 characters.
+- French title: 50 characters; description: 137 characters.
+- Each page has three external links, but none points to the official Stripe or PayPal pricing pages.
+- The FAQ asks whether the currency selector applies to both calculators and answers yes. That wording is incomplete because the symbol changes in the payment-fee panel while the underlying fixed fee remains USD-based.
+- The visible FAQ content is limited. A later content update could explain domestic versus international transactions, currency conversion, and why fees differ by account market and payment type. Do not expand with generic filler.
+- The existing English title is concise and includes freelance fee/rate intent. Avoid changing it before the tool's currency behavior and query ownership are settled.
+
+Recommendation: preserve the current title/description for now. Correct the functional scope and FAQ wording first, add official source links and a last-verified date, then review GSC query/page data after the launch baseline has matured.
