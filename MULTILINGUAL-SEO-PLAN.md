@@ -287,3 +287,43 @@ No OpenSEO audit, live-site recheck, production merge, deployment, publishing-br
 - Each new link sits beside relevant explanatory copy, uses localized descriptive anchor text, and points to the matching language version of the guide. The guide-to-tool return links were checked and are present in all 33 corresponding guide pages.
 - All 33 changed tool pages retain exactly one canonical, four hreflang declarations and one H1. No app logic, calculations, game mechanics, controls, IDs, event handlers, CSS classes, schema or metadata were changed.
 - This is source-level link-coverage verification only. No OpenSEO audit, live-site check, merge, deployment, publishing-branch change or `main` modification occurred.
+
+
+## Fee Calculator USD-only accuracy correction — 2026-12-01
+
+### Scope and files
+- Updated the existing Fee Calculator in all three language versions on `multilingual-expansion` only:
+  - `fee-calculator.html`
+  - `es/fee-calculator.html`
+  - `fr/fee-calculator.html`
+- Production, `safe-maintenance-audit`, and `main` were not changed. No merge or deployment was performed.
+
+### Payment-fee model
+- The Payment Fee Calculator now explicitly uses USD and standard US domestic assumptions. Its input labels, placeholder, rate note and output symbols remain in USD regardless of the currency selected elsewhere on the page.
+- The currency selector is now labelled for Contract Earnings only. The Contract Earnings calculations continue to use the selected USD, EUR, GBP, PKR or INR symbol as before.
+- Stripe estimate retained: 2.9% + $0.30 for successful US domestic online card transactions. Official pricing: https://stripe.com/pricing
+- PayPal estimate retained: 3.49% + $0.49 for standard US domestic PayPal payments. The provider option is now labelled “PayPal payments (US domestic)” to distinguish PayPal wallet payments from PayPal's separate card checkout products. Official fees: https://www.paypal.com/business/paypal-business-fees
+- The existing forward and reverse fee formulas, payment mode toggles, contract calculations, clear/reset behavior, and UI IDs were preserved. The payment output symbol is fixed to USD; the contract calculator still reads the selected currency.
+
+### Content, SEO and trust
+- Updated EN/ES/FR title and meta description to target payment fee calculator and freelance rate intent without promising international fee coverage. Each title is <=60 characters and each meta description <=160 characters.
+- Synchronized Open Graph and Twitter titles/descriptions with the primary metadata.
+- Rewrote the visible explanation with accurate $100 examples: Stripe estimate $3.20; PayPal estimate $3.98.
+- Added direct links to the official Stripe and PayPal pricing pages in all three language versions.
+- Replaced the inaccurate statement that one currency selector applies to both calculators. Added localized guidance that payment fees are USD-only and contract earnings use the selected currency.
+- Added four localized FAQs and synchronized the FAQPage JSON-LD exactly with visible FAQ questions and answers. Corrected the pre-existing English-only FAQ answers in the Spanish and French structured data.
+- Corrected a malformed extra closing angle bracket in the Spanish Open Graph description tag and the French Product/SoftwareApplication offer's `priceDevise` property to `priceCurrency`.
+
+### Source validation performed
+- All three pages retain exactly one canonical, four hreflang declarations and one H1.
+- All JSON-LD scripts parse as JSON; each FAQPage has four entries matching the four visible FAQs exactly.
+- No duplicate HTML IDs were found.
+- Payment function uses a fixed USD symbol; contract calculation still reads `getCurrency()`.
+- Existing payment and contract calculation functions remain present: `calcPaymentFee`, `calcContract1`, `calcContract2`, `calcContract3`, `onCurrencyChange`, and `clearFeeAll`.
+- Confirmed expected formula examples: $100 Stripe payment => $3.20 estimated fee and $96.80 net; $100 PayPal payment => $3.98 estimated fee and $96.02 net. To receive $100 net, estimated invoice amounts are $103.30 for Stripe and $104.12 for PayPal.
+- The source-only checks do not replace a local browser regression test. Do not claim live functionality has been tested; production remains unchanged.
+
+### Next steps
+1. Finish remaining SEO development source work and the consolidated static validation pass before any OpenSEO recrawl or live indexing review, as requested.
+2. Run local browser tests for both fee modes, provider switching, all five contract currencies, reset behavior, mobile layout and console errors.
+3. After the full development work is complete, ask for explicit permission before production merge/deployment. Then allow crawling time before the next OpenSEO audit.
