@@ -1,0 +1,45 @@
+name: Homepage image optimization preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homepage-image-optimization-preview
+  cancel-in-progress: false
+
+jobs:
+  generate-preview:
+    name: Generate non-destructive responsive image previews
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out selected development branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install isolated image processor
+        run: |
+          mkdir -p "$RUNNER_TEMP/mtx-image-tools"
+          npm install --prefix "$RUNNER_TEMP/mtx-image-tools" --no-save sharp@0.34.5
+
+      - name: Generate separate WebP derivatives and report
+        env:
+          SHARP_MODULE_PATH: ${{ runner.temp }}/mtx-image-tools/node_modules/sharp
+        run: node scripts/preview-homepage-image-optimization.cjs
+
+      - name: Upload preview files for visual inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: mytoolx-homepage-image-optimization-preview
+          path: image-optimization-preview/
+          if-no-files-found: error
+          retention-days: 7
