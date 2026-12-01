@@ -439,7 +439,7 @@
                 <!-- LEFT: FORM -->
                 <div class="cv-editor space-y-6 min-w-0">
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">1. Informations personnelles</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">1. Informations personnelles</h2>
                         <div class="space-y-3">
                             <input type="text" id="inpName" oninput="updateCV()" aria-label="Nom complet" placeholder="Nom complet" class="input-field w-full p-3 rounded-xl text-sm font-bold" autocomplete="name">
                             <input type="text" id="inpTitle" oninput="updateCV()" aria-label="Intitulé professionnel" placeholder="Intitulé professionnel (p. ex. comptable senior)" class="input-field w-full p-3 rounded-xl text-sm" autocomplete="organization-title">
@@ -453,7 +453,7 @@
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">2. Résumé professionnel</h3>
+                            <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">2. Résumé professionnel</h2>
                             <button type="button" data-fix-for="inpSummary" onclick="fixWithAI('inpSummary', this)" class="text-[10px] font-bold text-indigo-500 hover:text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md border border-indigo-100 flex items-center gap-1">✨ Relecture rapide</button>
                         </div>
                         <textarea id="inpSummary" oninput="updateCV()" rows="3" aria-label="Résumé professionnel" placeholder="Bref aperçu de votre expérience..." class="input-field w-full p-3 rounded-xl text-sm" autocomplete="off"></textarea>
@@ -461,7 +461,7 @@
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">3. Expérience professionnelle</h3>
+                            <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">3. Expérience professionnelle</h2>
                             <button type="button" aria-label="Ajouter une expérience professionnelle" onclick="addExperience()" class="btn-3d btn-chip px-2 py-1 text-[10px] font-bold">+ Ajouter</button>
                         </div>
                         <div id="experienceContainer" class="space-y-4"></div>
@@ -469,29 +469,29 @@
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">4. Formation</h3>
+                            <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">4. Formation</h2>
                             <button type="button" aria-label="Ajouter une formation" onclick="addEducation()" class="btn-3d btn-chip px-2 py-1 text-[10px] font-bold">+ Ajouter</button>
                         </div>
                         <div id="educationContainer" class="space-y-4"></div>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">5. Compétences</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">5. Compétences</h2>
                         <textarea id="inpSkills" oninput="updateCV()" rows="2" aria-label="Compétences, séparées par des virgules" placeholder="p. ex. gestion de projet, analyse de données, Python" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">6. Certifications</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">6. Certifications</h2>
                         <textarea id="inpCerts" oninput="updateCV()" rows="2" aria-label="Certifications, séparées par des virgules ou des lignes" placeholder="p. ex. certification PMP (2022)" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">7. Langues</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">7. Langues</h2>
                         <input type="text" id="inpLangs" oninput="updateCV()" aria-label="Langues, séparées par des virgules" placeholder="p. ex. anglais (langue maternelle), espagnol (courant)" class="input-field w-full p-3 rounded-xl text-sm">
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">8. Références</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">8. Références</h2>
                         <textarea id="inpRefs" oninput="updateCV()" rows="2" aria-label="Références" placeholder="p. ex. disponibles sur demande" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
                 </div>
