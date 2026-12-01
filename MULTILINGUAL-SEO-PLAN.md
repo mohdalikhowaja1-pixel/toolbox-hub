@@ -226,3 +226,23 @@ Remaining OpenSEO items: 15 informational heading-order findings, 119 URLs not c
 The 15 OpenSEO heading-order warnings were reviewed and corrected in development across EN/ES/FR homepages, blog indexes, CV Maker, Grammar Checker and WordStorm. Static verification re-fetched all 15 files and found zero skipped heading levels. One canonical and four hreflang declarations remain on each affected page. CSS classes were preserved; no application logic was changed. See `MYTOOLX-SEO-RESEARCH-HANDOVER.md` for exact changes and limitations.
 
 Next: validate rendered pages on desktop/mobile and perform a single fresh OpenSEO crawl after the remaining crawl-coverage work is planned. Production remains unchanged.
+
+
+## Contextual internal-link batch — 2026-12-01
+
+Implemented 12 development-only contextual links across EN/ES/FR in the following related tool journeys:
+- Article Outline → AI Prompt Studio, with localized copy explaining that users can prepare a structured prompt before drafting.
+- AI Prompt Studio → Article Outline, with localized copy explaining how to organize H1/H2/H3 headings for a blog article.
+- AI Bio Generator → Grammar Checker, recommending a spelling and grammar review before publishing a bio.
+- Grammar Checker → Text & Word Suite, recommending a word and character count after proofreading.
+
+The links were inserted into relevant explanatory paragraphs, not merely the shared footer or tool-navigation area. Anchor text is localized and descriptive. Existing guide links, CSS classes, canonical tags, hreflang declarations and app functionality were preserved.
+
+Files changed:
+`article-outline.html`, `prompt-studio.html`, `ai-bio-generator.html`, `grammar-checker.html` and their `es/` and `fr/` counterparts (12 total).
+
+Source re-fetch verification confirmed each new localized destination link is present, each page retains exactly one canonical and four hreflang declarations. Existing keyword ownership remains distinct: Article Outline owns outline planning, Prompt Studio owns prompt creation, AI Bio Generator owns bio drafting, Grammar Checker owns proofreading, and Text Suite owns word/character counting.
+
+Existing contextual links in the other priority clusters were reviewed and retained: Fee Calculator ↔ freelance finance guide; CV Maker ↔ ATS CV guide and Text Suite; Image Compressor ↔ image compression guide; Text Suite ↔ its usage guide. No redundant duplicate links were added to those pages.
+
+No OpenSEO audit, live-site recheck, merge or deployment was performed, per the user's instruction to defer audit checks until all development work is complete. Production and `main` remain unchanged.
