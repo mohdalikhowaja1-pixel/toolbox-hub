@@ -1,0 +1,89 @@
+# MyToolX Performance Optimization Handover
+
+Date: 2026-12-01
+Working branch: `multilingual-expansion`
+Publishing branch: `safe-maintenance-audit`
+Production status: unchanged. No live files, publishing branch, or `main` changes were made during this investigation.
+
+## User requirements
+
+- Improve mobile performance before starting Search Console and Bing Webmaster indexing work.
+- Preserve the quality and visual appearance of all product images.
+- Do not risk the live website, current page design, language switcher, app logic, analytics, or advertising behavior.
+- Keep original full-resolution product artwork intact.
+- Do not merge or deploy without explicit user approval.
+
+## Performance reports reviewed
+
+### PageSpeed Insights report supplied by the user
+Report generated 2026-11-30.
+
+- Desktop Performance: 95/100.
+- Mobile Performance: 71/100.
+- Desktop FCP: 0.3 s; LCP: 0.3 s; Speed Index: 0.8 s; TBT: 180 ms; CLS: 0.001.
+- Mobile FCP: 4.4 s; LCP: 4.4 s; Speed Index: 5.9 s; TBT: 80 ms; CLS: 0.
+- Estimated mobile opportunities: image delivery approximately 2,652 KiB; cache lifetimes approximately 2,489 KiB; unused JavaScript approximately 260 KiB; render-blocking requests approximately 150 ms.
+- Mobile page transfer reported at approximately 3,285 KiB.
+- Field Core Web Vitals data was not supplied in that report.
+
+### OpenSEO audit
+Project: MyToolX
+Project ID: `a06f3993-de74-440a-865a-0f40f678f61e`
+Audit ID: `182f952a-a667-400f-94eb-745b7b90a3b5`
+Audit completed 2026-12-01; 50 of 50 configured crawl pages checked.
+
+- Homepage desktop Lighthouse Performance: 99/100.
+- Accessibility: 96/100; Best Practices: 100/100; SEO: 100/100.
+- Desktop LCP: 833.5 ms; TTFB: 139 ms; CLS: 0.00136.
+- Mobile Lighthouse results were unavailable because the audit exhausted its OpenSEO credits. Do not report these as passed.
+- Desktop Lighthouse found approximately 277 KiB of unused JavaScript. Main listed sources were AdSense (about 138 KiB wasted), Google Tag Manager/gtag (about 77 KiB), and Funding Choices (about 38 KiB).
+- Desktop cache-lifetime opportunity was approximately 28 KiB and included styles.css, lang-switcher.js, and a third-party AdSense script.
+- Render-blocking requests included styles.css and lang-switcher.css.
+- No slow-response issues were reported in this crawl.
+- The crawler reached its 50-page limit; 119 URLs were not crawled.
+- Separate non-performance SEO notes: 15 heading-order skips, 11 meta descriptions over the recommended length, and 6 title tags over the recommended length. These should be handled as a separate SEO cleanup batch, not mixed into performance changes.
+
+## Source inspection findings
+
+### Language switcher
+- `lang-switcher.js` is approximately 2 KiB.
+- It does not perform network availability probes or fetch checks.
+- It reads the reciprocal hreflang links and navigates to the matching language path on the current origin.
+- Do not rewrite it merely to chase a PageSpeed score. A language change performs a normal page navigation; perceived delay may be destination-page loading rather than switcher execution. Verify on mobile before changing behavior.
+
+### Product images
+The four product cover assets used on the homepages and Premium pages were inspected from GitHub on both `multilingual-expansion` and `safe-maintenance-audit`. The blob SHAs match across those branches.
+
+Important binary-format finding: despite their `.webp` filenames, all four checked files begin with the JPEG signature (`FF D8 FF`) and their JPEG SOF headers identify them as JPEG images. This is a byte-level source finding; it is not an HTTP response-header measurement.
+
+| Asset | Bytes | Approx. size | JPEG dimensions |
+|---|---:|---:|---:|
+| `cv-bundle-cover.webp` | 681,668 | 666 KiB | 1376 × 768 |
+| `excel-bundle-cover.webp` | 612,562 | 598 KiB | 1376 × 768 |
+| `freelancer-kit-thumbnail.webp` | 626,322 | 612 KiB | 1408 × 768 |
+| `ai-vault-cover.webp` | 824,319 | 805 KiB | 1408 × 768 |
+
+Combined source size: 2,744,871 bytes (approximately 2.62 MiB), close to the PageSpeed mobile image-delivery estimate.
+
+- All four assets are used by the English, Spanish, and French homepage teaser cards.
+- The same original assets are also used on the three Premium pages and in their product structured data.
+- Homepage teaser image elements use lazy loading and have no responsive `srcset`.
+- Original images must not be overwritten, recompressed in place, or replaced with visibly degraded versions.
+
+## Safe optimization plan
+
+1. Preserve the four original product-cover assets and all Premium page references.
+2. Produce separate homepage-only responsive derivatives from the original sources. Candidate target: approximately 640 px wide, maintaining each original aspect ratio, with high-quality WebP encoding (start around quality 92–95, then visually and objectively compare).
+3. Check the generated derivatives against the originals at actual mobile and desktop card sizes. Reject any version showing visible text, edge, color, or detail degradation. Record dimensions, format, byte savings, and quality comparison.
+4. Update only the three homepage files (English root, `es/index.html`, `fr/index.html`) to use the derived thumbnail assets, with appropriate intrinsic dimensions and responsive loading. Keep Premium pages and original structured-data image URLs unchanged.
+5. Do not change AdSense, Funding Choices, Google Tag Manager, analytics event timing, or consent behavior solely to improve Lighthouse. Their behavior and revenue/measurement implications must be protected.
+6. Keep CSS render-blocking behavior unless a tested critical-CSS strategy proves safe. Do not use asynchronous CSS loading that causes flashes or layout shifts.
+7. Test all three homepages on desktop and mobile, including image visual quality, no broken image requests, no layout shift, language switcher, theme toggle, console errors, and network failures.
+8. Re-run the same PageSpeed mobile/desktop tests and compare like-for-like results. Do not promise a target score before measurement.
+9. Update this handover with exact changed paths, blob/commit SHAs, measured byte savings, test results, and remaining issues.
+
+## Release gate
+
+No performance change has been made yet. The live website, publishing branch, and `main` remain unchanged. Any proposed performance batch must be committed only to `multilingual-expansion`, validated there, and held for explicit user approval before merge or deployment.
+
+After performance work is complete and approved for release, proceed to Google Search Console and Bing Webmaster sitemap submission, crawl inspection, and indexing checks.
