@@ -2251,3 +2251,17 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 2. Run the user's local HTTP preview through representative desktop/mobile widths and test switcher navigation between EN/ES/FR, theme coexistence and keyboard focus.
 3. Continue application behavior regression on calculators, generators, converters, games and PDF/image tools.
 4. Keep all release actions blocked pending full QA and Ali's explicit approval.
+
+
+## Calculator and utility shell QA — 2026-12-01
+
+- Continued the source-level header/switcher audit on 8 additional page triplets (24 HTML files): Fee Calculator, Loan EMI, SIP Calculator, Unit Converter, QR Code Generator, Image Compressor, Base64 Tool and JSON Formatter.
+- All 24 files passed the same structural shell checks: correct `html lang`, exactly one shared switcher CSS reference, exactly one shared switcher JS reference, `#themeToggle`, site header, four hreflang alternates and responsive viewport meta.
+- Combined representative shell audit so far: 20 page triplets / 60 HTML files checked (12 earlier triplets plus these 8); all checked files have the required shared switcher/header markup and metadata counts.
+- These are source inspections only. No browser execution, mobile viewport screenshots, real calculations, file processing, clipboard, download or game interactions were performed in this batch. No application logic or page source was changed.
+- Latest handover update commit before this batch: `41b9f4c0c0c574ba0185d14c99db87c83f2b9289`. No workflow dispatch, merge, deployment, publishing-branch change or `main` modification occurred.
+
+### Next batch
+- Continue representative shell checks on remaining tool/game pages and article triplets.
+- Then move to deeper functional parity checks for calculators and utilities, prioritizing boundary values, error states, copy/download and browser-only versus external-service behavior.
+- Browser/mobile visual QA still requires a real browser session against the local HTTP preview; localhost confirmation alone does not certify every viewport/page.
