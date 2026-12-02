@@ -351,3 +351,12 @@ No OpenSEO audit, live-site recheck, production merge, deployment, publishing-br
 - All four inline JavaScript blocks on each of the three pages parsed successfully. Static checks confirmed initial disabled USD state, fixed-USD Payment Fee tab, unlocked Contract Earnings tab, preserved contract currency, and USD-only payment calculations.
 - Development commits: EN `68d9e5b3940b936d461b7b9d6b3c8ec9f6b6f935`; ES `151be019edbacff925cc8db1dcb4ac8db4727cae`; FR `fc6791f66f11786a59e26a9e785dcaa89c8b27b2`.
 - Production has not been changed. Do not merge or deploy this refinement without explicit approval. Browser verification on a preview/local HTTP server remains pending.
+
+
+## Production Fee Calculator update and development naming cleanup (2026-12-02)
+- User confirmed the tab-specific currency behavior works in local browser testing.
+- Focused PR #3 was squash-merged into `safe-maintenance-audit`: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/3. Production commit: `f39387346cd728f56a22b559a11fdc64167f11a3`. Only EN, ES, and FR Fee Calculator HTML pages were included. The full `multilingual-expansion` branch was not merged.
+- On `multilingual-expansion`, the canonical app name `Freelance Fee & Rate Calculator` is now used in the English browser title, Open Graph/Twitter title, JSON-LD app name, feedback app label, and footer app link. Spanish and French JSON-LD app names and feedback app labels use the same exact canonical name. Their translated SEO/page content remains localized.
+- Feedback's stable technical identifier `targetPageId="fee-calculator"` and `payload.targetPageId="fee-calculator"` were deliberately preserved to avoid breaking existing feedback aggregation. The display name is changed; the backend slug is not.
+- Scanned all 56 Spanish HTML pages on `multilingual-expansion` for heading tags whose text begins with `¿`. Four were found in `es/fee-calculator.html` FAQ headings and removed. Closing question marks remain; body copy and JavaScript were not changed. No other matching Spanish HTML headings were found by this scan.
+- Development changes are not live. Next: run the targeted static checks and local HTTP browser regression on EN/ES/FR Fee Calculator, verify feedback form display and submit payload, then continue remaining calculator boundary/formula QA. Do not deploy without approval.
