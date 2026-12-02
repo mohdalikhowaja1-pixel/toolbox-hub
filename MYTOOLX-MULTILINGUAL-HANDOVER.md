@@ -2641,3 +2641,35 @@ No OpenSEO audit, live-site recheck, production merge, deployment, publishing-br
 - The isolated production naming release was merged via PR #4 to `safe-maintenance-audit` (production commit `81fcb76aeb10f75d8c2cc9cfc343d347161af06d`). GitHub Pages build, status-report and deploy jobs completed successfully in run `46847038072`. This did not merge the wider development branch or modify `main`.
 - Limits: these are source-level checks, not a fresh local browser interaction test of feedback submission or a live visual/HTTP verification. The full multilingual validator has not yet been run against a complete checkout.
 - Next: complete the repository-wide static validator and remaining translation/app-behavior QA in batches. Keep OpenSEO recrawl and broader live indexing review deferred until development work is complete, as previously requested. Keep production publishing branch and `main` protected from unrelated development changes.
+
+
+## Four-guide translation and metadata QA batch — 2026-12-02
+
+### Scope
+Rechecked all 12 files in the English, Spanish and French triplets:
+- `blog-math-sprint.html`
+- `blog-wordstorm.html`
+- `blog-word-scramble.html`
+- `blog-reaction-time.html`
+
+### Corrections made
+- Localized four residual English related-guide link labels in Spanish/French Word Scramble and Reaction Time articles. Only visible anchor text changed; localized destination URLs and CSS classes were preserved.
+- Refined title and meta description in the eight Spanish/French pages. All titles now fall between 49 and 55 characters and all descriptions between 140 and 154 characters, consistent with the editorial targets in the SEO plan.
+- Synchronized Open Graph and Twitter title/description values with the primary title and meta description on all 12 pages, including four English pages whose social titles/descriptions previously differed.
+- Removed the leading Spanish inverted question mark from the decorative-emoji-prefixed Reaction Time guide H1 and synchronized its Article JSON-LD headline. Other grammatically correct Spanish question marks inside parenthetical heading copy were retained.
+
+### Source verification
+- All 12 pages have exactly one canonical, four reciprocal hreflang links, one H1, no duplicate HTML IDs, and two valid JSON-LD blocks.
+- All 12 pages have synchronized title/description social metadata.
+- All four previously mixed-language related-guide labels now use localized Spanish/French wording. Their href destinations remain in the matching language folder.
+- Re-scanned Spanish headings in the sitemap page inventory in batches. The only heading with a leading inverted question mark after a decorative emoji was the Reaction Time guide H1, now corrected. Other occurrences are inside grammatically correct parenthetical questions or follow explanatory text and were not altered.
+- No application logic, game mechanics, IDs, event handlers, CSS classes, canonical URLs or hreflang destinations were changed.
+
+### Development commits
+- Localized related-link labels: `c351dbcd850fd024306f519d82c1708636f22e2a`, `122ded9e9c654a13d4ba3fa6c986f8b5dbd1f53c`, `310a73e5419ac2fd57c0781ff9af76ce08d4b42e`, `51a5bd34185982e7405e08dab0f493b2f284a1`.
+- Localized metadata: `bb2da782a4b48bab7be41efd38f43077353b6d7d`, `18dec08a1feda2696642066631b6812c43658cbb`, `f9247189938b3e339f13f85ba9fa85da9a463f87`, `fa4b7dd1273abb848a40c34ec98729d14337993c`, `787012419866474bc389da8d85066ec4a61c2af4`, `4bb471210cca26939673bf4d4aaebdd71abe1656`, `89340e6f9fbb559c303b466d40acd0f7968265b4`, `5f8fbf7ffcf46d3a9340f94208cab7e4ea5a36f5`.
+- English social metadata synchronization: `b787f55a7d362abf902a9cf273ed2241df30f14b`, `8797a8debd5e10855722c116108523b8fa6a0e3a`, `6247908685663612605be668fc3424cc959bdac1`, `eb36f80b565fd74fc919fd3ecb7e260a7bdfd7ae`.
+- Spanish Reaction Time H1/schema correction: `d8b43c3804290961b18ee02b5e7cb3d6bc7a4a77`.
+
+### Limits and next work
+This is source-level QA only. It does not replace native-level proofreading, local browser/mobile testing, console/network inspection, or a full repository validator run. Continue remaining translation and application-behavior QA before the final consolidated static validation and any OpenSEO recrawl. Production publishing branch and `main` remain unchanged by this development batch.
