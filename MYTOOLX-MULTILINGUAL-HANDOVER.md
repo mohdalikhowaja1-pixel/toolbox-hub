@@ -2628,3 +2628,16 @@ No OpenSEO audit, live-site recheck, production merge, deployment, publishing-br
 - Feedback's stable technical identifier `targetPageId="fee-calculator"` and `payload.targetPageId="fee-calculator"` were deliberately preserved to avoid breaking existing feedback aggregation. The display name is changed; the backend slug is not.
 - Scanned all 56 Spanish HTML pages on `multilingual-expansion` for heading tags whose text begins with `¿`. Four were found in `es/fee-calculator.html` FAQ headings and removed. Closing question marks remain; body copy and JavaScript were not changed. No other matching Spanish HTML headings were found by this scan.
 - Development changes are not live. Next: run the targeted static checks and local HTTP browser regression on EN/ES/FR Fee Calculator, verify feedback form display and submit payload, then continue remaining calculator boundary/formula QA. Do not deploy without approval.
+
+
+## Targeted Fee Calculator naming and metadata QA — 2026-12-02
+
+- Re-fetched and checked the current EN/ES/FR source files on `multilingual-expansion`: `fee-calculator.html`, `es/fee-calculator.html`, and `fr/fee-calculator.html`.
+- All three pages have exactly one canonical, four reciprocal hreflang links, one H1, no duplicate HTML IDs, and valid JSON-LD.
+- SEO title/description lengths are within the planned limits: EN title 45 / description 139 characters; ES title 51 / description 134; FR title 47 / description 138.
+- All three pages retain the same stable feedback technical identifier `fee-calculator` in both the form target and submit payload. The canonical display name `Freelance Fee & Rate Calculator` is present in the intended English metadata/schema/footer/feedback locations and in the localized pages' app schema and feedback labels.
+- Existing calculator functions remain present in all three files: `calcPaymentFee`, `calcContract1`, `calcContract2`, `calcContract3`, `onCurrencyChange`, and `clearFeeAll`. No duplicate IDs or source-level evidence of renamed calculation handlers was found.
+- Rechecked Spanish heading text by extracting actual H1-H6 contents: no heading begins with or contains the inverted opening question mark `¿`. An earlier broad regex match was a false positive; no source correction was needed.
+- The isolated production naming release was merged via PR #4 to `safe-maintenance-audit` (production commit `81fcb76aeb10f75d8c2cc9cfc343d347161af06d`). GitHub Pages build, status-report and deploy jobs completed successfully in run `46847038072`. This did not merge the wider development branch or modify `main`.
+- Limits: these are source-level checks, not a fresh local browser interaction test of feedback submission or a live visual/HTTP verification. The full multilingual validator has not yet been run against a complete checkout.
+- Next: complete the repository-wide static validator and remaining translation/app-behavior QA in batches. Keep OpenSEO recrawl and broader live indexing review deferred until development work is complete, as previously requested. Keep production publishing branch and `main` protected from unrelated development changes.
