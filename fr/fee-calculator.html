@@ -269,8 +269,8 @@
 
             <div class="flex items-center justify-between gap-3 flex-wrap mb-4 pb-4 border-b" style="border-color: var(--card-border);">
                 <div class="flex items-center gap-2">
-                    <label for="feeCurr" class="text-xs font-bold uppercase tracking-wider muted">Devise des contrats</label>
-                    <select id="feeCurr" onchange="onCurrencyChange()" class="input-field px-3 py-2 rounded-xl text-xs font-semibold" aria-label="Devise réservée aux revenus contractuels">
+                    <label id="feeCurrLabel" for="feeCurr" class="text-xs font-bold uppercase tracking-wider muted">Devise de paiement (fixe)</label>
+                    <select id="feeCurr" onchange="onCurrencyChange()" class="input-field px-3 py-2 rounded-xl text-xs font-semibold" aria-label="Devise de paiement (fixe)" disabled>
                         <option value="$">USD ($)</option>
                         <option value="€">EUR (€)</option>
                         <option value="£">GBP (£)</option>
@@ -781,11 +781,16 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         var feeMode = 'net';
         var lastValues = { fee: null, receive: null, invoice: null, w: null, m: null, y: null, h2: null, a2: null, h3: null, m3: null };
 
-        function getCurrency() { return document.getElementById('feeCurr').value || '$'; }
+        var contractCurrency = '$';
+
+        function getCurrency() { return contractCurrency || '$'; }
 
         function onCurrencyChange() {
-            lastValues = { fee: null, receive: null, invoice: null, w: null, m: null, y: null, h2: null, a2: null, h3: null, m3: null };
-            calcPaymentFee(); calcContract1(); calcContract2(); calcContract3();
+            var selector = document.getElementById('feeCurr');
+            if (!selector.disabled) contractCurrency = selector.value || '$';
+            lastValues.w = null; lastValues.m = null; lastValues.y = null;
+            lastValues.h2 = null; lastValues.a2 = null; lastValues.h3 = null; lastValues.m3 = null;
+            calcContract1(); calcContract2(); calcContract3();
         }
         window.onCurrencyChange = onCurrencyChange;
 
@@ -810,11 +815,22 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         function switchMainTab(tab) {
             var feeBtn = document.getElementById('tabFeeBtn'), contractBtn = document.getElementById('tabContractBtn');
             var contentFee = document.getElementById('contentFee'), contentContract = document.getElementById('contentContract');
+            var currencySelect = document.getElementById('feeCurr');
+            var currencyLabel = document.getElementById('feeCurrLabel');
             if (tab === 'fee') {
+                if (!currencySelect.disabled) contractCurrency = currencySelect.value || '$';
+                currencySelect.value = '$';
+                currencySelect.disabled = true;
+                currencySelect.setAttribute('aria-label', 'Devise de paiement (fixe)');
+                currencyLabel.textContent = 'Devise de paiement (fixe)';
                 feeBtn.className = "btn-3d btn-accent px-4 py-2 text-xs font-bold flex items-center gap-1.5"; feeBtn.setAttribute('aria-selected', 'true');
                 contractBtn.className = "btn-3d btn-chip px-4 py-2 text-xs font-bold flex items-center gap-1.5"; contractBtn.setAttribute('aria-selected', 'false');
                 contentFee.classList.remove('hidden'); contentContract.classList.add('hidden');
             } else {
+                currencySelect.disabled = false;
+                currencySelect.value = contractCurrency || '$';
+                currencySelect.setAttribute('aria-label', 'Devise des contrats');
+                currencyLabel.textContent = 'Devise des contrats';
                 contractBtn.className = "btn-3d btn-accent px-4 py-2 text-xs font-bold flex items-center gap-1.5"; contractBtn.setAttribute('aria-selected', 'true');
                 feeBtn.className = "btn-3d btn-chip px-4 py-2 text-xs font-bold flex items-center gap-1.5"; feeBtn.setAttribute('aria-selected', 'false');
                 contentContract.classList.remove('hidden'); contentFee.classList.add('hidden');
