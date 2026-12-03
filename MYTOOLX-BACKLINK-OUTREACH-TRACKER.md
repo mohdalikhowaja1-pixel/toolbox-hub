@@ -1,5 +1,16 @@
 # MyToolX Backlink and Discovery Outreach Tracker
 
+## Current outreach checkpoint — 2026-12-03
+
+- No external directory or community submission has been made from this tracker. No new account has been created and no payment has been made.
+- OpenSEO balance on Dec 3: 3 credits. A fresh backlink overview costs approximately 50 credits; do not run paid backlink calls until credits are restored or the owner approves a plan.
+- Historical OpenSEO backlink baseline: 12 backlinks from 6 referring domains (Nov 27). The user's later Google Search Console Links report showed 3 linking domains and 4 linking-page records; keep the provider snapshots separate.
+- Bing URL submission of all 168 site URLs was completed separately on Dec 2. This is indexing notification, not backlink acquisition.
+- Campaign schedule: Dec 5, 2026 to Jan 5, 2027; winner draw Jan 10, 2027. Promotion copy and UTM-tagged campaign links remain to be prepared.
+- First outreach priorities remain The Tool Directory, Product Hunt (check for an existing profile first), SaaSHub, AlternativeTo and Peerlist Launchpad. Treat listings as discovery/referral opportunities, not guaranteed ranking links.
+- Do not buy dofollow placements or use bulk backlink packages, PBNs, automated blasts, mass forum comments or exact-match anchor spam.
+
+
 Last updated: 2026-12-01
 Project: https://mytoolx.org
 Development branch: `multilingual-expansion`
