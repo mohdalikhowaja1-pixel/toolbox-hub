@@ -1,5 +1,42 @@
 # MyToolX Multilingual Expansion — Persistent Handover
 
+## Authoritative checkpoint — 2026-12-03 (after complete Spanish punctuation sweep)
+
+This checkpoint supersedes older status statements below where they conflict.
+
+### Spanish punctuation cleanup
+- Scanned all 56 HTML files in `es/` on `multilingual-expansion`.
+- Found and removed 243 occurrences of the opening inverted question mark `¿` across headings, article/body copy, FAQs, FAQPage JSON-LD, form labels, game UI strings, metadata and JavaScript-generated text.
+- Only the single `¿` character was removed. All surrounding words and code were preserved byte-for-byte.
+- Re-fetched all 56 files after commit: zero remaining `¿` occurrences.
+- Commit: `5e5e85a8e41828065de99ddf80e9b9ce5a771f7c`.
+- Post-edit syntax checks across the 56 Spanish pages: 218 inline JavaScript blocks compiled successfully; 86 JSON-LD blocks parsed successfully; no errors.
+- Additional source checks across all 56 Spanish pages passed: lang=es, one title, one description, one H1, correct canonical, four reciprocal hreflang targets, one language-switcher CSS and JS reference, and no missing same-origin href/src targets. The Spanish homepage correctly uses canonical `https://mytoolx.org/es/`.
+
+### Branch and production status
+- Development branch head: `5e5e85a8e41828065de99ddf80e9b9ce5a771f7c`.
+- Live publishing branch head: `c9f6844fba6d2f62fb05d8acaf15782caf85d80e`.
+- GitHub compare reports divergent histories: publishing branch is 6 commits ahead of development, development is 2,128 commits ahead of publishing, with 177 changed paths. There are no open pull requests.
+- The six publishing-only commits are already live: multilingual launch; Fee Calculator currency and display-name releases; and the two Dec 3 scoped punctuation/Community releases. Do not publish them again.
+- Do NOT merge the whole development branch. Future releases must be scoped from the live publishing branch after checks and explicit user approval.
+- Dec 3 production releases: PR #5 `27e7896ca6445dc9dc3111d1f8030d22a85b1def` and PR #6 `c9f6844fba6d2f62fb05d8acaf15782caf85d80e`. Both GitHub Pages deployments succeeded. The targeted live Community links and five Spanish heading fixes were verified.
+
+### Validation status
+- `.github/workflows/multilingual-validation.yml` remains manual-only (`workflow_dispatch`) to avoid repeated failure-email notifications.
+- The latest full validator run is not on the current development head. Historical Nov 29 workflow failures reported 14 sequence mismatches; targeted rechecks did not reproduce them, but this is not a substitute for the current full run.
+- The user's earlier local validator pass used a ZIP downloaded before the latest changes; do not treat it as a pass for this head.
+- The current full 168-page validator, browser/runtime regression, mobile/theme/accessibility, app/game functional tests, CV Maker PDF, external form/provider tests, and final live HTTP/indexability checks remain outstanding.
+
+### SEO, indexing, backlinks and campaign
+- Development-only SEO work still awaiting a scoped release includes 15 heading-hierarchy corrections, 6 title and 11 meta-description corrections, 385 English homepage-anchor normalizations, and 45 new contextual internal links across 15 localized page triplets, plus Text Suite guide intent/content corrections.
+- Bing URL submission: all 168 URLs were manually submitted in two batches (100 + 68) on Dec 2. The latest Bing Site Scan reported 57 pages scanned, 0 errors and 0 warnings.
+- Campaign page schedule in production is Dec 5, 2026 through Jan 5, 2027; winner draw Jan 10, 2027. EN/ES/FR pages have matching Event start/end dates.
+- Do not mark full SEO, indexing, backlink or promotion work complete. See `MYTOOLX-SEO-RESEARCH-HANDOVER.md` and `MYTOOLX-BACKLINK-OUTREACH-TRACKER.md` for the current blockers and evidence.
+
+### Next action
+Run the full current-head validator without changing the manual-only workflow unless the user approves a safe CI trigger. Then complete priority browser tests and a consolidated release review. Do not deploy further development changes before the user receives the report and explicitly approves the scoped release.
+
+
 ## Authoritative current checkpoint — 2026-12-03
 This checkpoint supersedes older status statements below where they conflict.
 
