@@ -2862,3 +2862,23 @@ Confirmed issues included:
 - Corrected them to `Tu valoración *` and `Votre évaluation *`.
 - Commits: Spanish `36ba8f9f951614ba9511d693694261f8ff02b1a4`; French `937cb52ef515f650a81e88787377776b2a40a2e1`.
 - Re-fetched both pages. The mixed-language “Your” label is absent and all inline JavaScript blocks still parse. No IDs, event handlers, rating state or submission payloads changed.
+
+
+## Grammar Checker, Text Suite and Text Summarizer logic parity — 2026-12-03
+
+### Scope
+Reviewed current English, Spanish and French source triplets:
+- `grammar-checker.html`
+- `text-suite.html`
+- `text-summarizer.html`
+
+### Results
+- JavaScript identifier-token sets match across EN/ES/FR for all three page families. No translated-only internal identifiers were found.
+- DOM ID sets and external script source sets match across each triplet.
+- All 9 pages parsed successfully across their four inline JavaScript blocks. No duplicate HTML IDs were found.
+- Reviewed processing, copy, reset, language-specific correction, status and generation functions. After normalizing localized string literals and comments, the compared function bodies match the English originals.
+- No source changes were required in this batch.
+
+### Limits and next work
+- This is static logic and syntax parity only. It does not test LanguageTool or optional AI service responses, request failures, text limits, browser clipboard permissions, generated summary quality, responsive/mobile layout or actual form submissions.
+- Continue the remaining tool families, then arrange local-browser interaction and external-service failure tests. No workflow was triggered; no production, publishing-branch or `main` changes were made.
