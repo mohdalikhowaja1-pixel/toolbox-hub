@@ -1,5 +1,22 @@
 # MyToolX Multilingual Repository Audit
 
+## Current authoritative release checkpoint — 2026-12-03
+
+This section supersedes earlier statements below that production had not yet been changed.
+
+- Production received two narrowly scoped releases on Dec 3 through PR #5 and PR #6. Both GitHub Pages deployments succeeded. `main` and the GitHub Pages publishing-source setting were not changed.
+- Live verification confirmed the Community header link on all six English/Spanish/French reaction-time and word-scramble blog pages, plus the Spanish AI Prompts, LinkedIn Bio and Reaction Time Test pages.
+- The Spanish opening-question-mark cleanup was expanded after the owner reported remaining symbols in body copy and FAQs. All 56 Spanish HTML files were scanned; 243 occurrences were removed on development branch commit `5e5e85a8e41828065de99ddf80e9b9ce5a771f7c`. Only the `¿` character was removed. All 56 files were re-fetched and contain zero remaining occurrences.
+- Post-edit Spanish source checks: 218 inline JavaScript blocks compiled; 86 JSON-LD blocks parsed; all 56 pages passed checks for language, title, description, H1, canonical, four hreflang links, language-switcher assets and same-origin local targets.
+- These latest Spanish punctuation changes are development-only and have NOT been deployed.
+- Current full 168-page validator has not been run on the latest development head. The workflow is manual-only. The previous local validator pass was from an older ZIP.
+- Latest production OpenSEO audit remains the Dec 1 crawl: 50/50 pages (free-plan cap), 33 issue rows: 15 heading-order informational findings, 11 long meta descriptions, 6 long titles and 1 crawl-page-limit warning. No critical or broken-internal-link issue appeared in that report. It is not a full 168-page audit and is not a fresh Dec 3 recrawl.
+- The corresponding heading hierarchy and metadata corrections are present in development source, not yet fully released to production. The current development/live branch histories are divergent; GitHub reports 177 changed paths. Never merge the whole development branch.
+- Still outstanding: full current-head validator, all-tool browser/runtime testing, responsive/mobile and dark/light regression, accessibility and console/network checks, CV Maker PDF, form/external-service behavior, final live HTTP/hreflang/sitemap checks, native-level translation review, and a complete post-launch indexing review.
+- Bing URL submission is complete for all 168 URLs (100 + 68). The latest Bing Site Scan reported 57 pages scanned, 0 errors and 0 warnings.
+- Do not mark the multilingual project fully QA-complete. Further production releases require a scoped PR, a passing relevant validation set, and explicit owner approval.
+
+
 **Repository:** `mohdalikhowaja1-pixel/toolbox-hub`  
 **Branch:** `multilingual-expansion`  
 **Audit date:** 2026-11-28  
