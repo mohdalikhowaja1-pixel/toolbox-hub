@@ -14,7 +14,7 @@ This checkpoint supersedes older status statements below where they conflict.
 - Additional source checks across all 56 Spanish pages passed: lang=es, one title, one description, one H1, correct canonical, four reciprocal hreflang targets, one language-switcher CSS and JS reference, and no missing same-origin href/src targets. The Spanish homepage correctly uses canonical `https://mytoolx.org/es/`.
 
 ### Branch and production status
-- Latest development branch head after the Dec 3 documentation checkpoints: `d1a5b2993555dafaa9c61b4da22585239650124b`. The Spanish punctuation source commit is `5e5e85a8e41828065de99ddf80e9b9ce5a771f7c`.
+- Spanish punctuation source commit: `5e5e85a8e41828065de99ddf80e9b9ce5a771f7c`. Subsequent documentation checkpoint commits are recorded directly after it in the development branch history; fetch the current branch head before any further edits.
 - Live publishing branch head: `c9f6844fba6d2f62fb05d8acaf15782caf85d80e`.
 - GitHub compare reports divergent histories: publishing branch is 6 commits ahead of development, development is 2,135 commits ahead of publishing, with 177 changed paths. There are no open pull requests.
 - The six publishing-only commits are already live: multilingual launch; Fee Calculator currency and display-name releases; and the two Dec 3 scoped punctuation/Community releases. Do not publish them again.
