@@ -2892,3 +2892,43 @@ Reviewed current English, Spanish and French source triplets:
 - Compared the deterministic score, numerology, compatibility details, main calculation, recalculation, animation and fireworks functions. Their logic matches across all three locales after normalizing localized strings and comments.
 - No source changes were required. This is static parity and syntax validation, not browser testing of name/date inputs, score output, animation, responsive behavior or feedback submission.
 - No workflow was triggered; no production, publishing-branch or `main` changes were made.
+
+
+## Core site pages and 24-article multilingual SEO structure audit — 2026-12-03
+
+### Core page triplets
+Reviewed the EN/ES/FR versions of:
+- `about.html`
+- `blog.html`
+- `community.html`
+- `contact.html`
+- `giveaway.html`
+- `index.html`
+- `premium.html`
+- `privacy.html`
+- `terms.html`
+
+Results:
+- All 27 pages have the expected `html lang`, exactly one non-empty title, one meta description, one H1, and four HTML hreflang links.
+- All 27 pages' inline JavaScript blocks parsed successfully.
+- No duplicate HTML IDs were found.
+- Function-name sequences and DOM ID sequences match across each EN/ES/FR triplet.
+- No changes were required in this batch.
+
+### Blog article technical structure
+Reviewed all 24 article families and their Spanish/French counterparts (72 article pages total):
+- Each page has one canonical URL matching its language path.
+- Each page has four HTML hreflang declarations.
+- Each page has exactly one title, one meta description and one H1.
+- Each Article/BlogPosting JSON-LD object matches its page canonical URL and language.
+- Each page contains BreadcrumbList structured data.
+- All JSON-LD blocks parsed successfully.
+- All inline JavaScript blocks parsed successfully.
+- No Spanish heading in the reviewed article set begins with the inverted question mark `¿`.
+- No technical metadata or structured-data corrections were required in this batch.
+
+### Scope and limitations
+- This is a technical source-level check of core pages and article metadata/schema. It does not certify full translation quality, search intent, article factual accuracy, visible layout, image loading, or live HTTP status.
+- The earlier editorial QA findings and corrections remain recorded in the preceding handover sections.
+- The full `scripts/validate-multilingual.js` workflow has not yet been dispatched. The workflow is configured for manual-only `workflow_dispatch`; it was intentionally not triggered during this audit batch.
+- No workflow, production, publishing-branch or `main` changes were made. Continue with the remaining cross-page local-link, asset-path and language-switcher source checks, then run the consolidated validator once the development audit is complete.
