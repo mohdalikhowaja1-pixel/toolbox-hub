@@ -2943,3 +2943,31 @@ Reviewed all 24 article families and their Spanish/French counterparts (72 artic
 - The switcher supports the Escape key, exposes `aria-expanded`, marks the current language with `aria-current`, and inserts beside `#themeToggle` with a header fallback.
 - The stylesheet includes a mobile rule that hides the language name while retaining the flag and caret. No visual redesign or code changes were required.
 - This is source inspection and syntax validation. Actual browser positioning, keyboard focus, mobile dropdown clipping and local/production navigation still require browser regression.
+
+
+## Freelance Fee & Rate Calculator source parity and input-boundary review — 2026-12-03
+
+### EN/ES/FR parity
+Reviewed:
+- `fee-calculator.html`
+- `es/fee-calculator.html`
+- `fr/fee-calculator.html`
+
+Results:
+- All 24 JavaScript function names and their order match across the three pages.
+- DOM ID sequences match across all three versions.
+- All four inline JavaScript blocks on each page parse successfully.
+- No duplicate HTML IDs were found.
+- Compared helper, currency, payment-fee, three contract-calculation, tab-switching, reset and feedback-submission functions. Logic matches across EN/ES/FR after normalizing localized strings and comments.
+- The visible feedback modal app label and WebApplication JSON-LD name use the exact canonical app name `Freelance Fee & Rate Calculator` in all three versions. The stable feedback identifier `fee-calculator` remains unchanged.
+
+### Input boundaries and formula review
+- All amount/rate/salary inputs have `min=0`; currency amounts use cent precision.
+- Weekly-hours inputs have `min=0`, `max=168`, and `step=0.5`. The shared numeric helper rejects values above the maximum and sets a localized validation message.
+- Blank, non-finite, zero and negative numeric values resolve to zero rather than entering the calculation as negative or invalid values.
+- The three contract formulas remain consistent: weekly × 52 for annual earnings, annual ÷ 12 for monthly earnings, and monthly/annual earnings divided by the corresponding average working hours for hourly estimates.
+- The payment fee calculation remains USD-only, separate from the contract currency selector. Existing Stripe and PayPal estimates and their reverse gross-up calculation remain unchanged.
+
+### Limits
+- This is source-level parity and input-boundary review, not a fresh live browser run. Test zero and very small payment amounts, maximum 168 hours, values above 168, half-hour steps, all five contract currencies, tab switching, reset, and both payment modes in a local HTTP browser before release.
+- No code change was required. No workflow was triggered; production, publishing branch and `main` remain unchanged.
