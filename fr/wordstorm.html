@@ -1229,11 +1229,11 @@
         var GO_HOLD_MS = 400;
 
         var WORLDS = [
-            { key: 'ocean',    name: 'Océan',     icon: '🌊', phrasesToEffacer: 10, spawnMs: 2600, speedPxPerSec: 42, phrasePool: 'ocean' },
-            { key: 'sky',      name: 'Ciel',       icon: '☁️', phrasesToEffacer: 10, spawnMs: 2400, speedPxPerSec: 48, phrasePool: 'sky' },
-            { key: 'mountain', name: 'Montagne',  icon: '🏔️', phrasesToEffacer: 10, spawnMs: 2200, speedPxPerSec: 56, phrasePool: 'mountain' },
-            { key: 'space',    name: 'Espace',     icon: '🌌', phrasesToEffacer: 10, spawnMs: 2000, speedPxPerSec: 64, phrasePool: 'space' },
-            { key: 'night',    name: 'Ville nocturne', icon: '🌃', phrasesToEffacer: 10, spawnMs: 1800, speedPxPerSec: 72, phrasePool: 'night' }
+            { key: 'ocean',    name: 'Océan',     icon: '🌊', phrasesToClear: 10, spawnMs: 2600, speedPxPerSec: 42, phrasePool: 'ocean' },
+            { key: 'sky',      name: 'Ciel',       icon: '☁️', phrasesToClear: 10, spawnMs: 2400, speedPxPerSec: 48, phrasePool: 'sky' },
+            { key: 'mountain', name: 'Montagne',  icon: '🏔️', phrasesToClear: 10, spawnMs: 2200, speedPxPerSec: 56, phrasePool: 'mountain' },
+            { key: 'space',    name: 'Espace',     icon: '🌌', phrasesToClear: 10, spawnMs: 2000, speedPxPerSec: 64, phrasePool: 'space' },
+            { key: 'night',    name: 'Ville nocturne', icon: '🌃', phrasesToClear: 10, spawnMs: 1800, speedPxPerSec: 72, phrasePool: 'night' }
         ];
 
         var PHRASE_POOLS = {
@@ -1440,7 +1440,7 @@
             buildStageBackground(world.key);
 
             // Update HUD
-            shWorld.innerHTML = world.icon + ' ' + world.name + ' · 0/' + world.phrasesToEffacer;
+            shWorld.innerHTML = world.icon + ' ' + world.name + ' · 0/' + world.phrasesToClear;
 
             // Banner
             wbIcon.textContent = world.icon;
@@ -1603,7 +1603,7 @@
 
             // Effacer full world?
             var world = WORLDS[state.worldIndex];
-            if (state.clearedInWorld >= world.phrasesToEffacer) {
+            if (state.clearedInWorld >= world.phrasesToClear) {
                 advanceWorld();
             }
         }
@@ -1809,7 +1809,7 @@
             shCombo.textContent = state.multiplier.toFixed(1) + 'x';
 
             var world = WORLDS[state.worldIndex];
-            shWorld.innerHTML = world.icon + ' ' + world.name + ' · ' + state.clearedInWorld + '/' + world.phrasesToEffacer;
+            shWorld.innerHTML = world.icon + ' ' + world.name + ' · ' + state.clearedInWorld + '/' + world.phrasesToClear;
 
             // Hearts
             var hearts = shHearts.querySelectorAll('.heart');
@@ -1928,7 +1928,7 @@
             // Set first world background BEFORE countdown so it shows behind
             stage.className = 'stage theme-' + WORLDS[0].key;
             buildStageBackground(WORLDS[0].key);
-            shWorld.innerHTML = WORLDS[0].icon + ' ' + WORLDS[0].name + ' · 0/' + WORLDS[0].phrasesToEffacer;
+            shWorld.innerHTML = WORLDS[0].icon + ' ' + WORLDS[0].name + ' · 0/' + WORLDS[0].phrasesToClear;
 
             // Type mode: enable input; tap mode: keep disabled
             if (state.inputMode === 'type') {
