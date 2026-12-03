@@ -25,7 +25,8 @@ This checkpoint supersedes older status statements below where they conflict.
 - `.github/workflows/multilingual-validation.yml` remains manual-only (`workflow_dispatch`) to avoid repeated failure-email notifications.
 - The latest full validator run is not on the current development head. Historical Nov 29 workflow failures reported 14 sequence mismatches; targeted rechecks did not reproduce them, but this is not a substitute for the current full run.
 - The user's earlier local validator pass used a ZIP downloaded before the latest changes; do not treat it as a pass for this head.
-- The current full 168-page validator, browser/runtime regression, mobile/theme/accessibility, app/game functional tests, CV Maker PDF, external form/provider tests, and final live HTTP/indexability checks remain outstanding.
+- Fresh Dec 3 production OpenSEO audit `ff493c23-361c-45f7-9c0c-3309afa13138` completed 50/50 pages and returned the same 33 issue rows as Dec 1: 15 heading-order, 11 long descriptions, 6 long titles, and one 50-page crawl-limit warning. All 50 fetched pages returned HTTP 200; no critical or broken-internal-link findings were reported. This is still only a 50-page sample, not all 168 URLs.
+- The current full 168-page validator, broader browser/runtime regression, mobile/theme/accessibility, app/game functional tests, CV Maker PDF, external form/provider tests, and final live HTTP/indexability checks remain outstanding.
 
 ### SEO, indexing, backlinks and campaign
 - Development-only SEO work still awaiting a scoped release includes 15 heading-hierarchy corrections, 6 title and 11 meta-description corrections, 385 English homepage-anchor normalizations, and 45 new contextual internal links across 15 localized page triplets, plus Text Suite guide intent/content corrections.
