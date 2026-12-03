@@ -1365,7 +1365,7 @@
             hintUsed: 'Se ha revelado una letra.',
             hintNone: 'No quedan pistas en esta ronda.',
             skipUsed: 'Palabra omitida. Siguiente palabra.',
-            samePuntuación: 'Buena partida. ¿Quieres superar tu récord?',
+            sameScore: 'Buena partida. ¿Quieres superar tu récord?',
             newBest: '¡Has conseguido un nuevo récord personal!',
             notEnough: 'Esa letra no está disponible.',
             shareText: function(score, rank) {
@@ -1388,7 +1388,7 @@
             usedIndexes: [],
             hintsLeft: 2,
             skipsLeft: 2,
-            recentPalabras: [],
+            recentWords: [],
             seenThisRound: {},
             best: 0,
             playedCount: 0,
@@ -1425,7 +1425,7 @@
             crossLinkStrip: document.getElementById('crossLinkStrip'),
             levelNum: document.getElementById('levelNum'),
             lenBadge: document.getElementById('lenBadge'),
-            statPalabras: document.getElementById('statWords'),
+            statWords: document.getElementById('statWords'),
             statStreak: document.getElementById('statStreak'),
             statHints: document.getElementById('statHints'),
             challengeBanner: document.getElementById('challengeBanner'),
@@ -1829,7 +1829,7 @@
             } else if (state.best - state.score > 0 && state.best - state.score <= 60) {
                 el.endSub.textContent = 'Te faltaron solo ' + (state.best - state.score) + ' puntos para superar tu récord. ¿Un intento más?';
             } else {
-                el.endSub.textContent = 'Tu mejor puntuación es ' + state.best + '. ' + STRINGS.samePuntuación;
+                el.endSub.textContent = 'Tu mejor puntuación es ' + state.best + '. ' + STRINGS.sameScore;
             }
 
             el.activeGame.style.display = 'none';
