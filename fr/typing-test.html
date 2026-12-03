@@ -736,7 +736,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         var currentLevel = 'basic';
         var currentIndex = 0; // To rotate through the 3 texts
         var timer = null;
-        var startTemps = null;
+        var startTime = null;
         var isTyping = false;
         var textToType = "";
         var textArray = [];
@@ -771,7 +771,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         function resetTest() {
             clearInterval(timer);
             isTyping = false;
-            startTemps = null;
+            startTime = null;
             charIndex = 0;
             errors = 0;
             totalTyped = 0;
@@ -812,10 +812,10 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             stopBtnWrap.classList.remove('hidden');
             input.focus();
             isTyping = true;
-            startTemps = new Date().getTemps();
+            startTime = new Date().getTime();
             
             timer = setInterval(function() {
-                var timeElapsed = (new Date().getTemps() - startTemps) / 1000;
+                var timeElapsed = (new Date().getTime() - startTime) / 1000;
                 timeDisplay.textContent = Math.floor(timeElapsed) + 's';
                 updateStats(timeElapsed);
             }, 1000);
@@ -911,7 +911,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             stopBtnWrap.classList.add('hidden');
             input.blur();
 
-            var timeElapsed = startTemps === null ? 0 : Math.max(0, (Date.now() - startTemps) / 1000);
+            var timeElapsed = startTime === null ? 0 : Math.max(0, (Date.now() - startTime) / 1000);
             var minutes = timeElapsed / 60;
             var wpm = minutes > 0 ? Math.round((charIndex / 5) / minutes) : 0;
             if (!Number.isFinite(wpm)) wpm = 0;
@@ -1093,7 +1093,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                     successBox.textContent = "🎉 Merci ! Votre contribution est en attente de modération.";
                     successBox.classList.remove("hidden");
                     document.getElementById("communityForm").reset();
-                    setTempsout(() => { 
+                    setTimeout(() => { 
                         closeFeedbackModal(); 
                         submitBtn.disabled = false; 
                         submitBtn.textContent = "🚀 Envoyer le commentaire"; 
