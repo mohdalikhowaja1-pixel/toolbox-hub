@@ -2757,3 +2757,34 @@ Compared current English, Spanish and French source triplets:
 - This is static source comparison and syntax validation. It does not execute QR CDN rendering/downloads, image decoding/canvas compression, browser clipboard permissions, Base64 Unicode edge cases, JSON error states or real downloads.
 - Ali previously reported successful manual checks for QR Generator, Image Compressor and Base64 encode/decode. Those reports are retained as prior user testing, not re-labelled as a fresh test in this batch.
 - Continue source and boundary QA on the remaining app families, then arrange browser-based tests for file processing, clipboard, downloads and external-service failures. No workflow was triggered; no production, publishing-branch or `main` changes were made.
+
+
+## Password Generator, Color Converter and CV Maker logic QA — 2026-12-03
+
+### Scope and source parity
+Compared the current EN/ES/FR triplets for:
+- `password-generator.html`
+- `color-converter.html`
+- `cv-maker.html`
+
+After masking quoted user-facing strings, the reviewed function bodies match across all three languages:
+- Password Generator: `getRandomInt`, `generatePass`, `copyPass`, `clearPass`.
+- Color Converter: `convertColor`, `copyCode`, `clearColor`.
+- CV Maker: `escapeHTML`, text/list parsing, dynamic experience/education controls, clear/reset, pagination, form reading, page layout, print and text-correction functions.
+
+All 9 page files parsed successfully across their four inline JavaScript blocks. No duplicate HTML IDs were found.
+
+### Password Generator checks
+- The length control is bounded from 6 to 64 characters. The four selectable character groups cannot exceed the minimum length.
+- The generator uses `window.crypto.getRandomValues` with rejection sampling for unbiased index selection, guarantees at least one character from each selected group, then applies a Fisher-Yates shuffle.
+- No weak `Math.random()` fallback was found in the reviewed generation function. No change was required.
+
+### CV Maker localization correction
+- Found one untranslated dynamic print-document title in both localized versions: the print routine temporarily changed the browser document title to “Resume”.
+- Updated Spanish to “Currículum” and French to “CV”. English remains “Resume”.
+- Commits: Spanish `2202e9ab1340331ed6c2f142da12aca2dde72aaa`; French `bb72d443ba12eb61f82417b85f1e7aa3fe27fc90`.
+- Re-fetched both localized files and confirmed the print title strings. All four inline JavaScript blocks still parse. The pagination, print call, title restore timer and CV rendering logic were not changed.
+
+### Limits and next work
+- This is source-level logic parity and syntax review, not a live password randomness statistical test, color rendering test across browsers, CV Maker PDF/print output test, or mobile/accessibility test.
+- Continue the remaining app-family source review and browser regression. CV Maker PDF/print verification remains open. No workflow was triggered; no production, publishing-branch or `main` changes were made.
