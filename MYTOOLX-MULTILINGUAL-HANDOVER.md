@@ -2820,3 +2820,38 @@ Reviewed current English, Spanish and French source triplets:
 ### Limits and next work
 - This is source-level parity and syntax review, not live testing of generated output quality, language fluency, edge cases, clipboard behavior, browser/mobile layout or external form submissions.
 - Continue the remaining tool/game source checks, then prioritize local-browser interaction and visual regression. No workflow was triggered; no production, publishing-branch or `main` changes were made.
+
+
+## Game-page translated-identifier defects and corrections — 2026-12-03
+
+### Defects found
+A JavaScript identifier-token comparison across Math Sprint, WordStorm, Word Scramble, Reaction Time Test and Typing Test found translated internal identifiers that the earlier DOM-ID/function-name checks did not cover.
+
+Confirmed issues included:
+- Spanish and French Typing Test had translated `startTime`, the native `Date.prototype.getTime()` method, and `setTimeout` into invalid names (`startTiempo/getTiempo/setTiempoout` and `startTemps/getTemps/setTempsout`). This broke the typing timer and could break the delayed feedback-form reset/close flow.
+- Spanish and French WordStorm translated the internal `phrasesToClear` property to `phrasesToBorrar` and `phrasesToEffacer`.
+- Spanish and French Word Scramble translated internal state/element keys `recentWords` and `statWords`; Spanish also translated the `sameScore` string-table key. The translated `statWords` key did not match the existing `el.statWords` reads, creating a runtime failure in the HUD update path.
+- Spanish and French Reaction Time Test translated the internal `currentRating` variable to localized identifiers. Those references were internally consistent, but the names violated the requirement to preserve English code identifiers.
+
+### Corrections committed on development branch
+- Spanish Typing Test: `de6caf473c3dfd87b1837de788130f9adfc5704f`
+- French Typing Test: `81769a16284789b0d681c6dc5acee42340dea04c`
+- Spanish WordStorm: `5b55626dde30228e22943fc851f5822bebfc3280`
+- French WordStorm: `565689881b7f683f58e3816f0344d511874a7fad`
+- Spanish Word Scramble: `1aa789b099f88ce5eda14945f4d4fa1aa6934a3e`
+- French Word Scramble: `edc508f454883e509ce234dd92702ac3fd913a1b`
+- Spanish Reaction Time Test: `203fb265873c59427c24ab6ed82fc2638ae002a3`
+- French Reaction Time Test: `ff8bc9854db0eb79fa80905225371a81eebd5578`
+
+### Post-fix verification
+- Re-fetched all 15 EN/ES/FR game pages.
+- Re-ran JavaScript identifier-token comparison after masking strings and comments. No identifiers unique to Spanish or French remain in the five reviewed game families.
+- Rechecked key game functions after masking localized copy/comments: Math Sprint round lifecycle, WordStorm world/phrase lifecycle, Word Scramble word selection/answer/hint/skip/end flow, Reaction Time wait/click/result flow, and Typing Test reset/start/stop/stats/end flow. All compared function bodies match English across both locales.
+- All 15 pages parsed successfully across their inline JavaScript blocks. No duplicate HTML IDs were found.
+- The restored Word Scramble `el.statWords` mapping now matches its existing HUD reads; `state.recentWords` is initialized with the same key used by the word-selection logic.
+- These are source-level and isolated parser checks, not real browser/gameplay verification. Timer timing, game scoring, keyboard/touch interaction, feedback submission, responsive/mobile and console/network behavior still require browser testing.
+
+### Scope and release status
+- Changes are limited to restoring English internal identifiers; visible localized copy, game corpora, scoring rules, timing rules, IDs, API payloads and UI design were not intentionally changed.
+- All fixes are on `multilingual-expansion`. No workflow was triggered; production, `safe-maintenance-audit` and `main` were not modified. No merge or deployment occurred.
+- Continue the remaining game/tool identifier and behavior audit, then arrange local-browser regression before release approval.
