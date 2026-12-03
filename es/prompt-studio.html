@@ -83,7 +83,7 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "¿Esta herramienta ofrece respuestas reales de IA?", "acceptedAnswer": { "@type": "Answer", "text": "No. Prompt Studio prepara prompts para aplicaciones como ChatGPT, Gemini, Claude, GitHub Copilot, Midjourney o DALL·E. Las herramientas para redes sociales y YouTube utilizan reglas y plantillas fijas, no un modelo de IA." } }
+            { "@type": "Question", "name": "Esta herramienta ofrece respuestas reales de IA?", "acceptedAnswer": { "@type": "Answer", "text": "No. Prompt Studio prepara prompts para aplicaciones como ChatGPT, Gemini, Claude, GitHub Copilot, Midjourney o DALL·E. Las herramientas para redes sociales y YouTube utilizan reglas y plantillas fijas, no un modelo de IA." } }
           ]
         }
       ]
@@ -486,7 +486,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
             <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
                 <div>
-                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. ¿Qué te gustaría compartir? *</label>
+                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                         <option value="review">⭐ Valorar y reseñar una herramienta o juego</option>
                         <option value="suggestion">💡 Sugerir una herramienta o función</option>
@@ -706,15 +706,15 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
         const CTA = {
             educate: tr('Guarda esta publicación y compártela con alguien a quien pueda ayudar.','Enregistrez cette publication et partagez-la avec une personne à qui elle pourrait être utile.','Save this for later and share it with someone who could use it.'),
             promote: tr('Envíame un mensaje para saber más.','Envoyez-moi un message pour en savoir plus.','Send me a message to learn more.'),
-            engage: tr('¿Qué opinas? Cuéntamelo en los comentarios.','Qu’en pensez-vous ? Dites-le en commentaire.','What is your take? Tell me in the comments.'),
+            engage: tr('Qué opinas? Cuéntamelo en los comentarios.','Qu’en pensez-vous ? Dites-le en commentaire.','What is your take? Tell me in the comments.'),
             announce: tr('Sígueme para recibir novedades.','Suivez-moi pour les prochaines actualités.','Follow for updates.')
         };
         const fa = a => a ? (isES ? ' para ' + a : isFR ? ' pour ' + a : ' for ' + a) : '';
         const HK = isES ? {
-            educate: { professional:(T,a)=>cap(T)+': una guía práctica'+fa(a), friendly:(T,a)=>'Hablemos de '+T+fa(a), bold:(T,a)=>cap(T)+fa(a)+': empieza por lo esencial', educational:(T,a)=>'Una guía rápida de '+T+fa(a), q:(T,a)=>(a?cap(a)+': ¿cuánto':'¿Cuánto')+' sabes sobre '+T+'?', d:(T,a)=>cap(T)+': los puntos clave en una publicación'+fa(a) },
-            promote: { professional:(T,a)=>'Ayuda profesional con '+T+fa(a), friendly:(T,a)=>(a?cap(a)+', ¿necesitas':'¿Necesitas')+' ayuda con '+T+'? Puedo ayudarte', bold:(T,a)=>cap(T)+', bien hecho'+fa(a), educational:(T,a)=>'Así abordo '+T+fa(a), q:(T,a)=>(a?cap(a)+': ¿buscas':'¿Buscas')+' ayuda con '+T+'?', d:(T,a)=>'Así puedo ayudarte'+(a?' '+a:'')+' con '+T },
-            engage:{ professional:(T,a)=>'Una pregunta para '+(a||'mi comunidad')+': ¿qué experiencia tienes con '+T+'?', friendly:(T,a)=>(a?cap(a)+', me':'Me')+' interesa saber: ¿cómo gestionas '+T+'?', bold:T=>'Hablemos de '+T+'. ¿Qué opinas?', educational:(T,a)=>(a?cap(a)+': ¿qué':'¿Qué')+' es lo más útil que has aprendido sobre '+T+'?', q:T=>'¿Qué opinas sobre '+T+'?', d:T=>'Comparte tu experiencia con '+T },
-            announce:{ professional:(T,a)=>'Anuncio: '+T+fa(a), friendly:(T,a)=>'Novedades'+fa(a)+': '+T, bold:(T,a)=>'Presentamos '+T+fa(a), educational:(T,a)=>'Nuevo: '+T+fa(a)+'. Esto es lo que debes saber', q:T=>'¿Listo para '+T+'?', d:(T,a)=>cap(T)+': los detalles'+fa(a) }
+            educate: { professional:(T,a)=>cap(T)+': una guía práctica'+fa(a), friendly:(T,a)=>'Hablemos de '+T+fa(a), bold:(T,a)=>cap(T)+fa(a)+': empieza por lo esencial', educational:(T,a)=>'Una guía rápida de '+T+fa(a), q:(T,a)=>(a?cap(a)+': cuánto':'Cuánto')+' sabes sobre '+T+'?', d:(T,a)=>cap(T)+': los puntos clave en una publicación'+fa(a) },
+            promote: { professional:(T,a)=>'Ayuda profesional con '+T+fa(a), friendly:(T,a)=>(a?cap(a)+', necesitas':'Necesitas')+' ayuda con '+T+'? Puedo ayudarte', bold:(T,a)=>cap(T)+', bien hecho'+fa(a), educational:(T,a)=>'Así abordo '+T+fa(a), q:(T,a)=>(a?cap(a)+': buscas':'Buscas')+' ayuda con '+T+'?', d:(T,a)=>'Así puedo ayudarte'+(a?' '+a:'')+' con '+T },
+            engage:{ professional:(T,a)=>'Una pregunta para '+(a||'mi comunidad')+': qué experiencia tienes con '+T+'?', friendly:(T,a)=>(a?cap(a)+', me':'Me')+' interesa saber: cómo gestionas '+T+'?', bold:T=>'Hablemos de '+T+'. Qué opinas?', educational:(T,a)=>(a?cap(a)+': qué':'Qué')+' es lo más útil que has aprendido sobre '+T+'?', q:T=>'Qué opinas sobre '+T+'?', d:T=>'Comparte tu experiencia con '+T },
+            announce:{ professional:(T,a)=>'Anuncio: '+T+fa(a), friendly:(T,a)=>'Novedades'+fa(a)+': '+T, bold:(T,a)=>'Presentamos '+T+fa(a), educational:(T,a)=>'Nuevo: '+T+fa(a)+'. Esto es lo que debes saber', q:T=>'Listo para '+T+'?', d:(T,a)=>cap(T)+': los detalles'+fa(a) }
         } : isFR ? {
             educate:{ professional:(T,a)=>cap(T)+': un aperçu pratique'+fa(a), friendly:(T,a)=>'Parlons de '+T+fa(a), bold:(T,a)=>cap(T)+fa(a)+': commencez par l’essentiel', educational:(T,a)=>'Un guide rapide de '+T+fa(a), q:(T,a)=>(a?cap(a)+': que':'Que')+' savez-vous de '+T+' ?', d:(T,a)=>cap(T)+': les points clés en une publication'+fa(a) },
             promote:{ professional:(T,a)=>'Un accompagnement professionnel pour '+T+fa(a), friendly:(T,a)=>(a?cap(a)+', besoin':'Besoin')+' d’aide pour '+T+' ? Je peux vous aider', bold:(T,a)=>cap(T)+', avec méthode'+fa(a), educational:(T,a)=>'Voici comment j’aborde '+T+fa(a), q:(T,a)=>(a?cap(a)+': vous cherchez':'Vous cherchez')+' de l’aide pour '+T+' ?', d:(T,a)=>'Voici comment je peux vous aider'+(a?' '+a:'')+' avec '+T },
@@ -809,12 +809,12 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             return { topics, ch, issues, valid: ch.length >= 3 && !issues.length };
         }
         const COMMENT = isES ? {
-            tutorial:(k,how)=>(how?'¿Qué paso de "'+how+'" te resulta más difícil?':'¿Qué parte de '+k+' te resulta más difícil?')+' Cuéntamelo en los comentarios.',
-            guide:k=>'¿Qué añadirías a esta guía sobre '+k+'? Compártelo en los comentarios.',
-            listicle:k=>'¿Qué consejo sobre '+k+' añadirías a la lista? Cuéntalo abajo.',
-            review:k=>'¿Estás de acuerdo con esta opinión sobre '+k+'? Comparte tu punto de vista.',
-            explainer:k=>'¿Qué parte de '+k+' sigue sin estar clara? Pregunta y te ayudaré.',
-            case:k=>'¿Qué harías de otra manera con '+k+'? Cuéntamelo en los comentarios.'
+            tutorial:(k,how)=>(how?'Qué paso de "'+how+'" te resulta más difícil?':'Qué parte de '+k+' te resulta más difícil?')+' Cuéntamelo en los comentarios.',
+            guide:k=>'Qué añadirías a esta guía sobre '+k+'? Compártelo en los comentarios.',
+            listicle:k=>'Qué consejo sobre '+k+' añadirías a la lista? Cuéntalo abajo.',
+            review:k=>'Estás de acuerdo con esta opinión sobre '+k+'? Comparte tu punto de vista.',
+            explainer:k=>'Qué parte de '+k+' sigue sin estar clara? Pregunta y te ayudaré.',
+            case:k=>'Qué harías de otra manera con '+k+'? Cuéntamelo en los comentarios.'
         } : isFR ? {
             tutorial:(k,how)=>(how?'Quelle étape de « '+how+' » est la plus difficile ?':'Quelle partie de '+k+' est la plus difficile ?')+' Dites-le en commentaire.',
             guide:k=>'Que rajouteriez-vous à ce guide sur '+k+' ? Partagez votre avis en commentaire.',
@@ -842,7 +842,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             const byFormat=fmt[v.vformat];
             const start=isES?N+' para principiantes: empieza aquí':isFR?N+' pour débutants : commencez ici':N+' for Beginners: Start Here';
             const mistakes=isES?'Errores comunes de '+N+' y cómo evitarlos':isFR?'Erreurs fréquentes sur '+N+' et comment les éviter':'Common '+N+' Mistakes and How to Avoid Them';
-            const last=isES?(isHow?'¿Quieres '+t+'? Empieza con estos pasos':N+': una visión clara'):isFR?(isHow?'Vous voulez '+t+' ? Commencez par ces étapes':N+' : aperçu clair'):(isHow?'Want to '+t+'? Start With These Steps':N+': A Clear Overview');
+            const last=isES?(isHow?'Quieres '+t+'? Empieza con estos pasos':N+': una visión clara'):isFR?(isHow?'Vous voulez '+t+' ? Commencez par ces étapes':N+' : aperçu clair'):(isHow?'Want to '+t+'? Start With These Steps':N+': A Clear Overview');
             let titles=uniq([byFormat,start,mistakes,v.benefit&&N+': '+cap(v.benefit),last].filter(Boolean),x=>x.replace(/[^\p{L}\p{N}]/gu,'')).filter(x=>len(x)<=70);
             if(!titles.length) titles=[trimTo(byFormat,100)];
             const rec=titles.find(x=>len(x)<=60&&x.toLowerCase().includes(kw.toLowerCase()))||titles.find(x=>len(x)<=60)||titles[0];
@@ -899,11 +899,11 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             prompt: { src: 'Estudio de prompts', btn: '⚡ Generar prompt', gen: genPrompt, f: [
                 { id: 'type', l: 'Tipo de tarea', t: 'sel', o: [['writing', 'Redacción'], ['coding', 'Programación'], ['business', 'Negocios'], ['marketing', 'Marketing'], ['research', 'Investigación'], ['education', 'Educación'], ['image', 'Generación de imágenes'], ['youtube', 'Contenido para YouTube']] },
                 { id: 'tool', l: 'Aplicación de IA de destino', t: 'sel', o: [['any', 'Cualquier asistente de chat'], ['chatgpt', 'ChatGPT'], ['gemini', 'Gemini'], ['claude', 'Claude'], ['copilot', 'GitHub Copilot'], ['midjourney', 'Midjourney'], ['dalle', 'DALL·E / otro generador de imágenes']] },
-                { id: 'task', l: '¿Qué necesitas? (para imágenes: el tema)', t: 'area', req: 1, w: 1, max: 2000, ph: 'Ej.: redactar una propuesta para una pequeña empresa que necesita una web nueva', h: 'Describe con precisión el resultado que buscas.' },
+                { id: 'task', l: 'Qué necesitas? (para imágenes: el tema)', t: 'area', req: 1, w: 1, max: 2000, ph: 'Ej.: redactar una propuesta para una pequeña empresa que necesita una web nueva', h: 'Describe con precisión el resultado que buscas.' },
                 { id: 'role', l: 'Rol (opcional)', ph: 'Ej.: redactor publicitario sénior', show: ['type', notImg] },
                 { id: 'tone', l: 'Tono (opcional)', ph: 'Ej.: claro y persuasivo', show: ['type', notImg] },
                 { id: 'env', l: 'Lenguaje, framework y entorno', ph: 'p. ej., React 18, Node 20', show: ['type', cod] },
-                { id: 'behavior', l: 'Comportamiento esperado', t: 'area', w: 1, max: 1500, ph: '¿Qué debe ocurrir cuando funcione correctamente?', show: ['type', cod] },
+                { id: 'behavior', l: 'Comportamiento esperado', t: 'area', w: 1, max: 1500, ph: 'Qué debe ocurrir cuando funcione correctamente?', show: ['type', cod] },
                 { id: 'code', l: 'Código existente o mensaje de error', t: 'area', w: 1, max: 4000, ph: 'Pega el código o el error exacto', show: ['type', cod] },
                 { id: 'style', l: 'Estilo visual', ph: 'p. ej., acuarela, fotografía cinematográfica', show: ['type', img] },
                 { id: 'setting', l: 'Entorno / escenario', ph: 'p. ej., costa con niebla al amanecer', show: ['type', img] },
