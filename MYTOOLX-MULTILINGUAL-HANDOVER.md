@@ -2701,3 +2701,31 @@ This is source-level QA only. It does not replace native-level proofreading, loc
 - Only the three development-branch Fee Calculator pages were changed. No calculation formulas, fee rates, currencies, app identifiers, canonical URLs, hreflang declarations, page design or feedback payloads were changed.
 - Production publishing branch and `main` were not modified. No merge, deployment or workflow run was triggered.
 - Continue the remaining application and translation QA, then perform the consolidated static validator on a complete repository checkout. The workflow remains manual-only; do not trigger it without explicit approval.
+
+
+## Loan EMI, SIP and Unit Converter formula QA — 2026-12-03
+
+### Scope
+Reviewed current English, Spanish and French source triplets:
+- `loan-emi.html`
+- `sip-calculator.html`
+- `unit-converter.html`
+
+### Source parity and syntax results
+- Loan EMI: `calculateEMI`, `clearLoan` and `num` function bodies match exactly across EN/ES/FR.
+- SIP Calculator: `calculateWealthGrowth`, `clearSip` and `num` function bodies match exactly across EN/ES/FR.
+- Unit Converter: `convertUnits`, `formatNum` and `clearUnit` function bodies match across EN/ES/FR.
+- All 9 page files parsed successfully across their four inline JavaScript blocks. No duplicate HTML IDs were found.
+- No calculation or application source changes were required in this batch.
+
+### Formula spot checks
+- Loan EMI: $500,000 principal at 8.5% annual interest over 60 months gives an estimated monthly EMI of $10,258.27. At 0% interest the result is $8,333.33 per month. A zero-month tenure safely returns zero.
+- SIP: $100,000 initial investment plus $5,000 monthly for 10 years at 12% annual rate gives $700,000 invested, $780,232.14 estimated wealth gain and $1,480,232.14 maturity value. At 0% return the maturity equals the invested amount ($700,000); at zero years the initial investment is retained and gain is zero.
+- Unit Converter: 1 km = 0.621371 miles; 1 mile = approximately 1.6093445 km; 0°C = 32°F; 32°F = 0°C.
+- Source review confirms Loan EMI handles zero interest separately from the standard amortization formula, SIP handles zero monthly rate and zero term, and Unit Converter accepts signed values (needed for temperature conversions).
+
+### Limits and next work
+- These are source-parity, syntax and independent formula spot checks, not live browser interaction or exhaustive boundary testing. Real input behavior, reset controls, currency selection, responsive layout, theme, accessibility, console/network and mobile presentation remain outstanding.
+- Loan EMI and SIP numeric inputs do not declare product-specific upper limits. No arbitrary maximum was introduced; any future limit should be based on an agreed supported input range.
+- Unit Converter retains the same `en-US` number formatting in all three locales. No formatting change was made in this batch to preserve the established output convention.
+- Continue deeper source and boundary QA on the remaining app families. Keep the full multilingual validator and real-browser checks as separate release blockers. No workflow was triggered; no production, publishing-branch or `main` changes were made.
