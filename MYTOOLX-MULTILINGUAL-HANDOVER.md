@@ -2673,3 +2673,31 @@ Rechecked all 12 files in the English, Spanish and French triplets:
 
 ### Limits and next work
 This is source-level QA only. It does not replace native-level proofreading, local browser/mobile testing, console/network inspection, or a full repository validator run. Continue remaining translation and application-behavior QA before the final consolidated static validation and any OpenSEO recrawl. Production publishing branch and `main` remain unchanged by this development batch.
+
+
+## Fee Calculator weekly-hours boundary validation — 2026-12-03
+
+### Defect found and corrected
+- Reviewed the current EN/ES/FR Fee Calculator source triplet after the naming and metadata QA.
+- All three contract-hours inputs declared `max="168"`, but the shared numeric reader did not enforce the HTML maximum. Because each calculator updates on input without a form submission, entering more than 168 hours per week still produced a calculation despite the field being invalid.
+- Corrected `num()` in all three language versions to detect values above the input's declared maximum, set a localized native validation message, mark the field `aria-invalid="true"`, and return zero rather than calculating from an impossible weekly-hours value.
+- Added `onblur="this.reportValidity()"` to the three weekly-hours fields so the localized browser validation message is shown when the user leaves an over-limit field.
+- The maximum of 168 remains inclusive. Values at or below 168 clear the custom validity state and calculate normally.
+
+### Files and development commits
+- `fee-calculator.html` — `99ae830743674ad693df8914eba7d462b7ad7ae4`
+- `es/fee-calculator.html` — `b68fba75639c0d5e26573d762c64beaa5f1b3137`
+- `fr/fee-calculator.html` — `6f46c67ca52177a21f019d9e491d6a35ccb7bd2c`
+
+### Verification
+- Re-fetched all three files after updates. Each contains exactly three weekly-hours inputs with `max="168"` and the new blur validation.
+- Executed the extracted numeric-reader function against boundary cases: 168.5 is rejected with the correct localized message and `aria-invalid`; 168 is accepted and clears the custom validity state.
+- All inline JavaScript blocks in the three pages parsed successfully; no duplicate HTML IDs were found.
+- Compared `calcPaymentFee`, `calcContract1`, `calcContract2`, and `calcContract3` across EN/ES/FR. The calculation function bodies are identical across all three versions.
+- Formula spot checks remain consistent: $100 payment fee estimates are Stripe $3.20 (net $96.80) and PayPal $3.98 (net $96.02); $100 target net gross-up estimates are Stripe $103.30 and PayPal $104.12. Contract examples: $15/hour × 20 hours = $300 weekly, $1,300 monthly and $15,600 yearly; $3,000 monthly over 30 hours/week = $23.08/hour; $60,000 yearly over 40 hours/week = $28.85/hour.
+- These are source-level and isolated function tests, not a real browser/device interaction test. The browser validation bubble, focus behavior, mobile layout and full live feedback submission remain unverified.
+
+### Scope and next action
+- Only the three development-branch Fee Calculator pages were changed. No calculation formulas, fee rates, currencies, app identifiers, canonical URLs, hreflang declarations, page design or feedback payloads were changed.
+- Production publishing branch and `main` were not modified. No merge, deployment or workflow run was triggered.
+- Continue the remaining application and translation QA, then perform the consolidated static validator on a complete repository checkout. The workflow remains manual-only; do not trigger it without explicit approval.
