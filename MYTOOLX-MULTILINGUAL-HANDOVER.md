@@ -2855,3 +2855,10 @@ Confirmed issues included:
 - Changes are limited to restoring English internal identifiers; visible localized copy, game corpora, scoring rules, timing rules, IDs, API payloads and UI design were not intentionally changed.
 - All fixes are on `multilingual-expansion`. No workflow was triggered; production, `safe-maintenance-audit` and `main` were not modified. No merge or deployment occurred.
 - Continue the remaining game/tool identifier and behavior audit, then arrange local-browser regression before release approval.
+
+
+### Reaction Time feedback-label cleanup — 2026-12-03
+- A targeted English-label scan across the ten Spanish/French game pages found two mixed-language feedback labels on Reaction Time Test: `Your Valoración *` and `Your Évaluation *`.
+- Corrected them to `Tu valoración *` and `Votre évaluation *`.
+- Commits: Spanish `36ba8f9f951614ba9511d693694261f8ff02b1a4`; French `937cb52ef515f650a81e88787377776b2a40a2e1`.
+- Re-fetched both pages. The mixed-language “Your” label is absent and all inline JavaScript blocks still parse. No IDs, event handlers, rating state or submission payloads changed.
