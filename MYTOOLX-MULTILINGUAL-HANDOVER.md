@@ -3026,3 +3026,22 @@ Results:
 - This supplements, but does not replace, browser/network verification of dynamically generated URLs and third-party service/CDN availability.
 - The consolidated Node validator was inspected but not executed in this session. Its workflow is `workflow_dispatch` only and the available GitHub connection does not expose a workflow-dispatch action; the workflow button is not available for this development-only workflow until the workflow file is present on the repository default branch. Do not copy it to the default branch or modify `main` just to run it.
 - No application source, stylesheet, sitemap, workflow, production branch, publishing source, or `main` branch was changed in this batch. Only this development handover is updated.
+
+
+## Spanish heading punctuation and blog header Community links — 2026-12-03
+
+### Spanish heading cleanup
+- Completed a source scan of all 56 Spanish HTML pages in the `multilingual-expansion` branch, inspecting visible text inside H1–H6 elements only.
+- Found opening inverted question marks (`¿`) in headings on three pages: `es/blog-ai-prompts.html`, `es/blog-linkedin-bio.html`, and `es/reaction-time-test.html`.
+- Removed only the opening `¿` characters from heading text in those three files. Closing question marks and all Spanish punctuation in body copy, metadata, scripts, and attributes were left unchanged.
+- A post-edit scan of those three files confirms no `¿` remains inside H1–H6 text. The remaining 53 Spanish pages had no matching heading punctuation in the initial scan.
+
+### Community header link correction
+- Added the same compact Community navigation link used by `blog-wordstorm.html` to the header of the Reaction Time and Word Scramble blog pages in English, Spanish and French (six files total).
+- Link targets are locale-correct: `community.html`, `/es/community.html`, and `/fr/community.html`; visible labels are Community, Comunidad and Communauté.
+- The existing theme toggle, remote-jobs link, CV link, footer links, article content, IDs, scripts, and application logic were not changed.
+
+### Verification and release boundary
+- Changes are limited to three Spanish heading text nodes and six blog header navigation insertions, plus this handover update.
+- All changes are committed to `multilingual-expansion` only. No production/publishing branch, `main`, GitHub Pages source, live site, or deployment was changed.
+- The local static validator passed on the user's fresh ZIP before these corrections. Re-run `node scripts/validate-multilingual.js` on a newly downloaded ZIP after this commit. Browser/mobile visual checks of the new header link and full-page QA remain pending.
