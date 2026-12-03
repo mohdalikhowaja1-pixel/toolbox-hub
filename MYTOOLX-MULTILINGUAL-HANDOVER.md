@@ -2788,3 +2788,35 @@ All 9 page files parsed successfully across their four inline JavaScript blocks.
 ### Limits and next work
 - This is source-level logic parity and syntax review, not a live password randomness statistical test, color rendering test across browsers, CV Maker PDF/print output test, or mobile/accessibility test.
 - Continue the remaining app-family source review and browser regression. CV Maker PDF/print verification remains open. No workflow was triggered; no production, publishing-branch or `main` changes were made.
+
+
+## AI tools and localized generator logic QA — 2026-12-03
+
+### Scope
+Reviewed current English, Spanish and French source triplets:
+- `ai-bio-generator.html`
+- `article-outline.html`
+- `prompt-studio.html`
+
+### AI Bio Generator
+- Compared title/list helpers, LinkedIn, Upwork, X and Instagram output builders, main generation, copy and reset functions.
+- All reviewed function bodies match across EN/ES/FR after masking localized strings.
+- DOM ID sets and external script source sets match across all three pages.
+- All three pages' inline JavaScript blocks parse; no duplicate IDs were found.
+
+### Article Outline
+- The main analysis and outline-building functions intentionally contain language-specific templates and topic detection.
+- Spanish topic detection includes `cómo/como` and Spanish list-intent terms such as `mejores`; French detection includes `comment` and French list-intent terms. The English source retains English topic patterns.
+- The Spanish and French `plan` function bodies have matching control structure after masking localized copy.
+- These differences are required for localized topic parsing and generated outline content; no accidental functional drift was identified.
+- DOM ID sets and external script source sets match across EN/ES/FR. All inline scripts parse and no duplicate IDs were found.
+
+### Prompt Studio
+- Compared prompt, social-post, thread, timestamp/chapter parsing, YouTube, condition, build/run, clear and copy functions.
+- The Spanish/French versions intentionally use locale-aware templates, CTAs, topic detection and validation messages. Their shared generation functions match after masking localized copy, with language-specific phrases and topic patterns retained.
+- DOM ID sets and external script source sets match across EN/ES/FR. All inline scripts parse and no duplicate IDs were found.
+- No application logic changes were required.
+
+### Limits and next work
+- This is source-level parity and syntax review, not live testing of generated output quality, language fluency, edge cases, clipboard behavior, browser/mobile layout or external form submissions.
+- Continue the remaining tool/game source checks, then prioritize local-browser interaction and visual regression. No workflow was triggered; no production, publishing-branch or `main` changes were made.
