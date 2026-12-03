@@ -349,7 +349,7 @@
                         </div>
                         <div>
                             <label for="cHours" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Horas de contrato por semana</label>
-                            <input type="number" id="cHours" oninput="calcContract1()" min="0" max="168" step="0.5" inputmode="decimal" placeholder="p. ej., 20" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                            <input type="number" id="cHours" oninput="calcContract1()" min="0" max="168" step="0.5" inputmode="decimal" placeholder="p. ej., 20" class="input-field w-full p-3.5 rounded-xl text-xs font-medium" onblur="this.reportValidity()">
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -376,7 +376,7 @@
                         </div>
                         <div>
                             <label for="tHours" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Horas previstas por semana</label>
-                            <input type="number" id="tHours" oninput="calcContract2()" min="0" max="168" step="0.5" inputmode="decimal" placeholder="p. ej., 30" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                            <input type="number" id="tHours" oninput="calcContract2()" min="0" max="168" step="0.5" inputmode="decimal" placeholder="p. ej., 30" class="input-field w-full p-3.5 rounded-xl text-xs font-medium" onblur="this.reportValidity()">
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -399,7 +399,7 @@
                         </div>
                         <div>
                             <label for="sHours" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Horas facturables por semana</label>
-                            <input type="number" id="sHours" oninput="calcContract3()" min="0" max="168" step="0.5" inputmode="decimal" placeholder="p. ej., 40" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                            <input type="number" id="sHours" oninput="calcContract3()" min="0" max="168" step="0.5" inputmode="decimal" placeholder="p. ej., 40" class="input-field w-full p-3.5 rounded-xl text-xs font-medium" onblur="this.reportValidity()">
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -756,8 +756,17 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             return parseFloat(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
         function num(id) {
-            var raw = document.getElementById(id).value.trim();
+            var input = document.getElementById(id);
+            var raw = input.value.trim();
             var v = raw === '' ? NaN : Number(raw);
+            var max = input.max === '' ? NaN : Number(input.max);
+            if (isFinite(v) && isFinite(max) && v > max) {
+                input.setCustomValidity('Introduce un máximo de 168 horas por semana.');
+                input.setAttribute('aria-invalid', 'true');
+                return 0;
+            }
+            input.setCustomValidity('');
+            input.removeAttribute('aria-invalid');
             return (isFinite(v) && v > 0) ? v : 0;
         }
         function fmt(sym, n) { return sym + money(n); }
