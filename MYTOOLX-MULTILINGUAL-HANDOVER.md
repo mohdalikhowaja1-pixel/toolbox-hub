@@ -3111,3 +3111,43 @@ Results:
 - Changes are limited to three Spanish heading text nodes and six blog header navigation insertions, plus this handover update.
 - All changes are committed to `multilingual-expansion` only. No production/publishing branch, `main`, GitHub Pages source, live site, or deployment was changed.
 - The local static validator passed on the user's fresh ZIP before these corrections. Re-run `node scripts/validate-multilingual.js` on a newly downloaded ZIP after this commit. Browser/mobile visual checks of the new header link and full-page QA remain pending.
+
+
+## Localized tool metadata QA and correction batch — 2026-12-03
+
+### Scope
+- Re-fetched the current English, Spanish and French source pages for all 23 public tool/application families (69 HTML files total) on `multilingual-expansion`.
+- Checked each page's title and meta description against the editorial targets in the SEO plan (titles approximately 50–60 characters; descriptions approximately 140–160 characters), and checked Open Graph/Twitter title and description consistency.
+
+### Findings and corrections
+- Seven localized pages needed metadata cleanup:
+  - `es/loan-emi.html`: shortened the title, expanded the description, and corrected malformed mixed-language Open Graph/Twitter titles plus English Open Graph/Twitter descriptions.
+  - `fr/loan-emi.html`: refined title and expanded the description.
+  - `es/qr-code-generator.html` and `fr/qr-code-generator.html`: shortened titles and expanded descriptions.
+  - `es/sip-calculator.html` and `fr/sip-calculator.html`: shortened titles and expanded descriptions.
+  - `es/math-sprint.html`: shortened the title and replaced the English Twitter description with the localized description.
+- For all seven pages, the title, meta description, Open Graph title/description and Twitter title/description are now synchronized.
+- Final corrected title lengths are 40–52 characters. Final corrected meta-description lengths are 132–157 characters.
+- The other 62 tool-page files did not produce an exception against these length and metadata-presence checks.
+
+### Development commits
+- Spanish Loan EMI: `fa608079c78df9df6f837093411472a0282e25d4`
+- French Loan EMI: `bcadee295134412b11232e318e1b543539850b60`
+- Spanish QR Generator: `45fd432d2efdd9932e5144a1f7592bef583a7a50`
+- French QR Generator: `622a8d64b6f0fa5627ec5f049bfa930d3ed4c635`
+- Spanish SIP Calculator: `435dbf52592e50e89e1e60ba0b48c4b9a47c19fc`
+- French SIP Calculator: `a02f1e13ea67cbf5d5618805e508d63e0d30ca71`
+- Spanish Math Sprint: `c78c43b705d8e683f65343b53e1cdf4366a79ec7`
+
+### Post-edit verification
+- Re-fetched all seven changed pages from the development branch.
+- Confirmed each has exactly one canonical and four hreflang declarations.
+- Confirmed all seven JSON-LD blocks parse successfully.
+- Confirmed Open Graph and Twitter titles/descriptions exactly match the corrected title and meta description on every changed page.
+- No H1, visible body copy, structured-data content, JavaScript, application logic, IDs, event handlers, canonical URLs, hreflang destinations or design were changed.
+- This was source-level metadata QA only. It does not establish live deployment, browser rendering, Google snippet display or ranking improvement.
+
+### Release boundary and next action
+- All seven content changes and this documentation update are development-only on `multilingual-expansion`.
+- No workflow was triggered. The full repository validator, browser/mobile regression, complete runtime tests and live HTTP/indexability checks remain release blockers.
+- Continue remaining translation and cross-page editorial QA, then complete the consolidated static validation and browser test plan. Do not merge, deploy, change the publishing branch or modify `main` without Ali's explicit approval.
