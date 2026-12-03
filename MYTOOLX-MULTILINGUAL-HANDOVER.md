@@ -1,12 +1,40 @@
 # MyToolX Multilingual Expansion — Persistent Handover
-## Authoritative current checkpoint — 2026-11-30
+
+## Authoritative current checkpoint — 2026-12-03
+This checkpoint supersedes older status statements below where they conflict.
+
+### Production release completed
+- Development branch: `multilingual-expansion`, head `cc1b75dae4e73b46eecac224a32912d82fd921a3`.
+- Production publishing branch: `safe-maintenance-audit`, head `c9f6844fba6d2f62fb05d8acaf15782caf85d80e`.
+- The requested production changes were released through two narrowly scoped pull requests. The full development branch was NOT merged because it had diverged significantly from the publishing branch.
+- PR #5, merged as `27e7896ca6445dc9dc3111d1f8030d22a85b1def`: removed opening inverted question marks from headings in `es/blog-ai-prompts.html`, `es/blog-linkedin-bio.html`, and `es/reaction-time-test.html`; added localized Community header links to six blog pages: English, Spanish and French reaction-time and word-scramble articles.
+- PR #6, merged as `c9f6844fba6d2f62fb05d8acaf15782caf85d80e`: removed remaining opening inverted question marks from headings in `es/blog-reaction-time.html` and `es/fee-calculator.html`.
+- Both PRs were merged into `safe-maintenance-audit`. The `main` branch and GitHub Pages source settings were not changed.
+- GitHub Pages deployment for PR #5 completed successfully: run `47074627267`.
+- GitHub Pages deployment for PR #6 completed successfully: run `47075015520`.
+
+### Live verification completed
+- Fetched the live English, Spanish and French reaction-time and word-scramble blog pages. All six headers contain exactly one Community link, with the correct localized label and destination.
+- Also confirmed the Community header link on the live Spanish AI Prompts, LinkedIn Bio and Reaction Time Test pages.
+- Re-scanned all 56 Spanish HTML pages on the publishing branch. The only remaining opening inverted question marks in headings after the first release were in `es/blog-reaction-time.html` and `es/fee-calculator.html`; both were corrected in PR #6.
+- Live checks after the second successful deployment confirmed no opening `¿` remains in headings on the five affected Spanish pages: AI Prompts, LinkedIn Bio, Reaction Time Test, Reaction Time Guide and Fee Calculator.
+- The closing question mark, ordinary Spanish body text, metadata, scripts and application logic were preserved.
+
+### Release scope and remaining QA
+- The production release was intentionally limited to the requested heading punctuation and Community header corrections. It did not publish the remaining multilingual development branch changes.
+- The user's earlier Node static-validator pass was from a ZIP downloaded before the latest source corrections. Do not describe that run as validation of the final development snapshot.
+- The two production GitHub Pages builds succeeded, and the targeted live checks passed. This does NOT mean the full multilingual release has passed all QA.
+- Still pending for the broader multilingual project: run the current static validator against the latest development branch, complete remaining translation proofreading, test all tool/game interactions in browsers, perform mobile/theme/accessibility regression, and complete the final sitemap, HTTP and indexing checks.
+- Continue development on `multilingual-expansion`. Do not merge the whole branch into production. Any further live release must be scoped to verified files and explicitly approved by the user.
+
+## Historical checkpoint — 2026-11-30 (superseded by the 2026-12-03 checkpoint)
 
 - Verified development branch head before this handover update: `30c2981680fcc008c41226397e2152669fc0a8e5` (GitHub branch API, 2026-11-30).
 - Latest comparison: `multilingual-expansion` is 1,862 commits ahead and 0 behind `safe-maintenance-audit`; GitHub returned 177 changed paths. This is a substantial release delta and must not be merged wholesale.
 - All four standalone JavaScript files pass syntax parsing. The complete repository validator has not been executed against the current full checkout. The workflow is manual-only and was not dispatched during this review. Read-only production checks confirmed the localized routes are not deployed. No merge, deployment, production publishing change, or `main` modification occurred.
 
 
-Last updated: 2026-11-30
+Last updated: 2026-12-03
 Repository: https://github.com/mohdalikhowaja1-pixel/toolbox-hub
 Active development branch: `multilingual-expansion`
 Live publishing branch: `safe-maintenance-audit`
