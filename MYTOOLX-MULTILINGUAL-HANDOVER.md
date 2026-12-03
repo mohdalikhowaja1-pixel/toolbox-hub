@@ -2998,3 +2998,19 @@ Results:
 - Spanish/French development URLs are not to be submitted or added to the live sitemap until the multilingual release is approved and each page is tested, indexable, returns HTTP 200 and has reciprocal hreflang.
 - This was a preliminary off-page and indexing checkpoint. A full backlink-profile audit remains pending due to OpenSEO credit limits and missing Bing API configuration. The full cross-page internal-link/asset-path audit is still a separate development QA item and must not be described as completed.
 - No website code, production branch, publishing source, main branch, or live deployment was changed in this checkpoint.
+
+
+## Full public-page HTML link and sitemap path audit — 2026-12-03
+
+### Scope and result
+- Re-fetched the recursive Git tree for `multilingual-expansion` at commit `03ed37dff98e22a2b9b2b6263d09d299ad30f909` and inspected all 168 HTML pages listed in the public sitemap: 56 English, 56 Spanish and 56 French.
+- Checked every literal HTML `href` and `src` reference in those 168 pages that resolves to the MyToolX origin, including relative and root-relative paths, against the exact development-branch file tree.
+- Result: zero missing local HTML link targets or directly referenced local files in the 168-page public sitemap inventory.
+- Confirmed all 168 sitemap URLs are unique, 56 per language, and each URL maps to an existing corresponding HTML file in the development tree.
+- Confirmed every sitemap URL block has exactly four expected alternate-language entries: `en`, `es`, `fr`, and `x-default`; all 672 alternate entries point to the correct language-equivalent URLs.
+
+### Limits
+- This is a source/tree existence check. It does not test production or preview HTTP status codes, CDN responses, browser rendering, CSS `url()` references, `srcset`, dynamically generated JavaScript URLs, or third-party CDN availability.
+- The consolidated `scripts/validate-multilingual.js` workflow has not yet been run. Its workflow is manual-only (`workflow_dispatch`); the available GitHub connector in this session does not expose a workflow-dispatch action.
+- Browser/mobile regression, interactive app tests, live HTTP/indexing verification and final production sitemap checks remain pending.
+- No page source, sitemap, workflow, production branch, publishing source or `main` branch was changed in this audit batch. Only this development handover is being updated.
