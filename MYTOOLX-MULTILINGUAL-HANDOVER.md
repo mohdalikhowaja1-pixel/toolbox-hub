@@ -2932,3 +2932,14 @@ Reviewed all 24 article families and their Spanish/French counterparts (72 artic
 - The earlier editorial QA findings and corrections remain recorded in the preceding handover sections.
 - The full `scripts/validate-multilingual.js` workflow has not yet been dispatched. The workflow is configured for manual-only `workflow_dispatch`; it was intentionally not triggered during this audit batch.
 - No workflow, production, publishing-branch or `main` changes were made. Continue with the remaining cross-page local-link, asset-path and language-switcher source checks, then run the consolidated validator once the development audit is complete.
+
+
+## Shared language switcher source review — 2026-12-03
+
+- Re-fetched `lang-switcher.js` and `lang-switcher.css` from `multilingual-expansion`.
+- JavaScript syntax parsing passed. CSS braces are balanced.
+- The switcher reads the page's existing reciprocal `link[rel="alternate"][hreflang]` declarations; it does not call `fetch()` or use `XMLHttpRequest` to probe alternate URLs.
+- It builds destination links using the current browser origin, preserving the current query string and hash. This keeps language switching on localhost during local HTTP previews instead of redirecting to the production domain.
+- The switcher supports the Escape key, exposes `aria-expanded`, marks the current language with `aria-current`, and inserts beside `#themeToggle` with a header fallback.
+- The stylesheet includes a mobile rule that hides the language name while retaining the flag and caret. No visual redesign or code changes were required.
+- This is source inspection and syntax validation. Actual browser positioning, keyboard focus, mobile dropdown clipping and local/production navigation still require browser regression.
