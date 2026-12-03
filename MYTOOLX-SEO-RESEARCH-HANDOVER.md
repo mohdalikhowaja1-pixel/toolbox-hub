@@ -25,9 +25,9 @@ This checkpoint supersedes older status statements below where they conflict.
 - Campaign starts Dec 5, 2026 and runs through Jan 5, 2027; draw date is Jan 10, 2027. The live EN/ES/FR Giveaway pages have matching Event JSON-LD start/end dates. Prepare campaign promotion and UTM tracking; do not claim backlinks or promotion are complete.
 
 ### Latest live technical audit
-- Latest OpenSEO production crawl: Dec 1, 2026, 50/50 pages (free-plan cap), no Lighthouse and no JavaScript rendering.
-- It reported 33 rows: 15 heading-order info findings, 11 long meta descriptions, 6 long titles and one page-limit warning. No critical or broken-internal-link findings were reported in that crawl.
-- The corrected heading/meta source is on development and has not yet been verified by a new production crawl. The 50-page audit does not cover all 168 URLs.
+- Latest OpenSEO production crawl: Dec 3, 2026, audit ID `ff493c23-361c-45f7-9c0c-3309afa13138`, 50/50 pages (free-plan cap), no Lighthouse and no JavaScript rendering. All 50 fetched pages returned HTTP 200.
+- It reported 33 rows: 15 heading-order info findings, 11 long meta descriptions, 6 long titles and one page-limit warning. No critical or broken-internal-link findings were reported.
+- The corrected heading/meta source is on development and has not yet been verified by a production crawl. The 50-page audit does not cover all 168 URLs.
 - The full static validator workflow remains manual-only. The latest development head has not received a full workflow pass; the old local pass was from a ZIP preceding the latest changes.
 
 ### Next sequence
