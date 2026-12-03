@@ -1,5 +1,43 @@
 # MyToolX SEO Research and Resume Handover
 
+## Authoritative SEO, indexing and campaign checkpoint — 2026-12-03
+
+This checkpoint supersedes older status statements below where they conflict.
+
+### Development work awaiting scoped release
+- SEO metadata: 6 title and 11 meta-description outliers from the Dec 1 OpenSEO audit were corrected in development. Rechecked against the live publishing branch: all 11 pages still carry the older, longer live metadata.
+- Heading hierarchy: 15 H1-to-H3 skip findings across the homepage, blog index, CV Maker, Grammar Checker and WordStorm triplets were corrected in development. The Dec 1 live audit still reported all 15 because those source fixes were not published.
+- Internal links: 385 English relative `index.html` homepage anchors were normalized to `/` on development. A total of 45 new contextual links were added across 15 localized page triplets (12 links across four clusters plus 33 links across eleven clusters). These changes are development-only.
+- Text Suite guide intent/content corrections and other source-level SEO updates also remain in the development release set.
+- Do not merge the entire branch. The development and publishing branches are divergent; GitHub currently reports 2,128 commits ahead on development, 6 commits ahead on publishing, and 177 changed paths.
+
+### Search Console and indexing evidence
+- Fresh no-credit GSC performance read covers 2026-11-03 through 2026-11-30, which is a pre-multilingual-launch baseline. It returned 40 pages with impressions and 15 query rows. Notable query rows: `tool fee` had 3 impressions at average position 7; `fees tool` had 1 impression at position 9; `fee calculator` had 1 impression at position 25. Do not attribute these numbers to the Dec 1 multilingual launch.
+- Google URL Inspection of 10 localized URLs on Dec 3: Spanish and French homepages are indexed with matching Google/user canonicals; four sampled tool pages are “Discovered — currently not indexed”; four sampled pages are not yet recognized by Google. This is a 10-URL sample, not the status of all 112 localized pages.
+- Bing Webmaster submission of all 168 URLs was completed manually in two batches (100 + 68) on Dec 2. Latest Bing Site Scan: 57 pages scanned, zero errors and zero warnings.
+- Keep monitoring the full sitemap. Do not repeatedly request indexing for all URLs; prioritize core tool pages and verify their discovery/crawl status over time.
+
+### Backlinks and promotion
+- OpenSEO hosted account balance checked Dec 3: 3 credits remaining. Do not call paid backlink overview/profile or keyword research endpoints; backlink overview costs about 50 credits and profile pages about 30 credits.
+- Historical OpenSEO baseline from Nov 27: 12 backlinks from 6 referring domains. The user's later GSC Links report showed 3 linking domains and 4 linking-page records. These are different provider snapshots and must not be combined as one count. No fresh backlink profile is available.
+- `MYTOOLX-BACKLINK-OUTREACH-TRACKER.md` lists seven prioritized prospects. No directory/listing submissions have been made, no new accounts created and no payments made. Existing known discovery mentions include DEV Community, Hashnode and TechBaseDirectory.
+- Avoid paid dofollow link packages, bulk submissions, PBNs, automated blasts and exact-match anchor spam. Prioritize useful editorial resources, relevant directories and genuine community participation.
+- Campaign starts Dec 5, 2026 and runs through Jan 5, 2027; draw date is Jan 10, 2027. The live EN/ES/FR Giveaway pages have matching Event JSON-LD start/end dates. Prepare campaign promotion and UTM tracking; do not claim backlinks or promotion are complete.
+
+### Latest live technical audit
+- Latest OpenSEO production crawl: Dec 1, 2026, 50/50 pages (free-plan cap), no Lighthouse and no JavaScript rendering.
+- It reported 33 rows: 15 heading-order info findings, 11 long meta descriptions, 6 long titles and one page-limit warning. No critical or broken-internal-link findings were reported in that crawl.
+- The corrected heading/meta source is on development and has not yet been verified by a new production crawl. The 50-page audit does not cover all 168 URLs.
+- The full static validator workflow remains manual-only. The latest development head has not received a full workflow pass; the old local pass was from a ZIP preceding the latest changes.
+
+### Next sequence
+1. Complete the current-head 168-page static validation and reconcile the six production-only commits into the development baseline without overwriting newer development work.
+2. Complete priority browser/runtime tests, especially Fee Calculator, CV Maker PDF, games, forms and external providers; then mobile/theme/accessibility and console/network checks.
+3. Review and stage the development-only metadata, heading and internal-link changes as scoped production PRs.
+4. Verify live sitemap, HTTP status, hreflang and Google/Bing indexing after each approved release.
+5. Prepare the Dec 5 campaign promotion package and execute only approved, relevant outreach.
+
+
 Last updated: 2026-12-01
 Mode: Research only. No production source, website configuration, tracking configuration, account permission, publishing setting or live deployment was changed.
 
