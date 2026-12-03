@@ -2971,3 +2971,30 @@ Results:
 ### Limits
 - This is source-level parity and input-boundary review, not a fresh live browser run. Test zero and very small payment amounts, maximum 168 hours, values above 168, half-hour steps, all five contract currencies, tab switching, reset, and both payment modes in a local HTTP browser before release.
 - No code change was required. No workflow was triggered; production, publishing branch and `main` remain unchanged.
+
+
+## Off-page SEO, backlinks, promotion and indexing checkpoint — 2026-12-03
+
+### Google Search Console baseline
+- Read the connected MyToolX Search Console property for 2026-08-30 through 2026-11-30.
+- The page dimension returned 42 URLs with impressions. The homepage had 23 impressions and 4 clicks; other key pages had low impression counts. The query dimension returned 19 visible query rows, all with zero clicks in that query sample. Treat these as small-sample early visibility signals, not a stable traffic forecast.
+- Fee Calculator had 16 page impressions and surfaced these query rows: "tool fee" (3 impressions, average position 7), "fees tool" (1, position 9), "fee calculation" (2, position 11), "fee calculator" (5, position 22), plus two low-position/low-volume variants. This is the clearest near-term page/query cluster to monitor and improve without broad rewrites.
+- Inspected ten live English URLs: homepage, Fee Calculator, CV Maker, Grammar Checker, Image Compressor, QR Code Generator, Loan EMI, SIP Calculator, Text Suite and Unit Converter. All ten returned "Submitted and indexed", successful fetch, indexing allowed, and matching Google-selected/user-declared canonicals. Latest crawl dates varied from 2026-10-27 to 2026-12-02. This is a sample of key URLs, not a complete sitewide index audit.
+- The homepage URL Inspection result surfaced two external referring URLs: a DEV Community article titled "Why I Built MyToolX: A Free, 100% Client-Side Web Utility Suite (No Server Logging)" and a MyToolX Hashnode article titled "Building MyToolX: Why Web Utilities Should Run 100% Client-Side". These are known referring pages surfaced by inspection, not a complete backlink count/profile.
+
+### Backlink data access limitations
+- OpenSEO backlink overview/profile requests were blocked because the organization does not currently have enough credits. No backlink totals, referring-domain totals, anchor distribution, dofollow/nofollow split, spam score or lost-link analysis can be responsibly reported from this run.
+- GSC Wizard reports that no Bing Webmaster Tools API key is configured, so Bing inbound-link counts are unavailable.
+- For the complete first-party baseline, export Search Console > Links > Top linking sites and Latest links. Re-run OpenSEO backlink overview/profile when credits are available; compare the two sources rather than treating either as exhaustive.
+
+### Safe promotion opportunities researched
+- Relevant listing/launch channels to vet and submit manually: AlternativeTo (new application submission; official FAQ), SaaSHub (official product submission and verification; product must be released and English), Product Hunt (free launch; personal account and real engagement required), and Peerlist Launchpad (weekly project launch). Select directories for genuine audience fit; do not mass-submit to generic directories or treat third-party DR values as Google ranking metrics.
+- Existing DEV/Hashnode posts provide a starting point for founder-story and privacy-first positioning. Build distinct useful follow-up tutorials and share them in relevant developer, freelancer, writing and productivity communities where self-promotion is permitted.
+- Content-led outreach opportunities: freelance fee/payment calculation resources, ATS CV/resume guidance, browser-based image compression, developer JSON/Base64 utilities and practical productivity tools. Seek editorial/resource mentions because the page helps readers, not reciprocal links.
+- Avoid purchased ranking links, automated link packages, excessive link exchanges, low-quality directory blasts, comment spam and paid placements that pass ranking credit. If paying for advertising/sponsorship, qualify links with rel="sponsored" or rel="nofollow" as appropriate.
+
+### Indexing and release guardrails
+- Do not repeatedly request indexing for unchanged URLs. Use URL Inspection for a small number of genuinely new or updated pages; keep the sitemap current and use accurate lastmod values.
+- Spanish/French development URLs are not to be submitted or added to the live sitemap until the multilingual release is approved and each page is tested, indexable, returns HTTP 200 and has reciprocal hreflang.
+- This was a preliminary off-page and indexing checkpoint. A full backlink-profile audit remains pending due to OpenSEO credit limits and missing Bing API configuration. The full cross-page internal-link/asset-path audit is still a separate development QA item and must not be described as completed.
+- No website code, production branch, publishing source, main branch, or live deployment was changed in this checkpoint.
