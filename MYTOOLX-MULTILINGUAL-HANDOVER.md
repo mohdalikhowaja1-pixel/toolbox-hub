@@ -2882,3 +2882,13 @@ Reviewed current English, Spanish and French source triplets:
 ### Limits and next work
 - This is static logic and syntax parity only. It does not test LanguageTool or optional AI service responses, request failures, text limits, browser clipboard permissions, generated summary quality, responsive/mobile layout or actual form submissions.
 - Continue the remaining tool families, then arrange local-browser interaction and external-service failure tests. No workflow was triggered; no production, publishing-branch or `main` changes were made.
+
+
+## Love Calculator logic and locale parity — 2026-12-03
+
+- Reviewed `love-calculator.html`, `es/love-calculator.html` and `fr/love-calculator.html`.
+- JavaScript identifier-token sets match across EN/ES/FR. DOM ID sets and external script source sets also match.
+- All three pages parsed successfully across their four inline JavaScript blocks; no duplicate IDs were found.
+- Compared the deterministic score, numerology, compatibility details, main calculation, recalculation, animation and fireworks functions. Their logic matches across all three locales after normalizing localized strings and comments.
+- No source changes were required. This is static parity and syntax validation, not browser testing of name/date inputs, score output, animation, responsive behavior or feedback submission.
+- No workflow was triggered; no production, publishing-branch or `main` changes were made.
