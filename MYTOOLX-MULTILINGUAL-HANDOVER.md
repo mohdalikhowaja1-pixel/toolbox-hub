@@ -2729,3 +2729,31 @@ Reviewed current English, Spanish and French source triplets:
 - Loan EMI and SIP numeric inputs do not declare product-specific upper limits. No arbitrary maximum was introduced; any future limit should be based on an agreed supported input range.
 - Unit Converter retains the same `en-US` number formatting in all three locales. No formatting change was made in this batch to preserve the established output convention.
 - Continue deeper source and boundary QA on the remaining app families. Keep the full multilingual validator and real-browser checks as separate release blockers. No workflow was triggered; no production, publishing-branch or `main` changes were made.
+
+
+## QR, Image Compressor, Base64 and JSON tool logic parity — 2026-12-03
+
+### Scope
+Compared current English, Spanish and French source triplets:
+- `qr-code-generator.html`
+- `image-compressor.html`
+- `base64-tool.html`
+- `json-formatter.html`
+
+### Findings
+- Compared the primary processing, download/share, error-handling, copy and reset functions across each EN/ES/FR triplet.
+- After masking quoted user-facing string literals, all compared function bodies match exactly across the three languages. Differences are limited to localized text messages; no algorithmic or control-flow drift was found in the functions reviewed.
+- All 12 page files parsed successfully across their four inline JavaScript blocks.
+- No duplicate HTML IDs were found in the 12 files.
+- No code changes were required in this batch.
+
+### Function coverage
+- QR Generator: `renderQR`, `downloadHDQR`, `shareQR`, `clearQR`.
+- Image Compressor: `handleFile`, `processImage`, `failProcessing`, `downloadImage`, `clearImage`.
+- Base64 Tool: `updateBase64`, `copyOutputText`, `clearBase64`.
+- JSON Formatter: `processJSON`, `beautifyJSON`, `minifyJSON`, `copyOutputText`, `clearJSON`.
+
+### Limits and next work
+- This is static source comparison and syntax validation. It does not execute QR CDN rendering/downloads, image decoding/canvas compression, browser clipboard permissions, Base64 Unicode edge cases, JSON error states or real downloads.
+- Ali previously reported successful manual checks for QR Generator, Image Compressor and Base64 encode/decode. Those reports are retained as prior user testing, not re-labelled as a fresh test in this batch.
+- Continue source and boundary QA on the remaining app families, then arrange browser-based tests for file processing, clipboard, downloads and external-service failures. No workflow was triggered; no production, publishing-branch or `main` changes were made.
