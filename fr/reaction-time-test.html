@@ -1240,7 +1240,7 @@
             if (!container || !input) return;
 
             const stars = container.querySelectorAll(".star-click");
-            let currentÉvaluation = 5;
+            let currentRating = 5;
 
             function updateStars(rating) {
                 stars.forEach((star, index) => {
@@ -1256,20 +1256,20 @@
 
             stars.forEach((star, index) => {
                 star.addEventListener("mouseenter", () => updateStars(index + 1));
-                star.addEventListener("mouseleave", () => updateStars(currentÉvaluation));
+                star.addEventListener("mouseleave", () => updateStars(currentRating));
                 star.addEventListener("click", () => {
-                    currentÉvaluation = index + 1;
-                    input.value = currentÉvaluation;
-                    updateStars(currentÉvaluation);
+                    currentRating = index + 1;
+                    input.value = currentRating;
+                    updateStars(currentRating);
                 });
                 star.addEventListener("touchstart", (e) => {
                     e.preventDefault();
-                    currentÉvaluation = index + 1;
-                    input.value = currentÉvaluation;
-                    updateStars(currentÉvaluation);
+                    currentRating = index + 1;
+                    input.value = currentRating;
+                    updateStars(currentRating);
                 });
             });
-            updateStars(currentÉvaluation);
+            updateStars(currentRating);
         });
 
         async function submitCommunityFeedback(event) {
