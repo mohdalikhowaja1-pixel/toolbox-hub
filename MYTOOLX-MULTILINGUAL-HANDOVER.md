@@ -3014,3 +3014,15 @@ Results:
 - The consolidated `scripts/validate-multilingual.js` workflow has not yet been run. Its workflow is manual-only (`workflow_dispatch`); the available GitHub connector in this session does not expose a workflow-dispatch action.
 - Browser/mobile regression, interactive app tests, live HTTP/indexing verification and final production sitemap checks remain pending.
 - No page source, sitemap, workflow, production branch, publishing source or `main` branch was changed in this audit batch. Only this development handover is being updated.
+
+
+
+## Supplemental asset-reference validation — 2026-12-03
+
+- Re-fetched the sitemap and inspected the 168 sitemap-listed HTML pages (56 English, 56 Spanish, 56 French) for additional asset-reference patterns not covered by the earlier literal `href`/`src` path scan.
+- No `srcset` attributes, inline CSS `url(...)` references, or `type="module"` script tags were found in the 168 public pages.
+- Reviewed the shared `styles.css` and `lang-switcher.css`: brace balances are zero and neither stylesheet contains CSS `url(...)` references or `@import` rules. The source `input.css` contains only the expected build-time `@import "tailwindcss"`.
+- Reviewed `lang-switcher.js` and `community.js` source. The language switcher builds destinations from the page's hreflang links and current origin; community-generated links pass through `safeCommunityUrl`, which restricts destinations to HTTPS MyToolX hosts/current host.
+- This supplements, but does not replace, browser/network verification of dynamically generated URLs and third-party service/CDN availability.
+- The consolidated Node validator was inspected but not executed in this session. Its workflow is `workflow_dispatch` only and the available GitHub connection does not expose a workflow-dispatch action; the workflow button is not available for this development-only workflow until the workflow file is present on the repository default branch. Do not copy it to the default branch or modify `main` just to run it.
+- No application source, stylesheet, sitemap, workflow, production branch, publishing source, or `main` branch was changed in this batch. Only this development handover is updated.
