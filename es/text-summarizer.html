@@ -279,8 +279,8 @@
                 </p>
                 <ul class="list-disc pl-5 text-sm muted space-y-2">
                     <li><strong>Puntuación de oraciones:</strong> La herramienta analiza cada oración y le asigna una puntuación según la frecuencia de términos clave (ignorando palabras comunes como «el» y «y»).</li>
-                    <li><strong>Refuerzo de señales:</strong> Las oraciones que contienen conectores (como «por lo tanto», «en conclusión» o «sin embargo») o advertencias importantes reciben mayor prioridad para conservar el mensaje principal.</li>
-                    <li><strong>Conservación del contexto:</strong> Para evitar que el resumen parezca una lista de ideas desconectadas, el algoritmo conserva las primeras y últimas oraciones del texto, manteniendo la introducción y la conclusión originales.</li>
+                    <li><strong>Refuerzo de señales:</strong> Las oraciones que contienen conectores (como «por lo tanto», «en conclusión» o «sin embargo») o advertencias importantes pueden recibir una puntuación más alta, pero este método no garantiza que se conserven todos los puntos importantes. Compara el resumen con el texto original.</li>
+                    <li><strong>Conservación del contexto:</strong> Para evitar que el resumen parezca una lista de ideas desconectadas, el algoritmo puede conservar las oraciones iniciales y finales para aportar contexto. Revisa el resultado para confirmar que el significado original y los detalles necesarios siguen siendo claros.</li>
                 </ul>
             </div>
 
@@ -289,7 +289,7 @@
                 
                 <div class="faq-item">
                     <p class="faq-q">Mi texto se sube a un servidor?</p>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. Esta herramienta está diseñada para priorizar la privacidad. Todo el procesamiento del texto se realiza localmente en tu navegador mediante JavaScript. El resumidor no transmite tu texto a MyToolX ni a ningún proveedor externo de IA. Las estadísticas básicas del sitio aún pueden procesar información general de uso; consulta nuestra Política de privacidad.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. Este resumidor de texto procesa el contenido localmente en tu navegador mediante JavaScript y no lo envía a MyToolX ni a un proveedor de IA. Las estadísticas básicas del sitio aún pueden procesar información general de uso; consulta nuestra Política de privacidad.</p>
                 </div>
 
                 <div class="faq-item">
@@ -299,12 +299,12 @@
 
                 <div class="faq-item">
                     <p class="faq-q">El resumen sonará artificial?</p>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Como esta herramienta extrae las oraciones más importantes del texto original, el resumen conserva el estilo del autor. No reescribe el texto como podría hacerlo un chatbot de IA de pago; selecciona las mejores oraciones para ofrecerte una visión general rápida.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Este resumidor extractivo selecciona oraciones del texto original en lugar de generar frases nuevas. Las oraciones seleccionadas conservan su redacción, pero el resumen puede omitir contexto o matices. Revísalo antes de compartirlo o utilizarlo en lugar del texto completo.</p>
                 </div>
 
                 <div class="faq-item">
                     <p class="faq-q">Cuál es la diferencia entre los niveles de resumen?</p>
-                    <p class="text-xs sm:text-sm muted leading-relaxed"><strong>Resumen breve:</strong> Ideal para identificar las ideas principales de un artículo largo. <strong>Resumen equilibrado:</strong> Conserva más contexto y ejemplos. <strong>Resumen detallado:</strong> Tiene casi la mitad de la extensión del texto original y es ideal para temas complejos en los que deseas conservar la mayoría de los detalles.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed"><strong>Resumen breve:</strong> Ideal para identificar las ideas principales de un artículo largo. <strong>Resumen equilibrado:</strong> Conserva más contexto y ejemplos. <strong>Resumen detallado:</strong> Busca conservar una mayor parte del texto de origen para temas complejos. La extensión final depende del contenido y de las oraciones seleccionadas.</p>
                 </div>
             </div>
         </article>
