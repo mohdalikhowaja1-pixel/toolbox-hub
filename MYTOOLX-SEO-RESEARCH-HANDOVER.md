@@ -1018,3 +1018,21 @@ No OpenSEO audit, live-site recheck, production merge, deployment, publishing-br
 - Static checks passed: one canonical, four hreflang declarations, one H1, no duplicate IDs, valid JSON-LD, four localized FAQ entries, and expected payment/contract currency separation.
 - Live URLs: https://mytoolx.org/fee-calculator.html, https://mytoolx.org/es/fee-calculator.html, https://mytoolx.org/fr/fee-calculator.html.
 - Do not repeat this calculator audit unless a new issue is reported. Continue remaining SEO development work on `multilingual-expansion`; do not merge that entire branch. Production updates must remain isolated and explicitly approved.
+
+
+## Scoped SEO production-release staging — 2026-12-04
+
+A separate release branch, `seo-release-dec-2026`, was created from production commit `8129cda4f8c74cefaf9099664a3bfe4bcfdfdbca`. The development and production branches remain separate; `main` is untouched.
+
+### Staged SEO work
+- 11 pages: reviewed title and meta-description corrections with synchronized Open Graph/Twitter text.
+- 14 heading files changed from the 15-page audit set; the English WordStorm heading was already corrected in the production baseline. CV Maker form-section headings were changed while the five nested writing-tip headings remained H3.
+- 380 English homepage-anchor normalizations from exact `href="index.html"` to `href="/"`. Five of the 385 development-branch replacements were already present in production; no replacement was needed on the Fee Calculator page.
+- 39 contextual links added across EN/ES/FR. Six planned links in the Text Summarizer and Word Scramble triplets were already in production and were not duplicated.
+- Three Text Suite guide pages received the existing search-intent and content-accuracy correction, including the Google helpful-content guidance link and corrected Article schema headline/description.
+
+### Release state
+- Changes are staged on `seo-release-dec-2026` only. No PR merge or live deployment has occurred.
+- The full manual-only multilingual validator has not yet run on this branch. A GitHub browser sign-in is required to trigger it; the sign-in setup card has been presented. Never request a password in chat.
+- Before production merge: run the validator against this release branch, inspect results, recheck changed-page metadata and link destinations, and perform rendered-page checks on the changed page groups. If any check fails, fix it on the release branch and rerun validation.
+- Do not merge the full `multilingual-expansion` branch or modify `main`.
