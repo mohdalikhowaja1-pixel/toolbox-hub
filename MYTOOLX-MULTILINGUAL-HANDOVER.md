@@ -3194,3 +3194,11 @@ Results:
 - GitHub Pages deployment run for the latest production branch commit is currently waiting/in progress. A live fetch immediately after the commit still returned cached/old metadata. Do not claim these edits are live until the Pages run completes and live HTML confirms the new descriptions/title.
 - No OpenSEO backlink overview could be run because the organization has insufficient remaining credits. No backlink counts or prospects are claimed from that source.
 - No AdSense application/review was submitted. Need inspect the exact current Sites status and original rejection reason before requesting another review; old site review rejection is not the same as account closure.
+
+
+## Production metadata patch deployed and live-verified — 2026-12-04
+
+- GitHub Pages build for production commit `a025ca945bff9470dce700cf484494d98b649049` completed successfully (run: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/47268948130).
+- Live fetch now confirms `https://mytoolx.org/article-outline.html` serves the new 141-character description consistently in meta description, Open Graph and Twitter metadata; title and canonical remain correct.
+- Live fetch now confirms `https://mytoolx.org/es/community.html` serves the Spanish localized title in Open Graph and Twitter metadata; page title, description and canonical are correct.
+- Both changes are metadata-only; no visible page layout or application logic was changed. The broader multilingual development branch remains unreleased because it diverges from production and has not completed full QA.
