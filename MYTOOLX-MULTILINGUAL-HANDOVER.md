@@ -1,3 +1,77 @@
+# Authoritative checkpoint — 2026-12-04 (production copy correction released and verified)
+
+This checkpoint supersedes the previous Dec 4 checkpoint where it conflicts.
+
+## Branches and latest release
+- Development branch: `multilingual-expansion`. Continue work here.
+- Production/publishing branch: `safe-maintenance-audit`.
+- `main` was not modified.
+- No wholesale branch merge was performed.
+- Six CV Maker and ATS guide pages were selectively updated on the production branch using the current production blob SHAs and targeted content patches. Existing production-only navigation, heading-structure and other branch-specific changes were preserved.
+- Latest production commit: `ffd4aadcb629f4142f1170d8278cb4c4d5e0a7c2`.
+- GitHub Pages deployment run: `47271816306`, branch `safe-maintenance-audit`, head SHA `ffd4aadcb629f4142f1170d8278cb4c4d5e0a7c2`, conclusion `success`.
+- Production files changed:
+  - `cv-maker.html` — `0a695f3922a8f9a96aeaeeff0408fc872ecfa4bd`
+  - `es/cv-maker.html` — `09b01a28162c48f60ca5afe1503b0286978af222`
+  - `fr/cv-maker.html` — `a3e502969253d4e799bbdc5c54714e17c1b5049f`
+  - `blog-cv-guide.html` — `b10d6964d697d94c88c70320e9496cc071f15bfc`
+  - `fr/blog-cv-guide.html` — `8e3d8166b6cd17910e105d36389b2c4786162cc1`
+  - `es/blog-cv-guide.html` — `ffd4aadcb629f4142f1170d8278cb4c4d5e0a7c2`
+
+## Live verification completed
+All six production URLs were fetched again with a unique query parameter after the successful Pages deployment:
+- `https://mytoolx.org/cv-maker.html`
+- `https://mytoolx.org/es/cv-maker.html`
+- `https://mytoolx.org/fr/cv-maker.html`
+- `https://mytoolx.org/blog-cv-guide.html`
+- `https://mytoolx.org/es/blog-cv-guide.html`
+- `https://mytoolx.org/fr/blog-cv-guide.html`
+
+The live titles and meta descriptions reflect the corrected copy. All six live pages disclose the two-column ATS limitation and advise following the employer’s file-format instructions. The targeted old claims were absent from the six fetched live pages.
+
+## Content changes
+The same six pages were corrected in development and selectively released to production:
+- Removed unsupported 80%+ ATS preference for PDF, doubled response-rate claim, 250+ applications statistic and six-second recruiter statistic.
+- Removed perfect ATS parsing, automatic-rejection and blanket PDF-over-DOCX claims.
+- Clearly disclosed the builder's two-column design and that ATS parsing varies; no universal parsing guarantee.
+- Replaced broad privacy statements with precise browser-local CV-field processing language and reference to the Privacy Policy for analytics and separate services.
+- Removed unsupported competitor comparisons and softened absolute claims about page length and proofreading.
+- Added official Greenhouse and U.S. Department of Labor references in the guides.
+- Updated visible text, relevant metadata and FAQ structured data. No layout, CSS, app logic, calculations, handlers, IDs, forms or PDF export behavior was changed.
+
+## Static validation
+For both development and production versions of the six pages:
+- 15 JSON-LD blocks parsed successfully.
+- 24 inline JavaScript blocks compiled successfully.
+- One title, one meta description and one canonical per page.
+- No targeted old claims remained.
+- The production Spanish pages still contain some pre-existing opening inverted question marks in FAQ/form copy. The development versions have the earlier punctuation cleanup; do not describe the entire production Spanish site as having zero inverted question marks.
+- Static validation and content fetches do not replace browser rendering, PDF export, mobile/theme, forms/provider or full app/game regression.
+
+## AdSense status
+- User supplied the old Low-value content rejection notice; current Sites / Policy Center status has not yet been confirmed. Do not claim the issue is cleared.
+- European regulations message for `mytoolx.org` is Published, English plus 31 additional languages, last modified 2026-10-21. Dashboard showed 0 messages shown, 0% consent rate and 0 fallback messages shown. Published status is positive, but delivery and Consent Mode still need verification.
+- Do not submit another AdSense review until current Policy Center status is checked and the remaining quality checks are complete.
+
+## Giveaway and promotion plan through midnight PKT
+- Giveaway window: 2026-12-05 00:00 UTC to 2027-01-05; winners 2027-01-10.
+- Entry opens at 05:00 Pakistan time on 2026-12-05. A midnight-PKT teaser is not the opening of entries.
+- Metricool and Gmail are now connected. Existing English giveaway announcement draft is available from the prior chat; no social post or outreach email has been published/sent in this checkpoint.
+- Before midnight PKT: prepare/schedule a short teaser for 00:00 PKT and the main giveaway announcement for 05:00 PKT; verify destination links and campaign terms; prepare a small, relevant set of personalized outreach/listing submissions using only verified contacts and legitimate submission forms.
+- Do not mass-email, spam communities, buy votes, buy dofollow links or promise reach/rankings. Record any confirmed publish/send result in the tracker.
+
+## Remaining work
+1. Confirm the current AdSense Sites / Policy Center status.
+2. Verify the European consent message actually appears for eligible users and check Consent Mode configuration without changing the published message blindly.
+3. Complete full current-head multilingual validator and the remaining 168-page URL/hreflang/indexability checks.
+4. Run browser/mobile/theme/accessibility/console/network regression, CV Maker PDF export test, app/game functional regression, and external form/provider tests.
+5. Complete campaign scheduling and selected outreach; update the tracker only after confirmed actions.
+6. Continue backlink and indexing work using measured evidence. Do not repeatedly resubmit an unchanged sitemap.
+7. No full development merge. Any further production changes remain small, verified and scoped.
+
+
+---
+
 # Authoritative checkpoint — 2026-12-04 (AdSense content corrections and campaign preparation)
 
 This checkpoint supersedes earlier status statements where they conflict.
