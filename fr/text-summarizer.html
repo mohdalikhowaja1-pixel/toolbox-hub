@@ -279,8 +279,8 @@
                 </p>
                 <ul class="list-disc pl-5 text-sm muted space-y-2">
                     <li><strong>Évaluation des phrases :</strong> L’outil analyse chaque phrase et lui attribue un score selon la fréquence des termes clés (en ignorant les mots courants comme « le » et « et »).</li>
-                    <li><strong>Renforcement des signaux :</strong> Les phrases contenant des mots de transition (comme « donc », « conclusion » ou « cependant ») ou des avertissements importants sont prioritaires afin de préserver le message essentiel.</li>
-                    <li><strong>Préservation du contexte :</strong> Pour éviter que le résumé ressemble à une liste d’idées sans lien, l’algorithme conserve toujours les première et dernière phrases du texte, afin de maintenir l’introduction et la conclusion d’origine.</li>
+                    <li><strong>Renforcement des signaux :</strong> Les phrases contenant des mots de transition (comme « donc », « conclusion » ou « cependant ») ou des avertissements importants peuvent recevoir un score plus élevé, mais cette méthode ne garantit pas que tous les points importants seront conservés. Comparez le résumé avec le texte d’origine.</li>
+                    <li><strong>Préservation du contexte :</strong> Pour éviter que le résumé ressemble à une liste d’idées sans lien, l’algorithme peut conserver les phrases d’ouverture et de conclusion pour apporter du contexte. Vérifiez le résultat afin de vous assurer que le sens d’origine et les détails nécessaires restent clairs.</li>
                 </ul>
             </div>
 
@@ -289,7 +289,7 @@
                 
                 <div class="faq-item">
                     <p class="faq-q">Mon texte est-il téléversé sur un serveur ?</p>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Non. Cet outil privilégie la confidentialité. Tout le traitement du texte s’effectue localement dans votre navigateur avec JavaScript. Le résumeur ne transmet pas votre texte à MyToolX ni à un fournisseur tiers d’IA. Les statistiques générales du site peuvent toutefois traiter des données d’utilisation ; consultez notre Politique de confidentialité.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Non. Ce résumeur de texte traite le contenu localement dans votre navigateur avec JavaScript et ne l’envoie ni à MyToolX ni à un fournisseur d’IA. Les statistiques générales du site peuvent toutefois traiter des données d’utilisation ; consultez notre Politique de confidentialité.</p>
                 </div>
 
                 <div class="faq-item">
@@ -299,12 +299,12 @@
 
                 <div class="faq-item">
                     <p class="faq-q">Le résumé aura-t-il un ton robotique ?</p>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Comme cet outil extrait les phrases les plus importantes du texte d’origine, le résumé conserve le style de son auteur. Il ne réécrit pas le texte comme pourrait le faire un chatbot IA payant ; il sélectionne les meilleures phrases pour vous donner un aperçu rapide.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Ce résumeur extractif sélectionne des phrases du texte source au lieu de générer une nouvelle formulation. Les phrases retenues conservent leur rédaction d’origine, mais le résumé peut omettre du contexte ou des nuances. Relisez-le avant de le partager ou de l’utiliser à la place du texte complet.</p>
                 </div>
 
                 <div class="faq-item">
                     <p class="faq-q">Quelle est la différence entre les niveaux de résumé ?</p>
-                    <p class="text-xs sm:text-sm muted leading-relaxed"><strong>Aperçu court :</strong> Idéal pour extraire les idées principales d’un long article. <strong>Résumé équilibré :</strong> Conserve davantage de contexte et d’exemples. <strong>Résumé détaillé :</strong> Il représente près de la moitié du texte d’origine et convient aux sujets complexes pour lesquels vous souhaitez conserver la plupart des détails.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed"><strong>Aperçu court :</strong> Idéal pour extraire les idées principales d’un long article. <strong>Résumé équilibré :</strong> Conserve davantage de contexte et d’exemples. <strong>Résumé détaillé :</strong> Il vise à conserver une plus grande partie du texte source pour les sujets complexes. La longueur finale dépend du contenu et des phrases sélectionnées.</p>
                 </div>
             </div>
         </article>
