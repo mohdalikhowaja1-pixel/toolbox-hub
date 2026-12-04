@@ -3170,3 +3170,14 @@ Results:
 - The user has stated the updated multilingual development is intended for launch, but launch-readiness checks are not complete: the consolidated validator has not been run, browser/mobile regression is pending, and live HTTP/indexability verification is pending.
 - A container-based clone attempt could not resolve github.com in this session, and the connected GitHub tools do not expose workflow_dispatch. Therefore no successful full local validator run or GitHub Actions run is available to certify this branch.
 - This checkpoint is documentation only. No production branch, publishing source, or live site was changed.
+
+
+## Live campaign smoke test — 2026-12-04
+
+- Performed a read-only desktop browser smoke test against the currently published live site.
+- Confirmed the English homepage header exposes the language selector and Community navigation link.
+- Confirmed the selector offers English (`/`), Spanish (`/es/`) and French (`/fr/`). Selecting Spanish loaded the Spanish homepage, and its header displayed the localized Community link.
+- Navigated from the Spanish homepage to `/es/community.html`; page content, sort/filter labels and FAQ rendered in Spanish. No visible errors were reported during this limited smoke test.
+- Independently fetched the live Spanish and French Community pages and the published sitemap. The sitemap advertises 168 URLs and includes all three Community locale URLs. The live Spanish Community page still exposes English Open Graph and Twitter titles; the correction is present only on `multilingual-expansion` commit `ecaed3d7bc3009a14c3953c79949e0c42288d7a1` and is not yet live.
+- This confirms a limited desktop navigation path only. It does not verify all 168 pages, mobile layouts, every tool interaction, analytics events, HTTP response codes for every URL, indexing, or full SEO quality.
+- No production source or live content was changed during this smoke test.
