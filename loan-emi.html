@@ -37,7 +37,7 @@
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/loan-emi.html">
     <meta property="og:title" content="Free Loan EMI Calculator: Monthly Installment 🏦 | MyToolX">
-    <meta property="og:description" content="Calculate monthly installments, total interest, and overall outflow for any loan. Free, in your browser.">
+    <meta property="og:description" content="Estimate monthly installments and total interest for a fixed-rate amortizing loan. Free EMI calculator in your browser.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
     <meta property="og:image:alt" content="MyToolX Free Loan EMI Calculator">
     <meta property="og:image:width" content="1200">
@@ -49,7 +49,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/loan-emi.html">
     <meta name="twitter:title" content="Free Loan EMI Calculator: Monthly Installment 🏦 | MyToolX">
-    <meta name="twitter:description" content="Calculate monthly installments, total interest, and overall outflow for any loan. Free, in your browser.">
+    <meta name="twitter:description" content="Estimate monthly installments and total interest for a fixed-rate amortizing loan. Free EMI calculator in your browser.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
     <meta name="twitter:image:alt" content="MyToolX Free Loan EMI Calculator">
 
@@ -85,7 +85,7 @@
           "@type": "FAQPage",
           "mainEntity": [
             { "@type": "Question", "name": "How is Loan EMI calculated?", "acceptedAnswer": { "@type": "Answer", "text": "EMI is calculated using the standard formula: E = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is principal, r is monthly interest rate, and n is duration in months." } },
-            { "@type": "Question", "name": "Does loan tenure type affect EMI calculations?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, selecting Years automatically converts the duration to months (Years × 12) for precise monthly compounding." } },
+            { "@type": "Question", "name": "Does loan tenure type affect EMI calculations?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Selecting Years converts the duration to months (Years × 12) for the calculator’s monthly amortization formula. Lender calculations may differ based on the contract and fees." } },
             { "@type": "Question", "name": "What happens if my interest rate is 0%?", "acceptedAnswer": { "@type": "Answer", "text": "If the interest rate is 0%, the calculator gracefully falls back to a flat division of the principal by the total number of months." } }
           ]
         }
@@ -355,7 +355,7 @@
             <div class="space-y-4">
                 <h3 class="text-lg font-bold">How the Loan EMI Formula Works</h3>
                 <p class="text-sm muted leading-relaxed">
-                    Equated Monthly Installment (EMI) is the fixed amount you pay a lender every month until your loan principal and interest are repaid. It uses the standard amortization formula:
+                    For a fixed-rate amortizing loan, an Equated Monthly Installment (EMI) is the scheduled monthly payment toward the principal and interest. This calculator uses the standard amortization formula:
                     <br><br>
                     <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs text-slate-800">EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)</code>
                     <br><br>
@@ -404,7 +404,7 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Does loan tenure type affect EMI calculations?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Yes, selecting Years automatically converts the duration to months (Years × 12) for precise monthly compounding.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Yes. Selecting Years converts the duration to months (Years × 12) for the calculator’s monthly amortization formula. Lender calculations may differ based on the contract and fees.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">What happens if my interest rate is 0%?</h3>
