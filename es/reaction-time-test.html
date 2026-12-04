@@ -97,7 +97,7 @@
             {"@type": "Question", "name": "Cuál es el tiempo medio de reacción humana?", "acceptedAnswer": {"@type": "Answer", "text": "Las pruebas visuales sencillas suelen dar resultados cercanos a 250 milisegundos, pero no existe un valor único aplicable a todas las personas. Los resultados también dependen de la pantalla, el dispositivo de entrada, el navegador y las condiciones de la prueba."}},
             {"@type": "Question", "name": "Es malo hacer clic demasiado pronto?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Si haces clic antes de que la pantalla se ponga verde, la prueba se reinicia. Debes esperar a que aparezca la señal verde."}},
             {"@type": "Question", "name": "Funciona esta prueba en teléfonos móviles?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Está diseñada para funcionar en pantallas táctiles. Puedes tocar en lugar de hacer clic. Las puntuaciones en móviles pueden ser algo más lentas debido a la latencia de la pantalla táctil."}},
-            {"@type": "Question", "name": "Qué puntuación se considera un buen tiempo de reacción?", "acceptedAnswer": {"@type": "Answer", "text": "Cualquier resultado inferior a 200 milisegundos es excelente. Entre 200 y 250 está por encima de la media. Más de 300 milisegundos puede indicar cansancio o falta de concentración."}},
+            {"@type": "Question", "name": "Qué puntuación se considera un buen tiempo de reacción?", "acceptedAnswer": {"@type": "Answer", "text": "Los resultados varían según la prueba, el dispositivo, la pantalla, la latencia de entrada y el nivel de alerta. Utiliza varios intentos en el mismo dispositivo como referencia personal; un solo resultado no permite determinar si estás cansado o distraído."}},
             {"@type": "Question", "name": "Se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. La prueba funciona íntegramente en tu navegador. Tus puntuaciones no se envían a ningún servidor."}}
           ]
         },
@@ -1123,10 +1123,10 @@
             el.resultScore.textContent = ms;
             
             var msg = "";
-            if (ms < 200) msg = "Elite reflexes! 🏆";
-            else if (ms <= 250) msg = "¡Por encima de la media! 🎯";
-            else if (ms <= 300) msg = "Average human speed. 😐";
-            else msg = "A bit slow. Are you tired? ☕";
+            if (ms < 200) msg = "¡Respuesta muy rápida! 🏆";
+            else if (ms <= 250) msg = "¡Buena respuesta! 🎯";
+            else if (ms <= 300) msg = "Sigue practicando. 😐";
+            else msg = "Prueba otra ronda; los resultados pueden variar. ☕";
             
             el.resultMessage.textContent = msg;
             showState('result');
