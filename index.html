@@ -478,7 +478,7 @@
                         
                         <!-- Timer -->
                         <div class="flex items-center justify-center gap-2 bg-black/40 px-4 py-2.5 rounded-2xl border border-white/20 backdrop-blur-md shadow-inner">
-                            <span class="text-[10px] uppercase font-bold text-white/70 tracking-wider hidden sm:block">Ends In:</span>
+                            <span id="bannerCountdownLabel" class="text-[10px] uppercase font-bold text-white/70 tracking-wider hidden sm:block">Ends In:</span>
                             <div class="countdown-box" id="bnDays">00<span class="text-[10px] text-white/60 ml-1">d</span></div>
                             <div class="countdown-box" id="bnHours">00<span class="text-[10px] text-white/60 ml-1">h</span></div>
                             <div class="countdown-box" id="bnMins">00<span class="text-[10px] text-white/60 ml-1">m</span></div>
@@ -1008,8 +1008,13 @@ MyToolX is a free collection of browser-based tools for writers, freelancers, de
 
         // --- BANNER COUNTDOWN LOGIC ---
         function updateBannerCountdown() {
-            const targetDate = new Date("2027-01-05T23:59:59Z").getTime();
+            const openDate = new Date("2026-12-05T00:00:00Z").getTime();
+            const closeDate = new Date("2027-01-05T23:59:59Z").getTime();
             const now = new Date().getTime();
+            const isBeforeOpening = now < openDate;
+            const targetDate = isBeforeOpening ? openDate : closeDate;
+            const label = document.getElementById("bannerCountdownLabel");
+            if (label) label.textContent = isBeforeOpening ? "Opens In:" : "Ends In:";
             const distance = targetDate - now;
 
             if (distance < 0) {
