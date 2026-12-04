@@ -1,3 +1,15 @@
+## Dec 4 connection and campaign update
+
+- Metricool is now connected in ChatGPT. Gmail is now connected in ChatGPT.
+- No social posts have been published or scheduled yet, and no outreach emails have been sent. Record these as pending until a connected action confirms success.
+- Giveaway campaign dates remain Dec 5, 2026 00:00 UTC to Jan 5, 2027; winner draw Jan 10, 2027. Entry opens at 05:00 Pakistan time on Dec 5.
+- Plan: schedule a midnight-PKT teaser separately from the 05:00-PKT opening announcement. Use the previously prepared giveaway announcement copy as the starting point; verify the URL, entry terms and time before scheduling.
+- Use a small number of relevant, personalized listing/community submissions and outreach emails only where a legitimate submission form or verified contact is available. Avoid bulk email, spam, paid dofollow schemes, reciprocal-link schemes and purchased engagement.
+- Production CV Maker and ATS guide copy corrections are live and verified across English, Spanish and French. GitHub Pages deployment run: 47271816306, success. Latest production commit: ffd4aadcb629f4142f1170d8278cb4c4d5e0a7c2.
+
+
+---
+
 # MyToolX Backlink and Discovery Outreach Tracker
 
 ## Current outreach checkpoint — 2026-12-03
