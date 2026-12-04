@@ -3211,3 +3211,13 @@ Results:
 - Fresh URL inspections of ES/FR Fee Calculator, CV Maker, Prompt Studio, Grammar Checker and FR Text Summarizer confirm that these URLs are still unknown to Google or discovered but not indexed; none is reported as blocked by robots or as having a conflicting canonical in these inspection results. Their last crawl times are null.
 - The ES and FR homepages are indexed and mobile-crawled (latest crawl 2026-12-03). The tracker shows English root pages broadly indexed. Focus the next indexing phase on discovery and internal/external linking to the 109 unindexed localized pages, not resubmitting the already healthy sitemap. Google sitemap submission does not guarantee indexing.
 - Search Console last 28 settled days (2026-11-04 to 2026-12-01) country rows: Pakistan 13 impressions / 2 clicks (avg position 4.62), United States 16 impressions / 0 clicks (avg position 39.69), Hong Kong 1 impression / 1 click. Sample remains too small for firm market conclusions.
+
+
+## Localized homepage and blog snippet fixes deployed — 2026-12-04
+
+- GSC Wizard on-page audit of 10 priority ES/FR pages found all 10 return HTTP 200, are indexable, have self-canonicals, one H1 and four hreflang alternates. Internal links per page ranged from 43 to 65. No critical/high/medium issues; 12 low-severity findings were concentrated on the locale homepages and Spanish blog hub, plus existing CollectionPage Article-stub warnings.
+- Corrected live metadata only on `es/index.html`, `fr/index.html`, and `es/blog.html`: concise page-specific titles under 60 characters; descriptions under 160 characters; Open Graph and Twitter titles/descriptions synchronized; Spanish blog CollectionPage name/description synchronized. No H1, visible body copy, design, links, scripts, IDs or application logic changed.
+- Production commits: `2243e088718339205706ffe8370f915f2324452f` (Spanish homepage), `1b56dc775976f8af9cef5490c8ae3009b6314217` (French homepage), `bbb99a9121679f68f8b0d24f02fd7903b06fcb0c` (Spanish blog hub).
+- Latest GitHub Pages run `47269276935` completed successfully. Live fetch confirms the updated title, description, OG, Twitter and canonical values on all three URLs.
+- The earlier production metadata patches remain live: Article Outline description is now 141 characters and synchronized across meta/OG/Twitter/WebApplication schema; Spanish Community social titles are localized.
+- The full multilingual branch remains unreleased. Do not merge the diverged branch wholesale. Continue selective, evidence-based production patches only.
