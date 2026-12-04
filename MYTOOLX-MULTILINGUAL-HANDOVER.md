@@ -3490,3 +3490,10 @@ Results:
 3. Complete remaining rendered browser/mobile and tool regression checks.
 4. Follow up on Ignlab Launch and The Tool Directory; record public URLs and verify links only after publication.
 5. Keep production and `main` unchanged unless the owner explicitly approves a specific release.
+
+
+### Additional French article audit — Dec 5 2026
+- Audited all 24 live French blog-article URLs with the GSC Wizard on-page crawler. All 24 returned technically indexable; word counts ranged from 923 to 1,363 and internal-link counts from 44 to 47. No critical, high or medium issues were found.
+- The 46 findings were low severity only: all 24 Article schema blocks lack the optional recommended `image` field; several French titles and descriptions exceed approximate snippet display lengths. These do not explain the current no-crawl state and should be treated as snippet-quality cleanup, not indexing blockers.
+- Combined with the Spanish blog-article audit and localized tool-page audits, the live audit sample now covers 70+ unique localized pages. Most URLs still have no Google crawl timestamp, so Google has not yet evaluated most pages through a full crawl.
+- The sitemap was downloaded on Dec 4 and the localized homepages were crawled Dec 3. Allow time for discovery/crawl processing while continuing legitimate link discovery; do not repeatedly request indexing for all 112 URLs.
