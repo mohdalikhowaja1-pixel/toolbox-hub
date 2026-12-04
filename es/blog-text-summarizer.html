@@ -247,17 +247,17 @@
             <div class="article-content">
                 <p>En el entorno laboral actual, el exceso de información es un problema real. Tanto si eres estudiante y debes analizar un trabajo de investigación de 50 páginas como si eres profesional y sigues las noticias del sector o freelance que revisa un encargo extenso, leer cada palabra no siempre es la mejor forma de aprovechar el tiempo.</p>
                 
-                <p>Aquí es donde un resumidor de textos se convierte en una herramienta esencial. Reduce la información y ofrece el mensaje principal en segundos. Pero cómo resumir sin perder calidad?</p>
+                <p>Un resumidor de textos puede crear una versión más breve de un contenido largo. Como el resumen puede omitir contexto o matices, revísalo junto con el texto original antes de utilizarlo.</p>
 
                 <h2>Por qué leerlo todo te hace perder tiempo</h2>
                 <p>La velocidad media de lectura de una persona adulta es de unas 200 a 250 palabras por minuto. Un documento empresarial o ensayo típico puede tener 2.000 palabras, lo que supone unos diez minutos de lectura. Si revisas diez documentos al día, puedes dedicar casi dos horas solo a esa tarea.</p>
                 
-                <p>Además, la atención puede disminuir. Al leer un texto técnico extenso, puedes pasar por alto la idea más importante escondida en un párrafo denso. Un resumidor selecciona las frases esenciales para que puedas comprender el contexto rápidamente.</p>
+                <p>Además, la atención puede disminuir. Al leer un texto técnico extenso, puedes pasar por alto la idea más importante escondida en un párrafo denso. Un resumidor puede seleccionar frases que parecen relevantes, pero también puede omitir contexto, matices o detalles importantes. Utiliza el resultado como punto de partida, no como sustituto del documento original.</p>
 
                 <h2>El problema de privacidad de los resumidores con IA</h2>
-                <p>Si buscas un «resumidor con IA» online, encontrarás decenas de herramientas. Pero hay un inconveniente: muchas requieren que subas el texto a sus servidores en la nube.</p>
+                <p>Los resumidores online utilizan distintos métodos de procesamiento. Algunos funcionan en el navegador y otros envían el texto a un servicio externo. Consulta la información de privacidad antes de introducir material confidencial.</p>
                 
-                <p>Piensa en los documentos que se suelen resumir: contratos, actas de reuniones, ensayos personales o informes confidenciales de empresa. Subir estos datos a un servidor externo puede suponer un riesgo para la privacidad. No siempre sabes si la herramienta almacena el texto, lo analiza o lo utiliza para entrenar modelos de IA.</p>
+                <p>Piensa en los documentos que se suelen resumir: contratos, actas de reuniones, ensayos personales o informes confidenciales de empresa. Los documentos como contratos, actas de reuniones e informes internos pueden contener información confidencial. Antes de utilizar un resumidor online, comprueba si el texto se envía a un proveedor externo, cuánto tiempo se conserva y si puede utilizarse para mejorar el servicio.</p>
 
                 <div class="cta-box">
                     <h3 class="text-xl font-bold mb-2" style="color: var(--text);">Resume textos sin subirlos</h3>
@@ -266,16 +266,16 @@
                 </div>
 
                 <h2>Cómo funciona nuestro algoritmo NLP local</h2>
-                <p>En MyToolX, nuestro <a href="/es/text-summarizer.html">resumidor de textos</a> funciona íntegramente en tu navegador mediante JavaScript. No necesita conexión a Internet para realizar el análisis y no envía tus datos a ningún servicio externo.</p>
+                <p>En MyToolX, nuestro <a href="/es/text-summarizer.html">resumidor de textos</a> procesa el texto en tu navegador y no lo envía a un servidor de procesamiento de textos de MyToolX. Otras funciones del sitio y las estadísticas pueden utilizar servicios separados; consulta la Política de privacidad.</p>
                 
                 <p>En lugar de utilizar una API de IA de pago, empleamos una técnica denominada <strong>Procesamiento del Lenguaje Natural (PLN)</strong>. Estos son los pasos del proceso:</p>
                 <ol>
                     <li><strong>Análisis de frases:</strong> La herramienta divide el texto en frases individuales.</li>
                     <li><strong>Puntuación por frecuencia de palabras:</strong> Cuenta la frecuencia de las palabras importantes e ignora términos comunes como «el», «y» o «eso». Cuanto más aparece una palabra en el texto, mayor relevancia puede tener.</li>
-                    <li><strong>Priorización de señales:</strong> Hemos añadido una regla que da prioridad a las frases con conectores (como «por lo tanto», «conclusión» o «importante»). Esto ayuda a conservar el argumento principal.</li>
-                    <li><strong>Conservación del contexto:</strong> El algoritmo incluye siempre el primer y el último párrafo, ya que suelen contener la introducción y la conclusión del documento.</li>
+                    <li><strong>Priorización de señales:</strong> Hemos añadido una regla que da prioridad a las frases con conectores (como «por lo tanto», «conclusión» o «importante»). Esto puede influir en las frases seleccionadas, por lo que conviene revisar si el resumen conserva el argumento principal y sus matices.</li>
+                    <li><strong>Conservación del contexto:</strong> El algoritmo puede tener en cuenta contenido del principio y del final del texto. Esto no garantiza que incluya todos los puntos importantes ni la conclusión completa.</li>
                 </ol>
-                <p>Al combinar estas reglas, la herramienta extrae las frases más importantes y las reúne en un resumen claro y legible.</p>
+                <p>Estas reglas seleccionan y ordenan frases para crear una versión más breve. El resultado puede omitir puntos importantes, por lo que conviene compararlo con el texto original.</p>
 
                 <h2>Buenas prácticas para resumir textos</h2>
                 <ul>
