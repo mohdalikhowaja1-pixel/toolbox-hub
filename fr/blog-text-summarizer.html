@@ -245,7 +245,7 @@
             </div>
 
             <div class="article-content">
-                <p>Dans le monde professionnel actuel, la surcharge d’informations est un véritable problème. Que vous soyez étudiant lisant un mémoire de 50 pages, professionnel suivant l’actualité de votre secteur ou freelance examinant un brief client dense, lire chaque mot n’est pas toujours la meilleure façon d’utiliser votre temps.</p>
+                <p>Dans le monde professionnel actuel, la surcharge d’informations est un véritable problème. Que vous soyez étudiant consultant un rapport de recherche de 2 000 mots, professionnel suivant l’actualité de votre secteur ou freelance examinant un brief client dense, lire chaque mot n’est pas toujours la meilleure façon d’utiliser votre temps.</p>
                 
                 <p>Un résumeur de texte peut créer une version plus courte d’un document en sélectionnant des phrases du texte source. Le résultat peut omettre des nuances ou du contexte ; relisez-le avant de vous y fier.</p>
 
@@ -266,20 +266,20 @@
                 </div>
 
                 <h2>Comment fonctionne notre algorithme TALN local</h2>
-                <p>Le <a href="/fr/text-summarizer.html">résumeur de texte MyToolX</a> utilise JavaScript et une analyse extractive des phrases dans votre navigateur. Le texte saisi est traité localement et cet outil ne l’envoie ni à MyToolX ni à un fournisseur d’IA. Les statistiques générales du site sont décrites dans la <a href="/fr/privacy.html">Politique de confidentialité</a>.</p>
+                <p>Le <a href="/fr/text-summarizer.html">résumeur de texte MyToolX</a> utilise JavaScript et une méthode extractive fondée sur des règles pour sélectionner des phrases dans votre navigateur. Le texte saisi est traité localement et cet outil ne l’envoie ni à MyToolX ni à un fournisseur d’IA. Les statistiques générales du site sont décrites dans la <a href="/fr/privacy.html">Politique de confidentialité</a>.</p>
                 
-                <p>Au lieu d’utiliser une API d’IA payante, nous utilisons une technique appelée <strong>traitement automatique du langage naturel (TALN)</strong>. Voici les étapes du processus :</p>
+                <p>L’outil utilise une méthode extractive légère fondée sur des règles plutôt qu’un modèle d’IA générative. Le processus comprend les étapes suivantes :</p>
                 <ol>
                     <li><strong>Analyse des phrases :</strong> L’outil découpe votre texte en phrases individuelles.</li>
-                    <li><strong>Évaluation de la fréquence des mots :</strong> Il compte la fréquence des mots importants en ignorant les termes courants comme « le », « et » ou « il ». Plus un mot apparaît dans le texte, plus il peut être pertinent.</li>
-                    <li><strong>Renforcement des signaux :</strong> Nous avons ajouté une règle qui donne la priorité aux phrases contenant des mots de transition (comme « donc », « conclusion » ou « important »). Cela aide à préserver l’argument principal.</li>
+                    <li><strong>Évaluation de la fréquence des mots :</strong> Il compte la fréquence des mots importants en ignorant les termes courants comme « le », « et » ou « il ». La fréquence d’un mot constitue l’un des signaux utilisés par l’algorithme, mais un mot répété n’est pas toujours l’idée la plus importante.</li>
+                    <li><strong>Renforcement des signaux :</strong> Nous avons ajouté une règle qui donne la priorité aux phrases contenant des mots de transition (comme « donc », « conclusion » ou « important »). Cette règle peut influencer la sélection des phrases, mais elle ne garantit pas que tous les points essentiels ou toutes les nuances soient conservés.</li>
                     <li><strong>Préservation du contexte :</strong> L’outil sélectionne des phrases du texte source. Relisez le résumé pour vérifier qu’il conserve le sens et le contexte importants du document.</li>
                 </ol>
-                <p>En combinant ces règles, l’outil extrait les phrases les plus importantes et les assemble en un résumé clair et lisible.</p>
+                <p>L’outil attribue un score aux phrases selon ces règles et en combine certaines dans un texte plus court. Le résultat peut omettre du contexte important ; comparez-le donc au document d’origine.</p>
 
                 <h2>Bonnes pratiques pour résumer un texte</h2>
                 <ul>
-                    <li><strong>Collez des paragraphes, pas des puces :</strong> L’algorithme s’appuie sur des phrases complètes pour évaluer le sens. Coller une liste à puces ne donnera généralement pas un bon résumé.</li>
+                    <li><strong>Collez des paragraphes, pas des puces :</strong> L’algorithme s’appuie sur des phrases complètes pour évaluer le sens. Une liste à puces peut produire un résultat moins utile, car l’outil est conçu pour analyser des phrases complètes.</li>
                     <li><strong>Choisissez la bonne longueur :</strong> Si vous souhaitez simplement comprendre l’essentiel d’un article, choisissez « Aperçu court ». Pour étudier un sujet complexe, utilisez « Résumé détaillé ».</li>
                     <li><strong>Relisez toujours le résultat :</strong> Aucun algorithme n’est parfait. Relisez toujours le résumé pour vérifier sa cohérence avant de l’utiliser dans votre travail.</li>
                 </ul>
