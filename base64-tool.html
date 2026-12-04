@@ -70,7 +70,7 @@
           "@type": "WebApplication",
           "name": "MyToolX Base64 Encoder & Decoder",
           "url": "https://mytoolx.org/base64-tool.html",
-          "description": "Convert plain text to Base64 and decode Base64 strings safely in your browser.",
+          "description": "Convert plain text to Base64 and decode Base64 strings in your browser.",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Any",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -85,7 +85,7 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "What is Base64 encoding?", "acceptedAnswer": { "@type": "Answer", "text": "Base64 is a binary-to-text encoding scheme used to transmit media or data safely over text-based protocols like HTTP and HTML." } },
+            { "@type": "Question", "name": "What is Base64 encoding?", "acceptedAnswer": { "@type": "Answer", "text": "Base64 is a binary-to-text encoding scheme that represents binary data as ASCII text. It is used in text-based formats and protocols such as MIME email and some web workflows." } },
             { "@type": "Question", "name": "Is Base64 secure?", "acceptedAnswer": { "@type": "Answer", "text": "No, Base64 is not encryption and provides zero security. It is simply a way to represent binary data using ASCII characters." } },
             { "@type": "Question", "name": "What is URL-safe Base64?", "acceptedAnswer": { "@type": "Answer", "text": "Standard Base64 uses '+' and '/', which can break URLs. URL-safe Base64 replaces these with '-' and '_'." } }
           ]
@@ -297,7 +297,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Client-Side Base64 Conversion & Data Encoding</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    Base64 is a fundamental binary-to-text encoding scheme designed to convert binary data into an ASCII string format. It is widely used across web development, database management, and network communication protocols to transmit complex media objects, raw files, or special text strings safely over text-based transport channels like HTTP, HTML, and MIME email without data corruption.
+                    Base64 is a binary-to-text encoding scheme that represents binary data as ASCII text. It is used in web development, data exchange and MIME email when a text-based representation is needed. It does not encrypt data or verify integrity.
                 </p>
                 <p>For examples and common use cases, read our <a href="blog-base64.html">Base64 encoding and decoding guide</a>.</p>
             </div>
@@ -354,7 +354,7 @@
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">What is Base64 encoding?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Base64 is a binary-to-text encoding scheme that converts binary data or text into a 64-character ASCII string format. It allows binary data to be safely transmitted over text-based network protocols like HTTP, HTML, and MIME email without character corruption.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Base64 is a binary-to-text encoding scheme that represents binary data or text using ASCII characters. It can be used with text-based formats and protocols, including MIME email. It does not provide encryption or guarantee data integrity.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Is Base64 encoding a form of encryption?</h3>
