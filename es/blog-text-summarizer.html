@@ -245,7 +245,7 @@
             </div>
 
             <div class="article-content">
-                <p>En el entorno laboral actual, el exceso de información es un problema real. Tanto si eres estudiante y debes analizar un trabajo de investigación de 50 páginas como si eres profesional y sigues las noticias del sector o freelance que revisa un encargo extenso, leer cada palabra no siempre es la mejor forma de aprovechar el tiempo.</p>
+                <p>En el entorno laboral actual, el exceso de información es un problema real. Tanto si eres estudiante que revisa un informe de investigación de 2.000 palabras como si eres profesional y sigues las noticias del sector o freelance que revisa un encargo extenso, leer cada palabra no siempre es la mejor forma de aprovechar el tiempo.</p>
                 
                 <p>Un resumidor de textos puede ayudarte a identificar las frases principales y crear una versión más breve de un documento. El resultado depende del contenido y debe revisarse antes de utilizarlo.</p>
 
@@ -266,20 +266,20 @@
                 </div>
 
                 <h2>Cómo funciona nuestro algoritmo NLP local</h2>
-                <p>El <a href="/es/text-summarizer.html">resumidor de textos de MyToolX</a> utiliza JavaScript y análisis extractivo de oraciones en tu navegador. El texto se procesa localmente y esta herramienta no lo envía a MyToolX ni a un proveedor de IA. La analítica general del sitio se explica en la <a href="/es/privacy.html">Política de privacidad</a>.</p>
+                <p>El <a href="/es/text-summarizer.html">resumidor de textos de MyToolX</a> utiliza JavaScript y un método extractivo basado en reglas para seleccionar frases en tu navegador. El texto se procesa localmente y esta herramienta no lo envía a MyToolX ni a un proveedor de IA. La analítica general del sitio se explica en la <a href="/es/privacy.html">Política de privacidad</a>.</p>
                 
-                <p>En lugar de utilizar una API de IA de pago, empleamos una técnica denominada <strong>Procesamiento del Lenguaje Natural (PLN)</strong>. Estos son los pasos del proceso:</p>
+                <p>La herramienta utiliza un método extractivo ligero basado en reglas, en lugar de un modelo de IA generativa. El proceso incluye estos pasos:</p>
                 <ol>
                     <li><strong>Análisis de frases:</strong> La herramienta divide el texto en frases individuales.</li>
-                    <li><strong>Puntuación por frecuencia de palabras:</strong> Cuenta la frecuencia de las palabras importantes e ignora términos comunes como «el», «y» o «eso». Cuanto más aparece una palabra en el texto, mayor relevancia puede tener.</li>
-                    <li><strong>Priorización de señales:</strong> Hemos añadido una regla que da prioridad a las frases con conectores (como «por lo tanto», «conclusión» o «importante»). Esto ayuda a conservar el argumento principal.</li>
+                    <li><strong>Puntuación por frecuencia de palabras:</strong> Cuenta la frecuencia de las palabras importantes e ignora términos comunes como «el», «y» o «eso». La frecuencia de una palabra es una de las señales que utiliza el algoritmo, pero una palabra repetida no siempre representa la idea más importante.</li>
+                    <li><strong>Priorización de señales:</strong> Hemos añadido una regla que da prioridad a las frases con conectores (como «por lo tanto», «conclusión» o «importante»). Esta regla puede influir en la selección de frases, pero no garantiza que se conserven todos los puntos clave o matices.</li>
                     <li><strong>Conservación del contexto:</strong> La herramienta selecciona frases del texto original. Revisa el resumen para comprobar que conserva el sentido y el contexto importantes del documento.</li>
                 </ol>
-                <p>Al combinar estas reglas, la herramienta extrae las frases más importantes y las reúne en un resumen claro y legible.</p>
+                <p>La herramienta puntúa las frases mediante estas reglas y combina algunas de ellas en un texto más breve. El resultado puede omitir contexto importante, así que compáralo con el documento original.</p>
 
                 <h2>Buenas prácticas para resumir textos</h2>
                 <ul>
-                    <li><strong>Pega párrafos, no viñetas:</strong> El algoritmo analiza frases completas para evaluar el significado. Pegar una lista de viñetas no suele producir un buen resumen.</li>
+                    <li><strong>Pega párrafos, no viñetas:</strong> El algoritmo analiza frases completas para evaluar el significado. Una lista de viñetas puede producir un resultado menos útil, porque la herramienta está diseñada para analizar frases completas.</li>
                     <li><strong>Elige la longitud adecuada:</strong> Si solo necesitas la idea general de una noticia, elige «Resumen breve». Si estudias un tema complejo, utiliza «Resumen detallado».</li>
                     <li><strong>Revisa siempre el resultado:</strong> Ningún algoritmo es perfecto. Revisa siempre el resumen para comprobar que tiene sentido antes de utilizarlo en tu trabajo.</li>
                 </ul>
