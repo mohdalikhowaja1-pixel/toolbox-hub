@@ -260,7 +260,7 @@
                 <h2>Where is Base64 used?</h2>
                 <ul>
                     <li><strong>Data URIs:</strong> Instead of linking to an image file on your server, you can embed a Base64 string directly into your HTML or CSS. This reduces HTTP requests, though it increases the file size of the HTML document.</li>
-                    <li><strong>Email Attachments:</strong> When you attach a photo to an email, it is converted to Base64 so it can pass through email servers without corruption.</li>
+                    <li><strong>Email Attachments:</strong> Email systems may encode binary attachments using Base64 as part of the message format.</li>
                     <li><strong>API Authentication:</strong> In basic authentication, the username and password are joined with a colon and encoded in Base64.</li>
                     <li><strong>JSON Web Tokens (JWT):</strong> The header and payload of a JWT are Base64 encoded.</li>
                 </ul>
@@ -271,14 +271,14 @@
                     <a href="base64-tool.html" class="btn-3d btn-primary inline-flex px-6 py-3 rounded-xl text-sm font-bold" style="text-decoration: none !important; color: #FFFFFF !important;">Try Free Base64 Tool →</a>
                 </div>
 
-                <h2>The danger of online Base64 tools</h2>
-                <p>Because Base64 is often used for API keys and authentication tokens, it is extremely sensitive data. If an attacker gets your API key, they can access your database or run up massive bills on your cloud account.</p>
+                <h2>Privacy considerations when using online Base64 tools</h2>
+                <p>Because Base64 is often used for API keys and authentication tokens, it is extremely sensitive data. If an exposed API key has broad permissions, someone may be able to access connected services or incur charges. The actual risk depends on the permissions and limits attached to that key.</p>
                 
-                <p>Most online Base64 converters send your string to a server to process it. You are essentially handing your API keys to a stranger. </p>
+                <p>Online Base64 converters handle input in different ways. Some process strings on remote servers, while others work in the browser. Check how a tool handles submitted text before using it with API keys or other sensitive values. </p>
                 <p>Our <a href="base64-tool.html">Base64 Tool</a> performs encoding and decoding locally in your browser using JavaScript. Text entered into this tool is not sent to a processing server. Other site features and analytics may use external services; see our Privacy Policy for details.</p>
 
                 <h2>Base64 is not Encryption</h2>
-                <p>A common mistake beginners make is thinking Base64 secures their data. It does not. Anyone can decode a Base64 string in seconds. If you need to secure data, use encryption algorithms like AES-256, not Base64. Use Base64 only for formatting and data transport.</p>
+                <p>A common mistake beginners make is thinking Base64 secures their data. It does not. Anyone can decode a Base64 string in seconds. If you need confidentiality, use an appropriate encryption method with sound key management; Base64 is not encryption. Use Base64 only for formatting and data transport.</p>
 
                 <p>Need to encode or decode a text string? <a href="base64-tool.html">Use the free MyToolX Base64 Tool</a> in your browser. Remember that Base64 is an encoding format, not encryption.</p>
             </div>
