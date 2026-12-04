@@ -439,7 +439,7 @@
                 <!-- LEFT: FORM -->
                 <div class="cv-editor space-y-6 min-w-0">
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">1. Datos personales</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">1. Datos personales</h2>
                         <div class="space-y-3">
                             <input type="text" id="inpName" oninput="updateCV()" aria-label="Nombre completo" placeholder="Nombre completo" class="input-field w-full p-3 rounded-xl text-sm font-bold" autocomplete="name">
                             <input type="text" id="inpTitle" oninput="updateCV()" aria-label="Cargo profesional" placeholder="Cargo profesional (p. ej., contador sénior)" class="input-field w-full p-3 rounded-xl text-sm" autocomplete="organization-title">
@@ -453,7 +453,7 @@
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">2. Perfil profesional</h3>
+                            <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">2. Perfil profesional</h2>
                             <button type="button" data-fix-for="inpSummary" onclick="fixWithAI('inpSummary', this)" class="text-[10px] font-bold text-indigo-500 hover:text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md border border-indigo-100 flex items-center gap-1">✨ Corrección rápida</button>
                         </div>
                         <textarea id="inpSummary" oninput="updateCV()" rows="3" aria-label="Perfil profesional" placeholder="Breve resumen de tu experiencia..." class="input-field w-full p-3 rounded-xl text-sm" autocomplete="off"></textarea>
@@ -461,7 +461,7 @@
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">3. Experiencia laboral</h3>
+                            <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">3. Experiencia laboral</h2>
                             <button type="button" aria-label="Añadir experiencia laboral" onclick="addExperience()" class="btn-3d btn-chip px-2 py-1 text-[10px] font-bold">+ Añadir</button>
                         </div>
                         <div id="experienceContainer" class="space-y-4"></div>
@@ -469,29 +469,29 @@
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">4. Formación académica</h3>
+                            <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">4. Formación académica</h2>
                             <button type="button" aria-label="Añadir formación académica" onclick="addEducation()" class="btn-3d btn-chip px-2 py-1 text-[10px] font-bold">+ Añadir</button>
                         </div>
                         <div id="educationContainer" class="space-y-4"></div>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">5. Habilidades</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">5. Habilidades</h2>
                         <textarea id="inpSkills" oninput="updateCV()" rows="2" aria-label="Habilidades, separadas por comas" placeholder="p. ej., gestión de proyectos, análisis de datos, Python" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">6. Certificaciones</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">6. Certificaciones</h2>
                         <textarea id="inpCerts" oninput="updateCV()" rows="2" aria-label="Certificaciones, separadas por comas o líneas nuevas" placeholder="p. ej., certificación PMP (2022)" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">7. Idiomas</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">7. Idiomas</h2>
                         <input type="text" id="inpLangs" oninput="updateCV()" aria-label="Idiomas, separados por comas" placeholder="p. ej., inglés (nativo), español (fluido)" class="input-field w-full p-3 rounded-xl text-sm">
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">8. Referencias</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">8. Referencias</h2>
                         <textarea id="inpRefs" oninput="updateCV()" rows="2" aria-label="Referencias" placeholder="p. ej., disponibles a solicitud" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
                 </div>
@@ -577,25 +577,25 @@
             </ul>
 
             <h2>Consejos para redactar un currículum que consiga entrevistas</h2>
-            <h3>1. Destaca tus logros, no solo tus responsabilidades</h3>
+            <h2>1. Destaca tus logros, no solo tus responsabilidades</h2>
             <p>Débil: <em>«Responsable de gestionar las cuentas de redes sociales».</em><br>Fuerte: <em>«Aumenté un 45 % los seguidores de Instagram en seis meses al lanzar una serie semanal de vídeos».</em><br>El segundo ejemplo incluye una cifra y un resultado concreto, algo que los reclutadores valoran.</p>
 
-            <h3>2. Cuantifica todo lo que puedas</h3>
+            <h2>2. Cuantifica todo lo que puedas</h2>
             <p>
                 «Mejoré las ventas» es una frase poco concreta. «Aumenté las ventas del tercer trimestre un 22 % en cuatro regiones y generé 1,2 millones de dólares en nuevos ingresos» resulta más convincente. Aunque no dispongas de cifras exactas, los porcentajes y datos aproximados pueden reforzar tus logros si son veraces.
             </p>
 
-            <h3>3. Adapta tu currículum a cada oferta</h3>
+            <h2>3. Adapta tu currículum a cada oferta</h2>
             <p>
                 Los reclutadores detectan los currículums genéricos. Dedica unos minutos a reorganizar los logros y las habilidades para cada oferta, destacando primero lo más relevante. Así presentarás una candidatura más ajustada al puesto.
             </p>
 
-            <h3>4. Limítalo a una o dos páginas</h3>
+            <h2>4. Limítalo a una o dos páginas</h2>
             <p>
                 Elige una extensión que presente claramente tu experiencia relevante. Un currículum breve de una página puede funcionar bien, mientras que uno más largo puede ser adecuado si tienes una trayectoria amplia y relacionada con el puesto. Evita añadir contenido de relleno solo para alcanzar una extensión determinada.
             </p>
 
-            <h3>5. Revisa el texto antes de enviarlo</h3>
+            <h2>5. Revisa el texto antes de enviarlo</h2>
             <p>Los errores tipográficos y los datos incoherentes pueden distraer de tu experiencia. Utiliza el botón <em>Corrección rápida</em> para revisar problemas habituales y comprueba manualmente los nombres, las fechas, los cargos y los datos de las empresas antes de enviar tu CV.</p>
 
             <h2>Preguntas frecuentes</h2>
