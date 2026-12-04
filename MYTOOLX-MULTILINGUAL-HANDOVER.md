@@ -3228,3 +3228,10 @@ Results:
 - Updated `MYTOOLX-BACKLINK-OUTREACH-TRACKER.md` on `multilingual-expansion` with current Search Console indexing evidence, the production metadata fixes, verified submission requirements for Product Hunt / SaaSHub / AlternativeTo / DevHunt / Peerlist, campaign eligibility and UTC timing, and publishing-access blockers.
 - Tracker commit: `0882a2ed4f2ffff4a3b048535511aa3d9afc09ff`.
 - No external listings, backlink placements, outreach emails, paid services, or social posts have been published. The required account connections and owner authorization are not yet available.
+
+
+## Post-deployment SEO recheck — 2026-12-04
+
+- Re-ran the GSC Wizard live on-page audit for `/es/`, `/fr/` and `/es/blog.html` after the production metadata deployment.
+- All 3 returned HTTP 200, indexable, self-canonical. Spanish homepage title/description lengths are 52/122; French homepage 50/146; Spanish blog 51/114. Homepage metadata warnings are cleared.
+- The Spanish blog hub now has only 3 low-severity schema recommendations from Article stubs in its CollectionPage (`headline`, `image`, `datePublished`). No title/meta issue remains. Do not make a broad schema change just to clear these low-severity warnings without validating the intended structured-data model.
