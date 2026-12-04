@@ -3424,3 +3424,14 @@ Results:
 - Updated `es/blog-cv-guide.html` ATS definition heading to a natural declarative heading, avoiding a question mark that would conventionally require an opening inverted mark.
 - Files changed: `index.html` (commit `3732fcc5ae38dcd0333c0252d1bb0b7df586618d`), `es/index.html` (`fff4af7afe7ca4cd2caafae42ba547d83d864473`), `fr/index.html` (`46ec04fe8347b50b59edc0c4769ba1aad746d9d1`), `es/about.html` (`8a31360ae79f2a95bfd925308f6dcae45292ccd3`), `es/blog-cv-guide.html` (`4e4cb541af3b0ef896ae1ed856526b67421f39fb`).
 - These are copy/metadata-only changes. No production deployment was requested or performed. Static post-edit verification and full 56-page Spanish punctuation sweep remain pending; do not describe the entire site as fully cleared.
+
+
+## Dec 4 23:40 PKT — additional claim corrections and static checks
+
+- Continued the same development-only content review; production and `main` remain untouched.
+- Updated English, Spanish and French giveaway metadata to remove unsupported privacy-positioning. Descriptions now accurately invite visitors to use free online tools and enter the giveaway, without implying that all tools are privacy-first or uniformly private. Both Open Graph and Twitter descriptions were corrected.
+- Removed the unsupported availability phrase “24/7 Instant” from the Text Summarizer Open Graph title and aligned it with the page's existing descriptive title: “Free Text Summarizer & Article Summarizer”. The actual tool description remains clear that it uses local extractive sentence analysis rather than generative AI.
+- Commits: `giveaway.html` `e7f98920ac721f987362eb2b8741c3139d5cfdcc`; `es/giveaway.html` `4af7b7f36867ef1984fdcfd47211fc9d7414efc7`; `fr/giveaway.html` `b7f5cc7f484ae18146d9269c0bf19c75fcd6ecc8`; `text-summarizer.html` `ec873b6068d5b555a3b43322b03329a51e36a2ce`.
+- Post-edit static verification across the nine changed HTML files: all 17 JSON-LD blocks parsed successfully; no old targeted privacy-positioning or “24/7 Instant” title remained; zero `¿` characters in the five updated Spanish files checked. No layout, CSS, app logic, calculations, handlers, IDs, forms, submission flow or campaign timing changed.
+- A fresh full 56-page Spanish punctuation sweep was not completed in this batch. The last documented complete sweep on Dec 3 found and removed 243 marks across all 56 Spanish pages and verified zero remaining at that checkpoint. Current spot checks cover the Spanish homepage, About, ATS guide and Giveaway pages; do not describe this as a fresh full-site rescan.
+- This work remains development-only. No production deployment or AdSense resubmission was performed. Browser regression, full site-wide claim inventory, current AdSense Policy Center status, and explicit production approval remain pending.
