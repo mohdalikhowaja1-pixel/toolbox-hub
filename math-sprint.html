@@ -71,7 +71,7 @@
           "@type": "WebApplication",
           "name": "MyToolX Mental Math Sprint",
           "url": "https://mytoolx.org/math-sprint.html",
-          "description": "A fast, privacy-first mental math game with adaptive difficulty, a professional 3-2-1 countdown, and four-option answers. Covers percentages, addition, financial math, reverse percentages, multi-step discounts, bill splitting, commission and tax. Three timer speeds: 30, 60, 90 seconds.",
+          "description": "A browser-based mental math game with adaptive difficulty, a 3-2-1 countdown and four-option questions. Covers percentages, addition, financial math, reverse percentages, multi-step discounts, bill splitting, commission and tax. Choose a 30, 60 or 90-second round.",
           "applicationCategory": "GameApplication",
           "operatingSystem": "Any",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -90,7 +90,7 @@
             { "@type": "Question", "name": "Does the game get harder as I improve?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Five difficulty tiers unlock as your score and accuracy rise. Tier 4 and 5 add reverse percentages, multi-step discounts, bill splitting, commission and tax. Your best accuracy is saved, so a strong player starts at a higher tier next visit." } },
             { "@type": "Question", "name": "How are the four options generated?", "acceptedAnswer": { "@type": "Answer", "text": "Each question has one correct answer and three plausible wrong answers built from common mistakes such as swapping the percentage for the base, forgetting the second discount, or mixing up the total with the per-person amount." } },
             { "@type": "Question", "name": "Does the game save my high score?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your best score, best streak and best accuracy are saved locally in your browser with localStorage and are not uploaded by the game. Basic website analytics may still process usage information; see our Privacy Policy." } },
-            { "@type": "Question", "name": "Are the questions random or fixed?", "acceptedAnswer": { "@type": "Answer", "text": "Every question is generated fresh. The game tracks your last 25 questions and never repeats one within that window, so a session always feels new." } }
+            { "@type": "Question", "name": "Are the questions random or fixed?", "acceptedAnswer": { "@type": "Answer", "text": "Questions are generated during play. The game tracks the last 25 questions and avoids repeating them within that window, so each session can include a different mix." } }
           ]
         }
       ]
@@ -828,7 +828,7 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Are the questions random or fixed?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Every question is generated fresh by the game. It remembers your last 25 questions and never repeats one inside that window, so sessions always feel new. Higher tiers add brand-new question families, so veterans keep meeting questions they have not seen before.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Questions are generated during play from the game's question templates and values. The game tracks the last 25 questions and avoids repeating them within that window. Higher tiers introduce additional question types and combinations.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Does the game get harder as I improve?</h3>
