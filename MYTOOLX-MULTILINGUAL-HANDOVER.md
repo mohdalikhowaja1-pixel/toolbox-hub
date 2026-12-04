@@ -3448,3 +3448,45 @@ Results:
 - These changes are staged only on `seo-release-dec-2026`. No PR has been merged and no deployment has occurred.
 - Full validation is still pending: run the manual-only `.github/workflows/multilingual-validation.yml` against the release branch, review its results, check changed-page metadata/headings/links/schema, and perform targeted rendered-page/browser checks before production merge. Do not mark the release ready until these checks pass.
 - Current access requirement: GitHub sign-in must be connected in the browser setup card to run the manual validation workflow. Do not request credentials in chat.
+
+
+## Dec 5 2026 — indexing investigation and SEO release validation checkpoint
+
+### Branch and release safety
+- Current development branch head at start of this checkpoint: `multilingual-expansion` commit `d54b62447f25c72a969876e02463a21ad725f9b4`.
+- SEO candidate branch: `seo-release-dec-2026`; compared with production baseline `safe-maintenance-audit`: 147 commits ahead, 0 behind, 94 changed files, all HTML (55 English/root pages and 39 localized pages).
+- Source-level checks across all 94 changed HTML files: exactly one non-empty title, one meta description, one H1, one canonical and four hreflang declarations per file. Descriptions were within 160 characters in this pass. Three titles exceeded the approximate 60-character target: `ai-bio-generator.html` (63), `blog-word-scramble.html` (62), and `es/math-sprint.html` (61). These are low-priority snippet-length refinements, not indexing blockers.
+- Manual-only workflow `.github/workflows/multilingual-validation.yml` has not produced a successful run for the SEO release head. The connected GitHub tools in this session do not expose workflow_dispatch. Do not mark full static validation passed; run the workflow manually in GitHub Actions before release.
+- No merge, production deployment, publishing-branch change or `main` change was made.
+
+### Fresh Google indexing evidence
+- Search Console sitemap `https://mytoolx.org/sitemap.xml`: 168 URLs, 0 errors, 0 warnings; last downloaded 2026-12-04. XML contains the XHTML namespace and 4 alternate-language entries for each of 168 URLs (672 alternate entries total).
+- `robots.txt` allows all crawlers and references the sitemap.
+- Latest Indexing Tracker: 168 URLs total; 56 indexed, 112 not indexed, 0 pending, 0 tracker errors. The 112 not-indexed URLs break down as 97 `URL is unknown to Google` and 15 `Discovered - currently not indexed`.
+- Language breakdown of the 112 not indexed: English 2 unknown; Spanish 45 unknown + 10 discovered; French 50 unknown + 5 discovered. The English exceptions are `blog-freelance-finance.html` and `community.html`.
+- Both localized homepages are indexed and Google-crawled on 2026-12-03. The other localized URLs inspected have no recorded crawl time. There are no current `Crawled - currently not indexed` findings in this tracker snapshot; do not describe the 112 URLs as having failed a content-quality evaluation.
+- Re-inspected the not-indexed URL set through Search Console URL Inspection in batches; 75 additional inspections succeeded with 0 failures. Latest tracker coverage remains 97 unknown / 15 discovered.
+- The 30-day tracker health score is 47/100: indexed percentage 33.3%, fresh-crawl percentage 33.3%, warning-free percentage 100%. Crawl freshness buckets: 112 never crawled, 46 crawled 7–30 days ago, 7 crawled 30–90 days ago, 3 crawled within 7 days.
+- Sitemap `lastmod` values currently show 2026-11-27 throughout. Do not mass-change them to today's date; update only after establishing accurate per-page modification dates.
+
+### Live on-page and discovery checks
+- Expanded live on-page audits now cover more than 50 unique English/Spanish/French pages. No critical, high or medium severity issues were found in the audited sample. The audited localized tool pages are HTTP 200 and technically indexable, with useful page text and roughly 39–49 internal links per tool page.
+- The two audit URLs `/es/index.html` and `/fr/index.html` correctly canonicalize to `/es/` and `/fr/`; use the slash homepage URLs for indexing checks. The slash homepages themselves are indexed.
+- Spanish and French homepages each expose 65 anchor elements and 32 unique localized destinations; the localized blog hubs expose 63 anchor elements and link to the article inventory. Tool pages generally expose 39–49 internal links. This indicates a two-click homepage-to-blog-to-article discovery path, not a total absence of internal links.
+- Sampled Spanish/French tool-page word counts range approximately 571–1,777 words and page text is visibly localized. Current audit warnings are low severity: some long title/meta descriptions and optional Article schema properties (headline/image/datePublished) on blog hubs/articles.
+- The language switcher is inserted by `lang-switcher.js` after DOM load; its links are generated from reciprocal HTML hreflang declarations. Do not replace it or add hidden links without a demonstrated rendering/discovery defect. Existing design and application logic remain protected.
+- Main diagnosis: this is primarily a crawl discovery/queue problem at this stage. Most affected URLs have not been crawled, so avoid asserting Google rejected their content. Prioritize crawlable internal pathways, relevant external discovery links and time for recrawl; do not repeatedly resubmit the unchanged sitemap.
+
+### Backlink status and access limitation
+- User confirmed submissions to Ignlab Launch and The Tool Directory. Both are pending review; neither public listing URL has yet been verified. Do not count either as a live backlink until a public profile exists and its outbound link/rel attribute is checked.
+- Never store or repeat the private Ignlab edit-token URL. The user retains that private link.
+- OpenSEO backlink overview could not run because the organization has insufficient credits. No current backlink total, referring-domain count or link attributes are claimed.
+- Additional relevant free submission prospects researched: The Free Tools Directory (`https://thefreetoolsdirectory.com/submit`) and ToolDirectory.AI (`https://tooldirectory.ai/submit-tool`). These are prospects only; no form was submitted and no account or payment was created.
+- Avoid bulk directory packages, paid dofollow schemes, reciprocal-link demands and automated outreach. Track referral traffic and listing quality, not just link attributes.
+
+### Next work
+1. Continue focused indexing diagnostics and build relevant internal/external discovery paths; distinguish unknown/discovered URLs from genuinely crawled-but-not-indexed pages.
+2. Run the manual multilingual validator against `seo-release-dec-2026` and inspect all failures before any release recommendation.
+3. Complete remaining rendered browser/mobile and tool regression checks.
+4. Follow up on Ignlab Launch and The Tool Directory; record public URLs and verify links only after publication.
+5. Keep production and `main` unchanged unless the owner explicitly approves a specific release.
