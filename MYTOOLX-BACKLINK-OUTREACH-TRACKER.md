@@ -211,3 +211,10 @@ The current backlink overview could not be retrieved because the OpenSEO organiz
 - No new listing was submitted during this update; no email, account creation or payment was made.
 - A listing is counted as an acquired backlink only after the public page is live and its outbound link and rel attribute are verified.
 - No code or production files were changed. The SEO candidate branch remains unreleased and the manual multilingual validator still needs a successful run.
+
+
+### Additional French article audit — Dec 5 2026
+- Audited all 24 live French blog-article URLs with the GSC Wizard on-page crawler. All 24 returned technically indexable; word counts ranged from 923 to 1,363 and internal-link counts from 44 to 47. No critical, high or medium issues were found.
+- The 46 findings were low severity only: all 24 Article schema blocks lack the optional recommended `image` field; several French titles and descriptions exceed approximate snippet display lengths. These do not explain the current no-crawl state and should be treated as snippet-quality cleanup, not indexing blockers.
+- Combined with the Spanish blog-article audit and localized tool-page audits, the live audit sample now covers 70+ unique localized pages. Most URLs still have no Google crawl timestamp, so Google has not yet evaluated most pages through a full crawl.
+- The sitemap was downloaded on Dec 4 and the localized homepages were crawled Dec 3. Allow time for discovery/crawl processing while continuing legitimate link discovery; do not repeatedly request indexing for all 112 URLs.
