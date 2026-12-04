@@ -3414,3 +3414,13 @@ Results:
 - Re-ran the GSC Wizard live on-page audit for `/es/`, `/fr/` and `/es/blog.html` after the production metadata deployment.
 - All 3 returned HTTP 200, indexable, self-canonical. Spanish homepage title/description lengths are 52/122; French homepage 50/146; Spanish blog 51/114. Homepage metadata warnings are cleared.
 - The Spanish blog hub now has only 3 low-severity schema recommendations from Article stubs in its CollectionPage (`headline`, `image`, `datePublished`). No title/meta issue remains. Do not make a broad schema change just to clear these low-severity warnings without validating the intended structured-data model.
+
+
+## Dec 4 23:30 PKT — homepage claim wording and Spanish copy refinement
+
+- Development-only content batch on `multilingual-expansion`; production branch `safe-maintenance-audit` and `main` were not touched.
+- Updated `index.html`, `es/index.html`, and `fr/index.html` to remove unsupported broad privacy-positioning from social image alt text and make the structured WebSite descriptions accurate about mixed processing: many tools work in the browser, while selected features use external services. Both Open Graph and Twitter image-alt values were corrected on each homepage. Existing titles, descriptions, layout, styles, links, schemas' structure, scripts and tool behavior were preserved.
+- Updated `es/about.html` to turn an awkward question sentence into a natural contact invitation without introducing the opening inverted question mark.
+- Updated `es/blog-cv-guide.html` ATS definition heading to a natural declarative heading, avoiding a question mark that would conventionally require an opening inverted mark.
+- Files changed: `index.html` (commit `3732fcc5ae38dcd0333c0252d1bb0b7df586618d`), `es/index.html` (`fff4af7afe7ca4cd2caafae42ba547d83d864473`), `fr/index.html` (`46ec04fe8347b50b59edc0c4769ba1aad746d9d1`), `es/about.html` (`8a31360ae79f2a95bfd925308f6dcae45292ccd3`), `es/blog-cv-guide.html` (`4e4cb541af3b0ef896ae1ed856526b67421f39fb`).
+- These are copy/metadata-only changes. No production deployment was requested or performed. Static post-edit verification and full 56-page Spanish punctuation sweep remain pending; do not describe the entire site as fully cleared.
