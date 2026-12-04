@@ -1047,7 +1047,7 @@ This section supersedes the earlier note that a browser sign-in setup was needed
 - Release branch: `seo-release-dec-2026`.
 - PR #7: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/7
 - Base: `safe-maintenance-audit`, production base SHA `8129cda4f8c74cefaf9099664a3bfe4bcfdfdbca`.
-- Latest release head after metadata cleanup: `f9ac6b299bd96240f911041b01e4145bf66370fb`.
+- Latest release head after final metadata cleanup: `9e48b6c7b19ba5ecbcc90476bcbf62a1242998ae`.
 - PR remains open and draft. GitHub currently reports mergeable. No production merge/deployment has occurred.
 - `main` and `safe-maintenance-audit` remain untouched by the release branch.
 
