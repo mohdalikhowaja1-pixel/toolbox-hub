@@ -1,3 +1,16 @@
+## Dec 4 17:16 PKT giveaway schedule alignment
+
+- Confirmed campaign schedule across English, Spanish and French giveaway pages: opens 2026-12-05 00:00:00 UTC; closes 2027-01-05 23:59:59 UTC (displayed as 11:59 PM UTC); winners announcement remains 2027-01-10.
+- The structured Event dates and giveaway runtime OPEN_DATE_UTC / CLOSE_DATE_UTC values were already correct and were preserved. Removed only the stale code comment suggesting the opening date was temporarily set for testing.
+- Corrected the English, Spanish and French homepage countdown so it counts down to opening before 2026-12-05 00:00 UTC, then switches to the closing countdown after opening. Existing banner layout and giveaway entry form/validation were preserved.
+- Updated all six files on both `safe-maintenance-audit` and `multilingual-expansion`: the three homepages and three giveaway pages.
+- Production branch latest commit: `8129cda4f8c74cefaf9099664a3bfe4bcfdfdbca`. GitHub Pages deployment run `47332575670` completed successfully.
+- Development branch latest commit: `80240041de914b88de0ceebc1f38d666ee3840f4`.
+- Live page fetches confirmed the English, Spanish and French giveaway pages display the same UTC opening and closing dates. Homepage pages load with their respective translated giveaway banners. The page extraction does not expose inline scripts, so runtime countdown rendering still merits a browser check.
+- No app/game logic, forms, submission processing, styles, layout or visual components were changed.
+
+---
+
 ## Dec 4 10:12 PKT operational update
 
 - The six CV Maker / ATS guide copy corrections are now live on production and verified with fresh query-string fetches. GitHub Pages run `47271816306` succeeded on production commit `ffd4aadcb629f4142f1170d8278cb4c4d5e0a7c2`.
