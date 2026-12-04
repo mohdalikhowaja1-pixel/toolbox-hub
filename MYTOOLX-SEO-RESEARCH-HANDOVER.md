@@ -1084,3 +1084,9 @@ Only title and/or meta-description content was edited in these files.
 - Every local href/src reference in those 94 changed pages resolves to a file in the release branch tree.
 - The 18 changed EN/ES/FR page triplets passed comparisons of ID sequences, named function sequences, inline event-handler attributes and named form-control sequences.
 - These are source-level checks only. They do not replace browser-rendered desktop/mobile checks, end-to-end interaction testing or the manual GitHub Actions workflow.
+
+
+### Blog structured-data review — 2026-12-04
+- All 72 EN/ES/FR blog-article pages across the 24 article triplets were checked.
+- Every page contained parseable JSON-LD with an Article or BlogPosting URL matching its canonical URL, the correct inLanguage value, and a BreadcrumbList.
+- No schema mismatch or JSON parse issue was found.
