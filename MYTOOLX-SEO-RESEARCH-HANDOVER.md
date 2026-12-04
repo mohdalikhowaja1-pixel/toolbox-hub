@@ -1077,3 +1077,10 @@ Only title and/or meta-description content was edited in these files.
 - Browser-rendered desktop/mobile review and end-to-end tool/form tests remain unverified in this source-only review.
 - Keep PR #7 in draft. Do not merge or deploy until runtime checks are completed and the release is explicitly cleared.
 - No third-party account access is authorized or required for the current source-level review.
+
+
+### Further source-level checks — 2026-12-04
+- All 94 changed pages also passed canonical-path, language-attribute, four-hreflang-link count, language-switcher CSS/JS reference and header theme-toggle-anchor checks.
+- Every local href/src reference in those 94 changed pages resolves to a file in the release branch tree.
+- The 18 changed EN/ES/FR page triplets passed comparisons of ID sequences, named function sequences, inline event-handler attributes and named form-control sequences.
+- These are source-level checks only. They do not replace browser-rendered desktop/mobile checks, end-to-end interaction testing or the manual GitHub Actions workflow.
