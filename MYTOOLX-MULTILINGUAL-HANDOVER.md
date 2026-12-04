@@ -3202,3 +3202,12 @@ Results:
 - Live fetch now confirms `https://mytoolx.org/article-outline.html` serves the new 141-character description consistently in meta description, Open Graph and Twitter metadata; title and canonical remain correct.
 - Live fetch now confirms `https://mytoolx.org/es/community.html` serves the Spanish localized title in Open Graph and Twitter metadata; page title, description and canonical are correct.
 - Both changes are metadata-only; no visible page layout or application logic was changed. The broader multilingual development branch remains unreleased because it diverges from production and has not completed full QA.
+
+
+## Search Console indexing recheck — 2026-12-04
+
+- Google Search Console sitemap `https://mytoolx.org/sitemap.xml` remains submitted, not pending, with 168 submitted web URLs and 0 warnings / 0 errors; last downloaded 2026-12-01.
+- Indexing Tracker now reports 168 tracked URLs: 56 indexed, 111 not indexed, 0 pending, 1 error. The not-indexed set comprises 55 Spanish URLs, 54 French URLs and 2 English URLs. Of the 111, 18 are labelled `Discovered - currently not indexed` and 93 are `URL is unknown to Google`. The single error is `https://mytoolx.org/fr/text-summarizer.html` (coverage currently reports URL unknown to Google).
+- Fresh URL inspections of ES/FR Fee Calculator, CV Maker, Prompt Studio, Grammar Checker and FR Text Summarizer confirm that these URLs are still unknown to Google or discovered but not indexed; none is reported as blocked by robots or as having a conflicting canonical in these inspection results. Their last crawl times are null.
+- The ES and FR homepages are indexed and mobile-crawled (latest crawl 2026-12-03). The tracker shows English root pages broadly indexed. Focus the next indexing phase on discovery and internal/external linking to the 109 unindexed localized pages, not resubmitting the already healthy sitemap. Google sitemap submission does not guarantee indexing.
+- Search Console last 28 settled days (2026-11-04 to 2026-12-01) country rows: Pakistan 13 impressions / 2 clicks (avg position 4.62), United States 16 impressions / 0 clicks (avg position 39.69), Hong Kong 1 impression / 1 click. Sample remains too small for firm market conclusions.
