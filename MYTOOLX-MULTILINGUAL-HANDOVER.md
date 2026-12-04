@@ -3160,3 +3160,13 @@ Results:
 - Corrected only those two social title values to the Spanish page title. No visible content, layout, links, JavaScript, IDs, forms, canonical, hreflang or app logic was changed.
 - Development commit: ecaed3d7bc3009a14c3953c79949e0c42288d7a1.
 - This correction is development-only. Full sitewide validator execution, browser/mobile regression, live HTTP checks, and production deployment are still not verified by this source edit. Do not claim the full audit passed until those checks are completed.
+
+
+## Urgent production-branch divergence check — 2026-12-04
+
+- Compared `multilingual-expansion` with the live publishing branch `safe-maintenance-audit` using GitHub's branch comparison endpoint.
+- GitHub reports the branches as `diverged`: development is 2,149 commits ahead and 6 commits behind the live publishing branch. This is a high-risk history relationship and must not be treated as a normal fast-forward or safe full-branch merge.
+- Do not create or merge a full-branch pull request from `multilingual-expansion` to `safe-maintenance-audit` without first establishing a safe release integration strategy and reviewing the exact diff. Preserve all existing production-only changes.
+- The user has stated the updated multilingual development is intended for launch, but launch-readiness checks are not complete: the consolidated validator has not been run, browser/mobile regression is pending, and live HTTP/indexability verification is pending.
+- A container-based clone attempt could not resolve github.com in this session, and the connected GitHub tools do not expose workflow_dispatch. Therefore no successful full local validator run or GitHub Actions run is available to certify this branch.
+- This checkpoint is documentation only. No production branch, publishing source, or live site was changed.
