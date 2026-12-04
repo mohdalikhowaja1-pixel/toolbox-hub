@@ -244,7 +244,7 @@
             </div>
 
             <div class="article-content">
-                <p>In the modern workplace, information overload is a real problem. Whether you are a student trying to digest a 50-page research paper, a professional catching up on industry news, or a freelancer reading a dense client brief, reading every single word is not always the best use of your time.</p>
+                <p>In the modern workplace, information overload is a real problem. Whether you are a student reviewing a 2,000-word research report, a professional catching up on industry news, or a freelancer reading a dense client brief, reading every single word is not always the best use of your time.</p>
                 
                 <p>A text summarizer can help create a shorter version of a document by selecting sentences from the source. The result may omit nuance or context, so review it before relying on it.</p>
 
@@ -267,18 +267,18 @@
                 <h2>How our Local NLP Algorithm works</h2>
                 <p>At MyToolX, the <a href="text-summarizer.html">Text Summarizer</a> uses client-side JavaScript and extractive sentence analysis in your browser. The text you enter is processed locally and is not sent to MyToolX or an AI provider by this tool. General website analytics are described in the <a href="privacy.html">Privacy Policy</a>.</p>
                 
-                <p>Instead of using a heavy, paid AI API, we use a technique called <strong>Natural Language Processing (NLP)</strong>. Here is the step-by-step logic:</p>
+                <p>The tool uses a lightweight, rule-based extractive summarization method rather than a generative AI model. The process includes these steps:</p>
                 <ol>
                     <li><strong>Sentence Analysis:</strong> The tool breaks your text down into individual sentences.</li>
-                    <li><strong>Word Frequency Scoring:</strong> It counts how often important words appear (ignoring common words like "the," "and," or "it"). The more frequently a word appears in the text, the more relevant it is.</li>
-                    <li><strong>Signal Boosting:</strong> We added a special rule that gives higher priority to sentences containing transition words (like "Therefore," "Conclusion," or "Important"). This ensures the core argument is preserved.</li>
+                    <li><strong>Word Frequency Scoring:</strong> It counts how often important words appear (ignoring common words like "the," "and," or "it"). Word frequency is one signal used by the algorithm, but a frequently repeated word is not always the most important idea.</li>
+                    <li><strong>Signal Boosting:</strong> A rule gives additional weight to sentences containing selected transition terms (such as "Therefore" or "In conclusion"). This can influence sentence selection, but it does not guarantee that every key point or nuance is preserved.</li>
                     <li><strong>Sentence selection:</strong> The tool selects sentences from the source text. Review the summary to check that the original meaning and important context have been preserved.</li>
                 </ol>
-                <p>By combining these rules, the tool extracts the most important sentences and stitches them together into a clean, readable summary.</p>
+                <p>The tool scores sentences using these rules and combines selected sentences into a shorter text. The result may omit important context, so review it against the original document.</p>
 
                 <h2>Best practices for summarizing</h2>
                 <ul>
-                    <li><strong>Paste paragraphs, not bullet points:</strong> The algorithm relies on full sentences to score meaning. Pasting a list of bullet points will not yield a good summary.</li>
+                    <li><strong>Paste paragraphs, not bullet points:</strong> The algorithm relies on full sentences to score meaning. A list of bullet points may produce a less useful result because the tool is designed to analyse full sentences.</li>
                     <li><strong>Choose the right length:</strong> If you just need the gist of a news article, choose the "Short Overview." If you are studying a complex topic, use the "Detailed Summary."</li>
                     <li><strong>Always review:</strong> No algorithm is perfect. Always glance at the summary to ensure it makes logical sense before using it in your work.</li>
                 </ul>
