@@ -263,7 +263,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Read Less, Learn More: The Power of Instant Summarization</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    In today's fast-paced digital world, we are drowning in information. Whether you are a student researching a 50-page paper, a professional trying to catch up on industry news, or a writer reviewing a lengthy draft, time is your most valuable asset. Our <strong>text summarizer</strong> is designed to give you back that time.
+                    When you need to review a long article, report or draft, a <strong>text summarizer</strong> can help you scan key sections more quickly. MyToolX uses extractive sentence analysis in your browser to create a shorter overview; review the result against the source before relying on it.
                 </p>
                 <p>For a closer look at extractive summarization and how to get useful summaries, read our <a href="blog-text-summarizer.html">text summarizer guide</a>.</p>
                 <p class="text-sm leading-relaxed mt-2 muted">
@@ -278,8 +278,8 @@
                 </p>
                 <ul class="list-disc pl-5 text-sm muted space-y-2">
                     <li><strong>Sentence Scoring:</strong> The tool reads every sentence and assigns it a score based on the frequency of key terms (ignoring common words like "the" and "and").</li>
-                    <li><strong>Signal Boosting:</strong> Sentences that contain transition words (like "Therefore," "Conclusion," "However") or critical warnings are given a higher priority to ensure the core message is preserved.</li>
-                    <li><strong>Context Locking:</strong> To prevent the summary from feeling like disconnected bullet points, the algorithm always anchors the summary with the first and last sentences of your text, ensuring the original introduction and conclusion are maintained.</li>
+                    <li><strong>Signal Boosting:</strong> Sentences that contain transition words (like "Therefore," "Conclusion," "However") or critical warnings may receive a higher score, but this heuristic cannot guarantee that every important point is retained. Compare the summary with the original.</li>
+                    <li><strong>Context Locking:</strong> To prevent the summary from feeling like disconnected bullet points, the algorithm may retain opening and closing sentences to provide context. Review the result to confirm that the original meaning and necessary details remain clear.</li>
                 </ul>
             </div>
 
@@ -288,7 +288,7 @@
                 
                 <div class="faq-item">
                     <p class="faq-q">Is my text uploaded to a server?</p>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. We built this tool with a privacy-first architecture. All text processing happens locally inside your browser using JavaScript. The summarizer does not transmit your text to MyToolX or any third-party AI provider. Basic website analytics may still process general usage information; see our Privacy Policy.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. This text summarizer processes your text locally in your browser using JavaScript and does not send it to MyToolX or an AI provider. Basic website analytics may still process general usage information; see our Privacy Policy.</p>
                 </div>
 
                 <div class="faq-item">
@@ -298,12 +298,12 @@
 
                 <div class="faq-item">
                     <p class="faq-q">Will the summary sound like a robot?</p>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Because this tool extracts the most important sentences from your original text, the summary will sound exactly like the original author. It does not "rewrite" the text like a paid AI chatbot might. It pulls the best sentences to give you a quick overview.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">This is an extractive text summarizer: it selects sentences from the source rather than generating new wording. Selected sentences keep their original wording, but the summary may omit context or nuance. Review it before sharing or using it instead of the full text.</p>
                 </div>
 
                 <div class="faq-item">
                     <p class="faq-q">What is the difference between the summary targets?</p>
-                    <p class="text-xs sm:text-sm muted leading-relaxed"><strong>Short Overview:</strong> Great for getting the absolute main points of a long article. <strong>Balanced Summary:</strong> Retains more context and examples. <strong>Detailed Summary:</strong> Nearly half the length of the original text, best for complex topics where you want to keep the majority of the details.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed"><strong>Short Overview:</strong> Great for getting the absolute main points of a long article. <strong>Balanced Summary:</strong> Retains more context and examples. <strong>Detailed Summary:</strong> aims to retain a larger share of the source text for complex topics. The final length depends on the input and selected sentences.</p>
                 </div>
             </div>
         </article>
