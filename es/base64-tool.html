@@ -69,7 +69,7 @@
           "@type": "WebApplication",
           "name": "MyToolX: codificador y decodificador Base64",
           "url": "https://mytoolx.org/es/base64-tool.html",
-          "description": "Convierte texto a Base64 y decodifica cadenas Base64 de forma segura en tu navegador.",
+          "description": "Convierte texto a Base64 y decodifica cadenas Base64 en tu navegador.",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Any",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -84,7 +84,7 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "Qué es la codificación Base64?", "acceptedAnswer": { "@type": "Answer", "text": "Base64 es un sistema de codificación de binario a texto utilizado para transmitir archivos multimedia o datos de forma segura mediante protocolos basados en texto, como HTTP y HTML." } },
+            { "@type": "Question", "name": "Qué es la codificación Base64?", "acceptedAnswer": { "@type": "Answer", "text": "Base64 es un sistema de codificación de binario a texto que representa datos binarios mediante caracteres ASCII. Se utiliza en formatos y protocolos basados en texto, como el correo MIME y algunos procesos web." } },
             { "@type": "Question", "name": "Base64 es seguro?", "acceptedAnswer": { "@type": "Answer", "text": "No. Base64 no es cifrado y no proporciona seguridad. Es simplemente una forma de representar datos binarios mediante caracteres ASCII." } },
             { "@type": "Question", "name": "Qué es Base64 seguro para URL?", "acceptedAnswer": { "@type": "Answer", "text": "Base64 estándar utiliza «+» y «/», caracteres que pueden causar problemas en las URL. La variante segura para URL los sustituye por «-» y «_»." } }
           ]
@@ -297,7 +297,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Conversión Base64 y codificación de datos en el navegador</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    Base64 es un sistema de codificación de binario a texto que convierte datos binarios en cadenas ASCII. Se utiliza ampliamente en desarrollo web, gestión de bases de datos y protocolos de comunicación para transmitir archivos, contenido multimedia y texto especial a través de canales como HTTP, HTML y correo MIME sin corromper los datos.
+                    Base64 es un sistema de codificación de binario a texto que representa datos binarios mediante caracteres ASCII. Se utiliza en desarrollo web, intercambio de datos y correo MIME cuando se necesita una representación basada en texto. No cifra los datos ni verifica su integridad.
                 </p>
                 <p>Para ver ejemplos y usos habituales, consulta nuestra <a href="/es/blog-base64.html">guía de codificación y decodificación Base64</a>.</p>
             </div>
@@ -354,7 +354,7 @@
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Qué es la codificación Base64?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Base64 es un sistema de codificación de binario a texto que convierte datos binarios o texto en una cadena ASCII de 64 caracteres. Permite transmitir datos binarios mediante protocolos de red basados en texto, como HTTP, HTML y correo MIME, sin corromper los caracteres.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Base64 es un sistema de codificación de binario a texto que representa datos binarios o texto mediante caracteres ASCII. Puede utilizarse con formatos y protocolos basados en texto, incluido el correo MIME. No proporciona cifrado ni garantiza la integridad de los datos.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">La codificación Base64 es una forma de cifrado?</h3>
