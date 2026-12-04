@@ -254,7 +254,7 @@
                 <p>When a page contains several large images, visitors may have to download more data before the page is fully displayed. Image compression can reduce file size, although the result depends on the original image and chosen settings.</p>
 
                 <h2>Why does image size matter so much?</h2>
-                <p>Images account for roughly 50% of the total weight of an average webpage. Every time someone visits your site, their browser has to download all those images. If you upload a 4000 pixel wide image from a DSLR, but it is only being displayed in a 600 pixel wide box on your blog, you are forcing the user to download six times more data than necessary.</p>
+                <p>Images can account for a substantial share of a webpage’s downloaded data, but the proportion varies by page. If a 4,000-pixel image is displayed in a 600-pixel space, the browser may download more image data than the display requires. Providing appropriately sized images can reduce unnecessary transfers.</p>
                 
                 <p>Compressing images solves two problems:</p>
                 <ul>
@@ -266,10 +266,10 @@
                 <p>There are two main ways to compress an image, and it is important to know the difference.</p>
                 
                 <h3>Lossy Compression (JPEG)</h3>
-                <p>Lossy compression permanently removes some data from the image to reduce the file size. It looks for areas where the human eye will not notice the difference. If you compress a JPEG too much, you will see "artifacts" or blocky areas, especially around text or sharp edges. A high quality JPEG (around 75% to 85%) looks virtually identical to the original but is often 70% smaller in size.</p>
+                <p>Lossy compression permanently removes some data from the image to reduce the file size. It looks for areas where the human eye will not notice the difference. If you compress a JPEG too much, you will see "artifacts" or blocky areas, especially around text or sharp edges. JPEG quality settings involve a trade-off between file size and visible detail. Lowering the quality setting can reduce file size, but the result depends on the image and compression tool. Check the image at its intended display size rather than relying on a fixed percentage.</p>
 
                 <h3>Lossless Compression (PNG, WebP)</h3>
-                <p>Lossless compression reduces file size without removing any data at all. It reorganizes the file to be smaller, but the image quality remains exactly the same as the original. This is better for images with text, logos, or transparent backgrounds. WebP is a modern format that often beats PNG and JPEG for both quality and size.</p>
+                <p>Lossless compression reduces file size without removing any data at all. It reorganizes the file to be smaller, but the image quality remains exactly the same as the original. This is better for images with text, logos, or transparent backgrounds. WebP can produce smaller files for some images, but results vary by image content and compression settings. Compare the output formats for your own image.</p>
 
                 <div class="cta-box">
                     <h3 class="text-xl font-bold mb-2" style="color: var(--text);">Compress images safely in your browser</h3>
