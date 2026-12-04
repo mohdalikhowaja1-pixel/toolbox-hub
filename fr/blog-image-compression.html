@@ -250,39 +250,39 @@
             </div>
 
             <div class="article-content">
-                <p>Si vous gérez un site web ou une boutique en ligne, la vitesse de chargement est essentielle. Google utilise les Core Web Vitals comme facteur de classement, et les images non optimisées sont l’une des principales causes de lenteur. Une seule photo prise avec un smartphone récent peut facilement dépasser 5 Mo.</p>
+                <p>Si vous gérez un site web ou une boutique en ligne, la taille des images est l’un des facteurs qui peuvent influencer le chargement des pages. Les fichiers volumineux augmentent le poids de la page et peuvent prendre plus de temps à télécharger, notamment avec une connexion lente. L’effet dépend de l’image, de l’appareil, du réseau et du reste de la page.</p>
                 
-                <p>Avec dix images de ce type sur une seule page, votre site se chargera lentement, le taux de rebond augmentera et votre classement risque de baisser. La solution consiste à compresser les images, mais encore faut-il le faire correctement.</p>
+                <p>Plusieurs grandes images sur une même page peuvent augmenter la quantité de données à télécharger. La compression et le redimensionnement peuvent réduire ce poids, sans garantir un temps de chargement, un taux de rebond ou un classement précis.</p>
 
                 <h2>Pourquoi la taille des images est-elle si importante ?</h2>
-                <p>Les images représentent environ 50 % du poids total d’une page web moyenne. À chaque visite, le navigateur doit les télécharger. Si vous importez une image de 4 000 pixels de large prise avec un reflex, mais qu’elle s’affiche dans un espace de seulement 600 pixels sur votre blog, vous obligez l’utilisateur à télécharger six fois plus de données que nécessaire.</p>
+                <p>Les images peuvent représenter une part importante du poids total d’une page web. Un fichier dont les dimensions dépassent largement sa taille d’affichage peut obliger le visiteur à télécharger plus de données que nécessaire. Le redimensionner selon l’espace prévu peut réduire ce poids superflu.</p>
                 
                 <p>La compression des images résout deux problèmes :</p>
                 <ul>
-                    <li><strong>Elle réduit la taille du fichier :</strong> Les pages se chargent plus rapidement, surtout sur les réseaux mobiles.</li>
-                    <li><strong>Elle améliore les Core Web Vitals :</strong> En particulier la métrique Largest Contentful Paint (LCP), utilisée par Google pour mesurer la vitesse de chargement du contenu principal.</li>
+                    <li><strong>Elle réduit la taille du fichier :</strong> Des fichiers plus légers peuvent réduire le temps de téléchargement, notamment sur les connexions mobiles lentes.</li>
+                    <li><strong>Elle peut contribuer aux performances de la page lorsque le poids des images est un facteur limitant :</strong> En particulier la métrique Largest Contentful Paint (LCP), utilisée par Google pour mesurer la vitesse de chargement du contenu principal.</li>
                 </ul>
 
                 <h2>Compression avec ou sans perte</h2>
                 <p>Il existe deux principales façons de compresser une image, et il est important de connaître la différence.</p>
                 
                 <h3>Compression avec perte (JPEG)</h3>
-                <p>La compression avec perte supprime définitivement certaines données de l’image afin de réduire la taille du fichier. Elle cible les zones où l’œil humain remarque peu la différence. Si vous compressez trop un JPEG, des « artefacts » ou blocs apparaissent, notamment autour du texte et des contours nets. Un JPEG de bonne qualité (environ 75 à 85 %) paraît presque identique à l’original tout en étant souvent 70 % plus léger.</p>
+                <p>La compression avec perte supprime définitivement certaines données de l’image afin de réduire la taille du fichier. Elle cible les zones où l’œil humain remarque peu la différence. Si vous compressez trop un JPEG, des « artefacts » ou blocs apparaissent, notamment autour du texte et des contours nets. Le rendu visuel et la réduction de taille dépendent de l’image et du niveau de compression. Prévisualisez le résultat et choisissez un réglage qui équilibre qualité et poids du fichier.</p>
 
                 <h3>Compression sans perte (PNG, WebP)</h3>
-                <p>La compression sans perte réduit la taille du fichier sans supprimer aucune donnée. Elle réorganise le fichier pour le rendre plus léger tout en conservant exactement la qualité d’origine. Elle convient aux images contenant du texte, des logos ou des arrière-plans transparents. Le format WebP offre souvent un meilleur équilibre entre qualité et taille que PNG et JPEG.</p>
+                <p>La compression sans perte peut réduire la taille du fichier sans supprimer les données de l’image, mais le gain varie et le fichier ne sera pas toujours plus léger. Elle peut convenir aux images contenant du texte, des logos ou de la transparence. WebP est une autre option à comparer selon la qualité, la taille et la prise en charge du navigateur.</p>
 
                 <div class="cta-box">
-                    <h3 class="text-xl font-bold mb-2" style="color: var(--text);">Compressez vos images en toute sécurité dans le navigateur</h3>
-                    <p class="text-sm muted mb-4">Notre outil gratuit utilise HTML5 Canvas pour réduire vos images localement. Vos photos ne quittent jamais votre appareil.</p>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text);">Compressez vos images dans le navigateur</h3>
+                    <p class="text-sm muted mb-4">Le compresseur d’images utilise HTML5 Canvas pour traiter l’image sélectionnée dans votre navigateur. Cet outil ne téléverse pas l’image vers un serveur de traitement MyToolX.</p>
                     <a href="/fr/image-compressor.html" class="btn-3d btn-primary inline-flex px-6 py-3 rounded-xl text-sm font-bold" style="text-decoration: none !important; color: #FFFFFF !important;">Compresser des images JPG, PNG et WebP →</a>
                 </div>
 
-                <h2>Le problème de confidentialité des compresseurs en ligne</h2>
-                <p>Si vous recherchez « compresser une image », vous trouverez des dizaines de sites qui promettent de le faire gratuitement. Pourtant, leur fonctionnement pose un problème de confidentialité : vous téléversez l’image sur leur serveur, elle y est traitée, puis vous téléchargez le résultat.</p>
-                <p>Que devient votre image après le téléchargement ? Est-elle stockée ? Ses métadonnées, comme la position GPS, sont-elles consultées ? Vous ne le savez pas.</p>
+                <h2>Points à vérifier avant de choisir un compresseur d’images en ligne</h2>
+                <p>Les compresseurs d’images en ligne peuvent utiliser différentes méthodes de traitement. Certains fonctionnent dans le navigateur, tandis que d’autres envoient les fichiers à un service externe. Consultez les informations de confidentialité de chaque outil pour comprendre comment vos images sont traitées.</p>
+                <p>Avant d’envoyer une image personnelle à un service en ligne, vérifiez s’il conserve les fichiers, pendant combien de temps et s’il traite les métadonnées, notamment les informations de localisation.</p>
                 
-                <p>MyToolX fonctionne différemment. Notre <a href="/fr/image-compressor.html">compresseur d’images JPG, PNG et WebP gratuit en ligne</a> fonctionne entièrement dans votre navigateur grâce à JavaScript côté client et à l’API Canvas. L’image est chargée dans la mémoire du navigateur, compressée par votre propre appareil puis enregistrée localement. Le processus est privé, instantané et ne nécessite aucun téléversement.</p>
+                <p>Le <a href="/fr/image-compressor.html">compresseur d’images JPG, PNG et WebP gratuit de MyToolX</a> utilise JavaScript et l’API Canvas pour traiter l’image sélectionnée dans votre navigateur. Cet outil ne téléverse pas l’image vers un serveur de traitement MyToolX. Le fichier est traité dans la mémoire du navigateur et vous pouvez enregistrer le résultat compressé sur votre appareil.</p>
 
                 <h2>Bonnes pratiques pour les images web</h2>
                 <ul>
@@ -291,7 +291,7 @@
                     <li><strong>Utilisez le chargement différé :</strong> Ajoutez l’attribut `loading="lazy"` à vos balises d’image afin qu’elles ne se chargent que lorsque l’utilisateur fait défiler la page jusqu’à elles.</li>
                 </ul>
 
-                <p>Prêt à accélérer votre site ? <a href="/fr/image-compressor.html">Compressez vos images gratuitement</a> dès maintenant et constatez la différence sur le temps de chargement de vos pages.</p>
+                <p>Vous souhaitez réduire la taille des images de votre site ? <a href="/fr/image-compressor.html">Utilisez le compresseur d’images en ligne gratuit</a> pour comparer le fichier original et le résultat compressé avant de l’ajouter à votre page.</p>
             </div>
 
             <!-- READ NEXT NAVIGATION -->

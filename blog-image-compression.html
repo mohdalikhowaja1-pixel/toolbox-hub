@@ -249,39 +249,39 @@
             </div>
 
             <div class="article-content">
-                <p>If you run a website or an online store, page speed is everything. Google uses Core Web Vitals as a ranking factor, and one of the biggest culprits for slow websites is unoptimized images. A single photo from a modern smartphone can easily exceed 5MB.</p>
+                <p>If you run a website or online store, image size is one factor that can affect page loading. Large images add to page weight, and oversized files may take longer to download, especially on slower connections. The effect depends on the image, device, network and the rest of the page.</p>
                 
-                <p>When you have ten of those on a single page, your site will crawl, your bounce rate will skyrocket, and your rankings will drop. The solution is image compression, but doing it correctly is an art.</p>
+                <p>Several large images on one page can increase the amount of data visitors need to download. Image compression and resizing can help reduce that weight, although neither guarantees a particular loading time, bounce rate or search ranking.</p>
 
                 <h2>Why does image size matter so much?</h2>
-                <p>Images account for roughly 50% of the total weight of an average webpage. Every time someone visits your site, their browser has to download all those images. If you upload a 4000 pixel wide image from a DSLR, but it is only being displayed in a 600 pixel wide box on your blog, you are forcing the user to download six times more data than necessary.</p>
+                <p>Images can make up a substantial part of a webpage’s total size. A file that is much larger than its displayed dimensions may require visitors to download more data than the page needs. Resizing an image for its intended display area can reduce unnecessary file weight.</p>
                 
                 <p>Compressing images solves two problems:</p>
                 <ul>
-                    <li><strong>It reduces the file size:</strong> Pages load instantly, especially on mobile networks.</li>
-                    <li><strong>It boosts Core Web Vitals:</strong> Specifically the Largest Contentful Paint (LCP) metric, which Google uses to measure how fast your main content loads.</li>
+                    <li><strong>It reduces the file size:</strong> Smaller files can reduce download time, particularly on slower mobile connections.</li>
+                    <li><strong>It may help page performance when image weight is a contributing factor:</strong> Specifically the Largest Contentful Paint (LCP) metric, which Google uses to measure how fast your main content loads.</li>
                 </ul>
 
                 <h2>Lossy vs. Lossless Compression</h2>
                 <p>There are two main ways to compress an image, and it is important to know the difference.</p>
                 
                 <h3>Lossy Compression (JPEG)</h3>
-                <p>Lossy compression permanently removes some data from the image to reduce the file size. It looks for areas where the human eye will not notice the difference. If you compress a JPEG too much, you will see "artifacts" or blocky areas, especially around text or sharp edges. A high quality JPEG (around 75% to 85%) looks virtually identical to the original but is often 70% smaller in size.</p>
+                <p>Lossy compression permanently removes some data from the image to reduce the file size. It looks for areas where the human eye will not notice the difference. If you compress a JPEG too much, you will see "artifacts" or blocky areas, especially around text or sharp edges. The visual result and file-size reduction depend on the image and compression setting. Preview the result and choose a quality level that balances appearance and file size.</p>
 
                 <h3>Lossless Compression (PNG, WebP)</h3>
-                <p>Lossless compression reduces file size without removing any data at all. It reorganizes the file to be smaller, but the image quality remains exactly the same as the original. This is better for images with text, logos, or transparent backgrounds. WebP is a modern format that often beats PNG and JPEG for both quality and size.</p>
+                <p>Lossless compression can reduce file size without discarding image data, although the amount of reduction varies and a file may not always become smaller. It can be useful for images with text, logos or transparency. WebP is another option to compare when balancing image quality, file size and browser support.</p>
 
                 <div class="cta-box">
-                    <h3 class="text-xl font-bold mb-2" style="color: var(--text);">Compress images safely in your browser</h3>
-                    <p class="text-sm muted mb-4">Our free tool uses HTML5 Canvas to shrink your images locally. Your photos never leave your device.</p>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text);">Compress images in your browser</h3>
+                    <p class="text-sm muted mb-4">The image compressor uses HTML5 Canvas to process the selected image in your browser. The image is not uploaded to a MyToolX image-processing server by this tool.</p>
                     <a href="image-compressor.html" class="btn-3d btn-primary inline-flex px-6 py-3 rounded-xl text-sm font-bold" style="text-decoration: none !important; color: #FFFFFF !important;">Compress JPG, PNG and WebP Images →</a>
                 </div>
 
-                <h2>The privacy problem with online compressors</h2>
-                <p>If you search for "compress image", you will find dozens of websites that promise to do it for free. However, the way they work is a major privacy concern. You upload your image to their server, their server processes it, and then you download it.</p>
-                <p>What happens to your image after you download it? Are they storing it? Are they reading the metadata (like GPS location) inside it? You do not know.</p>
+                <h2>What to check when choosing an online image compressor</h2>
+                <p>Online image compressors can use different processing methods. Some process images in the browser, while others send files to an external service. Check the tool’s privacy information to understand how your images are handled.</p>
+                <p>Before uploading a personal image to an online service, review whether the service stores uploaded files, how long it retains them and whether it processes image metadata such as location information.</p>
                 
-                <p>MyToolX is built differently. Our <a href="image-compressor.html">free online JPG, PNG and WebP image compressor</a> runs entirely in your browser using client side JavaScript and the Canvas API. The image is loaded into your browser's memory, compressed by your own processor, and saved back to your device. It is completely private, instant, and requires no uploads.</p>
+                <p>The MyToolX <a href="image-compressor.html">free online JPG, PNG and WebP image compressor</a> uses JavaScript and the Canvas API to process the selected image in your browser. This tool does not upload the image to a MyToolX processing server. The file is handled in browser memory and the compressed result can be saved to your device.</p>
 
                 <h2>Best practices for web images</h2>
                 <ul>
@@ -290,7 +290,7 @@
                     <li><strong>Use lazy loading:</strong> Add the `loading="lazy"` attribute to your image tags so they only load when the user scrolls down to them.</li>
                 </ul>
 
-                <p>Ready to speed up your site? <a href="image-compressor.html">Compress your images for free</a> right now and see the difference in your page load times.</p>
+                <p>Want to reduce image file sizes for your website? <a href="image-compressor.html">Use the free online image compressor</a> to compare the original and compressed files before adding them to your page.</p>
             </div>
 
             <!-- READ NEXT NAVIGATION -->
