@@ -1,3 +1,17 @@
+## Dec 4 10:12 PKT operational update
+
+- The six CV Maker / ATS guide copy corrections are now live on production and verified with fresh query-string fetches. GitHub Pages run `47271816306` succeeded on production commit `ffd4aadcb629f4142f1170d8278cb4c4d5e0a7c2`.
+- Latest development handover and backlink tracker updates are saved on `multilingual-expansion`; fetch the current branch head before making further changes.
+- Metricool's ChatGPT connection is active, but its brand `8565349` has no social network connected yet. Metricool returned this connection page: https://app.metricool.com/brands/connections?blogId=8565349. No social posts can be scheduled until at least one network is connected.
+- Gmail is connected. No outreach email has been sent.
+- No social post has been published or scheduled.
+- Current Pakistan time at this checkpoint: 2026-12-04 10:12 PKT.
+- Planned campaign timing: teaser at 2026-12-05 00:00 PKT; actual giveaway entry opening at 2026-12-05 05:00 PKT (00:00 UTC). Do not describe the midnight teaser as the entry opening.
+- Remaining before midnight PKT: connect at least one social network in Metricool; prepare the teaser and main launch post for scheduling; prepare a small set of verified personalized outreach prospects; confirm the current AdSense Sites / Policy Center status. The Low-value content issue has not been confirmed as cleared.
+
+
+---
+
 ## Dec 4 connection and campaign update
 
 - Metricool is now connected in ChatGPT. Gmail is now connected in ChatGPT.
