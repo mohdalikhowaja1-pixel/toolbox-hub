@@ -71,12 +71,12 @@ Most tools are free to use. MyToolX also offers optional paid downloadable resou
 
 | Priority | Prospect | Submission page | Cost | Link qualification / notes | Status |
 |---|---|---|---|---|---|
-| 1 | The Tool Directory | https://thetooldirectory.com/submit-a-tool/ | Free standard listing | Editorial review; approval not guaranteed. Do not buy a featured placement solely for a dofollow link. | Not submitted |
+| 1 | The Tool Directory | https://thetooldirectory.com/submit-a-tool/ | Free standard listing | Editorial review; approval not guaranteed. Do not buy a featured placement solely for a dofollow link. | Submitted Dec 5; pending review; public listing not verified |
 | 2 | Product Hunt | https://www.producthunt.com/ | Free community launch | Check for an existing MyToolX listing/profile first; avoid duplicate launches. Community participation matters more than link attributes. | Existing listing check required |
 | 3 | SaaSHub | https://www.saashub.com/services/submit | Free submission | Review required; treat as a discovery/referral opportunity, not guaranteed ranking equity. | Not submitted |
 | 4 | AlternativeTo | https://alternativeto.net/ | Free suggestion | Editorial queue; outbound links are commonly nofollow. Submit only if the product/category fit is clear. | Not submitted |
 | 5 | Peerlist Launchpad | https://peerlist.io/launchpad | Free community launch | Best used with a genuine product update and community participation. | Not submitted |
-| 6 | Ignlab Launch | https://launch.ignlab.net/ | Free option | Manual review; lower priority. | Not submitted |
+| 6 | Ignlab Launch | https://launch.ignlab.net/ | Free option | Manual review; lower priority. Never store the private edit-token URL. | Submitted Dec 5; pending review; public listing not verified |
 | 7 | DevHunt | https://devhunt.org/ | Free listing option | Use only for a focused developer utility such as JSON Formatter or Base64 Tool, not as a misleading description of the entire suite. Do not pay for a dofollow link. | Not submitted |
 | Conditional | DevTools Daily | https://www.devtoolsdaily.com/directory/submit/ | Check current terms | Submit one focused developer tool only if the listing is genuinely relevant. | Not submitted |
 
@@ -132,7 +132,7 @@ Offer the resource because it helps the publication's readers. Do not request ex
 
 ## Current state
 
-Research and copy preparation only. No listing has been submitted, no account has been created and no payment has been made. Each external submission still requires review of the current form, product fit and owner approval.
+Research and copy preparation plus two owner-confirmed submissions. Ignlab Launch and The Tool Directory are awaiting review; no public listing or backlink has been verified. No new account or payment was made in this checkpoint. Each further external submission requires review of the current form, product fit and owner approval.
 
 
 ## Campaign, indexing and prospect verification — 2026-12-04
@@ -173,3 +173,41 @@ Research and copy preparation only. No listing has been submitted, no account ha
 
 - Social publishing/scheduling requires the owner's Metricool connection. Outreach email requires the owner's Gmail connection. No passwords should be sent in chat; use the official account connection flow.
 - No directory submissions, emails, paid placements or new accounts have been created. Do not mass-submit or publish outreach until each target is checked and the owner has approved the public submission.
+
+
+## Dec 5 2026 — verified submission and indexing update
+
+### Submission status confirmed by owner
+
+| Prospect | Submission status | Public listing | Backlink status | Next action |
+|---|---|---|---|---|
+| Ignlab Launch | Submitted; user received a private edit link | Not yet verified | Not counted; no public URL or link attribute verified | Wait for review; when live, capture the public listing URL and inspect the outbound MyToolX link |
+| The Tool Directory | Free standard listing submitted for editorial review | Not yet verified | Not counted; no public URL or link attribute verified | Wait for review; when live, capture the public listing URL and inspect the outbound MyToolX link |
+
+Do not store the private Ignlab edit-token URL in this repository or share it. The user retains that private link. Submission confirmation is not proof of publication or a live backlink.
+
+### Current Search Console indexing snapshot
+
+- Sitemap: 168 URLs, 0 errors, 0 warnings; last downloaded 2026-12-04. It contains 672 XHTML alternate-language references. `robots.txt` allows crawling and points to the sitemap.
+- Indexing Tracker: 56 indexed / 112 not indexed / 0 pending / 0 errors.
+- Not-indexed coverage: 97 URLs unknown to Google; 15 discovered but not indexed. Language split: English 2 unknown; Spanish 45 unknown + 10 discovered; French 50 unknown + 5 discovered.
+- Both localized homepages are indexed and crawled on Dec 3. Most other localized URLs have no recorded crawl time. No current crawled-but-not-indexed group is present in the tracker snapshot, so this is not yet evidence that Google crawled and rejected the translated content.
+- Latest 30-day tracker score: 47/100. 112 tracked URLs have never been crawled. Focus on discovery and crawl pathways; do not repeatedly resubmit the unchanged sitemap.
+- Live audits across 50+ unique pages found no critical/high/medium issues in the audited sample. Some low-severity title/meta length and optional Article schema warnings remain. The localized homepages and blog hubs link to their respective language page inventories.
+
+### New free directory prospects researched (not submitted)
+
+| Prospect | Submission page | Fit | Status |
+|---|---|---|---|
+| The Free Tools Directory | https://thefreetoolsdirectory.com/submit | Strong fit for practical free online utilities; manual review | Research only |
+| ToolDirectory.AI | https://tooldirectory.ai/submit-tool | Curated tool catalogue; verify product fit and terms at submission | Research only |
+
+### OpenSEO limitation
+
+The current backlink overview could not be retrieved because the OpenSEO organization has insufficient credits. Keep the historical Nov 27 baseline separate from current evidence. No new backlink counts or referring-domain totals are claimed.
+
+### Safety and release boundary
+
+- No new listing was submitted during this update; no email, account creation or payment was made.
+- A listing is counted as an acquired backlink only after the public page is live and its outbound link and rel attribute are verified.
+- No code or production files were changed. The SEO candidate branch remains unreleased and the manual multilingual validator still needs a successful run.
