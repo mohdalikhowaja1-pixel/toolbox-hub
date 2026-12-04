@@ -1036,3 +1036,44 @@ A separate release branch, `seo-release-dec-2026`, was created from production c
 - The full manual-only multilingual validator has not yet run on this branch. A GitHub browser sign-in is required to trigger it; the sign-in setup card has been presented. Never request a password in chat.
 - Before production merge: run the validator against this release branch, inspect results, recheck changed-page metadata and link destinations, and perform rendered-page checks on the changed page groups. If any check fails, fix it on the release branch and rerun validation.
 - Do not merge the full `multilingual-expansion` branch or modify `main`.
+
+
+
+## Scoped SEO release review update — 2026-12-04, source-level review
+
+This section supersedes the earlier note that a browser sign-in setup was needed. The user explicitly declined third-party access. Do not request third-party sign-in or credentials. Continue using the connected GitHub repository tools and source-level validation only.
+
+### Current release branch and PR
+- Release branch: `seo-release-dec-2026`.
+- PR #7: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/7
+- Base: `safe-maintenance-audit`, production base SHA `8129cda4f8c74cefaf9099664a3bfe4bcfdfdbca`.
+- Latest release head after metadata cleanup: `f9ac6b299bd96240f911041b01e4145bf66370fb`.
+- PR remains open and draft. GitHub currently reports mergeable. No production merge/deployment has occurred.
+- `main` and `safe-maintenance-audit` remain untouched by the release branch.
+
+### Additional metadata cleanup
+Seven pages were tightened on the release branch after static review:
+- `blog-premium-bundles.html`
+- `blog-qr-codes.html`
+- `blog-reaction-time.html`
+- `cv-maker.html`
+- `es/cv-maker.html`
+- `fr/cv-maker.html`
+- `blog-cv-guide.html`
+
+Only title and/or meta-description content was edited in these files.
+
+### Static validation results
+- All 94 changed HTML pages were checked for title, meta description, canonical link, language attribute and exactly one H1.
+- All JSON-LD blocks in those 94 changed pages parsed as valid JSON.
+- All 56 Spanish HTML pages were scanned for inverted question marks in H1-H6 headings; none found.
+- 431 added/changed href occurrences were checked against the repository tree; no missing local file targets found.
+- Sitemap check: 168 unique URLs (56 EN, 56 ES, 56 FR), 672 hreflang entries, with correct en/es/fr/x-default mappings.
+- Diff scan found no modifications to script blocks, form controls, buttons or JavaScript event handlers. No CSS or JavaScript assets were changed.
+- PR has no review comments or review threads.
+
+### Remaining release gate
+- The manual-only `multilingual-validation.yml` workflow has no run on the current release commit. The available GitHub connection has no workflow-dispatch action. Do not state that the official workflow passed.
+- Browser-rendered desktop/mobile review and end-to-end tool/form tests remain unverified in this source-only review.
+- Keep PR #7 in draft. Do not merge or deploy until runtime checks are completed and the release is explicitly cleared.
+- No third-party account access is authorized or required for the current source-level review.
