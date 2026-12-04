@@ -3151,3 +3151,12 @@ Results:
 - All seven content changes and this documentation update are development-only on `multilingual-expansion`.
 - No workflow was triggered. The full repository validator, browser/mobile regression, complete runtime tests and live HTTP/indexability checks remain release blockers.
 - Continue remaining translation and cross-page editorial QA, then complete the consolidated static validation and browser test plan. Do not merge, deploy, change the publishing branch or modify `main` without Ali's explicit approval.
+
+
+## Urgent campaign-readiness metadata correction — 2026-12-04
+
+- Rechecked the public multilingual sitemap inventory and confirmed the Community page family is included in all three locales.
+- Found that the Spanish Community page's Open Graph and Twitter titles were still in English even though its visible page title and description were Spanish.
+- Corrected only those two social title values to the Spanish page title. No visible content, layout, links, JavaScript, IDs, forms, canonical, hreflang or app logic was changed.
+- Development commit: ecaed3d7bc3009a14c3953c79949e0c42288d7a1.
+- This correction is development-only. Full sitewide validator execution, browser/mobile regression, live HTTP checks, and production deployment are still not verified by this source edit. Do not claim the full audit passed until those checks are completed.
