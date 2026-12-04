@@ -1,3 +1,81 @@
+# Authoritative checkpoint — 2026-12-04 (AdSense content corrections and campaign preparation)
+
+This checkpoint supersedes earlier status statements where they conflict.
+
+## Current development head
+- Development branch: `multilingual-expansion`.
+- Latest content-correction commit before this handover update: `a640a0181a819a239e75324c3deb59d54018b228`.
+- Production branch remains `safe-maintenance-audit`. `main` remains untouched.
+- Do not merge the full development branch. Branch histories remain divergent; publish only carefully scoped, tested files to the production branch.
+- Current six-page CV/ATS content correction batch is development-only at this checkpoint. It has not yet been deployed to production.
+
+## AdSense content correction batch completed in development
+Updated all six English, Spanish and French pages:
+- `cv-maker.html`
+- `es/cv-maker.html`
+- `fr/cv-maker.html`
+- `blog-cv-guide.html`
+- `es/blog-cv-guide.html`
+- `fr/blog-cv-guide.html`
+
+Corrections:
+- Removed the unsupported claim that PDFs are preferred by 80%+ of ATS platforms.
+- Removed the unsupported claim that tailoring a resume can roughly double response rates.
+- Removed the unsupported 250+ applications-per-job statistic and the unqualified six-second recruiter statistic.
+- Removed claims that a formatting or parsing problem automatically rejects an applicant, or that the MyToolX builder passes ATS parsers perfectly.
+- Disclosed that the CV Maker uses a two-column layout and that some ATS products may parse columns in an unexpected order. No guarantee of universal ATS compatibility is made.
+- Replaced blanket PDF-over-DOCX advice with employer-instruction-first guidance. PDF and Word are both accepted by many systems; requirements vary.
+- Replaced broad privacy claims with a precise statement: the CV fields entered into the builder are processed in the browser and are not sent to MyToolX by that tool; website analytics and separate services are described in the Privacy Policy.
+- Removed unsupported claims about competing resume builders and softened absolute claims about page count and proofreading.
+- Added official Greenhouse resume-parsing and U.S. Department of Labor resume-submission references to the three language guides.
+- Updated visible copy, meta descriptions, Open Graph/Twitter descriptions, FAQ text and FAQ structured data where relevant. The CV Maker layout, styling, app logic, calculations, event handlers, IDs, forms and export behavior were not changed.
+- Spanish punctuation requirement preserved: no opening inverted question mark was introduced in the two updated Spanish pages.
+
+## Validation performed on the six updated development files
+- All six pages contain exactly one title, one meta description and one canonical.
+- All 15 JSON-LD blocks parsed successfully.
+- All 24 inline JavaScript blocks compiled successfully with no syntax errors.
+- Automated text scan found none of the targeted old claims (80%+ ATS PDF preference, doubled response rate, perfect ATS parsing, 250+ application statistic, six-second statistic, old privacy absolutes or ATS-ready PDF guarantee).
+- Spanish opening inverted question mark count: zero in both updated Spanish files.
+- This was static source validation only. It does not replace browser rendering, mobile, PDF export, live network/provider or end-to-end functional testing.
+
+## Evidence and factual basis
+- Greenhouse Support, unsuccessful resume parse: https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse
+- Greenhouse supported candidate upload formats: https://support.greenhouse.io/hc/en-us/articles/360052218132-Supported-formats-for-resumes-cover-letters-and-other-candidate-uploads
+- Workday documentation on resume file types: https://doc.workday.com/admin-guide/en-us/human-capital-management/recruiting/candidates/candidate-skills-match/bmj1604095304483.html
+- U.S. Department of Labor Resume Essentials guide: https://www.dol.gov/sites/dolgov/files/vets/files/resumeessentials_pg_interactive_feb2026.pdf
+- Practical editorial rule: follow each employer's stated file type and formatting instructions; do not promise that any design parses correctly in every ATS.
+
+## AdSense account and review status
+- User supplied an older AdSense rejection message identifying Low-value content. It was not a named policy violation such as invalid traffic or prohibited content.
+- User confirmed a European regulations message for `mytoolx.org` is Published, English plus 31 additional languages, last modified 2026-10-21. Dashboard showed 0 messages shown, 0% consent rate and 0 fallback messages shown. Published status is positive but does not alone prove on-page delivery.
+- The current AdSense Sites / Policy Center status still needs confirmation. Do not state that the Low-value content issue is cleared or submit another review without checking the current status and completing the production content release and remaining quality checks.
+- Consent delivery and Consent Mode should be verified in AdSense/Privacy & Messaging; do not change the published message without evidence of a fault.
+
+## Campaign timing and actions
+- MyToolX giveaway: 2026-12-05 00:00 UTC to 2027-01-05; winners 2027-01-10.
+- Opening time in Pakistan: 2026-12-05 05:00 PKT. A midnight-PKT teaser is separate from the actual entry opening.
+- Metricool and Gmail are now connected. Campaign promotion and selected personalized outreach can be prepared and published/sent through those connections when appropriate; do not claim any post or email has been published/sent until the connected action confirms success.
+- Avoid mass directory blasts, paid dofollow schemes, purchased votes, reciprocal-link schemes and automated spam. Prioritize relevant listings and genuine editorial/community mentions.
+
+## Priority actions before midnight Pakistan time on 2026-12-04
+1. Apply the same six-page factual copy corrections selectively to `safe-maintenance-audit`, after fetching each production file and current blob SHA. Do not copy whole development files over production or merge branches.
+2. Re-fetch the six live URLs after the production deployment and confirm the corrected copy, metadata and schema are live. Confirm the GitHub Pages workflow succeeded.
+3. Prepare and schedule the giveaway teaser and opening announcement through the connected Metricool account, respecting the 05:00 PKT opening time. Do not imply entries are open before then.
+4. Prepare a small, relevant set of launch/discovery submissions and personalized outreach through connected Gmail where a legitimate contact and submission route are verified. No mass outreach.
+5. Check current AdSense Sites / Policy Center status. Do not resubmit until the current Low-value content status and remaining quality checks are confirmed.
+
+## Remaining release checks
+- Full current-head multilingual validator and full 168-page URL/hreflang/indexability checks.
+- Browser/mobile/theme/accessibility and console/network regression.
+- CV Maker PDF output test and app/game functional regression.
+- Forms, external providers and campaign entry workflow tests.
+- Final production HTTP/indexability and Google/Bing status review.
+- Explicitly report what is verified versus still pending. No full development merge or broad deployment.
+
+
+---
+
 # MyToolX SEO Research and Resume Handover
 
 ## Authoritative SEO, indexing and campaign checkpoint — 2026-12-03
