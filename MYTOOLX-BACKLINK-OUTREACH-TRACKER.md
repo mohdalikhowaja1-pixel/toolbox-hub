@@ -107,3 +107,43 @@ Offer the resource because it helps the publication's readers. Do not request ex
 ## Current state
 
 Research and copy preparation only. No listing has been submitted, no account has been created and no payment has been made. Each external submission still requires review of the current form, product fit and owner approval.
+
+
+## Campaign, indexing and prospect verification — 2026-12-04
+
+### Current SEO evidence
+
+- Google Search Console sitemap remains submitted: 168 URLs, 0 errors, 0 warnings; last downloaded 2026-12-01.
+- Indexing Tracker: 56 indexed, 111 not indexed, 1 stale tracker error. The not-indexed set is 55 Spanish, 54 French and 2 English URLs. 18 are Discovered - currently not indexed; 93 are URL is unknown to Google. Both localized homepages are indexed.
+- A 10-page Spanish/French on-page audit found all sampled pages HTTP 200, indexable, self-canonical, one H1, four hreflang alternates and 43-65 internal links. This points to discovery/index selection rather than a broad technical block.
+- Last 28 settled days (2026-11-04 to 2026-12-01): 3 Google organic clicks, 46 impressions, average position 29.87. US had 16 impressions / 0 clicks; Pakistan had 13 impressions / 2 clicks. Sample is too small for confident country-market conclusions.
+- OpenSEO backlink overview could not run because the organization currently has insufficient credits. Keep the historical Nov 27 baseline separate; do not invent a current backlink count.
+
+### Production metadata fixes completed
+
+- Live production branch `safe-maintenance-audit` received targeted metadata-only updates to `article-outline.html`, `es/community.html`, `es/index.html`, `fr/index.html` and `es/blog.html`.
+- Homepage and Spanish blog titles/descriptions are now concise and synchronized with Open Graph and Twitter. Article Outline meta description is 141 characters and synchronized across social metadata and WebApplication schema. Spanish Community social titles are localized.
+- GitHub Pages build/deployment completed successfully on 2026-12-04. Live fetch verified the updated metadata. No layout, visible page copy, links, scripts or app logic changed.
+
+### Verified platform submission requirements
+
+| Prospect | Current verified route / requirement | Priority |
+|---|---|---|
+| Product Hunt | Free launch. Requires a personal account with verified email, product URL, tagline, description, tag, logo and gallery image. Makers can post their own product. Never buy upvotes or use artificial engagement. Official guide: https://help.producthunt.com/en/collections/19793093-launch-guide | High for genuine campaign discovery; confirm existing listing first |
+| SaaSHub | Free submission form: https://www.saashub.com/services/submit. Add relevant categories and competitors; domain-email verification raises queue priority. Product submissions by email are not accepted. English-language product listing required; review approval is not guaranteed. | High, if we can supply accurate competitors and verify with a domain mailbox |
+| AlternativeTo | Sign in, verify email, use Suggest new application, fill platforms, license, description and tags; submission enters a review backlog. Official FAQ: https://alternativeto.net/faq/ | Medium; fit must be a software/tool suite, not a generic giveaway listing |
+| DevHunt | Free permanent listing is available with a nofollow link; a paid $49 launch has a dofollow link. Use only for a genuinely developer-focused MyToolX tool, not as a paid SEO link purchase. FAQ: https://devhunt.org/faq | Medium/low; free listing only if focused on JSON/Base64 developer utilities |
+| Peerlist Launchpad | Weekly project launchpad: https://peerlist.io/launchpad. Check current submission window and account requirements before submitting. | Medium; suitable for a founder-led product story |
+
+### Campaign facts for all promotional copy
+
+- Public campaign window: 2026-12-05 00:00 UTC to 2027-01-05 23:59 UTC. In Pakistan (UTC+5), this opens 2026-12-05 at 05:00 local time.
+- Winners are scheduled for 2027-01-10. Prize pool: 50 digital productivity bundles across five pack types.
+- No purchase required. One entry per person/email. Eligibility 18+ worldwide, except where prohibited. Social sharing is optional and does not add entries.
+- Entry paths: verified game score screenshot; free-tool-use screenshot plus honest feedback; or premium-bundle feedback plus screenshot. Every submission is manually reviewed.
+- Official landing page: https://mytoolx.org/giveaway.html
+
+### Access and publishing blockers
+
+- Social publishing/scheduling requires the owner's Metricool connection. Outreach email requires the owner's Gmail connection. No passwords should be sent in chat; use the official account connection flow.
+- No directory submissions, emails, paid placements or new accounts have been created. Do not mass-submit or publish outreach until each target is checked and the owner has approved the public submission.
