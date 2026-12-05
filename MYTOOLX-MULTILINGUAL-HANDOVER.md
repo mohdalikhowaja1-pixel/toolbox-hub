@@ -1,3 +1,16 @@
+# Publication checkpoint — 2026-12-05 (approved SEO candidate advanced to publishing branch)
+
+- User explicitly approved publishing the validated SEO candidate and checking the live site, with rollback to the previous production state if a defect appears.
+- Fast-forwarded `safe-maintenance-audit` from `8129cda4f8c74cefaf9099664a3bfe4bcfdfdbca` to `833540278c1e26e2052e41a8732d156cf548f365` using a non-forced update with the expected previous SHA. GitHub confirmed success.
+- Post-update branch comparison confirms `safe-maintenance-audit` and `seo-release-dec-2026` are identical at `833540278c1e26e2052e41a8732d156cf548f365`.
+- The pre-release production backup remains unchanged at `backup/production-before-seo-release-2026-12-05` → `8129cda4f8c74cefaf9099664a3bfe4bcfdfdbca`. The candidate backup remains unchanged at `backup/seo-release-candidate-2026-12-05` → `833540278c1e26e2052e41a8732d156cf548f365`.
+- The validated static workflow remains successful: run #350 / ID `47496234364`. A separate GitHub Pages deployment workflow run was not returned by the connected workflow-run query, so do not claim a Pages Actions run succeeded.
+- Fresh live fetches with a release-check query parameter returned all six pages without fetch errors: EN/ES/FR homepages and EN/ES/FR Fee Calculator. Their language metadata, canonical URLs, viewport metadata, translated content and calculator copy were present. This confirms the pages are reachable and serving content, but it is not a substitute for full browser visual testing or proof of every asset/runtime path.
+- No layout or responsive CSS was changed. Mobile/tablet visual checks at 320, 375, 768, 1024 and 1440 pixels remain pending. User will check the live release and report any issue. If a reproducible defect appears, restore the previous production commit from the preserved backup branch; do not reset or modify `main`.
+- Next: complete live browser checks for navigation, language switcher, CV Maker PDF export, representative tools/games, community/blog, header/footer, mobile/tablet layout and console/network errors. Record each completed test here before moving to the next batch.
+
+---
+
 # Authoritative checkpoint — 2026-12-05 (release protection, SEO validation and next actions)
 
 This section is the newest checkpoint and supersedes older status statements where they conflict.
