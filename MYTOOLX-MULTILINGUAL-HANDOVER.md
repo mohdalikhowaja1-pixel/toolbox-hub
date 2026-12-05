@@ -3736,3 +3736,28 @@ Results:
 - All changes in these two QA batches are confined to `multilingual-expansion`.
 - No merge, production deployment, `main` update, GitHub Pages source change or live edit was performed.
 - Before release, rerun the full static validation workflow on the final candidate and complete rendered PDF, mobile, keyboard/accessibility and app-family regression tests.
+
+
+## Dec 5 2026 — localized social-image metadata and validator workflow review
+
+### Social-image metadata spot-check
+- Reviewed Open Graph and Twitter image-alt metadata, plus representative inline image alt text, on 12 development-branch pages:
+  - Spanish: `index.html`, `blog.html`, `blog-cv-guide.html`, `blog-grammar-guide.html`, `fee-calculator.html`, `image-compressor.html`.
+  - French: the same six page types.
+- All inspected social-image alt descriptions were localized in the correct language. The sampled inline image alt labels were also localized.
+- No source changes were needed in this sample.
+- Scope limitation: this is a 12-page spot-check, not a full scan of all 112 localized pages. The previous note's English social-image descriptions remain a historical issue to verify against the exact pages identified in the earlier translation QA notes; do not mark the entire set cleared based only on this sample.
+
+### Development validator workflow inspection
+- Confirmed `.github/workflows/multilingual-validation.yml` on `multilingual-expansion` is configured for `workflow_dispatch` only. It runs:
+  1. XML parsing of `sitemap.xml`.
+  2. Node.js 22.
+  3. `node scripts/validate-multilingual.js`.
+- The validator script checks sitemap inventory and hreflang, public language counterparts, local href/src targets, inline and local JavaScript syntax, html lang, canonical, title, meta description, one H1, language-switcher assets and header anchor, blog Article schema, BreadcrumbList, and EN/ES/FR identifier/function/handler/form-name parity.
+- The validator script exists on the development branch. No workflow-dispatch action is available through the current GitHub connection in this session, so I did not start a run or claim a pass. The last recorded 168/168 pass remains tied to the separate SEO release commit, not this development head.
+- No workflow trigger, CI configuration or branch settings were changed.
+
+### Current checkpoint and safeguards
+- Development branch head at the start of this batch: `36f52d7364049a4e70b64d12715c69d3fd3e3f8c`.
+- This batch made no application source changes and no production changes.
+- Continue with targeted translation QA and app-family source/browser regression. Before release, run the manual validator against the final development candidate and retain its run URL and commit SHA in this handover.
