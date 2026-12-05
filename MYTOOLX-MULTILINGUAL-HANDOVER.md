@@ -1,3 +1,32 @@
+# Email-noise prevention and contrast remediation checkpoint — 2026-12-05
+
+## GitHub Actions email issue
+- User reported receiving 13 failure emails during the browser QA setup.
+- Investigation found the immediate cause: the new Free Playwright browser QA workflow temporarily had a `push` trigger restricted to `multilingual-expansion`. Every development commit triggered another run while test selectors and checks were being corrected. Several intermediate runs failed, creating repeated notifications.
+- The workflow has since been restored to `workflow_dispatch` only. The original `multilingual-validation.yml` is also `workflow_dispatch` only. The homepage image optimization preview workflow is also manual-only.
+- Current repository workflow inventory contains only these three workflow files, all manual-only. No automatic `push`, `pull_request`, or scheduled trigger is configured.
+- **Do not trigger GitHub Actions while continuing the audit unless the user explicitly asks.** Do not temporarily add push triggers. Do not rerun tests automatically after each commit. Continue with source review and local/static checks that do not send GitHub Actions notifications.
+- Repository workflow configuration cannot change the user's account-level GitHub email preferences. The project-side prevention is to keep all workflows manual-only and avoid launching runs. If the user later wants all GitHub Actions email suppressed, that preference must be adjusted in their GitHub account notification settings.
+
+## Accessibility contrast corrections
+- Axe run #22 had found only `color-contrast` violations on the six representative pages; the non-contrast accessibility checks were clean.
+- Targeted shade corrections were applied to the English, Spanish and French homepage and CV Maker source files on `multilingual-expansion`:
+  - CTA background `emerald-600` to `emerald-700`, hover to `emerald-800`.
+  - Homepage amber/emerald price and label text to darker `amber-700` / `emerald-700`.
+  - CV Maker indigo helper text to `indigo-700` with `indigo-800` hover.
+  - CV Maker red clear/remove controls to `red-700`.
+- These are utility-shade changes only; layout, page structure, application logic and the overall color families remain unchanged.
+- Static source inspection confirmed the previous low-contrast class patterns were removed from all six affected pages and the replacement patterns are present. **No browser re-run was performed**, specifically to avoid generating further GitHub Actions emails. Do not claim the contrast fix is browser-verified until a future user-approved manual QA run.
+
+## Current branch safety
+- Latest branch head before this handover update: `cb7c11052dc5f5e6c454a609a0d796f556cf3f1b`.
+- Work remains confined to `multilingual-expansion`. No changes to `main`, GitHub Pages source, production deployment, or merge.
+- Continue the zero-additional-budget policy. Do not use TinyFish or paid automation/services.
+- Keep the existing manual-only workflow configuration unchanged.
+- Continue remaining source-level checks and update this handover after meaningful batches. Any future workflow execution requires the user's explicit go-ahead because they specifically want to avoid failure email notifications.
+
+---
+
 # Latest continuation checkpoint — 2026-12-05 (zero-budget browser QA and static validation)
 
 ## Final development validation
