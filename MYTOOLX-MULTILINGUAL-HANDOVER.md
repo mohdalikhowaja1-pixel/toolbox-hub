@@ -3800,3 +3800,12 @@ Results:
 - Dynamic add/remove labels, placeholders, field labels, and confirmation copy in the inspected templates were localized. Corrected the Spanish clear-form confirmation to use proper opening punctuation (`¿Seguro que quieres borrar todos los datos del currículum?`); this is a dialog question, not a heading.
 - Re-fetched both localized pages and confirmed the translated preview fallback and structured feature labels remain present. The English `Your Name` fallback is absent from both localized pages.
 - This remains a focused CV Maker source review, not a full-page or all-56-language translation proofread. Browser rendering and PDF export on the development branch are still pending.
+
+
+## Dec 5 2026 — localized utility UI spot-check
+
+- Reviewed Spanish and French source for Image Compressor, QR Code Generator and Base64 Tool on `multilingual-expansion` (six localized pages total).
+- Targeted source-string scans found no matches for common untranslated English UI labels, input prompts, action buttons, validation messages or output labels in the inspected tool families.
+- No source changes were required in this spot-check.
+- This is a targeted string scan, not a full linguistic proofread or runtime/browser test. It does not clear the entire 112-page localized set or external CDN/provider failure behavior.
+- Development-only branch remains protected from production; no merge or deployment was performed.
