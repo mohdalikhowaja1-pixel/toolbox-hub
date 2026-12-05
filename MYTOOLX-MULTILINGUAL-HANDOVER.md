@@ -3650,3 +3650,38 @@ Results:
 - ViralGo public listing re-fetched: robots metadata says index,follow; the page contains a direct https://mytoolx.org/ outbound link, is placed in the Free Online Tools category and appears in four relevant best-of lists. ViralGo itself reports 0 visits from its directory at the time of fetch. The HTML extraction did not expose the outbound anchor rel attribute, so do not claim dofollow or PageRank transfer.
 - Best next no-account directory prospect: public.tools. Its official submit form is https://tally.so/r/Gx75Qz. The form asks only for tool name, website URL, description and category; no account, email, badge, payment or reciprocal link field appears. It explicitly asks for a free, no-account tool. MyToolX's Freelance Fee & Rate Calculator is a suitable standalone candidate (free, usable without account, category Business & Finance) and should be submitted at https://mytoolx.org/fee-calculator.html rather than describing the entire suite as a single-purpose tool. This is a qualified prospect, not yet submitted. Directory approval is editorial and not guaranteed.
 - Excluded: SoMuch is a generic link directory with email verification and paid expedited/enhanced options; AI-only directories are not a fit for presenting MyToolX as a whole because Prompt Studio is a prompt-preparation utility, the bio generator uses templates, and only the Grammar Checker has an optional AI provider feature. GPTBot's free standard plan was shown as currently unavailable and its paid fast-track is unnecessary. Tool Commons requires a single-purpose open-source, local-first tool with no ads/tracking; MyToolX as a whole does not meet that profile.
+
+
+## Dec 5 2026 — resumed live regression and Fee Calculator functional QA
+
+### Branch and release state re-confirmed
+- Development branch `multilingual-expansion` currently points to `d93ae5af5b16cd574f6356d40037149599449fdc` (documentation-only correction to the Ignlab submission date in the backlink tracker).
+- SEO release branch `seo-release-dec-2026` and production publishing branch `safe-maintenance-audit` both point to `833540278c1e26e2052e41a8732d156cf548f365`.
+- GitHub Actions static multilingual validation run #350 (`47496234364`) completed successfully on the SEO release commit, reporting 168/168 pages passed. This result is specific to the release commit and must not be represented as a validation run on the separate development branch.
+- GitHub Pages deployment run `47497811409` completed successfully for the same production commit. Production and `main` were not modified in this audit batch.
+- PR #8 (`spanish-punctuation-cleanup` to `seo-release-dec-2026`) remains open and draft, unmerged. Do not merge in its current state because mechanical removal of opening inverted question marks leaves genuine Spanish questions grammatically incomplete. Preserve Spanish grammar and rewrite question-style headings as declarative copy where the owner requests no opening `¿`.
+
+### Live desktop browser regression
+- Read-only browser session `https://agent.tinyfish.ai/runs/52dcb2d7-0a9c-4537-92a0-0091992e953a` completed successfully.
+- English homepage loaded. The header displayed the MyToolX logo, theme toggle, language selector and Community / Remote Jobs / Live CV links. The language dropdown on the English homepage exposed English, Spanish and French.
+- Spanish homepage `https://mytoolx.org/es/` loaded with localized heading “Herramientas online gratuitas e ideas de prompts con IA”; header and visible styling/assets rendered without obvious errors.
+- French homepage `https://mytoolx.org/fr/` loaded with localized heading “Outils en ligne gratuits et prompts IA”; header and visible styling/assets rendered without obvious errors.
+- English Fee Calculator initial interface rendered with its expected tabs, fee direction controls, gateway selector and amount field.
+- Limitations: desktop visual smoke test only. No mobile/responsive or accessibility audit. The in-page dropdown was not independently verified on the Spanish/French pages; their localized URLs were opened directly. Fee Calculator dynamic behavior was tested separately below.
+
+### Live Fee Calculator functional regression
+- Read-only browser session `https://agent.tinyfish.ai/runs/effc0cad-e23f-448e-bcd7-644aa0b32ef6` completed with no observed errors.
+- Stripe US-domestic estimate for a $100 charge: fee $3.20, net $96.80, invoice $100.00.
+- PayPal US-domestic estimate for a $100 charge: fee $3.98, net $96.02, invoice $100.00.
+- Reverse calculation for a $100 target net: Stripe invoice $103.30 / fee $3.30; PayPal invoice $104.12 / fee $4.12.
+- Contract currency selection was changed to EUR, GBP, PKR and INR; result symbols changed to €, £, Rs and ₹ respectively.
+- Payment Fee view is labelled “Payment Currency (fixed)” and amount labels specify USD. Source inspection on both development and production confirms the select is disabled in Fee mode and enabled only in Contract mode; the visual test did not attempt to force-change the disabled control.
+- Weekly-hours HTML inputs in the development source have min=0, max=168 and step=0.5. The development JavaScript also sets a custom validation message for values above 168 and clears it when the input becomes valid. The English, Spanish and French messages are localized respectively. The live browser session did not test invalid boundary values; it only observed the field.
+- Production source currently has the native min/max/step attributes but does not include the development-only custom validity message and blur report. This is a known source difference, not a demonstrated live defect. Keep the improved validation in development until a full browser test confirms the expected behavior across locales.
+- No feedback form or external form was submitted. No calculations, source files, production settings or application logic were changed during this browser QA.
+
+### Current QA decision and next work
+- No code correction was justified by these two browser sessions. Record the homepage/header render and Fee Calculator formula/currency checks as passed for the tested live desktop paths only.
+- Remaining release QA includes mobile/responsive layout, keyboard/focus and screen-reader checks, broader application interactions (including file processing, downloads, PDF/export and external-service failure handling), all-page console/network checks, and a controlled preview/browser run against the development branch.
+- Do not claim all 168 pages or all app functions have passed browser QA. The 168/168 static validation applies only to the release commit.
+- Continue development-only source and application-family QA on `multilingual-expansion`. Do not merge the full divergent development branch, modify `main`, change GitHub Pages publishing source, or deploy without explicit owner approval.
