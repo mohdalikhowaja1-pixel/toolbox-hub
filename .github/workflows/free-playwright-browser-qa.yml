@@ -2,9 +2,6 @@ name: Free Playwright browser QA
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - multilingual-expansion
 
 permissions:
   contents: read
