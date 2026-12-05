@@ -282,19 +282,19 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                 <div>
                     <label for="sipAdvance" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Initial Advance Deposit (Optional)</label>
-                    <input type="number" id="sipAdvance" oninput="calculateWealthGrowth()" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 100000" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                    <input type="number" id="sipAdvance" oninput="calculateWealthGrowth()" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 100000" class="input-field w-full p-3.5 rounded-xl text-xs font-medium" onblur="this.reportValidity()">
                 </div>
                 <div>
                     <label for="sipMonthly" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Monthly SIP Deposit</label>
-                    <input type="number" id="sipMonthly" oninput="calculateWealthGrowth()" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 5000" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                    <input type="number" id="sipMonthly" oninput="calculateWealthGrowth()" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 5000" class="input-field w-full p-3.5 rounded-xl text-xs font-medium" onblur="this.reportValidity()">
                 </div>
                 <div>
                     <label for="sipRate" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Expected Return (% P.A)</label>
-                    <input type="number" id="sipRate" oninput="calculateWealthGrowth()" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 12" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                    <input type="number" id="sipRate" oninput="calculateWealthGrowth()" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 12" class="input-field w-full p-3.5 rounded-xl text-xs font-medium" onblur="this.reportValidity()">
                 </div>
                 <div>
                     <label for="sipYears" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Time Horizon (Years)</label>
-                    <input type="number" id="sipYears" oninput="calculateWealthGrowth()" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 10" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                    <input type="number" id="sipYears" oninput="calculateWealthGrowth()" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 10" class="input-field w-full p-3.5 rounded-xl text-xs font-medium" onblur="this.reportValidity()">
                 </div>
             </div>
 
