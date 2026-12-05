@@ -1,3 +1,12 @@
+## Dec 5, 2026 — release publication checkpoint
+
+- The approved SEO release candidate was advanced to the production publishing branch `safe-maintenance-audit` by a non-forced fast-forward from `8129cda4f8c74cefaf9099664a3bfe4bcfdfdbca` to `833540278c1e26e2052e41a8732d156cf548f365`.
+- Pre-release production rollback point is preserved at `backup/production-before-seo-release-2026-12-05`. Candidate snapshot is preserved at `backup/seo-release-candidate-2026-12-05`.
+- Static validation run #350 passed 168/168 pages before publication. Fresh live fetches returned the EN/ES/FR homepages and EN/ES/FR Fee Calculator without fetch errors. Full visual/mobile regression is still pending.
+- No new backlink submission or outreach email was made during this release step. Existing listing statuses remain unchanged.
+
+---
+
 ## Dec 5, 2026 — latest verified backlink checkpoint
 
 - Nav-AI published a MyToolX review/listing dated Oct 29, 2026. Its daily listing page surfaced in search. Treat this as a published editorial mention/discovery opportunity, but the exact outbound destination and HTML `rel` attributes have not been conclusively verified. Do not call it a confirmed dofollow backlink until inspected.
