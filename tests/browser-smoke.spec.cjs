@@ -1,0 +1,91 @@
+const { test, expect } = require('@playwright/test');
+
+const BASE = 'http://127.0.0.1:4173';
+const PAGES = [
+  { path: '/', lang: 'en', label: 'English homepage' },
+  { path: '/es/', lang: 'es', label: 'Spanish homepage' },
+  { path: '/fr/', lang: 'fr', label: 'French homepage' },
+  { path: '/cv-maker.html', lang: 'en', label: 'English CV Maker' },
+  { path: '/es/cv-maker.html', lang: 'es', label: 'Spanish CV Maker' },
+  { path: '/fr/cv-maker.html', lang: 'fr', label: 'French CV Maker' }
+];
+const WIDTHS = [320, 375, 768, 1024, 1440];
+
+async function openLocalPage(page, path) {
+  const response = await page.goto(BASE + path, { waitUntil: 'domcontentloaded' });
+  expect(response, path + ' should return a response').not.toBeNull();
+  expect(response.status(), path + ' HTTP status').toBe(200);
+  await page.waitForLoadState('load');
+  await page.locator('h1').first().waitFor({ state: 'visible' });
+}
+
+test('all primary language and CV pages load with correct metadata and local assets', async ({ page }) => {
+  for (const item of PAGES) {
+    await openLocalPage(page, item.path);
+    expect(await page.locator('html').getAttribute('lang'), item.label + ' lang').toBe(item.lang);
+    expect(await page.title(), item.label + ' title').not.toBe('');
+    expect(await page.locator('link[rel="canonical"]').count(), item.label + ' canonical').toBe(1);
+    expect(await page.locator('link[rel="stylesheet"][href*="styles.css"]').count(), item.label + ' stylesheet').toBe(1);
+    expect(await page.locator('link[rel="stylesheet"][href="/lang-switcher.css"]').count(), item.label + ' switcher CSS').toBe(1);
+    expect(await page.locator('script[src="/lang-switcher.js"]').count(), item.label + ' switcher JS').toBe(1);
+    await expect(page.locator('header')).toBeVisible();
+    await expect(page.locator('footer')).toBeAttached();
+    await expect(page.locator('#mtx-lang-switcher .mtx-lang-btn')).toBeVisible();
+  }
+});
+
+test('language switcher exposes correct same-origin destinations on home and CV pages', async ({ page }) => {
+  for (const path of ['/', '/es/', '/fr/', '/cv-maker.html', '/es/cv-maker.html', '/fr/cv-maker.html']) {
+    await openLocalPage(page, path);
+    await page.locator('#mtx-lang-switcher .mtx-lang-btn').click();
+    const links = page.locator('#mtx-lang-switcher .mtx-lang-menu a');
+    await expect(links).toHaveCount(3);
+    const hrefs = await links.evaluateAll(nodes => Object.fromEntries(nodes.map(a => [a.textContent.trim(), a.getAttribute('href')])));
+    const pageName = path.split('/').pop();
+    const suffix = pageName && pageName !== 'index.html' ? pageName : '';
+    const expected = {
+      English: BASE + (suffix ? '/' + suffix : '/'),
+      Español: BASE + (suffix ? '/es/' + suffix : '/es/'),
+      Français: BASE + (suffix ? '/fr/' + suffix : '/fr/')
+    };
+    for (const [language, url] of Object.entries(expected)) {
+      expect(hrefs[language], path + ' ' + language + ' destination').toBe(url);
+    }
+  }
+});
+
+test('CV Maker fields update preview, repeatable sections add, and PDF control invokes print', async ({ page }) => {
+  for (const path of ['/cv-maker.html', '/es/cv-maker.html', '/fr/cv-maker.html']) {
+    await openLocalPage(page, path);
+    await page.locator('#inpName').fill('MyToolX Browser Test');
+    await expect(page.locator('#cvPreview')).toContainText('MyToolX Browser Test');
+    const experienceButton = page.getByRole('button', { name: /add experience|añadir experiencia laboral|ajouter une expérience professionnelle/i });
+    await experienceButton.click();
+    await expect(page.locator('.exp-title')).toHaveCount(1);
+    const educationButton = page.getByRole('button', { name: /add education|añadir formación académica|ajouter une formation/i });
+    await educationButton.click();
+    await expect(page.locator('.edu-degree')).toHaveCount(1);
+
+    await page.evaluate(() => { window.__mytoolxPrintCalled = false; window.print = () => { window.__mytoolxPrintCalled = true; }; });
+    await page.getByRole('button', { name: /save resume as pdf|guardar currículum como pdf|enregistrer le cv au format pdf/i }).click();
+    expect(await page.evaluate(() => window.__mytoolxPrintCalled), path + ' PDF print handler').toBe(true);
+  }
+});
+
+test('primary pages have no horizontal overflow at common viewport widths', async ({ page }) => {
+  for (const item of PAGES) {
+    await openLocalPage(page, item.path);
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(100);
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth
+      }));
+      expect(
+        dimensions.content,
+        item.path + ' horizontal overflow at ' + width + 'px (' + dimensions.content + ' > ' + dimensions.viewport + ')'
+      ).toBeLessThanOrEqual(dimensions.viewport + 2);
+    }
+  }
+});
