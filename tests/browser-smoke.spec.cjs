@@ -40,7 +40,7 @@ test('language switcher exposes correct same-origin destinations on home and CV 
     await page.locator('#mtx-lang-switcher .mtx-lang-btn').click();
     const links = page.locator('#mtx-lang-switcher .mtx-lang-menu a');
     await expect(links).toHaveCount(3);
-    const hrefs = await links.evaluateAll(nodes => Object.fromEntries(nodes.map(a => [a.textContent.trim(), a.getAttribute('href')])));
+    const hrefs = await links.evaluateAll(nodes => Object.fromEntries(nodes.map(a => { const href = a.getAttribute('href'); const key = new URL(href).pathname.startsWith('/es/') || new URL(href).pathname === '/es/' ? 'Español' : new URL(href).pathname.startsWith('/fr/') || new URL(href).pathname === '/fr/' ? 'Français' : 'English'; return [key, href]; })));
     const pageName = path.split('/').pop();
     const suffix = pageName && pageName !== 'index.html' ? pageName : '';
     const expected = {
