@@ -3579,3 +3579,16 @@ Results:
 - The 46 findings were low severity only: all 24 Article schema blocks lack the optional recommended `image` field; several French titles and descriptions exceed approximate snippet display lengths. These do not explain the current no-crawl state and should be treated as snippet-quality cleanup, not indexing blockers.
 - Combined with the Spanish blog-article audit and localized tool-page audits, the live audit sample now covers 70+ unique localized pages. Most URLs still have no Google crawl timestamp, so Google has not yet evaluated most pages through a full crawl.
 - The sitemap was downloaded on Dec 4 and the localized homepages were crawled Dec 3. Allow time for discovery/crawl processing while continuing legitimate link discovery; do not repeatedly request indexing for all 112 URLs.
+
+
+## Dec 5 2026 — Spanish inverted-question-mark release correction
+
+- Root cause confirmed: the earlier punctuation cleanup was present in the divergent `multilingual-expansion` development branch, but the live SEO release branch `seo-release-dec-2026` at `833540278c1e26e2052e41a8732d156cf548f365` still contained the marks. The development branch was not safe to merge wholesale because its history diverges substantially from the release branch.
+- Created isolated correction branch `spanish-punctuation-cleanup` from the exact SEO release commit `833540278c1e26e2052e41a8732d156cf548f365`.
+- Scanned all 56 Spanish HTML pages on that release baseline: 169 opening inverted question marks were found across 31 files; the other 25 pages had zero.
+- Removed only the literal opening `¿` character from the 169 affected strings in those 31 files. Closing question marks and surrounding copy were preserved. No CSS, layout, identifiers, calculations, event handlers, URLs, English pages or French pages were changed.
+- Re-fetched all 31 modified pages from the correction branch and confirmed zero remaining `¿` characters. The other 25 pages were already verified at zero in the baseline scan.
+- Correction branch head: `764fbde52a4e51840408b461b0889b98f5c7ff77`. It is 31 commits ahead and 0 behind the release baseline; compare reports exactly 31 changed files, all Spanish HTML pages.
+- Draft PR #8 opened from `spanish-punctuation-cleanup` to `seo-release-dec-2026`: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/8. PR is open and mergeable, not merged. Production remains unchanged pending explicit approval.
+- The multilingual validation workflow is configured for pushes to `seo-release-dec-2026` and manual dispatch, not this correction branch. Static workflow validation has not yet run for this PR. Run it after approved merge or by the permitted manual workflow path, then verify representative live Spanish pages after deployment.
+- User confirmed CV Maker PDF export works and that the live mobile layout looks correct. Mark both checks passed based on user confirmation.
