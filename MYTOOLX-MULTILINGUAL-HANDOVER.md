@@ -1,3 +1,16 @@
+# Budget and testing policy update — 2026-12-05
+
+- User instruction: keep all MyToolX development, SEO, indexing, and QA work within a zero-additional-budget approach until the site earns revenue from AdSense.
+- Do not use TinyFish or any paid browser automation, credits, subscriptions, paid APIs, or paid SEO services for this project unless the user explicitly approves a future expense.
+- Preferred free browser automation: Playwright (open-source) running on standard GitHub-hosted runners. The repository is public, and GitHub documents standard hosted runner use in public repositories as free and unlimited. Confirm runner type remains a standard runner; do not select larger paid runners.
+- Playwright CI reference: https://playwright.dev/docs/ci
+- GitHub Actions public-repository runner billing reference: https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+- Other free checks: Chrome/Edge DevTools Lighthouse, local browser testing, W3C validators, PageSpeed Insights, Google Search Console and existing GitHub Actions validation.
+- This policy update does not mean browser tests have already run. Playwright workflow/test harness still needs to be created and executed on `multilingual-expansion`. Preserve the manual-only behavior of the existing multilingual validation workflow. Do not touch `main`, merge, or deploy.
+- When free tools cannot test a feature safely, record it as pending and use user-side local Chrome/Edge testing only when necessary; never imply a test passed without evidence.
+
+---
+
 # Continuation checkpoint — 2026-12-05 (development validation and indexing refresh)
 
 - Development branch: `multilingual-expansion`. Current branch head after this checkpoint will be recorded by the resulting commit. `main` was not changed; no merge or deployment was performed.
