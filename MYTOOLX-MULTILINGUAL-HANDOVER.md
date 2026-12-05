@@ -3782,3 +3782,14 @@ Results:
 
 ### Next
 - Continue development-only app-family QA. When a development preview/browser route is available, verify invalid negative values and the 168-hour weekly maximum, then run the development static validator. Keep the live branch protected.
+
+
+## Dec 5 2026 — CV Maker localized preview and schema labels
+
+- A targeted review of the Spanish and French CV Maker source found one visible English fallback in the generated preview (`Your Name`) and two English feature descriptions in the WebApplication structured-data feature list.
+- Updated Spanish fallback to `Tu nombre`; localized feature labels to `Vista previa en directo del PDF A4` and `Diseño moderno de currículum en dos columnas`.
+- Updated French fallback to `Votre nom`; localized feature labels to `Aperçu PDF A4 en direct` and `Mise en page de CV moderne à deux colonnes`.
+- Spanish source commit: `f9d8eded55b9228fae62e948cc0c869c3afbe0fa`; French source commit: `f77304148ad01ee78bd212b5d36942261560eb15`.
+- Targeted re-fetch verified the localized fallback and that the two English feature strings are absent from both localized files. No CV layout, PDF generation, IDs, handlers, data processing or user-entered content behavior was changed.
+- This is source-level verification only. Browser preview and PDF rendering on the development build remain untested. The previous English CV content examples / broader translation QA findings are not marked fully cleared by this small correction.
+- Branch remains `multilingual-expansion`; no merge, production change, deployment or `main` update was performed.
