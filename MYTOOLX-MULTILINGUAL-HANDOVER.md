@@ -3685,3 +3685,29 @@ Results:
 - Remaining release QA includes mobile/responsive layout, keyboard/focus and screen-reader checks, broader application interactions (including file processing, downloads, PDF/export and external-service failure handling), all-page console/network checks, and a controlled preview/browser run against the development branch.
 - Do not claim all 168 pages or all app functions have passed browser QA. The 168/168 static validation applies only to the release commit.
 - Continue development-only source and application-family QA on `multilingual-expansion`. Do not merge the full divergent development branch, modify `main`, change GitHub Pages publishing source, or deploy without explicit owner approval.
+
+
+## Dec 5 2026 — multilingual CV Maker export-label correction
+
+### Finding
+- A focused source audit of the Spanish and French CV Maker pages found that the page UI was localized, but the generated CV document's section headings were still hard-coded in English.
+- These strings were rendered into the generated CV output, so this was a real user-visible translation defect, not an internal identifier or application-logic issue.
+- The source review was limited to the CV Maker export template in the two localized pages. Other CV content, input IDs, event handlers, PDF generation, layout and calculations were left unchanged.
+
+### Correction committed on development branch only
+- `es/cv-maker.html`: localized Contact, Skills, Languages, Certifications, References, Profile, Experience and Education to Spanish.
+- `fr/cv-maker.html`: localized Skills, Languages, References, Profile, Experience and Education to French. “Contact” and “Certifications” were retained because they are valid French terms.
+- Spanish file commit: `e271210dcff6a005a3cb917e3e3230ceeb546c6e`.
+- French file commit: `65accbf09b7394b4bedea93ec1bb5ec27bbbbd3a`.
+- Branch: `multilingual-expansion`.
+- No change to `main`, release branches, GitHub Pages publishing source or live website.
+
+### Post-edit source verification
+- Re-fetched both files from the development branch and confirmed the translated export section labels are present.
+- A targeted scan found no remaining English CV section-label candidates in Spanish. French “Contact” and “Certifications” remain as correct French cognates.
+- This is source-level verification only. PDF generation and rendered output still need a browser test against the development branch or a local preview before calling the export regression fully passed.
+
+### Remaining QA
+- Continue scanning the localized CV Maker output for any additional visible English strings in generated examples, buttons and validation messages.
+- Continue review of translation findings previously noted in the handover: Spanish grammar guide language consistency, CV Guide completeness and localized social-image descriptions. These were not modified in this batch.
+- Preserve the rule: translate visible output strings only; do not alter calculation logic, IDs, event handlers, payloads or PDF layout without a demonstrated defect.
