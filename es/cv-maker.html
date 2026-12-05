@@ -1169,15 +1169,15 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 setKeep(arr, lines.length <= 8);
                 side = side.concat(arr);
             }
-            sideSection('Contact', [d.email, d.phone, d.loc].filter(Boolean), 'c', true);
-            sideSection('Skills', splitList(d.skills), 'sk');
-            sideSection('Languages', splitList(d.langs), 'lg');
-            sideSection('Certifications', splitList(d.certs), 'ct');
-            sideSection('References', splitLines(d.refs), 'rf');
+            sideSection('Contacto', [d.email, d.phone, d.loc].filter(Boolean), 'c', true);
+            sideSection('Habilidades', splitList(d.skills), 'sk');
+            sideSection('Idiomas', splitList(d.langs), 'lg');
+            sideSection('Certificaciones', splitList(d.certs), 'ct');
+            sideSection('Referencias', splitLines(d.refs), 'rf');
 
             var main = [];
             if (d.summary) {
-                var sa = [{ t: 'sec', x: 'Profile' }];
+                var sa = [{ t: 'sec', x: 'Perfil' }];
                 splitLines(d.summary).forEach(function (l) { sa.push({ t: 'ln', g: 'sm', x: l }); });
                 setKeep(sa, false);
                 main = main.concat(sa);
@@ -1191,12 +1191,12 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                 setKeep(arr, measureM(arr) <= 0.3 * limM);
                 expAtoms = expAtoms.concat(arr);
             });
-            if (expAtoms.length) main = main.concat([{ t: 'sec', x: 'Experience', k: true }], expAtoms);
+            if (expAtoms.length) main = main.concat([{ t: 'sec', x: 'Experiencia', k: true }], expAtoms);
             var eduAtoms = [];
             d.edus.forEach(function (e, i) {
                 if (e.deg || e.sch || e.yr) eduAtoms.push({ t: 'edu', g: 'e' + i, ti: e.deg, c: e.sch, d: e.yr });
             });
-            if (eduAtoms.length) main = main.concat([{ t: 'sec', x: 'Education', k: true }], eduAtoms);
+            if (eduAtoms.length) main = main.concat([{ t: 'sec', x: 'Formación académica', k: true }], eduAtoms);
 
             var sidePages = paginate(side, measureS, limS);
             var mainPages = paginate(main, measureM, limM);
