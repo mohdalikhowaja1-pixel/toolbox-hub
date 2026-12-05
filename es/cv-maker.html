@@ -363,6 +363,11 @@
             .cv-page, .cv-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .modern-sidebar { background-color: #334155 !important; color: #F8FAFC !important; }
         }
+    
+        /* WCAG AA contrast adjustments; preserve the existing component layout. */
+        .cv-a11y-danger { color: #991b1b !important; }
+        .cv-a11y-proofread { color: #3730a3 !important; }
+        .cv-a11y-emerald { background-color: #047857 !important; }
     </style>
     
     <!-- GLOBAL LANGUAGE SWITCHER -->
@@ -392,7 +397,7 @@
                         💬 Comunidad
                     </a>                    
                     
-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold cv-a11y-emerald text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
                         💼 Empleos remotos ↗
                     </a>
 
@@ -454,7 +459,7 @@
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
                             <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">2. Perfil profesional</h2>
-                            <button type="button" data-fix-for="inpSummary" onclick="fixWithAI('inpSummary', this)" class="text-[10px] font-bold text-indigo-700 hover:text-indigo-800 bg-indigo-50 px-2 py-1 rounded-md border border-indigo-100 flex items-center gap-1">✨ Corrección rápida</button>
+                            <button type="button" data-fix-for="inpSummary" onclick="fixWithAI('inpSummary', this)" class="text-[10px] font-bold cv-a11y-proofread bg-indigo-50 px-2 py-1 rounded-md border border-indigo-100 flex items-center gap-1">✨ Corrección rápida</button>
                         </div>
                         <textarea id="inpSummary" oninput="updateCV()" rows="3" aria-label="Perfil profesional" placeholder="Breve resumen de tu experiencia..." class="input-field w-full p-3 rounded-xl text-sm" autocomplete="off"></textarea>
                     </div>
@@ -943,14 +948,14 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             div.style.background = 'var(--input-bg)';
             div.id = id;
             div.innerHTML = `
-                <button type="button" onclick="removeBlock('${id}')" aria-label="Eliminar esta experiencia laboral" class="absolute top-2 right-2 text-red-700 font-bold text-xs hover:underline">Eliminar</button>
+                <button type="button" onclick="removeBlock('${id}')" aria-label="Eliminar esta experiencia laboral" class="absolute top-2 right-2 cv-a11y-danger font-bold text-xs hover:underline">Eliminar</button>
                 <div class="space-y-2 mt-2">
                     <input type="text" class="exp-title input-field w-full p-2 rounded-lg text-xs font-bold" placeholder="Puesto" aria-label="Puesto de trabajo" value="${escapeHTML(data.title)}" oninput="updateCV()" autocomplete="organization-title">
                     <input type="text" class="exp-company input-field w-full p-2 rounded-lg text-xs" placeholder="Nombre de la empresa" aria-label="Nombre de la empresa" value="${escapeHTML(data.company)}" oninput="updateCV()" autocomplete="organization">
                     <input type="text" class="exp-dates input-field w-full p-2 rounded-lg text-xs" placeholder="Fechas (p. ej., ene. 2020 - actualidad)" aria-label="Fechas de empleo" value="${escapeHTML(data.dates)}" oninput="updateCV()">
                     <div class="relative">
                         <textarea class="exp-desc input-field w-full p-2 rounded-lg text-xs" rows="2" placeholder="Describe tus logros (uno por línea)..." aria-label="Logros laborales, uno por línea" oninput="updateCV()">${escapeHTML(data.desc)}</textarea>
-                        <button type="button" onclick="fixWithAI(null, this)" class="absolute bottom-2 right-2 text-[9px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-100">✨ Corrección rápida</button>
+                        <button type="button" onclick="fixWithAI(null, this)" class="absolute bottom-2 right-2 text-[9px] font-bold cv-a11y-proofread bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-100">✨ Corrección rápida</button>
                     </div>
                 </div>
             `;
@@ -970,7 +975,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             div.style.background = 'var(--input-bg)';
             div.id = id;
             div.innerHTML = `
-                <button type="button" onclick="removeBlock('${id}')" aria-label="Eliminar esta formación académica" class="absolute top-2 right-2 text-red-700 font-bold text-xs hover:underline">Eliminar</button>
+                <button type="button" onclick="removeBlock('${id}')" aria-label="Eliminar esta formación académica" class="absolute top-2 right-2 cv-a11y-danger font-bold text-xs hover:underline">Eliminar</button>
                 <div class="space-y-2 mt-2">
                     <input type="text" class="edu-degree input-field w-full p-2 rounded-lg text-xs font-bold" placeholder="Título (p. ej., licenciatura en informática)" aria-label="Título académico" value="${escapeHTML(data.degree)}" oninput="updateCV()">
                     <input type="text" class="edu-school input-field w-full p-2 rounded-lg text-xs" placeholder="Universidad / centro educativo" aria-label="Universidad o centro educativo" value="${escapeHTML(data.school)}" oninput="updateCV()">
