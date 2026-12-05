@@ -313,3 +313,11 @@ Do not store private listing-management/edit URLs in the repository. The user sh
 - No payment was made or is due. Do not purchase a review upgrade or add a badge.
 - Target submitted: MyToolX Base64 Encoder & Decoder, https://mytoolx.org/base64-tool.html. Public catalogue listing and outbound link are not yet verified; do not count this as a published backlink.
 - Next action: wait for editorial review. When a public Fewertools catalogue page appears, verify that it is accessible, indexable, links to the correct MyToolX page and inspect the outbound link’s rel attribute before classifying it as a backlink.
+
+
+### Fewertools private submission return and expiry follow-up
+- Official return page: https://fewertools.com/submission/
+- Use the owner's private return link/token to reopen the specific submission. The generic page above is only the entry point; it does not itself identify the MyToolX submission.
+- Fewertools says the private return link expires after 180 days. Submission receipt date recorded: 2026-12-05. Revisit by 2027-05-04, leaving a buffer before the approximate expiry date of 2027-06-03.
+- The private token URL is intentionally not stored in GitHub. The owner must keep the original private return link securely.
+- Follow-up objective: check editorial review status, correct any listing details if needed, and verify the public catalogue URL and outbound link if approved. Do not pay for review.
