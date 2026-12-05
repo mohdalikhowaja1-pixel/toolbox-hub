@@ -151,7 +151,7 @@ test('all Spanish page headings avoid the unwanted inverted opening question mar
   const flagged = [];
   for (const file of files) {
     const source = fs.readFileSync('es/' + file, 'utf8');
-    const headings = [...source.matchAll(/<h[1-6]\b[^>]*>([\s\\S]*?)<\/h[1-6]>/gi)];
+    const headings = [...source.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)];
     for (const heading of headings) {
       const text = heading[1].replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').trim();
       if (text.startsWith('¿')) flagged.push(file + ': ' + text);
