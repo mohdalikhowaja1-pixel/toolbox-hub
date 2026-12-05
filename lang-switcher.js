@@ -87,7 +87,7 @@
     button.type = 'button';
     button.setAttribute('aria-haspopup', 'true');
     button.setAttribute('aria-expanded', 'false');
-    button.setAttribute('aria-label', LANGUAGES[route.language].changeLanguage);
+    button.setAttribute('aria-label', LANGUAGES[route.language].changeLanguage + ': ' + LANGUAGES[route.language].name);
     button.innerHTML = '<span aria-hidden="true">' + LANGUAGES[route.language].flag +
       '</span><span class="mtx-lang-name">' + LANGUAGES[route.language].name +
       '</span><span class="mtx-caret" aria-hidden="true">▼</span>';
