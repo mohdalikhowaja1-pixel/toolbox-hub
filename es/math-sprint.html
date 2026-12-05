@@ -86,11 +86,11 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "¿Cuánto dura una ronda del sprint de cálculo mental?", "acceptedAnswer": { "@type": "Answer", "text": "Puedes elegir 30, 60 o 90 segundos antes de empezar la ronda. Una breve cuenta atrás de 3-2-1 te prepara; después, el reloj comienza con la primera pregunta y cada respuesta correcta suma puntos." } },
-            { "@type": "Question", "name": "¿El juego se vuelve más difícil a medida que mejoro?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Los cinco niveles se desbloquean a medida que aumenta tu puntuación y precisión. Los niveles 4 y 5 incluyen porcentajes inversos, descuentos de varios pasos, reparto de cuentas, comisiones e impuestos. Tu mejor precisión se guarda y permite empezar en un nivel superior la próxima vez." } },
-            { "@type": "Question", "name": "¿Cómo se generan las cuatro opciones?", "acceptedAnswer": { "@type": "Answer", "text": "Cada pregunta tiene una respuesta correcta y tres opciones incorrectas plausibles, basadas en errores habituales como confundir el porcentaje con la cantidad base, olvidar el segundo descuento o confundir el total con el importe por persona." } },
-            { "@type": "Question", "name": "¿El juego guarda mi puntuación máxima?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Tu puntuación máxima, mejor racha y precisión se guardan localmente en tu navegador mediante localStorage y el juego no las sube a ningún servidor. Las estadísticas básicas del sitio aún pueden procesar información de uso; consulta nuestra Política de privacidad." } },
-            { "@type": "Question", "name": "¿Las preguntas son aleatorias o fijas?", "acceptedAnswer": { "@type": "Answer", "text": "El juego genera cada pregunta al momento. Registra las 25 preguntas anteriores y evita repetirlas dentro de ese intervalo, por lo que cada sesión es diferente." } }
+            { "@type": "Question", "name": "Cuánto dura una ronda del sprint de cálculo mental?", "acceptedAnswer": { "@type": "Answer", "text": "Puedes elegir 30, 60 o 90 segundos antes de empezar la ronda. Una breve cuenta atrás de 3-2-1 te prepara; después, el reloj comienza con la primera pregunta y cada respuesta correcta suma puntos." } },
+            { "@type": "Question", "name": "El juego se vuelve más difícil a medida que mejoro?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Los cinco niveles se desbloquean a medida que aumenta tu puntuación y precisión. Los niveles 4 y 5 incluyen porcentajes inversos, descuentos de varios pasos, reparto de cuentas, comisiones e impuestos. Tu mejor precisión se guarda y permite empezar en un nivel superior la próxima vez." } },
+            { "@type": "Question", "name": "Cómo se generan las cuatro opciones?", "acceptedAnswer": { "@type": "Answer", "text": "Cada pregunta tiene una respuesta correcta y tres opciones incorrectas plausibles, basadas en errores habituales como confundir el porcentaje con la cantidad base, olvidar el segundo descuento o confundir el total con el importe por persona." } },
+            { "@type": "Question", "name": "El juego guarda mi puntuación máxima?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Tu puntuación máxima, mejor racha y precisión se guardan localmente en tu navegador mediante localStorage y el juego no las sube a ningún servidor. Las estadísticas básicas del sitio aún pueden procesar información de uso; consulta nuestra Política de privacidad." } },
+            { "@type": "Question", "name": "Las preguntas son aleatorias o fijas?", "acceptedAnswer": { "@type": "Answer", "text": "El juego genera cada pregunta al momento. Registra las 25 preguntas anteriores y evita repetirlas dentro de ese intervalo, por lo que cada sesión es diferente." } }
           ]
         }
       ]
@@ -706,7 +706,7 @@
 
                 <!-- Start overlay -->
                 <div id="startOverlay" class="start-overlay">
-                    <div class="kbc-title">¿Quién será el campeón de matemáticas?</div>
+                    <div class="kbc-title">Quién será el campeón de matemáticas?</div>
                     <button onclick="startGame()" class="btn-3d btn-primary px-8 py-4 text-base sm:text-lg font-black tracking-wide flex items-center gap-2 shadow-2xl">
                         ▶️ Iniciar el sprint
                     </button>
@@ -1012,7 +1012,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
             <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
                 <div>
-                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. ¿Qué te gustaría compartir? *</label>
+                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                         <option value="review">⭐ Rate &amp; Review a Tool / Game</option>
                         <option value="suggestion">💡 Sugerir una nueva herramienta o función</option>
