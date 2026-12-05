@@ -242,3 +242,46 @@ The current backlink overview could not be retrieved because the OpenSEO organiz
 - The 46 findings were low severity only: all 24 Article schema blocks lack the optional recommended `image` field; several French titles and descriptions exceed approximate snippet display lengths. These do not explain the current no-crawl state and should be treated as snippet-quality cleanup, not indexing blockers.
 - Combined with the Spanish blog-article audit and localized tool-page audits, the live audit sample now covers 70+ unique localized pages. Most URLs still have no Google crawl timestamp, so Google has not yet evaluated most pages through a full crawl.
 - The sitemap was downloaded on Dec 4 and the localized homepages were crawled Dec 3. Allow time for discovery/crawl processing while continuing legitimate link discovery; do not repeatedly request indexing for all 112 URLs.
+
+
+## Dec 5 2026 — new directory submissions and analytics review
+
+### Owner-confirmed submissions
+| Directory | Submission result | Public listing status | Link verification |
+|---|---|---|---|
+| MeWebLink | User completed submission | Not yet verified | No public listing URL checked |
+| Zearches | Confirmation says website was added | Public URL not yet verified | Outbound href and rel not checked |
+| ChipJourney | Submission received; automated security checks pending | Not yet approved | Not a live backlink yet |
+| ViralGo | User supplied https://www.viralgo.lol/site/mytoolx.org | Public listing reported live | Outbound href/rel and referral traffic not yet independently verified |
+| Ignlab Launch | Previously submitted | Pending review | Not verified |
+| The Tool Directory | Previously submitted | Pending review | Not verified |
+
+Do not store private listing-management/edit URLs in the repository. The user should retain those privately. Count a backlink as verified only after the public listing is accessible and the outbound link destination and rel attribute have been checked. A pending submission is not a published backlink.
+
+### GA4 and GSC quality snapshot
+- GA4 28-day window 2026-11-05 to 2026-12-02: 278 sessions, 149 active users, 1,800 page views, 45.3% engagement, 54.7% bounce, 0 key events. Prior period: 165 sessions, 101 active users, 502 page views, 35.8% engagement.
+- GA4 channel split: Direct 175; Organic Search 44; AI Assistant 40; Referral 13; Organic Social 4; Unassigned 3 sessions.
+- Source flags: 9 sessions from local dev host 127.0.0.1:8000; US traffic has 95 direct sessions and 3 Facebook referral sessions (98 total sessions / 98 active users). This pattern needs investigation for bot traffic/referrer loss; it is not proof of invalid traffic. Pakistan: 151 sessions / 22 active users.
+- GA4 records 5 form_start and 1 form_submit but zero key events. Define real conversion events before marking them as key events.
+- GA4 has distinct paths / (279 page views) and /index.html (438 page views); verify redirect/canonical and analytics behavior.
+- GSC same settled window: 3 clicks, 42 impressions, 7.14% CTR, average position 30.10; settled through 2026-12-03.
+- GSC sitemap: 168 URLs, 0 errors/warnings; last downloaded Dec 4.
+- Index tracker: 56 indexed, 111 not indexed, 0 pending, 1 tracker error; 94 unknown to Google and 18 discovered but not indexed; health score 47/100; 112 URLs never crawled. One tracker error URL is /fr/blog-content-outline.html, but coverage says unknown to Google with no crawl time; treat as a tracker/API error, not proven live failure.
+- Do not claim all GA4 sessions are human visitors or compare GA4 sessions directly to GSC clicks as equivalent metrics.
+
+### Next actions
+1. Investigate US direct traffic, referral attribution and bot filtering before reporting traffic quality.
+2. Consider internal traffic exclusion for local development traffic only after testing and owner approval.
+3. Verify homepage slash/index.html canonical and analytics behavior.
+4. Review form_submit as a potential conversion only after confirming its business meaning.
+5. Continue focused Google indexing work without repeatedly resubmitting the unchanged sitemap or spending inspection quota on previously checked URLs.
+6. Only recommend new directories with a relevant audience, a verified free no-account route and a public listing page. Exclude generic low-quality link farms, mandatory badges, paid upgrades and reciprocal-link requirements.
+
+### Selective no-account prospect research
+- FutureTools submission page: https://futuretools.io/submit-a-tool. The form requests name, tool name, URL, short description, category, pricing, email and CAPTCHA; no account field appears in the live form. It is AI-focused, so submit only if a specific MyToolX AI feature genuinely fits the directory's editorial criteria. Do not misrepresent the whole toolkit as an AI-only product.
+- AI Tools Directory submission page: https://aitoolsdirectory.com/submit-tool. Listed in a recently maintained browser-verified no-login directory source, but its live form was not readable in the current web inspection; do not recommend until form and relevance are independently confirmed.
+- GPTBot.io submission page: https://gptbot.io/submit-ai-tool. Listed in the same no-login directory source, but editorial fit and form quality have not yet been independently confirmed; hold pending further verification.
+- Tool Commons is not a fit: it requires tools to be open source, single-purpose, local-first, without ads/tracking; MyToolX is a multi-tool suite and should not be submitted under claims it cannot substantiate.
+- SoMuch is free but is a generic link directory with an email verification requirement and paid fast-track/enhanced-link upsells; exclude as low priority rather than spending time there.
+- No new submission was made to any of these prospects.
+
