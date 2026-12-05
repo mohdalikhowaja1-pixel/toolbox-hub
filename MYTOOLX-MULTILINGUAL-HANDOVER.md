@@ -3761,3 +3761,24 @@ Results:
 - Development branch head at the start of this batch: `36f52d7364049a4e70b64d12715c69d3fd3e3f8c`.
 - This batch made no application source changes and no production changes.
 - Continue with targeted translation QA and app-family source/browser regression. Before release, run the manual validator against the final development candidate and retain its run URL and commit SHA in this handover.
+
+
+## Dec 5 2026 — Fee Calculator input-validation feedback correction
+
+### Live QA finding
+- Read-only browser regression run: https://agent.tinyfish.ai/runs/8ccf3592-a6ce-45a0-b02a-fce3dd5688c4
+- Tested the live Fee Calculator at https://mytoolx.org/fee-calculator.html.
+- Normal calculation checks passed: Stripe on $100 showed $3.20 fee and $96.80 net; $15/hour × 20 hours showed $300 weekly, $1,300 monthly and $15,600 yearly.
+- Zero and blank inputs returned zero outputs. Negative inputs were accepted by the number fields and silently normalized to zero by the calculator, without visible validation feedback. No console/runtime errors were observed.
+- The live test did not establish a defect in calculation formulas. The identified issue is input feedback: existing min/max constraints were not being surfaced on blur for all numeric fields.
+
+### Development-only correction
+- On `multilingual-expansion`, added `onblur="this.reportValidity()"` to the four numeric fields that had min constraints but no blur validation: Payment Fee amount, hourly rate, target monthly income and target annual salary.
+- The three weekly-hours fields already had blur validation and were left unchanged. Existing min/max/step attributes, calculations, labels, IDs, event handlers and layout were preserved.
+- Source update commit: `69a29baab4190222f7aea7d729ea36735460f65d`.
+- Updated file blob: `0d84406222175b6e03869d89c65c4e11b80c9d08`.
+- This is a development-only change. It has not been browser-tested on a development preview, statically validated by GitHub Actions, merged, or deployed. Do not claim the fix is fully verified until a browser test confirms the native validation messages and valid-value calculations across EN/ES/FR.
+- No production branch, `main`, GitHub Pages configuration, or live website was changed.
+
+### Next
+- Continue development-only app-family QA. When a development preview/browser route is available, verify invalid negative values and the 168-hour weekly maximum, then run the development static validator. Keep the live branch protected.
