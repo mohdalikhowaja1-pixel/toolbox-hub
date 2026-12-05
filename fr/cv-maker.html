@@ -79,8 +79,8 @@
       },
       "description": "Créateur de CV gratuit qui génère des CV professionnels au format PDF directement dans votre navigateur. Sans inscription ni transfert des données du CV vers un serveur. Les statistiques du site sont expliquées dans notre politique de confidentialité.",
       "featureList": [
-        "Live A4 PDF preview",
-        "Modern two-column resume layout",
+        "Aperçu PDF A4 en direct",
+        "Mise en page de CV moderne à deux colonnes",
         "Built-in quick proofreading for grammar and spelling",
         "Le contenu du CV est traité dans le navigateur",
         "No sign-up required",
@@ -1161,7 +1161,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             var measureS = function (l) { p.side.innerHTML = renderAtoms(l); return p.side.getBoundingClientRect().height - padS; };
             var measureM = function (l) { p.main.innerHTML = renderAtoms(l); return p.main.getBoundingClientRect().height - padM; };
 
-            var side = [{ t: 'hdr', n: d.name || 'Your Name', ti: d.title }];
+            var side = [{ t: 'hdr', n: d.name || 'Votre nom', ti: d.title }];
             function sideSection(title, lines, gid, uniq) {
                 if (!lines.length) return;
                 var arr = [{ t: 'h', x: title }];
