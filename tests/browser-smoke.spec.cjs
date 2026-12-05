@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const AxeBuilder = require('@axe-core/playwright').default;
 
 const BASE = 'http://127.0.0.1:4173';
 const PAGES = [
@@ -108,4 +109,32 @@ test('primary pages have no uncaught JavaScript errors or failed local assets', 
   for (const item of PAGES) await openLocalPage(page, item.path);
   expect(runtimeErrors, 'uncaught browser JavaScript errors').toEqual([]);
   expect(localFailures, 'failed or missing local resources').toEqual([]);
+});
+
+test('theme toggle changes the active theme and preserves the choice after reload', async ({ page }) => {
+  for (const item of PAGES) {
+    await openLocalPage(page, item.path);
+    const before = await page.locator('html').getAttribute('data-theme');
+    await page.locator('#themeToggle').click();
+    const after = await page.locator('html').getAttribute('data-theme');
+    expect(after, item.path + ' theme should change').not.toBe(before);
+    await page.reload({ waitUntil: 'load' });
+    expect(await page.locator('html').getAttribute('data-theme'), item.path + ' theme should persist').toBe(after);
+  }
+});
+
+test('primary pages pass automated WCAG 2.1 A and AA accessibility checks', async ({ page }) => {
+  for (const item of PAGES) {
+    await openLocalPage(page, item.path);
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    const violations = results.violations.map(v => ({
+      id: v.id,
+      impact: v.impact,
+      description: v.description,
+      nodes: v.nodes.slice(0, 5).map(n => ({ target: n.target, summary: n.failureSummary }))
+    }));
+    expect(violations, item.path + ' accessibility violations').toEqual([]);
+  }
 });
