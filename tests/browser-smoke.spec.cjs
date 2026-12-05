@@ -28,7 +28,7 @@ test('all primary language and CV pages load with correct metadata and local ass
     expect(await page.locator('link[rel="stylesheet"][href*="styles.css"]').count(), item.label + ' stylesheet').toBe(1);
     expect(await page.locator('link[rel="stylesheet"][href="/lang-switcher.css"]').count(), item.label + ' switcher CSS').toBe(1);
     expect(await page.locator('script[src="/lang-switcher.js"]').count(), item.label + ' switcher JS').toBe(1);
-    await expect(page.locator('header')).toBeVisible();
+    await expect(page.getByRole('banner')).toBeVisible();
     await expect(page.locator('footer')).toBeAttached();
     await expect(page.locator('#mtx-lang-switcher .mtx-lang-btn')).toBeVisible();
   }
@@ -60,11 +60,13 @@ test('CV Maker fields update preview, repeatable sections add, and PDF control i
     await page.locator('#inpName').fill('MyToolX Browser Test');
     await expect(page.locator('#cvPreview')).toContainText('MyToolX Browser Test');
     const experienceButton = page.getByRole('button', { name: /add experience|añadir experiencia laboral|ajouter une expérience professionnelle/i });
+    const experienceCountBefore = await page.locator('.exp-title').count();
     await experienceButton.click();
-    await expect(page.locator('.exp-title')).toHaveCount(1);
+    await expect(page.locator('.exp-title')).toHaveCount(experienceCountBefore + 1);
     const educationButton = page.getByRole('button', { name: /add education|añadir formación académica|ajouter une formation/i });
+    const educationCountBefore = await page.locator('.edu-degree').count();
     await educationButton.click();
-    await expect(page.locator('.edu-degree')).toHaveCount(1);
+    await expect(page.locator('.edu-degree')).toHaveCount(educationCountBefore + 1);
 
     await page.evaluate(() => { window.__mytoolxPrintCalled = false; window.print = () => { window.__mytoolxPrintCalled = true; }; });
     await page.getByRole('button', { name: /save resume as pdf|guardar currículum como pdf|enregistrer le cv au format pdf/i }).click();
