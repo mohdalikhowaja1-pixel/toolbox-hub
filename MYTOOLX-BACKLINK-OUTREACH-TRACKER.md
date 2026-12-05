@@ -11,7 +11,7 @@
 
 - Nav-AI published a MyToolX review/listing dated Oct 29, 2026. Its daily listing page surfaced in search. Treat this as a published editorial mention/discovery opportunity, but the exact outbound destination and HTML `rel` attributes have not been conclusively verified. Do not call it a confirmed dofollow backlink until inspected.
 - The Tool Directory: free standard listing submitted; awaiting manual review. Public listing not yet verified.
-- Ignlab Launch: submitted; publication not yet verified.
+- Ignlab Launch: submitted by owner on Dec 4, 2026; publication not yet verified.
 - Prospects still not submitted: SaaSHub, AlternativeTo, Peerlist Launchpad, DevHunt and DevTools Daily. Check existing profiles and fit before any submission.
 - OpenSEO backlink overview could not run because organization credits were insufficient. Do not state a current backlink/referring-domain total from unavailable data.
 - Bing backlink report is unavailable until the Bing Webmaster API key is configured.
@@ -95,12 +95,12 @@ Most tools are free to use. MyToolX also offers optional paid downloadable resou
 
 | Priority | Prospect | Submission page | Cost | Link qualification / notes | Status |
 |---|---|---|---|---|---|
-| 1 | The Tool Directory | https://thetooldirectory.com/submit-a-tool/ | Free standard listing | Editorial review; approval not guaranteed. Do not buy a featured placement solely for a dofollow link. | Submitted Dec 5; pending review; public listing not verified |
+| 1 | The Tool Directory | https://thetooldirectory.com/submit-a-tool/ | Free standard listing | Editorial review; approval not guaranteed. Do not buy a featured placement solely for a dofollow link. | Submitted Dec 4; pending review; public listing not verified |
 | 2 | Product Hunt | https://www.producthunt.com/ | Free community launch | Check for an existing MyToolX listing/profile first; avoid duplicate launches. Community participation matters more than link attributes. | Existing listing check required |
 | 3 | SaaSHub | https://www.saashub.com/services/submit | Free submission | Review required; treat as a discovery/referral opportunity, not guaranteed ranking equity. | Not submitted |
 | 4 | AlternativeTo | https://alternativeto.net/ | Free suggestion | Editorial queue; outbound links are commonly nofollow. Submit only if the product/category fit is clear. | Not submitted |
 | 5 | Peerlist Launchpad | https://peerlist.io/launchpad | Free community launch | Best used with a genuine product update and community participation. | Not submitted |
-| 6 | Ignlab Launch | https://launch.ignlab.net/ | Free option | Manual review; lower priority. Never store the private edit-token URL. | Submitted Dec 5; pending review; public listing not verified |
+| 6 | Ignlab Launch | https://launch.ignlab.net/ | Free option | Manual review; lower priority. Never store the private edit-token URL. | Submitted Dec 4; pending review; public listing not verified |
 | 7 | DevHunt | https://devhunt.org/ | Free listing option | Use only for a focused developer utility such as JSON Formatter or Base64 Tool, not as a misleading description of the entire suite. Do not pay for a dofollow link. | Not submitted |
 | Conditional | DevTools Daily | https://www.devtoolsdaily.com/directory/submit/ | Check current terms | Submit one focused developer tool only if the listing is genuinely relevant. | Not submitted |
 
@@ -205,7 +205,7 @@ Research and copy preparation plus two owner-confirmed submissions. Ignlab Launc
 
 | Prospect | Submission status | Public listing | Backlink status | Next action |
 |---|---|---|---|---|
-| Ignlab Launch | Submitted; user received a private edit link | Not yet verified | Not counted; no public URL or link attribute verified | Wait for review; when live, capture the public listing URL and inspect the outbound MyToolX link |
+| Ignlab Launch | Submitted Dec 4, 2026; user received a private edit link | Not yet verified | Not counted; no public URL or link attribute verified | Wait for review; when live, capture the public listing URL and inspect the outbound MyToolX link |
 | The Tool Directory | Free standard listing submitted for editorial review | Not yet verified | Not counted; no public URL or link attribute verified | Wait for review; when live, capture the public listing URL and inspect the outbound MyToolX link |
 
 Do not store the private Ignlab edit-token URL in this repository or share it. The user retains that private link. Submission confirmation is not proof of publication or a live backlink.
