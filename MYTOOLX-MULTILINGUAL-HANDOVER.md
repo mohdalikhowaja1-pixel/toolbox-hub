@@ -3809,3 +3809,23 @@ Results:
 - No source changes were required in this spot-check.
 - This is a targeted string scan, not a full linguistic proofread or runtime/browser test. It does not clear the entire 112-page localized set or external CDN/provider failure behavior.
 - Development-only branch remains protected from production; no merge or deployment was performed.
+
+
+## Dec 5 2026 — SIP Calculator live QA and development correction
+
+### Live browser QA
+- Read-only test run: https://agent.tinyfish.ai/runs/361d0fc7-8b95-4175-8926-149fa03d91d3
+- Standard case: monthly contribution 5,000, annual return 12%, duration 10 years. Result: total invested 600,000; estimated returns 550,193.45; final value 1,150,193.45 (USD default).
+- Zero monthly investment and zero annual return behaved as expected. Zero duration correctly resulted in zero contribution periods.
+- Negative inputs were silently normalized to zero with no visible warning; alphabetic characters were rejected by the number inputs; blank fields resulted in zero outputs.
+- No runtime errors observed. Optional advance deposit was not separately tested.
+
+### Development-only correction
+- Source review confirmed all four SIP numeric fields already had `min="0"`; however, native validation was not surfaced on blur.
+- Added `onblur="this.reportValidity()"` to the four fields: advance deposit, monthly investment, annual return and duration.
+- Source commit: `dea68090cadc24dac4e555ac323cefb9ef4688e6`; updated file blob: `a9e7270eb1fbf46e23db4c1b8a374f996a0ac3c3`.
+- This is a development-only source correction. It has not been tested in a browser preview or run through the development static validator. Do not claim the validation message is verified until a browser test confirms it.
+- No formula, result calculation, field ID, input minimum, step, layout, production branch, `main`, or live website was changed.
+
+### Next
+- Continue calculator and core utility QA. Check Loan EMI and Unit Converter behavior with standard, boundary and invalid values. Development browser verification remains pending.
