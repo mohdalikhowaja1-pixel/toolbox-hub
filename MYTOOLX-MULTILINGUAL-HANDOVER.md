@@ -1,3 +1,18 @@
+# Continuation checkpoint — 2026-12-05 (development validation and indexing refresh)
+
+- Development branch: `multilingual-expansion`. Current branch head after this checkpoint will be recorded by the resulting commit. `main` was not changed; no merge or deployment was performed.
+- Static validation was run against the development branch on commit `3b28499cd6cdd64875750f17136b4ab8514d2833`, GitHub Actions run #351 / ID `47521945532`: **success**. Sitemap XML validation and `node scripts/validate-multilingual.js` both passed.
+- The workflow was temporarily given a push trigger limited to `multilingual-expansion` to run this check, then restored to its original manual-only `workflow_dispatch` configuration in commit `5a7c0f69dc39ebc28847c228a15c1decf69429e9`. Final workflow content and blob SHA match the original manual-only file (`1facd80281fd6c0713562d9de7c56cca987f57af`). No ongoing automatic push trigger remains.
+- Current workflow URL: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/workflows/multilingual-validation.yml
+- Fresh read-only indexing tracker snapshot for the URL-prefix property `https://mytoolx.org/` (2026-12-05): 168 tracked URLs; 56 indexed; 111 not indexed; 1 separate tracker error; 0 pending; 0 warnings. Coverage breakdown: 94 URLs unknown to Google, 18 discovered but not indexed, 56 submitted and indexed. The report records 112 URLs never crawled. These are tracker/report figures, not a fresh URL Inspection run.
+- The separate tracker error record is `https://mytoolx.org/fr/blog-content-outline.html`; its coverage currently says URL is unknown to Google. It has not been re-inspected in this checkpoint.
+- Google Search Console lists `https://mytoolx.org/sitemap.xml` with 168 submitted URLs, latest recorded download 2026-12-04T08:10:42Z, 0 errors and 0 warnings. Do not resubmit the unchanged sitemap.
+- No new Google URL Inspection requests were made. Previously inspected URLs were not re-inspected, preserving quota.
+- Attempted to start read-only live browser QA for responsive widths 320, 375, 768, 1024 and 1440px, header/footer/language switcher and CV Maker PDF export. The browser automation did not start because the TinyFish wallet balance is -$0.26. Therefore no browser test result was produced; do not mark visual/mobile/PDF/console checks passed. Wallet top-up is optional and should be user-controlled.
+- Next: continue source-level checks and targeted content/technical review without changing design or app logic. Live browser/mobile, CV Maker PDF export, remaining tool/game workflows, console/network and external form/provider checks remain pending. Do not touch `main`, change Pages source, merge, or deploy without explicit approval.
+
+---
+
 # Publication checkpoint — 2026-12-05 (approved SEO candidate advanced to publishing branch)
 
 - User explicitly approved publishing the validated SEO candidate and checking the live site, with rollback to the previous production state if a defect appears.
