@@ -3592,3 +3592,13 @@ Results:
 - Draft PR #8 opened from `spanish-punctuation-cleanup` to `seo-release-dec-2026`: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/8. PR is open and mergeable, not merged. Production remains unchanged pending explicit approval.
 - The multilingual validation workflow is configured for pushes to `seo-release-dec-2026` and manual dispatch, not this correction branch. Static workflow validation has not yet run for this PR. Run it after approved merge or by the permitted manual workflow path, then verify representative live Spanish pages after deployment.
 - User confirmed CV Maker PDF export works and that the live mobile layout looks correct. Mark both checks passed based on user confirmation.
+
+
+## Dec 5 2026 — Final review decision on Spanish punctuation PR #8
+
+- PR #8 (`spanish-punctuation-cleanup` -> `seo-release-dec-2026`) remains an unmerged draft. Do not merge or publish it in its current form.
+- Final diff review found that deleting `¿` mechanically leaves genuine Spanish questions with incorrect/incomplete punctuation (for example, a question becomes `Cómo funciona?`). The zero-occurrence scan proves character removal only; it does not prove linguistic correctness.
+- Decision: preserve live production at release SHA `833540278c1e26e2052e41a8732d156cf548f365`. Do not fast-forward publishing branch `safe-maintenance-audit`; it currently remains at that same SHA.
+- The user's preference to avoid the opening inverted question mark must be handled by rewriting affected question headings/copy as grammatically complete statements or declarative headings, not by blindly deleting the character. This requires human-quality linguistic review and a fresh complete Spanish QA pass.
+- The previous static validator success (168/168) applies to the existing release commit, not PR #8. No PR-specific automated validation run exists. Do not describe PR #8 as release-validated.
+- User confirmed live mobile appearance and CV Maker PDF export are good. Keep these as passed based on user confirmation.
