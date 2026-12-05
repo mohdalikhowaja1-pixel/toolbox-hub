@@ -3602,3 +3602,41 @@ Results:
 - The user's preference to avoid the opening inverted question mark must be handled by rewriting affected question headings/copy as grammatically complete statements or declarative headings, not by blindly deleting the character. This requires human-quality linguistic review and a fresh complete Spanish QA pass.
 - The previous static validator success (168/168) applies to the existing release commit, not PR #8. No PR-specific automated validation run exists. Do not describe PR #8 as release-validated.
 - User confirmed live mobile appearance and CV Maker PDF export are good. Keep these as passed based on user confirmation.
+
+
+## Dec 5 2026 — Analytics, indexing and directory-submission checkpoint
+
+### Live traffic review (Google Analytics 4, Asia/Karachi)
+- Settled reporting window: 2026-11-05 through 2026-12-02 (28 days; GA4 API).
+- 278 sessions, 149 active users, 1,800 page views, 45.3% engagement rate, 54.7% bounce rate, average session duration about 5m 58s. Previous 28-day comparison: 165 sessions, 101 active users, 502 page views, 35.8% engagement rate, 64.2% bounce rate, average session duration about 4m 27s.
+- Channel split: Direct 175 sessions; Organic Search 44; AI Assistant 40; Referral 13; Organic Social 4; Unassigned 3.
+- Source details include 30 chatgpt.com AI-assistant sessions, 10 gemini.google.com AI-assistant sessions, 9 sessions referred from 127.0.0.1:8000 (local development server), 3 Facebook referrals, 2 Product Hunt, 2 Whop, and 1 each from backend.domainlions.com and GitHub.
+- Country split: Pakistan 151 sessions / 22 active users; United States 98 sessions / 98 active users. US source breakdown: 95 direct sessions and 3 Facebook referrals. This is an unusual direct-traffic pattern and is not proven human traffic; do not treat all GA4 sessions as qualified visitors. Investigate possible bot/referrer loss and ensure internal/local testing is excluded from future reporting.
+- GA4 event report: 1,800 page_view, 1,471 user_engagement, 433 scroll, 280 session_start, 144 first_visit, 55 click, 5 form_start, 1 form_submit. Key events are currently 0. Review which events represent genuine outcomes before marking any as key events; do not change GA4 settings without approval.
+- GA4 records both the root path and /index.html as separate page paths (279 and 438 page views respectively). Check the canonical/redirect and analytics behavior before interpreting these as separate landing pages.
+- Traffic is growing in reported volume, but traffic quality and tracking need further validation. Do not claim 278 verified human visitors or treat direct/AI traffic as proven conversions.
+
+### Google Search Console and indexing snapshot
+- GSC settled window: 2026-11-05 through 2026-12-02; data settled through 2026-12-03.
+- 3 clicks, 42 impressions, 7.14% CTR, average position 30.10. Previous 28 days: 2 clicks, 32 impressions, 6.25% CTR, average position 23.94.
+- Highest page rows: homepage 2 clicks / 16 impressions / average position 7.63; grammar-checker 1 click / 2 impressions. Other visible pages have impressions but no clicks, including CV Guide (8 impressions), fee calculator (7), About (5), Article Outline (5), and Blog hub (6).
+- Sitemap https://mytoolx.org/sitemap.xml: 168 URLs, 0 errors, 0 warnings; last downloaded 2026-12-04.
+- Indexing Tracker: 168 URLs; 56 indexed, 111 not indexed, 0 pending, 1 tracker error; last check 2026-12-05 00:06 UTC. Coverage breakdown: 94 unknown to Google, 56 submitted and indexed, 18 discovered but not indexed. Health score 47/100; 112 URLs have never been crawled; no lost pages recorded.
+- The single tracker error is https://mytoolx.org/fr/blog-content-outline.html; Search Console coverage still says URL is unknown to Google and no crawl time is recorded. Treat this as a tracker/API error rather than a proven live-page failure; avoid repeatedly inspecting it and consuming quota.
+- GA4 reports 44 Organic Search sessions while GSC reports 3 clicks in its settled window. These are different measurement systems and attribution models; the gap merits an analytics-quality review, not a direct one-to-one comparison.
+
+### Backlink submission status confirmed by user
+- MeWebLink: submission completed by user; public listing not yet located/verified.
+- Zearches: confirmation says website was added; public listing URL and outbound link not yet verified.
+- ChipJourney: submission received and awaiting automated security checks; not approved/published yet.
+- ViralGo: public listing URL supplied by user: https://www.viralgo.lol/site/mytoolx.org. Public availability was reported by the user; outbound link rel attribute and referral results remain unverified.
+- Previous Ignlab Launch and The Tool Directory submissions remain pending editorial review; do not count as acquired backlinks until their public pages and outbound links are verified.
+- No new repository code or production changes were made in this checkpoint. This update is documentation only on multilingual-expansion. Do not merge/deploy documentation or code to production without the normal release checks.
+
+### Traffic and backlink next steps
+1. Investigate GA4 direct traffic from the US (95 sessions / 95 active users), possible referral loss and bot filtering; this is a signal to investigate, not proof of bots.
+2. Review internal traffic exclusion for local development traffic from 127.0.0.1:8000. Any GA4 filter change must be approved and tested because filters can permanently exclude future data.
+3. Review the root and /index.html page-path split and verify canonical/redirect behavior.
+4. Decide which form events should be key events only after defining meaningful conversions.
+5. Continue indexing discovery work; do not resubmit the unchanged sitemap or re-inspect already checked URLs without a specific reason.
+6. Keep backlink submissions selective. Verify audience fit, no-login submission route, free terms, public listing quality and outbound link before preparing a submission. Avoid generic low-quality directories and paid/reciprocal-link upsells.
