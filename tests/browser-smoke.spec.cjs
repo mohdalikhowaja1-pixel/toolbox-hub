@@ -89,3 +89,21 @@ test('primary pages have no horizontal overflow at common viewport widths', asyn
     }
   }
 });
+
+test('primary pages have no uncaught JavaScript errors or failed local assets', async ({ page }) => {
+  const runtimeErrors = [];
+  const localFailures = [];
+  page.on('pageerror', error => runtimeErrors.push(error.message));
+  page.on('requestfailed', request => {
+    if (new URL(request.url()).origin === BASE) localFailures.push(request.url() + ' (' + request.failure()?.errorText + ')');
+  });
+  page.on('response', response => {
+    if (new URL(response.url()).origin === BASE && response.status() >= 400) {
+      localFailures.push(response.status() + ' ' + response.url());
+    }
+  });
+
+  for (const item of PAGES) await openLocalPage(page, item.path);
+  expect(runtimeErrors, 'uncaught browser JavaScript errors').toEqual([]);
+  expect(localFailures, 'failed or missing local resources').toEqual([]);
+});
