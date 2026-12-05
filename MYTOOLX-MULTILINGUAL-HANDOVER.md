@@ -3711,3 +3711,28 @@ Results:
 - Continue scanning the localized CV Maker output for any additional visible English strings in generated examples, buttons and validation messages.
 - Continue review of translation findings previously noted in the handover: Spanish grammar guide language consistency, CV Guide completeness and localized social-image descriptions. These were not modified in this batch.
 - Preserve the rule: translate visible output strings only; do not alter calculation logic, IDs, event handlers, payloads or PDF layout without a demonstrated defect.
+
+
+## Dec 5 2026 — Spanish heading grammar and CV export localization QA
+
+### Spanish visible-heading correction
+- The focused review found several Spanish headings ending in a question mark but lacking the opening inverted mark. To honor the owner's preference not to place `¿` before headings while keeping correct Spanish grammar, these headings were rewritten as declarative labels rather than leaving malformed direct questions.
+- Updated `es/grammar-checker.html`: “Ventajas de nuestro corrector gramatical”, “Almacenamiento y envío del texto”, “Límite de palabras para la revisión” and “Comparte tu opinión sobre esta herramienta”. The matching FAQ structured-data question label was also changed to the declarative wording.
+- Updated `es/blog-grammar-guide.html`, `es/blog-cv-guide.html` and `es/cv-maker.html`: feedback prompt heading now reads “Comparte tu opinión sobre esta herramienta”. The two “Por qué utilizar...” headings were rewritten as “Ventajas de...” headings.
+- Development commits:
+  - `es/grammar-checker.html`: `12b13125f91a3be93b3cb5fbcdc5a94b0c788543`
+  - `es/blog-grammar-guide.html`: `ad27c3f64fd49d3e6d97ef2458439fca74139f50`
+  - `es/blog-cv-guide.html`: `0cc4322c8dd516e753227ee4831e8543abbfab2d`
+  - `es/cv-maker.html`: `7497d16337e60718b24162b45cfa13165fc4d14a`
+- Post-edit re-fetch verified that all H1–H6 headings in these four pages have no opening inverted question mark and no question mark left hanging at the end of a heading.
+- This targeted source check does not claim that all Spanish copy across all 56 pages has been proofread. Proper Spanish punctuation in normal body copy and actual questions must be preserved.
+
+### CV Maker export section labels
+- Previous batch localized the generated CV document headings in Spanish and French, without changing the PDF generator, layout, IDs, events or data handling.
+- Post-edit source scan confirms no remaining English section-label candidates in the Spanish CV export template; “Contact” and “Certifications” are retained as valid French cognates in the French template.
+- PDF output rendering remains to be verified in a browser against the development build. Source-string checks alone are not a PDF regression pass.
+
+### Current branch-only changes and safeguards
+- All changes in these two QA batches are confined to `multilingual-expansion`.
+- No merge, production deployment, `main` update, GitHub Pages source change or live edit was performed.
+- Before release, rerun the full static validation workflow on the final candidate and complete rendered PDF, mobile, keyboard/accessibility and app-family regression tests.
