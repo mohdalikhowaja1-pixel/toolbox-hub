@@ -285,3 +285,12 @@ Do not store private listing-management/edit URLs in the repository. The user sh
 - SoMuch is free but is a generic link directory with an email verification requirement and paid fast-track/enhanced-link upsells; exclude as low priority rather than spending time there.
 - No new submission was made to any of these prospects.
 
+
+
+### Dec 5 2026 — refined traffic quality and directory shortlist
+- US traffic is not currently qualified: 95 Direct sessions / 95 active users, 93 landing on the homepage with a 96.8% bounce rate. Treat as suspected bot-like / low-quality traffic, not confirmed bots. Pakistan reports 151 sessions / 22 active users, including 43 Organic Search sessions and 40 AI Assistant sessions; channel engagement is materially higher than the US Direct cohort.
+- 9 sessions came from 127.0.0.1:8000, likely local testing. Do not assume an IP-based GA4 filter will exclude this localhost referrer; investigate the implementation first.
+- One form_submit event exists, but no GA4 key events are configured. Do not mark it as a conversion without confirming the intended outcome.
+- ViralGo listing now independently re-fetched: robots index,follow; direct MyToolX homepage link present; category placement and four relevant best-of lists confirmed. ViralGo reports 0 directory visits so far. Outbound rel attribute remains unverified; no dofollow claim.
+- Next qualified no-account prospect: public.tools official Tally form https://tally.so/r/Gx75Qz. Fields: tool name, website URL, description, category. No account/email/badge/payment/reciprocal link field observed. It requires a free tool that works without an account. Best MyToolX fit is the standalone Freelance Fee & Rate Calculator at https://mytoolx.org/fee-calculator.html, category Business & Finance. Queue this submission; not yet submitted. Editorial approval is not guaranteed.
+- Exclude generic SoMuch (email verification plus paid queue upsells), AI-only directories for the overall MyToolX brand, GPTBot fast-track/payment, and Tool Commons (open-source/single-purpose/local-first requirements not met by the full suite).
