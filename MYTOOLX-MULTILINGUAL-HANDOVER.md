@@ -3829,3 +3829,21 @@ Results:
 
 ### Next
 - Continue calculator and core utility QA. Check Loan EMI and Unit Converter behavior with standard, boundary and invalid values. Development browser verification remains pending.
+
+
+## Dec 5 2026 — Loan EMI Calculator live QA and development correction
+
+### Live browser QA
+- Read-only test run: https://agent.tinyfish.ai/runs/337ad867-2b31-4a20-881b-ad93fc303766
+- Standard case (principal 1,000,000, annual rate 12%, 20 years): EMI 11,010.86; total interest 1,642,606.72; total payment 2,642,606.72 (USD default). Independent amortization formula check agrees.
+- 20 years and 240 months produced identical results. Decimal principal input worked. Zero principal and blank fields produced zero results. Negative inputs silently produced zero with no visible validation message. No runtime errors observed.
+- The browser automation reported zero EMI for a 0% rate, but source review of `calculateEMI()` shows an explicit zero-rate branch `emi = P / n`, which should return 4,166.67 for 1,000,000 over 240 months. This is a conflicting test observation, not a confirmed formula defect. Do not modify the formula. Retest this exact case with a manual browser interaction when a development preview/browser session is available.
+
+### Development-only correction
+- Added `onblur="this.reportValidity()"` to the three numeric fields (principal, annual interest rate, tenure duration), which already specify `min="0"`.
+- Source commit: `9806aa73d86f14f3161b3cf6d7c193ab54cec680`; updated file blob: `3a33aeaec8cba7a191ce57c85a99982c77e00493`.
+- No formula, calculation logic, field IDs, minimums, tenure conversion, layout, production branch, `main`, or live website was changed.
+- Browser verification of the development-only blur feedback is pending. Development static validation has not yet run.
+
+### Next
+- Continue source and functional QA on Unit Converter and other core utilities. Live browser automation wallet is currently exhausted; do not launch another metered browser run until the wallet is replenished. Continue static source review and targeted development corrections where justified.
