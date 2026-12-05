@@ -3955,3 +3955,18 @@ Results:
 - Conversion constants and formulas are standard: 1 km = 0.621371 mi; 1 m = 3.28084 ft; 1 in = 2.54 cm; 1 kg = 2.20462 lb; standard Celsius/Fahrenheit affine transforms.
 - The generic input intentionally has no `min=0`, because negative values are valid for temperature conversions (e.g. −40°C). Do not add a blanket non-negative restriction that would break temperature conversion. No confirmed source defect found; no source changes made.
 - This was a source review only. Browser testing of live unit conversions was not performed in this batch. Feedback-form category values include English backend enum strings in some locales; visible option labels are translated, so the internal values were left unchanged to avoid changing submission payload semantics.
+
+
+## Accessibility contrast correction batch — 2026-12-05
+
+- Reviewed the recorded axe-core findings from the prior successful Playwright run. Confirmed recurring low-contrast colors on the English, Spanish, and French homepages and CV Maker pages.
+- Applied targeted contrast improvements on the development branch only:
+  - Darkened the homepage giveaway CTA green to a WCAG-friendlier dark green while retaining its size, layout, and button styling.
+  - Corrected the homepage amber highlight markup and darkened its text color.
+  - Added scoped CV Maker accessibility color classes for danger actions, proofread actions, and the external referral CTA, then applied them to all three language versions.
+- Updated the same corresponding homepage and CV Maker files in English, Spanish, and French.
+- These are source edits only. The Playwright/axe re-run has NOT been triggered because the user has received repeated GitHub failure emails and explicitly requested that no new email-generating workflow runs occur during the audit.
+- Latest branch head after this batch: 835fe7807a425f73c3b00230bc999aea1b4a3e1a.
+- All three repository Actions workflows were rechecked and remain `workflow_dispatch` only. No `push`, `pull_request`, or schedule trigger is configured.
+- Do not claim the contrast issues are resolved until a browser/axe re-run confirms the actual computed colors and WCAG results.
+- No changes to `main`, no merge, no production deployment, and no paid services used.
