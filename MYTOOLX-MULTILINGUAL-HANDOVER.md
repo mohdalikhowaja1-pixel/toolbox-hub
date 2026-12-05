@@ -1,3 +1,44 @@
+# Latest continuation checkpoint — 2026-12-05 (zero-budget browser QA and static validation)
+
+## Final development validation
+- Development branch: `multilingual-expansion`.
+- Branch head before this handover update: `75c7ef8ff09bcc9e9fea39a13be81d4574e799d1`.
+- Final validation commit tested: `bb973802a9b2a766ed0017df3ff558ac29a8854f`.
+- Free Playwright browser QA run #22 / ID `47524139871`: **success**.
+- Run URL: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/47524139871
+- Standard `ubuntu-latest` GitHub-hosted runner only. No paid browser service, TinyFish, subscription, API or SEO credit was used.
+- Sitemap XML check: passed.
+- `node scripts/validate-multilingual.js`: passed for all 168 pages (56 English, 56 Spanish, 56 French), including the validator's existing canonical, hreflang, metadata, local-reference, JavaScript syntax and blog structured-data checks.
+- Playwright suite: **9 passed**. It covers the English/Spanish/French homepages and CV Maker pages:
+  1. HTTP 200, document language, title, canonical, shared CSS/JS, header/footer and language switcher.
+  2. Correct same-origin language-switcher destinations for homepage and CV Maker routes.
+  3. CV Maker input-to-preview updates, adding experience/education entries, invoking the print handler and generating non-empty browser PDF output for all three languages.
+  4. No horizontal overflow at 320, 375, 768, 1024 and 1440 pixels on the six representative pages.
+  5. No uncaught JavaScript exceptions or failed local assets on those six pages.
+  6. Theme toggle changes the theme and persists the choice after reload.
+  7. Axe WCAG 2.1 A/AA accessibility scan on the six representative pages.
+  8. All 56 Spanish HTML pages scanned: no heading begins with the unwanted `¿` character.
+  9. Spanish and French CV Maker structured data checked for the known remaining English feature-list strings; none remain.
+- The browser test workflow is now restored to manual-only `workflow_dispatch`; no automatic push trigger remains. The original `multilingual-validation.yml` workflow is also still manual-only with its original blob SHA `1facd80281fd6c0713562d9de7c56cca987f57af`.
+- Workflow file: `.github/workflows/free-playwright-browser-qa.yml`. Test file: `tests/browser-smoke.spec.cjs`.
+- Source corrections made on development only: language-switcher accessible name now includes the visible language name; redundant accessible labels were removed from the tested homepage/CV Maker logo, premium and PDF controls so their accessible names follow visible text; remaining English CV Maker feature descriptions in Spanish/French structured data were translated; the Spanish CV Maker premium footer link label was aligned with its visible text.
+- `main`, the production publishing branch and GitHub Pages source were not changed. No merge or deployment was performed.
+
+## Accessibility findings — still open
+- The Axe scan found **serious WCAG color-contrast issues** on all six representative pages. After the accessible-name corrections, the only remaining Axe rule reported is `color-contrast`; no remaining non-contrast accessibility violations were reported.
+- Homepage examples include white text on green backgrounds with contrast ratios of 3.65:1 and 2.53:1, amber text on pale/white backgrounds at 1.97:1 and 2.13:1, and emerald text on white at 2.47:1. CV Maker also has indigo helper text at 4.09:1 and red remove controls at 3.63:1. WCAG AA normal-text target is 4.5:1.
+- No color/theme changes were made during this audit because changing the palette could affect the established visual identity. A small, theme-aware shade adjustment is the remaining accessibility remediation; do not describe the site as WCAG-compliant until retested.
+
+## Remaining audit limits and release gate
+- Browser runtime testing is currently representative, not a full interaction test of all 56 tool/game page families. Their source structure and local references passed the 168-page static validator, but each tool's unique calculation, game, export, upload, form and external-provider workflows still need targeted runtime checks.
+- Full native-language editorial proofreading of all 112 translated pages is not certified by the structural validator. The 56 Spanish heading scan and targeted CV Maker/Grammar Guide checks do not replace a complete Spanish/French editorial pass.
+- Live HTTP/browser checks, production asset loading, live indexability and any post-deployment regression remain unverified for this development candidate because it has not been deployed.
+- Do not repeat Google URL Inspection for already inspected URLs or resubmit the unchanged sitemap. The prior GSC tracker snapshot remains the last recorded snapshot: 168 tracked URLs, 56 indexed, 94 unknown to Google, 18 discovered but not indexed, one separate tracker error; sitemap 168 submitted URLs, zero recorded errors/warnings. No new inspection requests were made in this batch.
+- Continue the zero-additional-budget policy. Keep both QA workflows manual-only after this checkpoint.
+- Do not touch `main`, merge, change GitHub Pages publishing source, or deploy without the user's explicit approval.
+
+---
+
 # Budget and testing policy update — 2026-12-05
 
 - User instruction: keep all MyToolX development, SEO, indexing, and QA work within a zero-additional-budget approach until the site earns revenue from AdSense.
