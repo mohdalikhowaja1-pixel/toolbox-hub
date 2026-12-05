@@ -3793,3 +3793,10 @@ Results:
 - Targeted re-fetch verified the localized fallback and that the two English feature strings are absent from both localized files. No CV layout, PDF generation, IDs, handlers, data processing or user-entered content behavior was changed.
 - This is source-level verification only. Browser preview and PDF rendering on the development build remain untested. The previous English CV content examples / broader translation QA findings are not marked fully cleared by this small correction.
 - Branch remains `multilingual-expansion`; no merge, production change, deployment or `main` update was performed.
+
+
+### Additional CV Maker dynamic-string review — Dec 5 2026
+- Reviewed the Spanish and French CV Maker dynamic experience/education form templates and preview generation logic.
+- Dynamic add/remove labels, placeholders, field labels, and confirmation copy in the inspected templates were localized. Corrected the Spanish clear-form confirmation to use proper opening punctuation (`¿Seguro que quieres borrar todos los datos del currículum?`); this is a dialog question, not a heading.
+- Re-fetched both localized pages and confirmed the translated preview fallback and structured feature labels remain present. The English `Your Name` fallback is absent from both localized pages.
+- This remains a focused CV Maker source review, not a full-page or all-56-language translation proofread. Browser rendering and PDF export on the development branch are still pending.
