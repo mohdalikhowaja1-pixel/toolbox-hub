@@ -72,6 +72,10 @@ test('CV Maker fields update preview, repeatable sections add, and PDF control i
     await page.evaluate(() => { window.__mytoolxPrintCalled = false; window.print = () => { window.__mytoolxPrintCalled = true; }; });
     await page.getByRole('button', { name: /save resume as pdf|guardar currículum como pdf|enregistrer le cv au format pdf/i }).click();
     expect(await page.evaluate(() => window.__mytoolxPrintCalled), path + ' PDF print handler').toBe(true);
+    await page.emulateMedia({ media: 'print' });
+    const pdf = await page.pdf();
+    expect(pdf.length, path + ' printable PDF output').toBeGreaterThan(1000);
+    await page.emulateMedia({ media: 'screen' });
   }
 });
 
@@ -137,5 +141,34 @@ test('primary pages are scanned for WCAG 2.1 A and AA accessibility issues', asy
       nodes: v.nodes.slice(0, 5).map(n => ({ target: n.target, summary: n.failureSummary }))
     }));
     console.log('AXE_REPORT ' + JSON.stringify({ path: item.path, violations }));
+  }
+});
+
+test('all Spanish page headings avoid the unwanted inverted opening question mark', async () => {
+  const fs = require('node:fs');
+  const files = fs.readdirSync('es').filter(file => file.endsWith('.html')).sort();
+  expect(files.length, 'Spanish HTML page inventory').toBe(56);
+  const flagged = [];
+  for (const file of files) {
+    const source = fs.readFileSync('es/' + file, 'utf8');
+    const headings = [...source.matchAll(/<h[1-6]\\b[^>]*>([\\s\\S]*?)<\\/h[1-6]>/gi)];
+    for (const heading of headings) {
+      const text = heading[1].replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').trim();
+      if (text.startsWith('¿')) flagged.push(file + ': ' + text);
+    }
+  }
+  expect(flagged, 'Spanish headings beginning with ¿').toEqual([]);
+});
+
+test('localized CV Maker structured data contains no known English feature remnants', async () => {
+  const fs = require('node:fs');
+  const knownEnglish = [
+    'Built-in quick proofreading for grammar and spelling',
+    'No sign-up required',
+    'Two-column layout; ATS parsing may vary by platform'
+  ];
+  for (const file of ['es/cv-maker.html', 'fr/cv-maker.html']) {
+    const source = fs.readFileSync(file, 'utf8');
+    for (const phrase of knownEnglish) expect(source, file + ' residual phrase: ' + phrase).not.toContain(phrase);
   }
 });
