@@ -1,3 +1,18 @@
+## Dec 5, 2026 — latest verified backlink checkpoint
+
+- Nav-AI published a MyToolX review/listing dated Oct 29, 2026. Its daily listing page surfaced in search. Treat this as a published editorial mention/discovery opportunity, but the exact outbound destination and HTML `rel` attributes have not been conclusively verified. Do not call it a confirmed dofollow backlink until inspected.
+- The Tool Directory: free standard listing submitted; awaiting manual review. Public listing not yet verified.
+- Ignlab Launch: submitted; publication not yet verified.
+- Prospects still not submitted: SaaSHub, AlternativeTo, Peerlist Launchpad, DevHunt and DevTools Daily. Check existing profiles and fit before any submission.
+- OpenSEO backlink overview could not run because organization credits were insufficient. Do not state a current backlink/referring-domain total from unavailable data.
+- Bing backlink report is unavailable until the Bing Webmaster API key is configured.
+- Search Console sitemap set: 168 URLs; latest snapshot 56 indexed, 93 unknown to Google, 18 discovered but not indexed, plus one separately classified tracker error. The sitemap downloaded with zero errors and zero warnings. Prioritize internal discovery and crawl time; avoid repeatedly inspecting or resubmitting unchanged URLs.
+- Release safety: backup branches created before publication. Pre-release production is preserved at `backup/production-before-seo-release-2026-12-05` (commit `8129cda4f8c74cefaf9099664a3bfe4bcfdfdbca`). Candidate snapshot is preserved at `backup/seo-release-candidate-2026-12-05` (commit `833540278c1e26e2052e41a8732d156cf548f365`). Development pre-update snapshot is `backup/development-before-dec-05-handover` (commit `63a08b43dd35350847e5161fc2ebcf0ae5293cd7`).
+- Static validator passed 168/168 pages on the candidate. Functional Fee Calculator smoke test passed in English, Spanish and French. Mobile/tablet visual testing remains unverified; no responsive layout changes were made.
+- No new outreach emails or directory submissions were sent during this checkpoint. Do not change a prospect's status without a confirmed submission/publication result.
+
+---
+
 ## Dec 4 10:12 PKT operational update
 
 - The six CV Maker / ATS guide copy corrections are now live on production and verified with fresh query-string fetches. GitHub Pages run `47271816306` succeeded on production commit `ffd4aadcb629f4142f1170d8278cb4c4d5e0a7c2`.
