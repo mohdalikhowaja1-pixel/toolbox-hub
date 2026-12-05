@@ -306,11 +306,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                 <div>
                     <label for="loanAmount" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Loan Principal Amount</label>
-                    <input type="number" id="loanAmount" oninput="calculateEMI()" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 500000" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                    <input type="number" id="loanAmount" oninput="calculateEMI()" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 500000" class="input-field w-full p-3.5 rounded-xl text-xs font-medium" onblur="this.reportValidity()">
                 </div>
                 <div>
                     <label for="loanRate" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Interest Rate (% P.A)</label>
-                    <input type="number" id="loanRate" oninput="calculateEMI()" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 8.5" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                    <input type="number" id="loanRate" oninput="calculateEMI()" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 8.5" class="input-field w-full p-3.5 rounded-xl text-xs font-medium" onblur="this.reportValidity()">
                 </div>
                 <div>
                     <label for="loanTenureType" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Tenure Type</label>
@@ -321,7 +321,7 @@
                 </div>
                 <div>
                     <label for="loanTenureVal" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Tenure Duration</label>
-                    <input type="number" id="loanTenureVal" oninput="calculateEMI()" min="0" step="1" inputmode="decimal" placeholder="e.g. 5" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                    <input type="number" id="loanTenureVal" oninput="calculateEMI()" min="0" step="1" inputmode="decimal" placeholder="e.g. 5" class="input-field w-full p-3.5 rounded-xl text-xs font-medium" onblur="this.reportValidity()">
                 </div>
             </div>
 
