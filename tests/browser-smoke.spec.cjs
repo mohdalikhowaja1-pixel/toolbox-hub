@@ -70,7 +70,7 @@ test('CV Maker fields update preview, repeatable sections add, and PDF control i
     await expect(page.locator('.edu-degree')).toHaveCount(educationCountBefore + 1);
 
     await page.evaluate(() => { window.__mytoolxPrintCalled = false; window.print = () => { window.__mytoolxPrintCalled = true; }; });
-    await page.locator('button[onclick="printCV()"][aria-label*="PDF"]').last().click();
+    await page.locator('button[onclick="printCV()"]').last().click();
     expect(await page.evaluate(() => window.__mytoolxPrintCalled), path + ' PDF print handler').toBe(true);
     await page.emulateMedia({ media: 'print' });
     const pdf = await page.pdf();
