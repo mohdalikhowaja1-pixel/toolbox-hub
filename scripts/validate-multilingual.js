@@ -234,6 +234,11 @@ for (const row of pageRows) {
   const canonical = links.find(x => attr(x, 'rel') === 'canonical');
   if (!canonical || attr(canonical, 'href') !== row.loc) fail(row.file + ': canonical mismatch');
   const metaTags = [...source.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+  for (const tag of metaTags) {
+    if ((tag.match(/"/g) || []).length % 2 !== 0 || /<meta\b/i.test(tag.slice(5))) {
+      fail(row.file + ': malformed meta tag or unclosed attribute quote');
+    }
+  }
   const ogUrl = metaTags.find(tag => (attr(tag, 'property') || '').toLowerCase() === 'og:url');
   const twitterUrl = metaTags.find(tag => (attr(tag, 'name') || '').toLowerCase() === 'twitter:url');
   if (!ogUrl || attr(ogUrl, 'content') !== row.loc) fail(row.file + ': Open Graph URL does not match canonical');
