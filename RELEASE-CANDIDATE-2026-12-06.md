@@ -132,3 +132,12 @@ This candidate remains on hold until the outstanding validation is completed wit
 
 - The strengthened validator has not yet been executed against the complete checked-out 168-page repository. Its new rules are implemented but their full-repository pass/fail result remains unverified.
 - Browser/Axe validation remains unexecuted. Live HTTP and production checks remain pending deployment approval.
+
+
+## Localized schema and metadata corrections — 2026-12-06
+
+- Compared the strengthened schema rules with the actual Spanish and French About pages. Found that both AboutPage nodes incorrectly pointed to the English URL and declared `inLanguage` as `en`, despite having localized page identifiers and content.
+- Corrected the Spanish AboutPage URL to `https://mytoolx.org/es/about.html` and its language to `es`.
+- Corrected the French AboutPage URL to `https://mytoolx.org/fr/about.html` and its language to `fr`.
+- Found Spanish and French Terms meta descriptions above the candidate's 170-character limit (171 and 175 characters respectively). Rewrote them concisely; verified current lengths are 127 and 121 characters.
+- Re-fetched all four changed pages after the commits. These corrections are source-level verified only; the full 168-page validator and browser/Axe suite remain unexecuted.
