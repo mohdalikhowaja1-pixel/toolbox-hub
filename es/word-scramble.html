@@ -66,52 +66,129 @@
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
     <!-- STRUCTURED DATA -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "Palabras desordenadas",
+      "url": "https://mytoolx.org/es/word-scramble.html",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "description": "Un juego gratuito de palabras desordenadas. Tienes 60 segundos para resolver tantas palabras como puedas. Sin registro y funciona íntegramente en tu navegador.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "Cómo jugar a Palabras desordenadas",
+      "description": "Resuelve palabras desordenadas en 60 segundos tocando o escribiendo las letras en el orden correcto.",
+      "step": [
         {
-          "@type": "WebApplication",
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Inicia el juego",
+          "text": "Pulsa Empezar juego para iniciar el temporizador de 60 segundos."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Lee las letras",
+          "text": "Verás las letras de una palabra real en un orden mezclado."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Forma la palabra",
+          "text": "Toca las letras o escríbelas con el teclado en el orden que creas que forma una palabra real."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Usa una pista o pasa",
+          "text": "Una pista revela una letra y cuesta 5 puntos. Pasar cuesta 10 puntos y te lleva a la siguiente palabra."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Comparte o vuelve a jugar",
+          "text": "Cuando se agote el tiempo, puedes compartir tu puntuación o jugar otra vez."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Palabras desordenadas es gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Es completamente gratuito. No requiere registro, descargas ni pagos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Funciona en teléfonos móviles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. El juego está diseñado primero para móviles, pero también funciona en tabletas y ordenadores. Puedes tocar las letras en una pantalla táctil o escribirlas con el teclado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Se guarda mi puntuación?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tu mejor puntuación se guarda en el almacenamiento local de tu navegador y el juego no la sube a ningún servidor. Las estadísticas básicas del sitio aún pueden procesar información de uso; consulta nuestra Política de privacidad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cuántas palabras incluye el juego?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hay más de 800 palabras de distintas longitudes. El juego mezcla el orden en cada ronda, por lo que rara vez verás la misma secuencia dos veces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puedo jugar más de una vez al día?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. No hay límite diario. Puedes jugar tantas rondas como quieras y cuando quieras."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Juegos",
+          "item": "https://mytoolx.org/#games"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "name": "Palabras desordenadas",
-          "url": "https://mytoolx.org/es/word-scramble.html",
-          "applicationCategory": "GameApplication",
-          "operatingSystem": "Any",
-          "description": "Un juego gratuito de palabras desordenadas. Tienes 60 segundos para resolver tantas palabras como puedas. Sin registro y funciona íntegramente en tu navegador.",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-        },
-        {
-          "@type": "HowTo",
-          "name": "Cómo jugar a Palabras desordenadas",
-          "description": "Resuelve palabras desordenadas en 60 segundos tocando o escribiendo las letras en el orden correcto.",
-          "step": [
-            {"@type": "HowToStep", "position": 1, "name": "Inicia el juego", "text": "Pulsa Empezar juego para iniciar el temporizador de 60 segundos."},
-            {"@type": "HowToStep", "position": 2, "name": "Lee las letras", "text": "Verás las letras de una palabra real en un orden mezclado."},
-            {"@type": "HowToStep", "position": 3, "name": "Forma la palabra", "text": "Toca las letras o escríbelas con el teclado en el orden que creas que forma una palabra real."},
-            {"@type": "HowToStep", "position": 4, "name": "Usa una pista o pasa", "text": "Una pista revela una letra y cuesta 5 puntos. Pasar cuesta 10 puntos y te lleva a la siguiente palabra."},
-            {"@type": "HowToStep", "position": 5, "name": "Comparte o vuelve a jugar", "text": "Cuando se agote el tiempo, puedes compartir tu puntuación o jugar otra vez."}
-          ]
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {"@type": "Question", "name": "Palabras desordenadas es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Es completamente gratuito. No requiere registro, descargas ni pagos."}},
-            {"@type": "Question", "name": "Funciona en teléfonos móviles?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El juego está diseñado primero para móviles, pero también funciona en tabletas y ordenadores. Puedes tocar las letras en una pantalla táctil o escribirlas con el teclado."}},
-            {"@type": "Question", "name": "Se guarda mi puntuación?", "acceptedAnswer": {"@type": "Answer", "text": "Tu mejor puntuación se guarda en el almacenamiento local de tu navegador y el juego no la sube a ningún servidor. Las estadísticas básicas del sitio aún pueden procesar información de uso; consulta nuestra Política de privacidad."}},
-            {"@type": "Question", "name": "Cuántas palabras incluye el juego?", "acceptedAnswer": {"@type": "Answer", "text": "Hay más de 800 palabras de distintas longitudes. El juego mezcla el orden en cada ronda, por lo que rara vez verás la misma secuencia dos veces."}},
-            {"@type": "Question", "name": "Puedo jugar más de una vez al día?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. No hay límite diario. Puedes jugar tantas rondas como quieras y cuando quieras."}}
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/"},
-            {"@type": "ListItem", "position": 2, "name": "Juegos", "item": "https://mytoolx.org/#games"},
-            {"@type": "ListItem", "position": 3, "name": "Palabras desordenadas", "item": "https://mytoolx.org/es/word-scramble.html"}
-          ]
+          "item": "https://mytoolx.org/es/word-scramble.html"
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {
