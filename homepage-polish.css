@@ -1,0 +1,123 @@
+/* MyToolX homepage visual refinement
+   Inspired by Impeccable's hierarchy, restraint and accessibility principles.
+   Homepage-only selectors; existing brand colours and page functionality remain intact. */
+
+.homepage-hero {
+  position: relative;
+  isolation: isolate;
+  max-width: 58rem;
+  margin: 1.5rem auto 2.5rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--card-border);
+  border-radius: 1.75rem;
+  background: linear-gradient(145deg, rgba(79, 70, 229, 0.075), var(--card) 54%, rgba(16, 185, 129, 0.055));
+  box-shadow: 0 18px 48px -38px rgba(15, 23, 42, 0.42);
+}
+
+html[data-theme="dark"] .homepage-hero {
+  background: linear-gradient(145deg, rgba(99, 102, 241, 0.16), var(--card) 56%, rgba(52, 211, 153, 0.075));
+  box-shadow: 0 18px 48px -38px rgba(0, 0, 0, 0.8);
+}
+
+.home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  border-radius: 999px;
+  background: rgba(79, 70, 229, 0.08);
+  color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.075em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.homepage-hero h1 {
+  max-width: 18ch;
+  margin-inline: auto;
+  font-size: clamp(2rem, 4.8vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.homepage-hero .home-subtitle {
+  margin-top: 0.9rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.45;
+}
+
+.homepage-hero .home-intro {
+  max-width: 44rem;
+  margin-inline: auto;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.homepage-hero #globalSearchInput {
+  min-height: 3.35rem;
+  border-radius: 1rem;
+  border-color: var(--card-border);
+  box-shadow: 0 8px 22px -18px rgba(15, 23, 42, 0.5);
+}
+
+.homepage-hero #globalSearchInput:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16), 0 10px 24px -18px rgba(15, 23, 42, 0.55);
+}
+
+#categoryTabsContainer button {
+  min-height: 2.5rem;
+  border: 1px solid var(--card-border);
+  padding-inline: 1rem;
+}
+
+#toolsGrid .card-3d-btn {
+  height: auto;
+  min-height: 8.5rem;
+  padding: 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 1.1rem;
+  box-shadow: 0 7px 20px -18px rgba(15, 23, 42, 0.55);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+#toolsGrid .card-3d-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: 0 17px 30px -22px rgba(79, 70, 229, 0.5);
+}
+
+#toolsGrid .card-3d-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .homepage-hero {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    border-radius: 1.35rem;
+  }
+
+  #toolsGrid .card-3d-btn {
+    min-height: 8.25rem;
+    padding: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #toolsGrid .card-3d-btn {
+    transition: none;
+  }
+
+  #toolsGrid .card-3d-btn:hover {
+    transform: none;
+  }
+}
