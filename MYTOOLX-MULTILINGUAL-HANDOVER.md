@@ -4123,3 +4123,13 @@ Results:
 - Re-fetched all 56 Spanish HTML pages on the release candidate: zero remaining `¿` characters.
 - No page structure, IDs, event handlers, calculations or other surrounding content was changed by this cleanup.
 - This is static source verification only; browser regression and full release validation remain outstanding.
+
+
+### Release candidate inventory and contrast checks — 2026-12-06
+
+- The scoped release candidate now contains the Premium/Terms/schema/accessibility corrections plus the Spanish punctuation cleanup. Its changed-file set is intentionally limited to the 16 existing content/style files and 31 Spanish HTML pages, plus its release note.
+- Candidate sitemap inventory: 168 unique URLs, 56 per language, all target files exist in the branch tree, no duplicate URLs and four alternate declarations per sitemap URL.
+- All 56 Spanish HTML pages on the candidate were re-fetched after cleanup: zero remaining `¿` characters.
+- Static contrast calculations for the candidate: white on amber default 5.02:1 and hover 7.09:1; white on green default 5.48:1 and hover 7.68:1; dark red on white 8.31:1; dark indigo on indigo-50 8.88:1.
+- These are not a full browser/axe pass. The manual-only Playwright workflow remains unrun pending explicit approval.
+- No PR, merge, deployment, publishing-branch edit, Pages setting change or `main` edit has occurred.
