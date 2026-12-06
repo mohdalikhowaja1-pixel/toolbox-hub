@@ -1,0 +1,44 @@
+name: Temporary scoped release verification
+
+on:
+  push:
+    branches:
+      - release-audit-fixes-2026-12
+
+permissions:
+  contents: read
+
+jobs:
+  release-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out scoped release candidate
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Axe
+        run: npm install --no-save --package-lock=false @playwright/test @axe-core/playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Validate sitemap XML
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml'); print('sitemap.xml is well-formed')"
+      - name: Run full 168-page static and metadata/schema validation
+        run: node scripts/validate-multilingual.js
+      - name: Start local static server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/mytoolx-http.log 2>&1 &
+          echo $! > /tmp/mytoolx-http.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              echo "Local server is ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/mytoolx-http.log
+          exit 1
+      - name: Run Playwright and Axe browser regression
+        run: npx playwright test tests/browser-smoke.spec.cjs --reporter=list --workers=1
