@@ -4025,3 +4025,18 @@ Results:
 - The exact AdSense rejection reason is unavailable in Gmail; inspect AdSense > Sites > mytoolx.org and record the specific issue labels before requesting another review.
 - Keep all GitHub Actions workflows manual-only. Do not run workflows or use paid browser automation without explicit approval.
 - No production, `main`, publishing branch, or live website change was made in this audit.
+
+
+## Blog collection structured-data refinement — 2026-12-06
+
+- Reviewed the live SEO audit's low-severity blog collection recommendations against the actual JSON-LD source on the English, Spanish and French blog listing pages.
+- Found that each CollectionPage used `hasPart` containing 24 stub `Article` objects with only a URL. These stubs lacked the article headline, publication date and image data and were not appropriate representations of full Article entities on a listing page.
+- Corrected `blog.html`, `es/blog.html` and `fr/blog.html` on `multilingual-expansion`: replaced the 24 incomplete Article stubs with a properly structured `mainEntity` ItemList containing 24 ordered ListItem entries and their real article URLs. Preserved all 24 destinations and page content.
+- Static verification passed for all three JSON-LD blocks: valid JSON parse, CollectionPage retained, no stub `hasPart` Article objects, ItemList contains exactly 24 ListItems, positions 1–24 are sequential and each entry has a URL.
+- Commits:
+  - English: `5ad74837ceb09b07420dcd5ed12578ac07a522d2`
+  - Spanish: `a0a83fd705dd765aa070d82a5ca8df21d8f6edeb`
+  - French: `1d59807637a866e6db1c2a18cd4808438d2e79ad`
+- The live audit also flagged Article `image` recommendations on individual article pages. Inspection found those pages currently have no in-content image elements and use the same generic social-sharing image. A generic site-wide image was not copied into every Article schema, because it would be misleading and would not be a genuine representative article image. This remains an optional content enhancement: create/use relevant article-specific images before adding Article image properties.
+- Title and description length recommendations were not bulk-shortened. Each requires query-intent and page-copy review to avoid damaging search relevance or truncating important keywords.
+- No Actions workflow run, deployment, merge, publishing branch change or `main` modification was performed.
