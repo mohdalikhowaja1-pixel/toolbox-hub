@@ -45,10 +45,11 @@ function validateSchemaDocument(document, file, blockIndex) {
   });
   if (!nodes.length) fail(file + ': JSON-LD block ' + blockIndex + ' contains no typed schema nodes');
   const language = file.startsWith('es/') ? 'es' : file.startsWith('fr/') ? 'fr' : 'en';
+  const expectedPageUrl = BASE + (file === 'index.html' ? '/' : file.endsWith('/index.html') ? '/' + file.slice(0, -'index.html'.length) : '/' + file);
   for (const { object, types } of nodes) {
     if (types.includes('Article') || types.includes('BlogPosting')) {
       const pageUrl = object.url || object.mainEntityOfPage?.['@id'] || object.mainEntityOfPage;
-      if (!object.headline || !object.author || !object.datePublished || !object.dateModified || !pageUrl || object.inLanguage !== language) fail(file + ': Article/BlogPosting schema missing headline, author, dates, page URL or correct inLanguage');
+      if (!object.headline || !object.author || !object.datePublished || !object.dateModified || pageUrl !== expectedPageUrl || object.inLanguage !== language) fail(file + ': Article/BlogPosting schema missing headline, author, dates, canonical page URL or correct inLanguage');
     }
     if (types.includes('BreadcrumbList')) {
       const items = object.itemListElement;
@@ -56,13 +57,19 @@ function validateSchemaDocument(document, file, blockIndex) {
     }
     if (types.includes('CollectionPage')) {
       const list = object.mainEntity, items = list && list.itemListElement;
-      if (!object.name || !object.url || object.inLanguage !== language || !list || !schemaTypesOf(list).includes('ItemList') || !Array.isArray(items) || !items.length) fail(file + ': CollectionPage requires name, URL, correct language and a non-empty ItemList mainEntity');
+      if (!object.name || object.url !== expectedPageUrl || object.inLanguage !== language || !list || !schemaTypesOf(list).includes('ItemList') || !Array.isArray(items) || !items.length) fail(file + ': CollectionPage requires name, canonical URL, correct language and a non-empty ItemList mainEntity');
       if (file === 'premium.html' || file === 'es/premium.html' || file === 'fr/premium.html') {
         if (nodes.some(node => node.types.includes('Product') || node.types.includes('Offer'))) fail(file + ': Premium enquiry showcase must not use Product or Offer types');
         if (items && items.some(item => !schemaTypesOf(item).includes('ListItem') || !item.item || !schemaTypesOf(item.item).includes('Thing') || !item.item.name || !item.item.description)) fail(file + ': Premium ItemList entries must describe named Things with descriptions');
       }
     }
-    if (types.includes('WebPage') || types.includes('AboutPage')) if (!object.name || !object.url || object.inLanguage !== language) fail(file + ': WebPage schema missing name, URL or correct inLanguage');
+    if (types.includes('WebPage') || types.includes('AboutPage')) if (!object.name || object.url !== expectedPageUrl || object.inLanguage !== language) fail(file + ': WebPage schema missing name, canonical URL or correct inLanguage');
+    if (types.includes('ItemList')) {
+      const entries = object.itemListElement;
+      const positions = Array.isArray(entries) ? entries.map(item => Number(item.position)) : [];
+      if (!Array.isArray(entries) || !entries.length || entries.some(item => !schemaTypesOf(item).includes('ListItem') || !(item.item || item.url)) || new Set(positions).size !== positions.length || positions.some((position, index) => !Number.isInteger(position) || position !== index + 1)) fail(file + ': ItemList must contain ordered, uniquely positioned ListItem entries with item or URL targets');
+      if (object.numberOfItems !== undefined && object.numberOfItems !== entries.length) fail(file + ': ItemList numberOfItems does not match its entries');
+    }
     if (types.includes('WebSite') && (!object.name || !object.url)) fail(file + ': WebSite schema missing name or URL');
     if (types.includes('Organization') && !object.name) fail(file + ': Organization schema missing name');
   }
