@@ -141,3 +141,19 @@ This candidate remains on hold until the outstanding validation is completed wit
 - Corrected the French AboutPage URL to `https://mytoolx.org/fr/about.html` and its language to `fr`.
 - Found Spanish and French Terms meta descriptions above the candidate's 170-character limit (171 and 175 characters respectively). Rewrote them concisely; verified current lengths are 127 and 121 characters.
 - Re-fetched all four changed pages after the commits. These corrections are source-level verified only; the full 168-page validator and browser/Axe suite remain unexecuted.
+
+
+## Final source-review batch — 2026-12-06
+
+- Re-fetched the corrected Spanish and French About and Terms pages. The localized AboutPage canonical URLs now match their page paths; Spanish/French Terms meta descriptions are 127/121 characters, below the 170-character limit.
+- Rechecked the JavaScript parser syntax for `scripts/validate-multilingual.js`: pass. Rechecked parser syntax for `tests/browser-smoke.spec.cjs`: pass.
+- Reviewed the nine Playwright test cases. They cover six representative homepage/CV Maker pages, language-switcher destinations, CV Maker preview/repeatable sections/print output, local request failures, theme persistence, responsive overflow at five widths, Axe WCAG 2.1 A/AA scans, Spanish heading punctuation, and known English remnants in localized CV Maker schema.
+- Re-fetched the two candidate workflows and confirmed both contain `workflow_dispatch` only, with no `push` or `schedule` trigger. No workflow was run or dispatched.
+- Current candidate head after this batch: `c931c96150f05d0b6e0cd77a667b9004fc55f6ef`.
+
+### Still not verified
+
+- The Node static validator has not been executed against the complete 168-page repository because this review environment does not provide a checked-out working tree and repository cloning is unavailable. Parser syntax is not a substitute for execution.
+- The full metadata-length distribution across all 168 pages remains unmeasured; only the four corrected localized pages and representative page samples have been checked directly.
+- Playwright and Axe have not been run. Their source syntax is valid, but runtime selectors, browser behavior, and accessibility results remain unverified.
+- Live HTTP, Search Console, indexing, and deployment checks remain pending. No production branch, `main`, Pages setting, or live site was changed.
