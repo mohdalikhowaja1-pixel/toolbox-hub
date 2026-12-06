@@ -63,7 +63,17 @@ function validateSchemaDocument(document, file, blockIndex) {
         if (items && items.some(item => !schemaTypesOf(item).includes('ListItem') || !item.item || !schemaTypesOf(item.item).includes('Thing') || !item.item.name || !item.item.description)) fail(file + ': Premium ItemList entries must describe named Things with descriptions');
       }
     }
-    if (types.includes('WebPage') || types.includes('AboutPage')) if (!object.name || object.url !== expectedPageUrl || object.inLanguage !== language) fail(file + ': WebPage schema missing name, canonical URL or correct inLanguage');
+    if (types.includes('AboutPage')) {
+      if (!object.name || object.url !== expectedPageUrl || object.inLanguage !== language) fail(file + ': AboutPage schema missing name, canonical URL or correct inLanguage');
+    }
+    if (types.includes('WebPage')) {
+      // A WebPage used only as mainEntityOfPage may be a valid reference node
+      // containing @id only. Validate its target without requiring descriptive fields.
+      const pageReference = object.url || object['@id'];
+      const referenceUrl = typeof pageReference === 'string' ? pageReference.split('#')[0] : null;
+      if (referenceUrl !== expectedPageUrl) fail(file + ': WebPage schema has an incorrect page reference');
+      if (object.url && (!object.name || object.inLanguage !== language)) fail(file + ': full WebPage schema missing name or correct inLanguage');
+    }
     if (types.includes('ItemList')) {
       const entries = object.itemListElement;
       const positions = Array.isArray(entries) ? entries.map(item => Number(item.position)) : [];
