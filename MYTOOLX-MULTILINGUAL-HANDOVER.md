@@ -4089,3 +4089,28 @@ Results:
 - This is a source-level correction, not a browser/axe pass. The manual-only Playwright workflow was NOT run. Do not claim the full accessibility audit has passed until a future approved browser/axe re-run confirms the computed styles.
 - No tool/game logic, page layout, language routing, sitemap, canonical, hreflang, `main`, publishing branch, GitHub Pages settings or production deployment was changed.
 - Release planning remains a minimal, separately reviewed patch from `safe-maintenance-audit`; the two branch histories are heavily diverged, so never merge the full `multilingual-expansion` branch.
+
+
+## Premium structured-data localization and release-candidate preparation — 2026-12-06
+
+- Continued on `multilingual-expansion`; `visual-seo-v2` remains a separate comparison branch and was not changed.
+- Localized the Spanish and French Premium CollectionPage JSON-LD descriptions and all five item descriptions. The Excel bundle item name is now localized in both languages. This removes remaining English-only descriptions from the collection schema.
+- Development commits:
+  - `es/premium.html`: `8d3f1f8ef3d8d69772382b8d98ab9ca84bab9c37`
+  - `fr/premium.html`: `c36fbbbfaced4d2d44c05e8bf799440173635069`
+- Prepared a separate release candidate branch `release-audit-fixes-2026-12`, created from the publishing branch `safe-maintenance-audit` at `833540278c1e26e2052e41a8732d156cf548f365`. This is a scoped candidate only; the publishing branch itself has not been changed.
+- Candidate changes currently cover:
+  - `styles.css` plus the English, Spanish and French homepages: accessible amber and green CTA shades.
+  - English, Spanish and French CV Maker pages: contrast-safe danger, proofread and referral CTA styles.
+  - English, Spanish and French Premium pages: showcase/enquiry copy, indicative-price labels, email enquiry actions, updated metadata and CollectionPage/ItemList/Thing structured data; no Product or Offer markup.
+  - English, Spanish and French Terms pages: no direct checkout, individually agreed email terms, digital-only delivery, no physical shipping, and no-refund policy subject to mandatory consumer rights.
+  - English, Spanish and French blog listing pages: CollectionPage mainEntity ItemList with 24 ordered ListItem URLs instead of incomplete Article stubs.
+- Release-candidate static checks:
+  - Premium pages: two valid JSON-LD blocks each; zero Product and zero Offer types; zero Buy Now/one-time purchase/crossed-out-price wording; six email enquiry links per page; indicative-price labels present; one canonical and one H1 each.
+  - Blog listing pages: valid JSON-LD; CollectionPage and ItemList present; exactly 24 ItemList entries each; one canonical, one H1 and four hreflang links each.
+  - Terms pages: one canonical, one H1 and four hreflang links each; corrected business-model and refund sections present.
+  - Homepages and CV Maker pages: custom accessibility classes and CSS rules present; one canonical and one H1 each. Static contrast calculations for white on the amber CTA are 5.02:1 (default) and 7.09:1 (hover).
+- These checks are source-level only. The current release candidate has NOT passed a fresh full 168-page validator, browser/Playwright/axe regression, complete all-tool runtime checks, live HTTP checks or native editorial proofreading. Do not claim full QA or WCAG conformance.
+- No GitHub Actions workflow was run; workflows remain manual-only. No PR was opened, no merge/deployment/publishing-source change was performed, and `main` was not touched.
+- Branches are heavily diverged. Never merge `multilingual-expansion` wholesale into `safe-maintenance-audit`; review only the scoped release candidate.
+- Before any production release, request the owner's explicit approval. A single manual-only browser/axe run should be requested separately because the owner previously asked to avoid workflow-triggered failure-email noise.
