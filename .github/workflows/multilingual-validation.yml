@@ -1,9 +1,6 @@
 name: Multilingual static validation
 
 on:
-  push:
-    branches:
-      - seo-release-dec-2026
   workflow_dispatch:
 
 jobs:
