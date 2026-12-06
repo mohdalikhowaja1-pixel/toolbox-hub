@@ -4065,3 +4065,10 @@ Results:
   - Spanish Terms: 149023c5ee4a1c6e070fe32c0b1bf1eb92c88d35, followed by navigation-label refinement d5e7fceb05115a130bfd8b81f091731a87e6a4fb.
   - French Terms: 8cb2dbccf947fce0c886bd73daecf5f54f45c693, followed by navigation-label refinement 8282c5e85aa932078d279879c43afc1e086bd94d.
 - Source edits only on multilingual-expansion. Final static re-fetch/consistency validation is pending at the time this note is written. No Actions workflow was run, no merge/deployment/Pages source change was performed, and main and safe-maintenance-audit were not modified.
+
+
+### Follow-up static verification — 2026-12-06
+- Re-fetched all six updated pages from the development branch after the edits.
+- Premium pages: 2 JSON-LD blocks per language parse as valid JSON; five email-enquiry CTAs remain on each page; no old “Buy Now” CTA, one-time-purchase wording, limited-time discount badge or crossed-out comparison price remains in the inspected Premium page source. Indicative-price labels are present for all five showcased items. Prefilled email links now ask for details and confirmation of final scope, price, payment arrangements and digital delivery.
+- Terms pages: 1 JSON-LD block per language parses as valid JSON; each page contains the no-refund policy, confirms no monetary refunds subject to non-waivable applicable law, states no physical shipping, and explains that final price and terms are agreed by email.
+- This was source-level/static verification only. No browser rendering, legal review, payment flow test, workflow run, merge or production deployment was performed. No production branch or main was changed.
