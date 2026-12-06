@@ -188,7 +188,7 @@ test('localized CV Maker social and structured-data URLs match each page canonic
     expect(source, file + ' Open Graph URL').toContain('<meta property="og:url" content="' + canonical + '">');
     expect(source, file + ' Twitter URL').toContain('<meta name="twitter:url" content="' + canonical + '">');
 
-    const jsonLd = [...source.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g)]
+    const jsonLd = [...source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .map(match => JSON.parse(match[1]));
     const application = jsonLd.find(item => item['@type'] === 'WebApplication');
     const breadcrumbs = jsonLd.find(item => item['@type'] === 'BreadcrumbList');
