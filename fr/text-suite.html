@@ -61,36 +61,62 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX : compteur de mots et de caractères",
+      "url": "https://mytoolx.org/fr/text-suite.html",
+      "description": "Comptez les mots, caractères et phrases en ligne, estimez le temps de lecture et convertissez la casse.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX : compteur de mots et de caractères",
-          "url": "https://mytoolx.org/fr/text-suite.html",
-          "description": "Comptez les mots, caractères et phrases en ligne, estimez le temps de lecture et convertissez la casse.",
-          "applicationCategory": "EducationalApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Suite de texte et de mots", "item": "https://mytoolx.org/fr/text-suite.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Suite de texte et de mots",
+          "item": "https://mytoolx.org/fr/text-suite.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cet outil enregistre-t-il mon texte sur un serveur ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Le comptage des mots et les conversions de casse sont effectués localement dans votre navigateur, et cet outil n’envoie pas le texte saisi à un serveur. Les statistiques générales du site peuvent toutefois traiter des données d’utilisation ; consultez notre Politique de confidentialité."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Cet outil enregistre-t-il mon texte sur un serveur ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Le comptage des mots et les conversions de casse sont effectués localement dans votre navigateur, et cet outil n’envoie pas le texte saisi à un serveur. Les statistiques générales du site peuvent toutefois traiter des données d’utilisation ; consultez notre Politique de confidentialité." } },
-            { "@type": "Question", "name": "Comment le temps de lecture estimé est-il calculé ?", "acceptedAnswer": { "@type": "Answer", "text": "Le temps de lecture est calculé sur la base d’une vitesse moyenne standard de 200 mots par minute." } }
-          ]
+          "@type": "Question",
+          "name": "Comment le temps de lecture estimé est-il calculé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le temps de lecture est calculé sur la base d’une vitesse moyenne standard de 200 mots par minute."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {
