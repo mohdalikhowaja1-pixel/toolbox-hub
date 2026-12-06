@@ -4248,3 +4248,32 @@ Results:
 - No other page-level schema URL mismatch or explicit `inLanguage` mismatch was found in the 168-page pass. Root Website/Organization references and localized blog index ItemList entries were treated according to their schema role; root organization/site references are not inherently errors.
 - Article schema URL and `inLanguage` validation remains covered by the existing validator for all 24 article triplets. All JSON-LD blocks in the 168-page pass parsed successfully.
 - Still pending: global duplicate-title/description analysis; schema required-property checks by type; FAQPage question/answer parity against visible page content; image/object URL and breadcrumb middle-level destination review; final metadata and breadcrumb corrections. No source HTML changes have yet been made for these findings.
+
+
+# Release update — 2026-12-06
+
+## Publishing branch update
+- User explicitly authorized release after verification.
+- Scoped PR #9 from release-audit-fixes-2026-12 was merged into the documented GitHub Pages publishing branch safe-maintenance-audit.
+- Merge commit: 13fec4a3a8a3f8556aa6682a17abec66ca07b038.
+- Publishing branch was exactly at the candidate's recorded base commit before merge; no intervening production-branch commits were present.
+- The full multilingual-expansion development branch was not merged. The main branch and GitHub Pages settings were not changed.
+- PR was squash-merged; the temporary release-verification workflow was removed before merge. Existing manual-only workflows remain unchanged.
+
+## Final release verification
+- Full static validation passed for all 168 sitemap pages: 56 English, 56 Spanish and 56 French.
+- Sitemap XML validation passed.
+- Static checks include page inventory, canonical and hreflang parity, metadata syntax, Open Graph/Twitter canonical URL parity, JSON-LD syntax and localized schema/breadcrumb targets.
+- Corrected 63 localized breadcrumb home targets, four localized breadcrumb current-page targets, Spanish/French Grammar Checker schema/social URLs, Giveaway Twitter URL metadata, and localized game breadcrumb category targets.
+- Repaired 24 malformed localized meta-description tags and strengthened the validator to reject unclosed meta attribute quotes and nested meta tags.
+- Corrected homepage contrast/accessibility labels and CV Maker accessible names without changing the PDF print handler or app/game logic.
+- Localized all six CV Maker WebApplication featureList entries in Spanish and French.
+- GitHub Actions run 47656758098 passed: 9/9 Playwright tests. Axe reported zero WCAG 2.1 A/AA violations on six representative pages: EN/ES/FR homepages and EN/ES/FR CV Maker pages.
+- Browser tests covered language switching, CV Maker input/section/PDF behavior, responsive overflow, runtime errors/local assets, theme persistence, accessibility, Spanish heading punctuation and localized CV Maker schema remnants.
+- Browser coverage is representative on six pages; static validation covers all 168 pages. Do not describe all 168 pages as individually browser-tested.
+
+## Google indexing follow-up
+- Search Console sitemap inspection/submission was not completed in this release step. The connected GSC Wizard tool returned payment_required because its trial/subscription is inactive; do not retry until the user renews access.
+- Direct live-site HTTP verification was also unavailable from this environment. The publishing branch source is updated, but the public CDN response and completed GitHub Pages publication still need confirmation.
+- After live publication is confirmed, check the existing Search Console sitemap status, resubmit https://mytoolx.org/sitemap.xml if needed, then prioritize URL inspection for the English/Spanish/French homepages and key pages. Avoid repeatedly inspecting URLs already checked and conserve the daily quota.
+- Backlink work remains deferred until the live indexing baseline is reviewed.
