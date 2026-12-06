@@ -3982,3 +3982,46 @@ Results:
 - Do not add fabricated reviews, aggregate ratings, GTINs, brand identifiers, shipping details or return policies. If MyToolX later creates individual product detail pages, add Product structured data only when it accurately matches visible page content and the real purchase/fulfilment terms.
 - No GitHub Actions workflow was run. No merge, deployment, publishing-source change or main-branch change was made.
 
+
+
+## Google Search Console, Gmail and release-readiness audit — 2026-12-06
+
+### Live Search Console review
+- Read-only review performed for the connected URL-prefix property `https://mytoolx.org/`.
+- Submitted sitemap: `https://mytoolx.org/sitemap.xml`; 168 submitted URLs; last downloaded 2026-12-04; 0 sitemap errors and 0 warnings.
+- Live on-page audit completed for all 168 sitemap URLs in seven batches (25 + 25 + 25 + 25 + 25 + 25 + 18). The audit reported 168 indexable pages and 0 critical, 0 high and 0 medium issues. It reported 139 low-severity recommendations, primarily missing Article `image` properties, collection-page `hasPart` Article stubs without recommended fields, and overlong title/meta-description values that may be truncated. These are recommendations, not critical indexing failures. The audit is a live crawl snapshot, not proof that every page is indexed by Google.
+- Indexing Tracker snapshot: 168 URLs; 56 indexed; 111 not indexed; 1 tracker error; 0 pending; 0 warnings. Coverage breakdown: 56 submitted and indexed, 18 discovered but not indexed, 94 unknown to Google. The 30-day report records 112 URLs never crawled, 56 newly indexed and 0 lost pages; health score 47/100. This is a young tracker created on 2026-12-01, so its health score is not a Google quality score.
+- The one tracker error is `https://mytoolx.org/fr/blog-content-outline.html`. Its stored inspection says "URL is unknown to Google"; the live on-page audit fetched it as indexable and found only a low Article-image recommendation. No broken-page defect has been confirmed. Do not spend another URL Inspection request on it without first checking quota and a clear reason.
+- Google email says validation for "Crawled - currently not indexed" is in progress for two pages (message dated 2026-12-03). An earlier validation confirmed one "Discovered - currently not indexed" page fixed. A separate validation for "Alternative page with proper canonical tag" had some pages still affected; this status is normally intentional when a duplicate URL correctly points to its canonical. Do not remove correct canonical tags merely to clear that status.
+- No new URL Inspection requests were made. No sitemap resubmission was made.
+
+### Google structured-data alerts and branch comparison
+- Gmail contains two new Search Console non-critical structured-data notices dated 2026-12-06:
+  - Merchant listings: missing `hasMerchantReturnPolicy`, global identifier and `shippingDetails`.
+  - Product snippets: missing `review` and `aggregateRating`.
+- Root cause remains the Premium collection's five list entries incorrectly marked as standalone Products with Offers. The safe correction already exists on `multilingual-expansion` in `premium.html`, `es/premium.html` and `fr/premium.html`: use generic collection items and remove the Offer markup, without inventing product reviews, ratings, identifiers, shipping or return terms.
+- The correction is NOT on the designated publishing branch. `safe-maintenance-audit` still has five Product and five Offer types in each of its three Premium pages. The development branch has zero Product and zero Offer types in the corresponding JSON-LD blocks.
+- Branch state checked on 2026-12-06:
+  - `multilingual-expansion`: `6d69fbf3a5edc6d484b0ed6cea45d8628c4caf1f`.
+  - `safe-maintenance-audit` (identified as live publishing branch in the project handover): `833540278c1e26e2052e41a8732d156cf548f365`.
+  - These branches are diverged: development is 2,548 commits ahead and 212 behind the publishing branch. Do NOT merge the full development branch or attempt a wholesale fast-forward. Prepare a minimal, reviewed release patch only after the release audit and explicit approval.
+  - `main` remains at `cf9651644ae5987dd85d5a9d628c2fbc4ede59cd` with a 56-URL English-only sitemap. Do not touch `main`.
+- No merge, deployment, publishing-source change, branch update or GitHub Actions workflow run was performed during this audit.
+
+### Gmail review
+- Searched all messages from Google Search Console and AdSense over the last 365 days.
+- Search Console notices found for MyToolX: two non-critical structured-data alerts; indexing validation in progress; one successful "Discovered - currently not indexed" validation; one incomplete "Alternative page with proper canonical tag" validation; one new indexing reason; the generative-AI control confirmation; Search Console onboarding and traffic-monitoring notices.
+- The generative-AI control email confirms the site is allowed to appear in Search generative AI features. It is not an error.
+- AdSense: the latest MyToolX site review email (2026-10-28) says the site is not ready to show ads and asks the owner to review the Sites page. The email does NOT include the exact rejection reason. The older rejection email is for `mali1.pythonanywhere.com`, not MyToolX. The AdSense dashboard's exact policy/review findings are still required before an AdSense-specific remediation can be completed.
+- One Bing email mentioning crawl politeness refers to `www.website.com`, not MyToolX; it is unrelated.
+- No Search Console manual-action or security-issue alert was found in the searched Gmail messages. The connected Search Console reporting API used here does not expose the Manual Actions or Security Issues report status, so those two UI reports remain unverified.
+- Merchant Center is not linked to the connected GSC Wizard account for MyToolX; the product-listing status tool returned `notConfigured: no_account`. Do not claim a Merchant Center feed audit has passed.
+
+### Release recommendation and remaining blockers
+- Do not deploy yet. The Premium structured-data correction is development-only and has not been validated by Google on production.
+- The live on-page audit found no critical/high/medium findings, but the 139 low recommendations need a source-level triage. Do not apply generic or fabricated metadata to clear warnings; use only real representative images and accurate content.
+- The tracker shows 111 URLs not indexed and 112 never crawled. This is not automatically a launch blocker or a technical defect, but the localized pages need continued crawl/discovery monitoring after any approved release.
+- Full native-level proofreading of all 112 translated pages, all-app runtime regression, and development-branch final validation remain incomplete as already noted above.
+- The exact AdSense rejection reason is unavailable in Gmail; inspect AdSense > Sites > mytoolx.org and record the specific issue labels before requesting another review.
+- Keep all GitHub Actions workflows manual-only. Do not run workflows or use paid browser automation without explicit approval.
+- No production, `main`, publishing branch, or live website change was made in this audit.
