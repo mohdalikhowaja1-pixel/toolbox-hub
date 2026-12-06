@@ -72,3 +72,11 @@ The Playwright workflow is manual-only and has not been run for this candidate. 
 ## Release gate
 
 Do not merge or deploy this candidate until the owner explicitly approves. Once QA is complete, present the exact changed-file list, validation results and deployment target for final approval.
+
+
+## Spanish punctuation cleanup added — 2026-12-06
+
+- Rechecked all 56 Spanish HTML pages on the publishing-base candidate. The old publishing source contained 169 occurrences of the unwanted `¿` character across 31 pages.
+- Removed only the `¿` character from those 31 files; surrounding text and source logic were left unchanged.
+- Re-fetched and checked all 56 Spanish HTML pages after the edits: **zero remaining occurrences**.
+- This is source-level verification; it does not replace browser testing or native-language proofreading.
