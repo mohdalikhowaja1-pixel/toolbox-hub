@@ -1,3 +1,30 @@
+# Live release reconciliation — 2026-12-06
+
+## Source-of-truth comparison
+- Read this handover and `MULTILINGUAL-SEO-PLAN.md` on `multilingual-expansion`, then checked the GitHub publishing branch and merged release PR history.
+- GitHub Pages publishing branch: `safe-maintenance-audit`.
+- Latest documented publishing-branch merge: PR #9, squash merge commit `13fec4a3a8a3f8556aa6682a17abec66ca07b038`. PR #9 was merged into `safe-maintenance-audit`; the full `multilingual-expansion` branch was not merged. `main` and Pages settings were not changed.
+- PR #9 contains the scoped release fixes: 63 localized breadcrumb-home targets, four localized current-page breadcrumb targets, Spanish/French Grammar Checker schema/social URLs, Giveaway Twitter URL metadata, localized game breadcrumb category links, 24 malformed localized meta-description repairs, homepage/CV Maker accessibility corrections, Premium/Terms/schema corrections, localized CV Maker feature lists, and Spanish punctuation cleanup.
+- PR #9 release validation passed for all 168 sitemap pages (56 EN, 56 ES, 56 FR), sitemap XML, canonical/hreflang, metadata syntax, OG/Twitter URL parity and JSON-LD syntax. GitHub Actions run `47656758098` passed 9/9 Playwright tests; axe reported zero WCAG 2.1 A/AA violations on the six representative homepage/CV Maker pages. Do not describe all 168 pages as browser-tested.
+- PR #7 and earlier scoped release PRs are also recorded as merged in GitHub. Do not re-release their already merged changes.
+
+## Live-site confirmation recorded after the merge
+- A subsequent live-site smoke check confirmed the English, Spanish and French homepages, representative About and CV Maker pages, localized Blog/Premium pages, `robots.txt`, and the public sitemap are responding with the released multilingual structure and representative localized metadata.
+- The live sitemap lists 168 URLs. Representative canonical and reciprocal hreflang patterns were present on inspected pages.
+- This was a representative live smoke check, not an HTTP/indexability inspection of every one of the 168 URLs. The earlier release note's statement that live publication still needed confirmation is superseded by this checkpoint.
+
+## Deployment decision
+- **No confirmed completed code correction remains waiting for deployment from the audited release batch.** The scoped release-ready corrections were merged into the publishing branch and representative live pages were subsequently confirmed.
+- Do not merge or deploy `multilingual-expansion` wholesale. It is a separate, heavily diverged development branch and contains historical and unfinished work beyond the scoped release.
+- The 11 overlength titles and 49 overlength meta descriptions found in the metadata audit were reported as editorial optimization opportunities; the audit did not establish that a completed shortening batch was waiting to deploy. Keep them classified as open optimization work unless a later source correction and validation are recorded.
+- Search Console sitemap/indexing inspection and URL requests were not completed because the connected GSC tool returned `payment_required`. This is an external indexing follow-up, not a completed code change awaiting deployment.
+- Full browser regression of all 56 page families, all-168 live HTTP/indexability verification, full native-language proofreading, full schema-property/FAQ parity review, and Google indexing confirmation remain open. The 10/10 QA run documented elsewhere on the development branch was a representative six-page browser sample, not full-site browser certification.
+
+## Resume rule
+Use this reconciliation checkpoint first. Compare only new commits and new audit findings against `safe-maintenance-audit` and the live site. Do not repeat completed audits or re-release merged fixes. Update this file after each meaningful batch with exact paths, commit/run IDs, deployment status, and remaining blockers.
+
+---
+
 # Latest QA result — 2026-12-06
 
 # Release audit checkpoint — 2026-12-06 (source and sitemap review)
