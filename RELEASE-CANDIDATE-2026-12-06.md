@@ -94,3 +94,24 @@ Do not merge or deploy this candidate until the owner explicitly approves. Once 
   - Dark red `#991b1b` on white: 8.31:1
   - Dark indigo `#3730a3` on indigo-50 `#eef2ff`: 8.88:1
 - These are source/inventory and mathematical contrast checks, not a browser/axe accessibility pass.
+
+
+## GitHub source-level validation review — 2026-12-06
+
+- Confirmed the sitemap contains 168 unique URLs: 56 English, 56 Spanish and 56 French. All 168 URL blocks contain four alternate declarations (en, es, fr and x-default).
+- Reviewed the source validator. It iterates every sitemap URL and checks page-file presence, language, canonical, one title, one non-empty meta description, one H1, four HTML hreflang links, same-origin href/src targets, inline/local JavaScript syntax, language-switcher assets and cross-language IDs/function names/inline handlers/form names.
+- Extended the validator to parse every JSON-LD script block on every sitemap page. Blog article pages also receive semantic Article/BlogPosting canonical and inLanguage checks plus BreadcrumbList checks.
+- Reviewed the browser suite: nine Playwright tests cover six representative pages (three homepages and three CV Maker pages), language switching, CV Maker preview/repeatable sections/PDF printing, local request failures, theme persistence, responsive overflow, Axe scans and Spanish heading punctuation.
+- Corrected the Axe assertion so every WCAG 2.1 A/AA violation, including color contrast, fails the test instead of being reported but ignored.
+- Both GitHub Actions workflows on this candidate are now manual-only (workflow_dispatch). Removed the remaining push trigger from multilingual-validation.yml to prevent push-triggered failed-run email noise.
+- No workflow was dispatched or run. No GitHub Actions email was triggered by this work.
+
+### Validation limitations still open
+
+- The 168-page inventory and sitemap alternates were checked from GitHub source. The full Node validator has not been executed; therefore its 168-page checks are not yet reported as passed.
+- The validator checks that titles and meta descriptions exist, but does not yet enforce title/description character-length ranges.
+- JSON-LD syntax is now checked across all 168 pages, but semantic schema validation is still targeted to the 72 blog article pages; Premium schema is not yet covered by a dedicated automated semantic assertion in the validator.
+- Browser/Axe tests are prepared but unexecuted. They cover six representative pages, not all 168 pages or every interactive tool.
+- No production HTTP checks, Search Console inspections, merge or deployment were performed.
+
+This candidate remains on hold until the outstanding validation is completed without triggering automatic workflows or notification noise.
