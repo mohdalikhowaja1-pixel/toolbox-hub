@@ -9,7 +9,7 @@ Date: 2026-12-06
 - Base commit: `833540278c1e26e2052e41a8732d156cf548f365`
 - Source of reviewed corrections: `multilingual-expansion`
 - This branch is a release candidate only. It is not the publishing branch.
-- No pull request has been opened, no merge or deployment has occurred, and GitHub Pages settings and `main` remain unchanged.
+- PR #9 is open against `safe-maintenance-audit`. No merge or deployment has occurred; `main` and GitHub Pages settings remain unchanged.
 - Do not merge the full development branch. The development and publishing branches are heavily diverged.
 
 ## Files included
@@ -286,3 +286,19 @@ Changed-file inventory:
 ### Verification still running
 - A one-time GitHub Actions verification workflow has been added to this candidate only. It runs the exact 168-page Node validator, sitemap XML validation, and the Playwright/Axe regression suite. The temporary workflow will be removed after the run.
 - Do not merge or deploy until the run result is inspected and the exact final candidate head is confirmed.
+
+
+## Final verification and release position — 2026-12-06
+
+- The candidate's 168-page static validator passed after the final corrections. Inventory: 56 English, 56 Spanish and 56 French sitemap pages.
+- Sitemap XML validation passed.
+- Metadata and URL checks passed, including canonical, hreflang, Open Graph URL and Twitter URL parity, JSON-LD parsing, localized BreadcrumbList home/current destinations, cross-language breadcrumb rejection and WebApplication/SoftwareApplication canonical URLs.
+- Corrected 63 localized breadcrumb home targets, four localized breadcrumb current-page targets, Spanish/French Grammar Checker WebApplication URLs, Grammar Checker Twitter URLs, and missing Giveaway Twitter URL declarations.
+- Repaired 24 malformed Spanish/French meta-description tags that had a literal $3 suffix and lacked closing attribute quotes. The validator now explicitly rejects malformed meta tags and unclosed double-quoted attributes.
+- Repaired Spanish/French Privacy descriptions and translated all six CV Maker WebApplication featureList entries in both languages.
+- Corrected homepage contrast and accessible names. Corrected CV Maker logo and PDF accessible labels without changing the print handler.
+- GitHub Actions verification run **47656758098** passed: **9/9 Playwright tests**. The six representative pages (EN/ES/FR homepages and CV Maker pages) each reported zero Axe WCAG 2.1 A/AA violations. The browser suite also passed language switching, CV Maker field/section behavior, PDF print invocation, responsive overflow, JavaScript/local asset checks, theme persistence, Spanish heading punctuation and localized CV Maker schema checks.
+- Browser testing was performed on six representative pages, not every one of the 168 pages. The full 168-page coverage was static validation.
+- Temporary verification workflow was removed after the successful run. Existing manual-only workflows were left unchanged.
+- PR #9 remains open and targets only the current publishing branch. The latest release-candidate commit includes documentation and temporary-workflow cleanup after the successful code test; no application source changed after run 47656758098.
+- No merge, deployment, Search Console URL inspection/request-indexing action, or live-site change has occurred yet. Merge PR #9 only after confirming the PR base is still the recorded publishing commit and mergeability is clean. Then verify the GitHub Pages deployment and proceed with Search Console sitemap/indexing checks.
