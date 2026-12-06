@@ -4330,3 +4330,28 @@ Results:
 - A fresh full 168-page live HTTP/indexability check could not run in this environment: direct DNS resolution for `mytoolx.org` failed. This is an environment limitation, not evidence the site is down. Recheck HTTP 200, canonical, robots/indexability and hreflang when a working external fetch path is available.
 - Google Search Console sitemap submission and URL inspection remain incomplete. The connected GSC Wizard previously returned `payment_required`; do not retry until access is renewed. Existing sitemap status/inspection history should be checked before spending quota, and already-inspected URLs must not be repeatedly inspected.
 - Next safe actions: complete the remaining 108-page metadata-length scan; correct the six confirmed publishing-branch title issues and the six confirmed description issues in a scoped release candidate; then finish full schema/FAQ parity, browser coverage and live HTTP/indexability checks. Keep changes isolated and do not merge/deploy without explicit approval.
+
+
+## Full publishing-branch metadata scan and scoped correction candidate — 2026-12-06
+
+### Full inventory results
+- Re-fetched all 168 sitemap HTML files on `safe-maintenance-audit` (56 EN, 56 ES, 56 FR) and measured HTML title and meta-description lengths after decoding HTML entities and counting Unicode code points. The approximate editorial targets remain 60 characters for titles and 160 for descriptions; these are not hard Google limits.
+- Current publishing-branch scan found 16 titles above 60 characters:
+  - `es/math-sprint.html`, `es/sip-calculator.html`, `fr/sip-calculator.html`, `es/loan-emi.html`, `es/qr-code-generator.html`, `fr/qr-code-generator.html`, `es/blog-linkedin-bio.html`, `es/blog-math-sprint.html`, `fr/blog-math-sprint.html`, `fr/blog-wordstorm.html`, `fr/blog-grammar-guide.html`, `es/blog-sip-investing.html`, `fr/blog-sip-investing.html`, `blog-word-scramble.html`, `es/privacy.html`, and `es/blog-reaction-time.html`.
+- Current publishing-branch scan found eight descriptions above 160 characters:
+  - `es/blog-cv-guide.html`, `fr/blog-cv-guide.html`, `es/blog-freelance-finance.html`, `fr/blog-color-tools.html`, `fr/blog-word-scramble.html`, `es/about.html`, `es/blog-json-tools.html`, and `es/blog-linkedin-bio.html`.
+
+### Scoped correction candidate
+- Created `metadata-audit-corrections-2026-12` from the exact publishing-branch head `9276fbc1d0c185aab0ec9251506c4d82f0d4f3f0`; it is 23 commits ahead and 0 behind `safe-maintenance-audit`.
+- Corrected all 16 overlength title tags and all eight overlength meta descriptions in 23 unique HTML files (the Spanish LinkedIn Bio guide needed both). No CSS, layout, visible page copy, links, canonical/hreflang, structured data, JavaScript, IDs, forms or app logic was changed.
+- GitHub compare confirms exactly 23 changed files, each with only the expected title and/or description-line changes. The latest candidate commit is `10de3cb9ae60ca892a7a3c1bf6cb95c59cf8b0a1`.
+- Re-fetched all 23 changed pages. Every corrected title is at or below 60 characters and every corrected description is at or below 160 characters. All JSON-LD blocks in those 23 pages parsed successfully. This is source verification of the metadata batch, not a full repository validator or browser test.
+- The candidate is not merged or deployed. The publishing branch remains unchanged at `9276fbc1d0c185aab0ec9251506c4d82f0d4f3f0`; `main` remains untouched.
+
+### Still outstanding
+- Native-level proofreading of all 112 translated pages. Existing source-level editorial review across the 56 page families is not native-speaker certification.
+- Browser/runtime coverage of all 56 page families. The existing 9/9 Playwright result covers six representative pages only; do not describe all 168 pages as browser-tested.
+- Full 168-URL live HTTP/indexability verification. Direct DNS resolution for `mytoolx.org` failed in this environment; this is not evidence the site is down.
+- Full structured-data type-specific property checks and FAQPage-to-visible-content parity across all applicable pages. Prior 168-page JSON-LD syntax validation and localized breadcrumb corrections are recorded separately; the FAQ parity review remains incomplete.
+- Google Search Console sitemap submission and remaining URL indexing work. The connected GSC Wizard returned `payment_required`; wait until access is renewed and avoid re-inspecting URLs already checked.
+- Before release, run the manual-only full validator and browser workflow against `metadata-audit-corrections-2026-12`, review results, then obtain explicit approval for a scoped merge/deployment. No workflow was dispatched in this batch.
