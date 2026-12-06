@@ -4114,3 +4114,12 @@ Results:
 - No GitHub Actions workflow was run; workflows remain manual-only. No PR was opened, no merge/deployment/publishing-source change was performed, and `main` was not touched.
 - Branches are heavily diverged. Never merge `multilingual-expansion` wholesale into `safe-maintenance-audit`; review only the scoped release candidate.
 - Before any production release, request the owner's explicit approval. A single manual-only browser/axe run should be requested separately because the owner previously asked to avoid workflow-triggered failure-email noise.
+
+
+### Release-candidate Spanish punctuation verification — 2026-12-06
+
+- The publishing-base release candidate initially contained 169 remaining `¿` characters across 31 Spanish pages, even though the development branch's 56-page cleanup had already been completed.
+- Removed only that character from the affected 31 Spanish files in `release-audit-fixes-2026-12`.
+- Re-fetched all 56 Spanish HTML pages on the release candidate: zero remaining `¿` characters.
+- No page structure, IDs, event handlers, calculations or other surrounding content was changed by this cleanup.
+- This is static source verification only; browser regression and full release validation remain outstanding.
