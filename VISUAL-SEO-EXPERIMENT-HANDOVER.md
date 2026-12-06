@@ -99,8 +99,9 @@ Use these as content and CTR review priorities, not as proof that all pages are 
 - Last downloaded: 2026-12-04.
 - Sitemap errors: 0.
 - Sitemap warnings: 0.
-- Prior tracker snapshot: 56 indexed, 18 discovered but not indexed, 94 unknown to Google and one separate tracker error record.
-- No URL Inspection requests or sitemap resubmission were made in this experiment. Do not spend inspection quota repeating already inspected URLs.
+- Read-only tracker check (latest stored check: 2026-12-05 00:06:57 UTC): 168 total; 56 indexed; 111 not indexed; 0 pending; 1 separate error; 0 warnings.
+- The 111 not-indexed URLs break down into 93 "URL is unknown to Google" and 18 "Discovered - currently not indexed". The separate error record is https://mytoolx.org/fr/blog-content-outline.html; its stored coverage also says unknown to Google. This is a tracker classification, not proof that the page is broken.
+- No new URL Inspection requests or sitemap resubmission were made in this experiment. The tracker list was read without spending URL Inspection quota. Do not spend inspection quota repeating already inspected URLs.
 - The prior full on-page audit found no critical/high/medium issues and 139 low-severity recommendations. Several recommendations were metadata length or representative Article image suggestions. The blog collection schema and Premium purchase-model corrections have since been addressed in development; do not assume Google has reprocessed the unpublished branch.
 
 ### AdSense / policy status
@@ -112,7 +113,14 @@ Use these as content and CTR review priorities, not as proof that all pages are 
 
 ## Validation status
 
-Source edits have been committed, but no browser test or Actions workflow has been run for this experiment yet.
+Source-level verification was completed on the 9 affected EN/ES/FR homepage, Premium and Terms files:
+- Each page has exactly one canonical, four hreflang declarations and one H1.
+- All JSON-LD blocks parsed successfully (two per homepage/Premium page and one per Terms page).
+- The new homepage stylesheet is linked from all three homepage files; the initial missing ES/FR links were corrected.
+- English Premium meta description is now 151 characters and its Open Graph/Twitter descriptions match.
+- The new stylesheet is 3,049 bytes. This is source verification only, not a browser rendering or performance result.
+
+No browser test, Lighthouse run or Actions workflow has been run for this experiment yet.
 
 Before presenting this as ready for release:
 1. Re-fetch the changed files and verify one canonical, four hreflang declarations and one H1 on each homepage.
