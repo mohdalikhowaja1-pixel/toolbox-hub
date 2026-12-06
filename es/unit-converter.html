@@ -60,37 +60,70 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX: conversor de múltiples unidades",
+      "url": "https://mytoolx.org/es/unit-converter.html",
+      "description": "Convierte al instante unidades de distancia, peso y temperatura directamente en tu navegador.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX: conversor de múltiples unidades",
-          "url": "https://mytoolx.org/es/unit-converter.html",
-          "description": "Convierte al instante unidades de distancia, peso y temperatura directamente en tu navegador.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Conversor de unidades", "item": "https://mytoolx.org/es/unit-converter.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Conversor de unidades",
+          "item": "https://mytoolx.org/es/unit-converter.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qué conversiones de unidades admite?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Admite longitud y distancia (km, millas, metros, pies, pulgadas y cm), peso y masa (kg y lbs), y temperatura (Celsius y Fahrenheit)."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Qué conversiones de unidades admite?", "acceptedAnswer": { "@type": "Answer", "text": "Admite longitud y distancia (km, millas, metros, pies, pulgadas y cm), peso y masa (kg y lbs), y temperatura (Celsius y Fahrenheit)." } },
-            { "@type": "Question", "name": "Las conversiones se calculan automáticamente sin pulsar un botón?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. En cuanto introduces un valor numérico o cambias el tipo de conversión, el resultado se calcula al instante." } },
-            { "@type": "Question", "name": "Esta herramienta es gratuita y privada?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, es 100 % gratuita y no requiere registro. Todos los cálculos se realizan localmente en tu navegador y los datos introducidos nunca se envían a servidores externos." } }
-          ]
+          "@type": "Question",
+          "name": "Las conversiones se calculan automáticamente sin pulsar un botón?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. En cuanto introduces un valor numérico o cambias el tipo de conversión, el resultado se calcula al instante."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Esta herramienta es gratuita y privada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, es 100 % gratuita y no requiere registro. Todos los cálculos se realizan localmente en tu navegador y los datos introducidos nunca se envían a servidores externos."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {
