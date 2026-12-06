@@ -920,55 +920,168 @@
 
     <!-- JSON-LD Schema -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "CollectionPage",
-          "@id": "https://mytoolx.org/blog.html#webpage",
-          "url": "https://mytoolx.org/blog.html",
-          "name": "MyToolX Blog | Free Tools Guides & Articles",
-          "isPartOf": { "@id": "https://mytoolx.org/#website" },
-          "inLanguage": "en",
-          "description": "Explore the MyToolX blog hub. Learn how to improve typing speed, compress images without losing quality, build an ATS friendly resume, and more.",
-                           "hasPart": [
-            { "@type": "Article", "url": "https://mytoolx.org/blog-premium-bundles.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-math-sprint.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-wordstorm.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-reaction-time.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-word-scramble.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-cv-guide.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-typing-speed.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-image-compression.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-ai-prompts.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-grammar-guide.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-freelance-finance.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-sip-investing.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-loan-emi.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-love-calculator.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-qr-codes.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-password-security.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-unit-conversion.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-json-tools.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-base64.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-color-tools.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-linkedin-bio.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-content-outline.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-text-suite.html" },
-            { "@type": "Article", "url": "https://mytoolx.org/blog-text-summarizer.html" }
+      "@type": "CollectionPage",
+      "@id": "https://mytoolx.org/blog.html#webpage",
+      "url": "https://mytoolx.org/blog.html",
+      "name": "MyToolX Blog | Free Tools Guides & Articles",
+      "isPartOf": {
+        "@id": "https://mytoolx.org/#website"
+      },
+      "inLanguage": "en",
+      "description": "Explore MyToolX guides on online tools, writing, productivity, resume preparation, image compression, QR codes and calculators.",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "numberOfItems": 24,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://mytoolx.org/blog-premium-bundles.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://mytoolx.org/blog-math-sprint.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://mytoolx.org/blog-wordstorm.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://mytoolx.org/blog-reaction-time.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://mytoolx.org/blog-word-scramble.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "url": "https://mytoolx.org/blog-cv-guide.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "url": "https://mytoolx.org/blog-typing-speed.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "url": "https://mytoolx.org/blog-image-compression.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "url": "https://mytoolx.org/blog-ai-prompts.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "url": "https://mytoolx.org/blog-grammar-guide.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "url": "https://mytoolx.org/blog-freelance-finance.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "url": "https://mytoolx.org/blog-sip-investing.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "url": "https://mytoolx.org/blog-loan-emi.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "url": "https://mytoolx.org/blog-love-calculator.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "url": "https://mytoolx.org/blog-qr-codes.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "url": "https://mytoolx.org/blog-password-security.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 17,
+            "url": "https://mytoolx.org/blog-unit-conversion.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 18,
+            "url": "https://mytoolx.org/blog-json-tools.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 19,
+            "url": "https://mytoolx.org/blog-base64.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 20,
+            "url": "https://mytoolx.org/blog-color-tools.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 21,
+            "url": "https://mytoolx.org/blog-linkedin-bio.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 22,
+            "url": "https://mytoolx.org/blog-content-outline.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 23,
+            "url": "https://mytoolx.org/blog-text-suite.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 24,
+            "url": "https://mytoolx.org/blog-text-summarizer.html"
+          }
         ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mytoolx.org/blog.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mytoolx.org/"
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://mytoolx.org/blog.html#breadcrumb",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mytoolx.org/blog.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://mytoolx.org/blog.html"
         }
       ]
     }
-    </script>
+  ]
+}
+</script>
 
     <script src="/lang-switcher.js" defer></script>
 </body>
