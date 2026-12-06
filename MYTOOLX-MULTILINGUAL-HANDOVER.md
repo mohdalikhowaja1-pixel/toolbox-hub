@@ -4040,3 +4040,28 @@ Results:
 - The live audit also flagged Article `image` recommendations on individual article pages. Inspection found those pages currently have no in-content image elements and use the same generic social-sharing image. A generic site-wide image was not copied into every Article schema, because it would be misleading and would not be a genuine representative article image. This remains an optional content enhancement: create/use relevant article-specific images before adding Article image properties.
 - Title and description length recommendations were not bulk-shortened. Each requires query-intent and page-copy review to avoid damaging search relevance or truncating important keywords.
 - No Actions workflow run, deployment, merge, publishing branch change or `main` modification was performed.
+
+
+## Showcase and customer-enquiry policy alignment — 2026-12-06
+
+- Reviewed the English, Spanish and French Premium pages and Terms pages against the owner's clarified business model: MyToolX is a showcase of digital tools, templates, examples and custom development services. Displayed prices are indicative; customers contact MyToolX by email to discuss requirements, final scope, pricing, payment and digital delivery. The website has no direct checkout and no physical shipping.
+- Updated premium.html, es/premium.html and fr/premium.html:
+  - Reframed page hero and SEO/social descriptions as a digital-work showcase rather than a direct online store.
+  - Replaced direct-purchase CTA labels with email-enquiry wording while preserving the existing mailto contact route.
+  - Updated the prefilled email body to request details and confirmation of final scope, price, payment arrangements and digital delivery.
+  - Replaced limited-time discount badges with indicative-price labels and removed crossed-out comparison prices, which could misleadingly imply a live sale.
+  - Preserved product examples, images, current displayed indicative prices, layout, CSS, JavaScript and contact email.
+- Updated terms.html, es/terms.html and fr/terms.html:
+  - Clarified that listed items/prices are for demonstration and enquiry, not an online checkout or confirmed offer.
+  - Confirmed that scope, final price, payment method, delivery schedule and revisions are agreed individually by email before work begins.
+  - Clarified digital-only electronic delivery and no physical shipping.
+  - Replaced the former replacement-copy promise with a no-monetary-refund policy for digital products and custom work, subject to non-waivable applicable consumer rights. Custom-project payments are stated as non-refundable once work has started.
+- Important legal qualification: this wording reflects the owner's stated business policy but does not override mandatory consumer-protection law. The policy should be checked against the laws applicable to the business and customers before publication.
+- Development commits, in order:
+  - English Premium: 70621a84981e971560ff69c76a6b98242c1971dc, followed by metadata/enquiry refinement 0a30d0e7a1aab8961e9e47ef166b309a839fecd2.
+  - Spanish Premium: ec2d7f792419915484c7b94f13f8f98b2564e697, followed by refinement 56a42cee33087b1539a7caca6780a2bc8d245bfc.
+  - French Premium: 099f3fe1bcaaf219a2760d9bc95d2a92bfc3518a, followed by refinement 3d2bd7b9da98c68952d743de3f2345b0f9adade6.
+  - English Terms: 4561ac2c2bbe6981d47f9888ab03571b82057de9, followed by navigation-label refinement 8ae98f5ba9b439e9eec817ff332763badc4e1e8a.
+  - Spanish Terms: 149023c5ee4a1c6e070fe32c0b1bf1eb92c88d35, followed by navigation-label refinement d5e7fceb05115a130bfd8b81f091731a87e6a4fb.
+  - French Terms: 8cb2dbccf947fce0c886bd73daecf5f54f45c693, followed by navigation-label refinement 8282c5e85aa932078d279879c43afc1e086bd94d.
+- Source edits only on multilingual-expansion. Final static re-fetch/consistency validation is pending at the time this note is written. No Actions workflow was run, no merge/deployment/Pages source change was performed, and main and safe-maintenance-audit were not modified.
