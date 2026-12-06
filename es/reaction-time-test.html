@@ -66,52 +66,129 @@
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
     <!-- STRUCTURED DATA -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "Prueba de tiempo de reacción",
+      "url": "https://mytoolx.org/es/reaction-time-test.html",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "description": "Una prueba gratuita de tiempo de reacción. Mide qué tan rápido responde tu cerebro a una señal visual. Sin registro y funciona íntegramente en tu navegador.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "Cómo realizar la prueba de tiempo de reacción",
+      "description": "Mide tu tiempo de reacción visual haciendo clic cuando la pantalla se ponga verde.",
+      "step": [
         {
-          "@type": "WebApplication",
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Inicia la prueba",
+          "text": "Pulsa el botón de inicio. La pantalla se pondrá roja."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Espera a que aparezca el verde",
+          "text": "Observa la pantalla con atención. Todavía no hagas clic."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Reacciona al instante",
+          "text": "En cuanto la pantalla se ponga verde, haz clic o toca la pantalla lo más rápido posible."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Consulta tu resultado",
+          "text": "Tu tiempo de reacción aparecerá en milisegundos."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Vuelve a jugar",
+          "text": "Repite la prueba para obtener un promedio y retar a tus amigos."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cuál es el tiempo medio de reacción humana?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las pruebas visuales sencillas suelen dar resultados cercanos a 250 milisegundos, pero no existe un valor único aplicable a todas las personas. Los resultados también dependen de la pantalla, el dispositivo de entrada, el navegador y las condiciones de la prueba."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Es malo hacer clic demasiado pronto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Si haces clic antes de que la pantalla se ponga verde, la prueba se reinicia. Debes esperar a que aparezca la señal verde."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Funciona esta prueba en teléfonos móviles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Está diseñada para funcionar en pantallas táctiles. Puedes tocar en lugar de hacer clic. Las puntuaciones en móviles pueden ser algo más lentas debido a la latencia de la pantalla táctil."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qué puntuación se considera un buen tiempo de reacción?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cualquier resultado inferior a 200 milisegundos es excelente. Entre 200 y 250 está por encima de la media. Más de 300 milisegundos puede indicar cansancio o falta de concentración."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Se guardan mis datos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. La prueba funciona íntegramente en tu navegador. Tus puntuaciones no se envían a ningún servidor."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Juegos",
+          "item": "https://mytoolx.org/#games"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "name": "Prueba de tiempo de reacción",
-          "url": "https://mytoolx.org/es/reaction-time-test.html",
-          "applicationCategory": "GameApplication",
-          "operatingSystem": "Any",
-          "description": "Una prueba gratuita de tiempo de reacción. Mide qué tan rápido responde tu cerebro a una señal visual. Sin registro y funciona íntegramente en tu navegador.",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-        },
-        {
-          "@type": "HowTo",
-          "name": "Cómo realizar la prueba de tiempo de reacción",
-          "description": "Mide tu tiempo de reacción visual haciendo clic cuando la pantalla se ponga verde.",
-          "step": [
-            {"@type": "HowToStep", "position": 1, "name": "Inicia la prueba", "text": "Pulsa el botón de inicio. La pantalla se pondrá roja."},
-            {"@type": "HowToStep", "position": 2, "name": "Espera a que aparezca el verde", "text": "Observa la pantalla con atención. Todavía no hagas clic."},
-            {"@type": "HowToStep", "position": 3, "name": "Reacciona al instante", "text": "En cuanto la pantalla se ponga verde, haz clic o toca la pantalla lo más rápido posible."},
-            {"@type": "HowToStep", "position": 4, "name": "Consulta tu resultado", "text": "Tu tiempo de reacción aparecerá en milisegundos."},
-            {"@type": "HowToStep", "position": 5, "name": "Vuelve a jugar", "text": "Repite la prueba para obtener un promedio y retar a tus amigos."}
-          ]
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {"@type": "Question", "name": "Cuál es el tiempo medio de reacción humana?", "acceptedAnswer": {"@type": "Answer", "text": "Las pruebas visuales sencillas suelen dar resultados cercanos a 250 milisegundos, pero no existe un valor único aplicable a todas las personas. Los resultados también dependen de la pantalla, el dispositivo de entrada, el navegador y las condiciones de la prueba."}},
-            {"@type": "Question", "name": "Es malo hacer clic demasiado pronto?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Si haces clic antes de que la pantalla se ponga verde, la prueba se reinicia. Debes esperar a que aparezca la señal verde."}},
-            {"@type": "Question", "name": "Funciona esta prueba en teléfonos móviles?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Está diseñada para funcionar en pantallas táctiles. Puedes tocar en lugar de hacer clic. Las puntuaciones en móviles pueden ser algo más lentas debido a la latencia de la pantalla táctil."}},
-            {"@type": "Question", "name": "Qué puntuación se considera un buen tiempo de reacción?", "acceptedAnswer": {"@type": "Answer", "text": "Cualquier resultado inferior a 200 milisegundos es excelente. Entre 200 y 250 está por encima de la media. Más de 300 milisegundos puede indicar cansancio o falta de concentración."}},
-            {"@type": "Question", "name": "Se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. La prueba funciona íntegramente en tu navegador. Tus puntuaciones no se envían a ningún servidor."}}
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/"},
-            {"@type": "ListItem", "position": 2, "name": "Juegos", "item": "https://mytoolx.org/#games"},
-            {"@type": "ListItem", "position": 3, "name": "Prueba de tiempo de reacción", "item": "https://mytoolx.org/es/reaction-time-test.html"}
-          ]
+          "item": "https://mytoolx.org/es/reaction-time-test.html"
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {
