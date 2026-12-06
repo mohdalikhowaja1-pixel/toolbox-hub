@@ -70,7 +70,7 @@ test('CV Maker fields update preview, repeatable sections add, and PDF control i
     await expect(page.locator('.edu-degree')).toHaveCount(educationCountBefore + 1);
 
     await page.evaluate(() => { window.__mytoolxPrintCalled = false; window.print = () => { window.__mytoolxPrintCalled = true; }; });
-    await page.getByRole('button', { name: /save pdf|guardar pdf|enregistrer en pdf/i }).click();
+    await page.locator('button[onclick="printCV()"][aria-label*="PDF"]').last().click();
     expect(await page.evaluate(() => window.__mytoolxPrintCalled), path + ' PDF print handler').toBe(true);
     await page.emulateMedia({ media: 'print' });
     const pdf = await page.pdf();
@@ -141,9 +141,8 @@ test('primary pages are scanned for WCAG 2.1 A and AA accessibility issues', asy
       nodeCount: v.nodes.length,
       nodes: v.nodes.slice(0, 5).map(n => ({ target: n.target, summary: n.failureSummary }))
     }));
-    const nonContrast = violations.filter(v => v.id !== 'color-contrast');
-    expect(nonContrast, item.path + ' non-contrast accessibility violations').toEqual([]);
     console.log('AXE_REPORT ' + JSON.stringify({ path: item.path, violations }));
+    expect(violations, item.path + ' WCAG 2.1 A/AA accessibility violations').toEqual([]);
   }
 });
 
@@ -173,5 +172,30 @@ test('localized CV Maker structured data contains no known English feature remna
   for (const file of ['es/cv-maker.html', 'fr/cv-maker.html']) {
     const source = fs.readFileSync(file, 'utf8');
     for (const phrase of knownEnglish) expect(source, file + ' residual phrase: ' + phrase).not.toContain(phrase);
+  }
+});
+
+test('localized CV Maker social and structured-data URLs match each page canonical', async () => {
+  const fs = require('node:fs');
+  for (const [file, lang] of [
+    ['cv-maker.html', 'en'],
+    ['es/cv-maker.html', 'es'],
+    ['fr/cv-maker.html', 'fr']
+  ]) {
+    const source = fs.readFileSync(file, 'utf8');
+    const canonical = 'https://mytoolx.org/' + (lang === 'en' ? '' : lang + '/') + 'cv-maker.html';
+    expect(source, file + ' canonical URL').toContain('<link rel="canonical" href="' + canonical + '">');
+    expect(source, file + ' Open Graph URL').toContain('<meta property="og:url" content="' + canonical + '">');
+    expect(source, file + ' Twitter URL').toContain('<meta name="twitter:url" content="' + canonical + '">');
+
+    const jsonLd = [...source.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g)]
+      .map(match => JSON.parse(match[1]));
+    const application = jsonLd.find(item => item['@type'] === 'WebApplication');
+    const breadcrumbs = jsonLd.find(item => item['@type'] === 'BreadcrumbList');
+    expect(application, file + ' WebApplication schema').toBeDefined();
+    expect(application.url, file + ' WebApplication URL').toBe(canonical);
+    expect(breadcrumbs, file + ' BreadcrumbList schema').toBeDefined();
+    const currentPage = breadcrumbs.itemListElement[breadcrumbs.itemListElement.length - 1];
+    expect(currentPage.item, file + ' current breadcrumb URL').toBe(canonical);
   }
 });
