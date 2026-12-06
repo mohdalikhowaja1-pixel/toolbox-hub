@@ -129,6 +129,7 @@ test('theme toggle changes the active theme and preserves the choice after reloa
 });
 
 test('primary pages are scanned for WCAG 2.1 A and AA accessibility issues', async ({ page }) => {
+  const allViolations = [];
   for (const item of PAGES) {
     await openLocalPage(page, item.path);
     const results = await new AxeBuilder({ page })
@@ -141,9 +142,10 @@ test('primary pages are scanned for WCAG 2.1 A and AA accessibility issues', asy
       nodeCount: v.nodes.length,
       nodes: v.nodes.slice(0, 5).map(n => ({ target: n.target, summary: n.failureSummary }))
     }));
-    expect(violations, item.path + ' WCAG 2.1 A/AA accessibility violations').toEqual([]);
+    if (violations.length) allViolations.push({ path: item.path, violations });
     console.log('AXE_REPORT ' + JSON.stringify({ path: item.path, violations }));
   }
+  expect(allViolations, 'WCAG 2.1 A/AA accessibility violations across primary pages').toEqual([]);
 });
 
 test('all Spanish page headings avoid the unwanted inverted opening question mark', async () => {
