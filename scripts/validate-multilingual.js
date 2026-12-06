@@ -193,14 +193,14 @@ for (const row of pageRows) {
   const links = [...source.matchAll(/<link\b[^>]*>/gi)].map(x => x[0]);
   const canonical = links.find(x => attr(x, 'rel') === 'canonical');
   if (!canonical || attr(canonical, 'href') !== row.loc) fail(row.file + ': canonical mismatch');
-  const titles = [...source.matchAll(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/gi)];
+  const titles = [...source.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)];
   if (titles.length !== 1 || !titles[0][1].trim()) fail(row.file + ': expected exactly one non-empty title element');
   else {
     const titleLength = plainText(titles[0][1]).length;
     if (titleLength > 70) fail(row.file + ': title exceeds 70 characters (' + titleLength + ')');
     if (titleLength > 0 && titleLength < 25) stats.shortTitles++;
   }
-  const descriptions = [...source.matchAll(/<meta\\b[^>]*>/gi)]
+  const descriptions = [...source.matchAll(/<meta\b[^>]*>/gi)]
     .map(match => match[0])
     .filter(tag => (attr(tag, 'name') || '').toLowerCase() === 'description');
   if (descriptions.length !== 1 || !attr(descriptions[0], 'content')?.trim()) fail(row.file + ': expected exactly one non-empty meta description');
