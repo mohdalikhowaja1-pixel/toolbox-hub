@@ -1,9 +1,9 @@
 name: Temporary scoped release verification
 
 on:
-  push:
+  pull_request:
     branches:
-      - release-audit-fixes-2026-12
+      - safe-maintenance-audit
 
 permissions:
   contents: read
