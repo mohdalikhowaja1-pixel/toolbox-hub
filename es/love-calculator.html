@@ -61,71 +61,83 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "Love Compatibility Calculator",
+      "url": "https://mytoolx.org/es/love-calculator.html",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Calculate love compatibility using Pythagorean numerology based on names.",
+      "featureList": [
+        "Numerology name matching",
+        "Instant compatibility score",
+        "Procesamiento local de los nombres"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "Love Compatibility Calculator",
-          "url": "https://mytoolx.org/es/love-calculator.html",
-          "applicationCategory": "EntertainmentApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "description": "Calculate love compatibility using Pythagorean numerology based on names.",
-          "featureList": [
-            "Numerology name matching",
-            "Instant compatibility score",
-            "Procesamiento local de los nombres"
-          ]
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Calculadora del amor", "item": "https://mytoolx.org/es/love-calculator.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculadora del amor",
+          "item": "https://mytoolx.org/es/love-calculator.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cómo funciona realmente esta calculadora del amor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La herramienta utiliza numerología pitagórica. Asigna un valor numérico a cada letra de ambos nombres, reduce los números y compara los resultados. Es una forma entretenida de explorar la afinidad, pero no constituye un diagnóstico científico."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { 
-              "@type": "Question", 
-              "name": "Cómo funciona realmente esta calculadora del amor?", 
-              "acceptedAnswer": { 
-                "@type": "Answer", 
-                "text": "La herramienta utiliza numerología pitagórica. Asigna un valor numérico a cada letra de ambos nombres, reduce los números y compara los resultados. Es una forma entretenida de explorar la afinidad, pero no constituye un diagnóstico científico." 
-              } 
-            },
-            { 
-              "@type": "Question", 
-              "name": "Se guardan mi nombre o mis datos personales en vuestro servidor?", 
-              "acceptedAnswer": { 
-                "@type": "Answer", 
-                "text": "La calculadora procesa los nombres localmente en tu navegador y no los envía a MyToolX. Las estadísticas básicas del sitio pueden procesar información general de uso, como se explica en nuestra Política de privacidad." 
-              } 
-            },
-            { 
-              "@type": "Question", 
-              "name": "Una puntuación baja significa que la relación está condenada?", 
-              "acceptedAnswer": { 
-                "@type": "Answer", 
-                "text": "En absoluto. La puntuación numerológica es solo entretenimiento. Las relaciones reales requieren comunicación, confianza y esfuerzo. Una puntuación de «opuestos dinámicos» solo sugiere que quizá tengáis estilos de comunicación diferentes que podéis aprender a gestionar juntos." 
-              } 
-            },
-            { 
-              "@type": "Question", 
-              "name": "Importa la ortografía al introducir nuestros nombres?", 
-              "acceptedAnswer": { 
-                "@type": "Answer", 
-                "text": "Sí. El cálculo se basa en las letras exactas que escribes. Para obtener el resultado numerológico más coherente, introduce los nombres completos, aunque también puedes probar con apodos." 
-              } 
-            }
-          ]
+          "@type": "Question",
+          "name": "Se guardan mi nombre o mis datos personales en vuestro servidor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La calculadora procesa los nombres localmente en tu navegador y no los envía a MyToolX. Las estadísticas básicas del sitio pueden procesar información general de uso, como se explica en nuestra Política de privacidad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Una puntuación baja significa que la relación está condenada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En absoluto. La puntuación numerológica es solo entretenimiento. Las relaciones reales requieren comunicación, confianza y esfuerzo. Una puntuación de «opuestos dinámicos» solo sugiere que quizá tengáis estilos de comunicación diferentes que podéis aprender a gestionar juntos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Importa la ortografía al introducir nuestros nombres?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. El cálculo se basa en las letras exactas que escribes. Para obtener el resultado numerológico más coherente, introduce los nombres completos, aunque también puedes probar con apodos."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {
