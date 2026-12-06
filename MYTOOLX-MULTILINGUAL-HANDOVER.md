@@ -1,5 +1,26 @@
 # Latest QA result — 2026-12-06
 
+# Release audit checkpoint — 2026-12-06 (source and sitemap review)
+
+## Checks completed on `multilingual-expansion`
+- Branch head at the start of this review: `bc814bdcadb67fbb257a71283d5b20d6e025300c`. No source code, application logic, production branch, `main`, Pages publishing configuration or live site was changed during this review.
+- Repository tree inventory: 62 root-level HTML files, 56 Spanish HTML files and 56 French HTML files. The six root-only HTML files are the Google Search Console verification file plus five thank-you pages; all five thank-you pages were confirmed `noindex, nofollow`, have self-referencing canonicals, and are correctly excluded from the sitemap. No Spanish or French page exists without a matching root English file.
+- Sitemap source review: 168 URL entries, 168 unique canonical locations, and exactly four correctly formed alternate links (en, es, fr, x-default) for every entry. No sitemap hreflang mismatches were found.
+- Shared CSS asset review: `styles.css` and `lang-switcher.css` contain no unresolved local `url(...)` asset references.
+- Workflow safety review: the three repository workflows (`free-playwright-browser-qa.yml`, `multilingual-validation.yml`, and `homepage-image-optimization-preview.yml`) are all manual-only with `workflow_dispatch`. No push, pull-request or scheduled trigger was found. No workflow was launched during this audit, avoiding additional notification emails.
+- Latest browser QA remains run `47651790449`: 10/10 tests passed. Its six-page axe scans reported zero violations on the English, Spanish and French homepages and CV Maker pages. This is representative coverage only, not a full-site accessibility certification.
+- The temporary QA workflow is deleted. The permanent workflows remain manual-only.
+
+## Coverage still required before release
+- The existing static validator checks the 168 sitemap pages for canonical, title/description presence, H1 count, HTML hreflang, same-origin href/src targets, inline and local JavaScript syntax, and cross-language identifier/function/handler parity. It validates Article and BreadcrumbList schema on the 24 article triplets. It does not fully validate every schema type on every tool page, all metadata uniqueness/lengths, CSS imports/URLs, or every responsive image `srcset` candidate.
+- CSS `url(...)` references in the two shared CSS files were separately checked and none were missing. A complete `srcset` and all-page structured-data audit remains pending.
+- Full functional browser regression of all 56 tool/game page families remains pending; the current Playwright suite samples the homepages and CV Maker only.
+- Complete native-language editorial proofreading of all 112 translated pages is not certified by structural checks. Previously completed article editorial batches and targeted tool-page corrections remain recorded in the earlier checkpoints.
+- Global duplicate/length review of all 168 titles and descriptions, complete schema validation outside the blog article triplets, external form/provider health, live HTTP/indexability and user-facing mobile visual checks remain pending.
+- Google Search Console indexing figures remain the previous recorded snapshot; no URL Inspection, Request Indexing or sitemap resubmission was performed during this review.
+- Continue zero-additional-budget policy. Do not use TinyFish or paid services. Do not merge, deploy, change Pages source or modify `main` without explicit approval.
+
+
 ## Remote validation completed on `multilingual-expansion`
 - GitHub Actions run **47651790449** completed successfully.
 - All **10/10 Playwright browser tests passed**.
@@ -13,9 +34,9 @@
 - No edits to `main`, publishing configuration, or live website. This is a development-branch QA pass, not approval to merge or deploy.
 
 ## Next steps
-1. Remove the temporary QA workflow and record its cleanup commit in this handover.
-2. Continue remaining release audit items and validate all 168 pages, not just the six browser-smoke pages.
-3. Keep production deployment on hold until the remaining SEO, links/assets, structured data, sitemap, indexing readiness and final release checks are completed and the user explicitly approves deployment.
+1. Temporary QA workflow cleanup is complete and recorded above.
+2. Continue remaining release audit items, especially full runtime coverage, editorial QA and the checks listed in the latest audit checkpoint below.
+3. Keep production deployment on hold until all release checks are complete and the user explicitly approves deployment.
 
 ---
 
