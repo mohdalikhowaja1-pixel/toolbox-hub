@@ -717,30 +717,40 @@ MyToolX propose une collection gratuite d’outils dans le navigateur pour les r
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
     <!-- JSON-LD Schema -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebPage",
+      "@id": "https://mytoolx.org/fr/terms.html#webpage",
+      "url": "https://mytoolx.org/fr/terms.html",
+      "name": "Conditions d’utilisation | MyToolX",
+      "isPartOf": {
+        "@id": "https://mytoolx.org/#website"
+      },
+      "inLanguage": "fr",
+      "description": "Des règles claires et transparentes pour nos outils gratuits dans le navigateur, les avis de la communauté, les concours saisonniers et les produits numériques."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mytoolx.org/fr/terms.html#breadcrumb",
+      "itemListElement": [
         {
-          "@type": "WebPage",
-          "@id": "https://mytoolx.org/fr/terms.html#webpage",
-          "url": "https://mytoolx.org/fr/terms.html",
-          "name": "Conditions d’utilisation | MyToolX",
-          "isPartOf": { "@id": "https://mytoolx.org/#website" },
-          "inLanguage": "fr",
-          "description": "Des règles claires et transparentes pour nos outils gratuits dans le navigateur, les avis de la communauté, les concours saisonniers et les produits numériques."
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://mytoolx.org/fr/terms.html#breadcrumb",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Conditions d’utilisation", "item": "https://mytoolx.org/fr/terms.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Conditions d’utilisation",
+          "item": "https://mytoolx.org/fr/terms.html"
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
 </body>
 </html>
