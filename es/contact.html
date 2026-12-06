@@ -704,30 +704,40 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
     <!-- JSON-LD Schema -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "ContactPage",
+      "@id": "https://mytoolx.org/es/contact.html#webpage",
+      "url": "https://mytoolx.org/es/contact.html",
+      "name": "Contacto | MyToolX",
+      "isPartOf": {
+        "@id": "https://mytoolx.org/#website"
+      },
+      "inLanguage": "es",
+      "description": "Contacta con el equipo de MyToolX para enviarnos comentarios, informar de errores, solicitar plantillas personalizadas o simplemente saludarnos."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mytoolx.org/es/contact.html#breadcrumb",
+      "itemListElement": [
         {
-          "@type": "ContactPage",
-          "@id": "https://mytoolx.org/es/contact.html#webpage",
-          "url": "https://mytoolx.org/es/contact.html",
-          "name": "Contacto | MyToolX",
-          "isPartOf": { "@id": "https://mytoolx.org/#website" },
-          "inLanguage": "es",
-          "description": "Contacta con el equipo de MyToolX para enviarnos comentarios, informar de errores, solicitar plantillas personalizadas o simplemente saludarnos."
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://mytoolx.org/es/contact.html#breadcrumb",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Contacto", "item": "https://mytoolx.org/es/contact.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contacto",
+          "item": "https://mytoolx.org/es/contact.html"
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
 </body>
 </html>
