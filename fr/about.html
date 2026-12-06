@@ -403,58 +403,72 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
     <!-- JSON-LD SCHEMA -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "Organization",
+      "@id": "https://mytoolx.org/#organization",
+      "name": "MyToolX",
+      "url": "https://mytoolx.org/",
+      "founder": {
+        "@type": "Person",
+        "name": "Muhammad Ali Khowaja",
+        "alternateName": "MAK",
+        "jobTitle": "Freelance Developer and Google Certified Professional"
+      },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://mytoolx.org/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "description": "Outils gratuits pour le navigateur créés par Muhammad Ali Khowaja, freelance certifié par Google. Vos fichiers restent sur votre appareil."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mytoolx.org/#website",
+      "url": "https://mytoolx.org/",
+      "name": "MyToolX",
+      "publisher": {
+        "@id": "https://mytoolx.org/#organization"
+      },
+      "inLanguage": "fr"
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://mytoolx.org/fr/about.html#aboutpage",
+      "url": "https://mytoolx.org/fr/about.html",
+      "name": "À propos de MyToolX et de Muhammad Ali Khowaja",
+      "isPartOf": {
+        "@id": "https://mytoolx.org/#website"
+      },
+      "about": {
+        "@id": "https://mytoolx.org/#organization"
+      },
+      "inLanguage": "fr",
+      "description": "L’histoire de MyToolX : un freelance certifié par Google. De nombreux outils traitent les données localement et certaines fonctionnalités utilisent des services externes."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mytoolx.org/about.html#breadcrumb",
+      "itemListElement": [
         {
-          "@type": "Organization",
-          "@id": "https://mytoolx.org/#organization",
-          "name": "MyToolX",
-          "url": "https://mytoolx.org/",
-          "founder": {
-            "@type": "Person",
-            "name": "Muhammad Ali Khowaja",
-            "alternateName": "MAK",
-            "jobTitle": "Freelance Developer and Google Certified Professional"
-          },
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://mytoolx.org/og-image.png",
-            "width": 1200,
-            "height": 630
-          },
-          "description": "Outils gratuits pour le navigateur créés par Muhammad Ali Khowaja, freelance certifié par Google. Vos fichiers restent sur votre appareil."
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "WebSite",
-          "@id": "https://mytoolx.org/#website",
-          "url": "https://mytoolx.org/",
-          "name": "MyToolX",
-          "publisher": { "@id": "https://mytoolx.org/#organization" },
-          "inLanguage": "fr"
-        },
-        {
-          "@type": "AboutPage",
-          "@id": "https://mytoolx.org/fr/about.html#aboutpage",
-          "url": "https://mytoolx.org/fr/about.html",
-          "name": "À propos de MyToolX et de Muhammad Ali Khowaja",
-          "isPartOf": { "@id": "https://mytoolx.org/#website" },
-          "about": { "@id": "https://mytoolx.org/#organization" },
-          "inLanguage": "fr",
-          "description": "L’histoire de MyToolX : un freelance certifié par Google. De nombreux outils traitent les données localement et certaines fonctionnalités utilisent des services externes."
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "https://mytoolx.org/about.html#breadcrumb",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "À propos", "item": "https://mytoolx.org/about.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "À propos",
+          "item": "https://mytoolx.org/fr/about.html"
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <!-- FEEDBACK MODAL (GENERALIZED WITH DROPDOWN) -->
     <div id="feedbackModal" class="mtx-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleBackdropClick(event)">
