@@ -1,3 +1,26 @@
+# Development correction checkpoint — 2026-12-06
+
+## Work completed on `multilingual-expansion`
+- Repository: `mohdalikhowaja1-pixel/toolbox-hub`.
+- All changes below are confined to the development branch. No changes to `main`, `safe-maintenance-audit`, GitHub Pages publishing configuration, or production deployment.
+- Homepage contrast refinements applied consistently to `index.html`, `es/index.html`, and `fr/index.html`: premium-card hover labels now use darker indigo, the Contract Kit price uses darker indigo, and the AI Prompt Vault price uses darker purple. Existing green CTA contrast correction remains present in all three pages.
+- CV Maker breadcrumb hover links use the darker indigo shade consistently in `cv-maker.html`, `es/cv-maker.html`, and `fr/cv-maker.html`.
+- Localized CV Maker SEO identity corrected in Spanish and French: Open Graph URL, Twitter URL, WebApplication JSON-LD URL, and current BreadcrumbList item now point to the matching localized canonical URL (`/es/cv-maker.html` or `/fr/cv-maker.html`) rather than the English URL.
+- Browser QA test harness corrected:
+  - PDF test now targets the actual `printCV()` button using its stable selector, matching the successful local test adjustment.
+  - WCAG 2.1 A/AA test now fails on **any** axe violation, including color contrast. Previously it filtered out `color-contrast`, which could let the suite report a pass while serious contrast findings were still logged.
+  - Added a test that checks canonical, Open Graph, Twitter, WebApplication and BreadcrumbList URLs for all three CV Maker language versions.
+- Remote source verification after the edits confirmed all six page files contain the expected changes and the browser test file contains the stricter accessibility assertion, corrected PDF selector and localized-URL test.
+- Latest development commit created in this correction batch: `4d97806e65d9c8a49b9aa73901bc3738ba6dc0ca`.
+
+## Validation status and next gate
+- The source-level checks above are confirmed against the GitHub development branch.
+- **The full Playwright suite has not been rerun after these changes.** No GitHub Actions workflow was triggered because the prior handover explicitly requires the user's approval before launching workflows, to avoid repeated failure-notification emails. Do not describe the latest changes as browser-verified or the release as fully passed until the suite is run.
+- The existing manual-only workflow configuration remains unchanged.
+- Next: with the user's approval, run the manual Playwright browser QA and static multilingual validator against this branch. Fix every reported failure, then produce a final release checklist. Do not merge, change publishing source, or deploy without separate explicit release approval.
+
+---
+
 # Email-noise prevention and contrast remediation checkpoint — 2026-12-05
 
 ## GitHub Actions email issue
