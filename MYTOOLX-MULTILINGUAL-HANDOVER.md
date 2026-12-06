@@ -1,3 +1,18 @@
+# Authoritative metadata correction checkpoint — 2026-12-07
+
+- Repository: `mohdalikhowaja1-pixel/toolbox-hub`.
+- Metadata candidate branch: `metadata-audit-corrections-2026-12`.
+- Publishing base: `safe-maintenance-audit` at `9276fbc1d0c185aab0ec9251506c4d82f0d4f3f0`. The candidate is based directly on that publishing head; it does not include the separate `multilingual-expansion` branch.
+- Candidate metadata batch corrects 16 overlength title tags and eight overlength meta descriptions across 23 HTML pages. The earlier 11-title/49-description count belongs to the separate development-branch audit and is not the publishing-branch total.
+- Independently re-fetched the 23 candidate HTML files and checked title/description lengths after HTML entity decoding. All revised descriptions are at or below 160 Unicode code points. One Spanish CV Guide title initially measured 61 code points; it was shortened and synchronized across the HTML title, Open Graph title, Twitter title and Article name.
+- Spanish CV Guide final title: `📄 Crear un currículum compatible con ATS | Guía MyToolX` (55 Unicode code points).
+- Latest metadata source commit: `bd11f00a336c8a369f5276870ed0aa98be8dc956`.
+- The candidate remains a review branch, not a production release. No pull request, merge, deployment, Pages-source change, `safe-maintenance-audit` edit or `main` edit was made. The publishing branch remains at its recorded base commit.
+- The metadata correction is source-verified only. The full repository validator and browser workflow have not been run against this candidate. Existing workflows are manual-only; do not dispatch without explicit user approval because the user wants to avoid failure-notification emails.
+- Next: perform a final candidate-wide duplicate/title/description and metadata-parity check, then request approval before any workflow run or production merge/deployment. Keep all remaining changes isolated from `main`.
+
+---
+
 # MyToolX Multilingual Expansion — Persistent Handover
 ## Authoritative current checkpoint — 2026-11-30
 
