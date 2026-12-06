@@ -224,3 +224,7 @@ html[data-theme="dark"] .footer-game-link:hover {
             color: var(--text-muted);
             margin-top: 2px;
         }
+/* WCAG AA contrast: darker amber for the primary homepage CTA; same brand hue. */
+.home-a11y-cta{background-color:#b45309!important;color:#fff!important}
+.home-a11y-cta:hover{background-color:#92400e!important}
+.home-a11y-cta:focus-visible{outline:3px solid currentColor;outline-offset:3px}
