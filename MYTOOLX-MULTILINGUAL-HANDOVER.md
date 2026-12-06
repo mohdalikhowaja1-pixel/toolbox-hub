@@ -4235,3 +4235,16 @@ Results:
 - Next correction batch: shorten the 11 overlength titles and 49 overlength descriptions with natural localized wording, preserving Article descriptions and required financial/privacy qualifications; then correct the 63 localized breadcrumb-home URLs and four current-page breadcrumb URLs.
 - Extend `scripts/validate-multilingual.js` to enforce metadata length targets as warnings or a configurable report, plus localized BreadcrumbList home/current URL checks and OG/Twitter URL parity. Re-run the manual workflow only with the user's explicit go-ahead, to avoid unwanted GitHub Actions email notifications.
 - Keep `main`, the publishing branch, GitHub Pages settings and production deployment untouched until separately authorized.
+
+
+## Additional metadata and schema identity checks — 2026-12-06
+- Full-inventory canonical URL comparison found Open Graph `og:url` matching the canonical on all 168 sitemap pages.
+- Twitter URL metadata has three issues:
+  - `es/grammar-checker.html` and `fr/grammar-checker.html` use the English Grammar Checker URL in `twitter:url`.
+  - `giveaway.html`, `es/giveaway.html`, and `fr/giveaway.html` have no `twitter:url` declaration.
+- Page-level structured-data URL comparison found four mismatches, all on the same two localized page families already noted:
+  - Spanish/French Grammar Checker WebApplication `url` points to the English page.
+  - Spanish/French AboutPage `url` points to the English page. Their AboutPage `inLanguage` values are also `en` instead of `es` / `fr`.
+- No other page-level schema URL mismatch or explicit `inLanguage` mismatch was found in the 168-page pass. Root Website/Organization references and localized blog index ItemList entries were treated according to their schema role; root organization/site references are not inherently errors.
+- Article schema URL and `inLanguage` validation remains covered by the existing validator for all 24 article triplets. All JSON-LD blocks in the 168-page pass parsed successfully.
+- Still pending: global duplicate-title/description analysis; schema required-property checks by type; FAQPage question/answer parity against visible page content; image/object URL and breadcrumb middle-level destination review; final metadata and breadcrumb corrections. No source HTML changes have yet been made for these findings.
