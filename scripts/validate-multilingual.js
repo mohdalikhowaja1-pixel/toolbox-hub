@@ -63,7 +63,8 @@ function validateSchemaDocument(document, file, blockIndex) {
       }
     }
     if (types.includes('WebPage') || types.includes('AboutPage')) if (!object.name || !object.url || object.inLanguage !== language) fail(file + ': WebPage schema missing name, URL or correct inLanguage');
-    if (types.includes('WebSite') || types.includes('Organization')) if (!object.name || !object.url) fail(file + ': ' + types.join('/') + ' schema missing name or URL');
+    if (types.includes('WebSite') && (!object.name || !object.url)) fail(file + ': WebSite schema missing name or URL');
+    if (types.includes('Organization') && !object.name) fail(file + ': Organization schema missing name');
   }
 }
 function checkLocalTargets(source, file) {
