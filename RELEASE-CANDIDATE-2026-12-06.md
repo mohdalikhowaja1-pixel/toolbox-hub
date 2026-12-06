@@ -269,3 +269,20 @@ Changed-file inventory:
 - `styles.css`
 - `terms.html`
 - `tests/browser-smoke.spec.cjs`
+
+
+## Final localized metadata and structured-data correction batch — 2026-12-06
+
+- Rechecked the candidate's localized JSON-LD directly and found 63 Spanish/French BreadcrumbList home targets pointing to the English homepage. Corrected those 63 localized pages so the first breadcrumb item points to the matching /es/ or /fr/ homepage.
+- Corrected four localized BreadcrumbList current-page targets that pointed to English URLs: Spanish/French About and Grammar Checker.
+- Corrected Spanish/French Grammar Checker WebApplication schema URLs to their own canonical URLs.
+- Reviewed game breadcrumbs and localized the intermediate #games category targets on Spanish/French Reaction Time and Word Scramble pages.
+- Corrected Spanish/French Grammar Checker Twitter URL metadata to match their canonical URLs. Added missing Twitter URL metadata to the English, Spanish and French Giveaway pages.
+- Repaired malformed Spanish/French Privacy meta-description tags that contained a literal $3 suffix. New descriptions are 153 and 156 characters respectively.
+- Re-fetched and rechecked all 63 corrected localized breadcrumb pages. No remaining English homepage/current-page breadcrumb targets or cross-language internal breadcrumb destinations were found in that corrected set.
+- Extended scripts/validate-multilingual.js to enforce localized BreadcrumbList home/current targets, reject cross-language internal breadcrumb targets, verify WebApplication/SoftwareApplication canonical URLs, and require Open Graph and Twitter URL metadata to match the page canonical.
+- The candidate remains isolated from safe-maintenance-audit; no publishing branch, main, Pages setting or live website has been changed.
+
+### Verification still running
+- A one-time GitHub Actions verification workflow has been added to this candidate only. It runs the exact 168-page Node validator, sitemap XML validation, and the Playwright/Axe regression suite. The temporary workflow will be removed after the run.
+- Do not merge or deploy until the run result is inspected and the exact final candidate head is confirmed.
