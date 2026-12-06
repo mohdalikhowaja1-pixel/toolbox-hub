@@ -4304,3 +4304,29 @@ Results:
 - Direct live-site HTTP verification was also unavailable from this environment. The publishing branch source is updated, but the public CDN response and completed GitHub Pages publication still need confirmation.
 - After live publication is confirmed, check the existing Search Console sitemap status, resubmit https://mytoolx.org/sitemap.xml if needed, then prioritize URL inspection for the English/Spanish/French homepages and key pages. Avoid repeatedly inspecting URLs already checked and conserve the daily quota.
 - Backlink work remains deferred until the live indexing baseline is reviewed.
+
+
+## Audit reconciliation checkpoint — 2026-12-06 (continued)
+
+### Current branch and deployment evidence
+- Development branch head at this checkpoint: `d5bff6dca70cf0ec8e33d08294c387e9abcf92e3` (`multilingual-expansion`). Publishing branch head: `9276fbc1d0c185aab0ec9251506c4d82f0d4f3f0` (`safe-maintenance-audit`). `main` was not touched.
+- The Spanish and French CV Maker Facebook footer-gradient typo fixes are present on both branches. GitHub Pages build/deployment run `47679742695` for the publishing-branch head completed successfully. This confirms the Pages workflow completed; it does not replace live HTTP/indexability verification.
+- No source-code changes were made during this audit reconciliation batch. No branch merge, new deployment, Pages-source change, or Search Console submission was performed.
+
+### Metadata status rechecked on the publishing branch
+- The historical development-branch audit recorded 11 titles and 49 descriptions over the approximate 60/160-character editorial targets. Those counts must not be presented as a current publishing-branch count.
+- Rechecked the 11 historical title paths on `safe-maintenance-audit`: six still exceed 60 characters — `ai-bio-generator.html`, `es/blog-cv-guide.html`, `fr/blog-grammar-guide.html`, `es/blog-sip-investing.html`, `fr/blog-sip-investing.html`, and `es/privacy.html`. The other five in that historical list are now at or below the target.
+- Rechecked the 60 pages in the 20 previously flagged article/site page families on the publishing branch. Six descriptions in that subset still exceed 160 characters: `es/blog-cv-guide.html` (163), `fr/blog-cv-guide.html` (166), `es/blog-freelance-finance.html` (169), `fr/blog-color-tools.html` (170), `fr/blog-word-scramble.html` (165), and `es/about.html` (166). This is a targeted 60-file sample, not a complete 168-page current count. The other 108 pages still require a consolidated description-length pass before any total can be stated.
+- Character targets are editorial snippet guidance, not Google ranking thresholds. Shortening must preserve localized meaning, financial/privacy qualifications and search intent. Do not bulk-truncate or overwrite OG/Twitter copy without reviewing intent.
+
+### Structured-data reconciliation
+- Rechecked source JSON-LD on ten publishing-branch pages: Spanish/French Grammar Checker, About, blog hub and Premium triplets. All JSON-LD blocks parsed. Localized BreadcrumbList first and final destinations matched each page's language homepage and canonical on these ten samples.
+- Premium EN/ES/FR schemas on both branches contain CollectionPage/ItemList/Thing structures and zero Product or Offer nodes; the earlier Premium Product/Offer alert root cause is no longer present in current source. This source check does not establish Google has refreshed its rich-result report.
+- Full type-specific required/recommended-property review and FAQPage-to-visible-question/answer parity across all applicable pages remain incomplete. The ten-page sample is not full schema certification.
+
+### Remaining release QA and external verification
+- Native-level proofreading of all 112 translated pages remains incomplete. The existing 168-page source-level editorial review is not native-speaker certification.
+- Browser coverage remains representative, not all 56 page families: existing workflow `47656758098` passed 9/9 Playwright tests and axe reported zero WCAG 2.1 A/AA violations on six representative pages (three homepages and three CV Maker pages). No claim of all-page browser testing.
+- A fresh full 168-page live HTTP/indexability check could not run in this environment: direct DNS resolution for `mytoolx.org` failed. This is an environment limitation, not evidence the site is down. Recheck HTTP 200, canonical, robots/indexability and hreflang when a working external fetch path is available.
+- Google Search Console sitemap submission and URL inspection remain incomplete. The connected GSC Wizard previously returned `payment_required`; do not retry until access is renewed. Existing sitemap status/inspection history should be checked before spending quota, and already-inspected URLs must not be repeatedly inspected.
+- Next safe actions: complete the remaining 108-page metadata-length scan; correct the six confirmed publishing-branch title issues and the six confirmed description issues in a scoped release candidate; then finish full schema/FAQ parity, browser coverage and live HTTP/indexability checks. Keep changes isolated and do not merge/deploy without explicit approval.
