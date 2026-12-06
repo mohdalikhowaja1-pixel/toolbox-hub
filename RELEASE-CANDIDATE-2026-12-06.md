@@ -115,3 +115,20 @@ Do not merge or deploy this candidate until the owner explicitly approves. Once 
 - No production HTTP checks, Search Console inspections, merge or deployment were performed.
 
 This candidate remains on hold until the outstanding validation is completed without triggering automatic workflows or notification noise.
+
+
+## Metadata and structured-data validator strengthened — 2026-12-06
+
+- Metadata checks now calculate readable title and meta-description lengths after removing markup and decoding common HTML entities.
+- Titles over 70 characters and meta descriptions over 170 characters fail validation. Short titles under 25 characters and descriptions under 70 characters are counted for editorial review without automatically failing; these are practical review thresholds, not claims about fixed Google display widths.
+- Every JSON-LD block on every sitemap page is parsed and checked for a Schema.org context and typed schema nodes.
+- Added semantic checks for Article/BlogPosting required fields and language, exact canonical page URL, WebPage/AboutPage and CollectionPage language/URL, BreadcrumbList entries, and ItemList entry order, unique positions, targets and numberOfItems consistency.
+- Premium CollectionPage entries are checked as descriptive Thing items and rejected if Product or Offer types are introduced for the enquiry-only showcase.
+- Organization author nodes are allowed to omit an optional URL; Organization name remains required.
+- JavaScript syntax parsing of the updated validator passed using the GitHub-fetched source. This confirms parser syntax only, not execution against the repository files.
+- Re-fetched both workflows: each has workflow_dispatch and neither contains push or schedule triggers. No workflow was run or dispatched.
+
+### Remaining verification boundary
+
+- The strengthened validator has not yet been executed against the complete checked-out 168-page repository. Its new rules are implemented but their full-repository pass/fail result remains unverified.
+- Browser/Axe validation remains unexecuted. Live HTTP and production checks remain pending deployment approval.
