@@ -1,3 +1,24 @@
+# Latest QA result — 2026-12-06
+
+## Remote validation completed on `multilingual-expansion`
+- GitHub Actions run **47651790449** completed successfully.
+- All **10/10 Playwright browser tests passed**.
+- The previous run (47651606301) had 9/10 tests pass; its only failure was a test selector that incorrectly required an `aria-label` containing “PDF” on the visible Save PDF button. The real button has the `printCV()` handler and visible localized text, but the aria-label is on the separate Print button. The test now targets the last `button[onclick="printCV()"]`, and the repeat run passed.
+- WCAG 2.1 A/AA axe checks: zero reported violations on English, Spanish and French homepages and CV Maker pages (six pages).
+- Passed browser checks: all primary pages and local assets load; language switcher destinations remain same-origin; CV Maker fields update preview, repeatable experience/education sections work, and PDF print handler produces a PDF; no horizontal overflow at tested viewport widths; no uncaught JS errors or failed local assets; theme toggle persists; Spanish headings have no unwanted leading `¿`; localized CV Maker schema has no listed English remnants; canonical/Open Graph/Twitter/WebApplication/Breadcrumb URLs match for all three languages.
+- Sitemap XML validation passed.
+- Multilingual static validator passed: 168 URLs total (56 EN, 56 ES, 56 FR), 24 blog articles, 56 identifier triplets.
+- Run used GitHub Actions free runner only. No TinyFish profile, third-party browser login, or separate service account was used.
+- Temporary workflow `.github/workflows/temporary-multilingual-qa.yml` was created only on `multilingual-expansion` to trigger the run and is being removed after successful completion. Existing manual-only workflows remain unchanged.
+- No edits to `main`, publishing configuration, or live website. This is a development-branch QA pass, not approval to merge or deploy.
+
+## Next steps
+1. Remove the temporary QA workflow and record its cleanup commit in this handover.
+2. Continue remaining release audit items and validate all 168 pages, not just the six browser-smoke pages.
+3. Keep production deployment on hold until the remaining SEO, links/assets, structured data, sitemap, indexing readiness and final release checks are completed and the user explicitly approves deployment.
+
+---
+
 # Development correction checkpoint — 2026-12-06
 
 ## Work completed on `multilingual-expansion`
