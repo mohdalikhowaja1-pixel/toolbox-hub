@@ -61,71 +61,83 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "Love Compatibility Calculator",
+      "url": "https://mytoolx.org/fr/love-calculator.html",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Calculez la compatibilité amoureuse à partir de la numérologie pythagoricienne basée sur les prénoms.",
+      "featureList": [
+        "Numerology name matching",
+        "Instant compatibility score",
+        "Traitement local des noms"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "Love Compatibility Calculator",
-          "url": "https://mytoolx.org/fr/love-calculator.html",
-          "applicationCategory": "EntertainmentApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "description": "Calculez la compatibilité amoureuse à partir de la numérologie pythagoricienne basée sur les prénoms.",
-          "featureList": [
-            "Numerology name matching",
-            "Instant compatibility score",
-            "Traitement local des noms"
-          ]
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Calculateur d’affinité", "item": "https://mytoolx.org/fr/love-calculator.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculateur d’affinité",
+          "item": "https://mytoolx.org/fr/love-calculator.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment fonctionne réellement ce calculateur d’affinité ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’outil utilise la numérologie pythagoricienne. Il attribue une valeur numérique à chaque lettre des deux noms, réduit ces nombres puis compare les résultats. C’est une manière ludique d’explorer l’affinité, mais certainement pas un diagnostic scientifique."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { 
-              "@type": "Question", 
-              "name": "Comment fonctionne réellement ce calculateur d’affinité ?", 
-              "acceptedAnswer": { 
-                "@type": "Answer", 
-                "text": "L’outil utilise la numérologie pythagoricienne. Il attribue une valeur numérique à chaque lettre des deux noms, réduit ces nombres puis compare les résultats. C’est une manière ludique d’explorer l’affinité, mais certainement pas un diagnostic scientifique." 
-              } 
-            },
-            { 
-              "@type": "Question", 
-              "name": "Mon nom ou mes données personnelles sont-ils enregistrés sur votre serveur ?", 
-              "acceptedAnswer": { 
-                "@type": "Answer", 
-                "text": "Le calculateur traite les noms localement dans votre navigateur et ne les envoie pas à MyToolX. Les statistiques de base du site peuvent toutefois traiter des informations générales d’utilisation, comme indiqué dans notre Politique de confidentialité." 
-              } 
-            },
-            { 
-              "@type": "Question", 
-              "name": "Un score faible signifie-t-il que votre relation est vouée à l’échec ?", 
-              "acceptedAnswer": { 
-                "@type": "Answer", 
-                "text": "Pas du tout. Le score numérologique est uniquement ludique. Les relations réelles nécessitent communication, confiance et efforts. Un résultat « opposés dynamiques » suggère simplement que vos styles de communication peuvent différer et que vous pouvez apprendre à les harmoniser." 
-              } 
-            },
-            { 
-              "@type": "Question", 
-              "name": "L’orthographe de nos noms est-elle importante ?", 
-              "acceptedAnswer": { 
-                "@type": "Answer", 
-                "text": "Oui. Le calcul repose sur les lettres exactes que vous saisissez. Pour obtenir un résultat numérologique plus cohérent, indiquez vos noms complets, mais vous pouvez aussi essayer des surnoms." 
-              } 
-            }
-          ]
+          "@type": "Question",
+          "name": "Mon nom ou mes données personnelles sont-ils enregistrés sur votre serveur ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le calculateur traite les noms localement dans votre navigateur et ne les envoie pas à MyToolX. Les statistiques de base du site peuvent toutefois traiter des informations générales d’utilisation, comme indiqué dans notre Politique de confidentialité."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un score faible signifie-t-il que votre relation est vouée à l’échec ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pas du tout. Le score numérologique est uniquement ludique. Les relations réelles nécessitent communication, confiance et efforts. Un résultat « opposés dynamiques » suggère simplement que vos styles de communication peuvent différer et que vous pouvez apprendre à les harmoniser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L’orthographe de nos noms est-elle importante ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Le calcul repose sur les lettres exactes que vous saisissez. Pour obtenir un résultat numérologique plus cohérent, indiquez vos noms complets, mais vous pouvez aussi essayer des surnoms."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {
