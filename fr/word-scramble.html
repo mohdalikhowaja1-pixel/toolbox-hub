@@ -66,52 +66,129 @@
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
     <!-- STRUCTURED DATA -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "Mots mélangés",
+      "url": "https://mytoolx.org/fr/word-scramble.html",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "description": "Un jeu gratuit de mots mélangés. Vous avez 60 secondes pour résoudre autant de mots que possible. Sans inscription. Fonctionne entièrement dans votre navigateur.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "Comment jouer à Mots mélangés",
+      "description": "Résolvez des mots mélangés en 60 secondes en touchant ou en saisissant les lettres dans le bon ordre.",
+      "step": [
         {
-          "@type": "WebApplication",
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Démarrer le jeu",
+          "text": "Touchez Démarrer le jeu pour lancer le chronomètre de 60 secondes."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Lire les lettres",
+          "text": "Les lettres d’un vrai mot apparaissent dans le désordre."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Former le mot",
+          "text": "Touchez les lettres ou saisissez-les au clavier dans l’ordre qui, selon vous, forme un vrai mot."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Utiliser un indice ou passer",
+          "text": "Un indice révèle une lettre et coûte 5 points. Passer coûte 10 points et vous fait avancer."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Partager ou rejouer",
+          "text": "À la fin du temps imparti, vous pouvez partager votre score ou rejouer."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Le jeu Mots mélangés est-il gratuit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Il est entièrement gratuit. Aucune inscription, aucun téléchargement ni paiement n’est nécessaire."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Fonctionne-t-il sur les téléphones mobiles ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Le jeu est conçu en priorité pour les téléphones, mais fonctionne également sur tablettes et ordinateurs. Vous pouvez toucher les lettres sur un écran tactile ou les saisir au clavier."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mon score est-il enregistré ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Votre meilleur score est enregistré dans le stockage local de votre navigateur et n’est pas envoyé par le jeu. Les statistiques générales du site peuvent toutefois traiter des données d’utilisation ; consultez notre Politique de confidentialité."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de mots le jeu contient-il ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le jeu contient plus de 800 mots de différentes longueurs. L’ordre est mélangé à chaque manche, vous voyez donc rarement la même séquence deux fois."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je jouer plusieurs fois par jour ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Il n’y a aucune limite quotidienne. Vous pouvez jouer autant de manches que vous le souhaitez, quand vous le souhaitez."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Jeux",
+          "item": "https://mytoolx.org/#games"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "name": "Mots mélangés",
-          "url": "https://mytoolx.org/fr/word-scramble.html",
-          "applicationCategory": "GameApplication",
-          "operatingSystem": "Any",
-          "description": "Un jeu gratuit de mots mélangés. Vous avez 60 secondes pour résoudre autant de mots que possible. Sans inscription. Fonctionne entièrement dans votre navigateur.",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-        },
-        {
-          "@type": "HowTo",
-          "name": "Comment jouer à Mots mélangés",
-          "description": "Résolvez des mots mélangés en 60 secondes en touchant ou en saisissant les lettres dans le bon ordre.",
-          "step": [
-            {"@type": "HowToStep", "position": 1, "name": "Démarrer le jeu", "text": "Touchez Démarrer le jeu pour lancer le chronomètre de 60 secondes."},
-            {"@type": "HowToStep", "position": 2, "name": "Lire les lettres", "text": "Les lettres d’un vrai mot apparaissent dans le désordre."},
-            {"@type": "HowToStep", "position": 3, "name": "Former le mot", "text": "Touchez les lettres ou saisissez-les au clavier dans l’ordre qui, selon vous, forme un vrai mot."},
-            {"@type": "HowToStep", "position": 4, "name": "Utiliser un indice ou passer", "text": "Un indice révèle une lettre et coûte 5 points. Passer coûte 10 points et vous fait avancer."},
-            {"@type": "HowToStep", "position": 5, "name": "Partager ou rejouer", "text": "À la fin du temps imparti, vous pouvez partager votre score ou rejouer."}
-          ]
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {"@type": "Question", "name": "Le jeu Mots mélangés est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Il est entièrement gratuit. Aucune inscription, aucun téléchargement ni paiement n’est nécessaire."}},
-            {"@type": "Question", "name": "Fonctionne-t-il sur les téléphones mobiles ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le jeu est conçu en priorité pour les téléphones, mais fonctionne également sur tablettes et ordinateurs. Vous pouvez toucher les lettres sur un écran tactile ou les saisir au clavier."}},
-            {"@type": "Question", "name": "Mon score est-il enregistré ?", "acceptedAnswer": {"@type": "Answer", "text": "Votre meilleur score est enregistré dans le stockage local de votre navigateur et n’est pas envoyé par le jeu. Les statistiques générales du site peuvent toutefois traiter des données d’utilisation ; consultez notre Politique de confidentialité."}},
-            {"@type": "Question", "name": "Combien de mots le jeu contient-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Le jeu contient plus de 800 mots de différentes longueurs. L’ordre est mélangé à chaque manche, vous voyez donc rarement la même séquence deux fois."}},
-            {"@type": "Question", "name": "Puis-je jouer plusieurs fois par jour ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Il n’y a aucune limite quotidienne. Vous pouvez jouer autant de manches que vous le souhaitez, quand vous le souhaitez."}}
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/"},
-            {"@type": "ListItem", "position": 2, "name": "Jeux", "item": "https://mytoolx.org/#games"},
-            {"@type": "ListItem", "position": 3, "name": "Mots mélangés", "item": "https://mytoolx.org/fr/word-scramble.html"}
-          ]
+          "item": "https://mytoolx.org/fr/word-scramble.html"
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {
