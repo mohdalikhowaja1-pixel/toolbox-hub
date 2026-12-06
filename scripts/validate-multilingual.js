@@ -53,7 +53,29 @@ function validateSchemaDocument(document, file, blockIndex) {
     }
     if (types.includes('BreadcrumbList')) {
       const items = object.itemListElement;
-      if (!Array.isArray(items) || items.length < 2 || items.some(item => !schemaTypesOf(item).includes('ListItem') || !item.name || !(item.item || item.url) || !Number.isFinite(Number(item.position)))) fail(file + ': BreadcrumbList must contain at least two complete, positioned ListItem entries');
+      if (!Array.isArray(items) || items.length < 2 || items.some(item => !schemaTypesOf(item).includes('ListItem') || !item.name || !(item.item || item.url) || !Number.isFinite(Number(item.position)))) {
+        fail(file + ': BreadcrumbList must contain at least two complete, positioned ListItem entries');
+      } else {
+        const first = items.find(item => Number(item.position) === 1) || items[0];
+        const last = items[items.length - 1];
+        const target = item => {
+          const value = item && (item.item || item.url);
+          return typeof value === 'string' ? value : value && (value['@id'] || value.url);
+        };
+        const expectedHome = BASE + (language === 'en' ? '/' : '/' + language + '/');
+        if (target(first) !== expectedHome) fail(file + ': BreadcrumbList home target does not match the page language');
+        if (target(last) !== expectedPageUrl) fail(file + ': BreadcrumbList final target does not match the page canonical URL');
+        for (const item of items) {
+          const url = target(item);
+          if (!url || !url.startsWith(BASE + '/')) continue;
+          const pathname = new URL(url).pathname;
+          if (language === 'en' && /^\/(?:es|fr)(?:\/|$)/.test(pathname)) fail(file + ': BreadcrumbList contains a cross-language target ' + url);
+          if (language !== 'en' && !pathname.startsWith('/' + language + '/')) fail(file + ': BreadcrumbList contains a cross-language target ' + url);
+        }
+      }
+    }
+    if (types.includes('WebApplication') || types.includes('SoftwareApplication')) {
+      if (object.url !== expectedPageUrl) fail(file + ': WebApplication/SoftwareApplication URL does not match the page canonical');
     }
     if (types.includes('CollectionPage')) {
       const list = object.mainEntity, items = list && list.itemListElement;
@@ -211,6 +233,11 @@ for (const row of pageRows) {
   const links = [...source.matchAll(/<link\b[^>]*>/gi)].map(x => x[0]);
   const canonical = links.find(x => attr(x, 'rel') === 'canonical');
   if (!canonical || attr(canonical, 'href') !== row.loc) fail(row.file + ': canonical mismatch');
+  const metaTags = [...source.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+  const ogUrl = metaTags.find(tag => (attr(tag, 'property') || '').toLowerCase() === 'og:url');
+  const twitterUrl = metaTags.find(tag => (attr(tag, 'name') || '').toLowerCase() === 'twitter:url');
+  if (!ogUrl || attr(ogUrl, 'content') !== row.loc) fail(row.file + ': Open Graph URL does not match canonical');
+  if (!twitterUrl || attr(twitterUrl, 'content') !== row.loc) fail(row.file + ': Twitter URL does not match canonical');
   const titles = [...source.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)];
   if (titles.length !== 1 || !titles[0][1].trim()) fail(row.file + ': expected exactly one non-empty title element');
   else {
