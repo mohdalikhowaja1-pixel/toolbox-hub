@@ -141,8 +141,7 @@ test('primary pages are scanned for WCAG 2.1 A and AA accessibility issues', asy
       nodeCount: v.nodes.length,
       nodes: v.nodes.slice(0, 5).map(n => ({ target: n.target, summary: n.failureSummary }))
     }));
-    const nonContrast = violations.filter(v => v.id !== 'color-contrast');
-    expect(nonContrast, item.path + ' non-contrast accessibility violations').toEqual([]);
+    expect(violations, item.path + ' WCAG 2.1 A/AA accessibility violations').toEqual([]);
     console.log('AXE_REPORT ' + JSON.stringify({ path: item.path, violations }));
   }
 });
