@@ -80,3 +80,17 @@ Do not merge or deploy this candidate until the owner explicitly approves. Once 
 - Removed only the `¿` character from those 31 files; surrounding text and source logic were left unchanged.
 - Re-fetched and checked all 56 Spanish HTML pages after the edits: **zero remaining occurrences**.
 - This is source-level verification; it does not replace browser testing or native-language proofreading.
+
+
+## Sitemap and contrast verification — 2026-12-06
+
+- Rechecked the release candidate's sitemap against the recursive repository tree: 168 unique URLs, 56 English, 56 Spanish and 56 French; all 168 target HTML files exist; zero duplicate URLs; every sitemap URL block has four alternate declarations.
+- Rechecked all 56 Spanish HTML files after punctuation cleanup: zero remaining `¿` characters.
+- Calculated text/background contrast ratios for the candidate styles:
+  - White on amber default `#b45309`: 5.02:1
+  - White on amber hover `#92400e`: 7.09:1
+  - White on green default `#047857`: 5.48:1
+  - White on green hover `#065f46`: 7.68:1
+  - Dark red `#991b1b` on white: 8.31:1
+  - Dark indigo `#3730a3` on indigo-50 `#eef2ff`: 8.88:1
+- These are source/inventory and mathematical contrast checks, not a browser/axe accessibility pass.
