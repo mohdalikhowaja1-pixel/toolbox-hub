@@ -3970,3 +3970,15 @@ Results:
 - All three repository Actions workflows were rechecked and remain `workflow_dispatch` only. No `push`, `pull_request`, or schedule trigger is configured.
 - Do not claim the contrast issues are resolved until a browser/axe re-run confirms the actual computed colors and WCAG results.
 - No changes to `main`, no merge, no production deployment, and no paid services used.
+
+## Search Console structured data alerts — 2026-12-06
+
+- Investigated Google's Merchant listings and Product snippets notifications. The affected structured data source was the Premium digital bundles collection on the English, Spanish and French pages.
+- Root cause: each of the five items in the collection's ItemList was marked as a standalone `Product` with an `Offer`, although the page is a collection page rather than five individual product detail pages. This caused Google to interpret the collection as merchant listings and request product-specific shipping/return data and review/rating fields.
+- Corrected `premium.html`, `es/premium.html` and `fr/premium.html`: retained CollectionPage, publisher and ItemList context; changed the nested item type from Product to generic Thing; removed the Offer markup from those collection items. Visible bundle cards, prices, purchase links and page functionality were not changed.
+- Static JSON-LD parsing was performed on each updated file. Each page now has zero Product and zero Offer types in this JSON-LD block; all five collection entries remain present.
+- Development commits: EN `574aff8143ab00fad3fada5b3d57e81cee18f21d`; ES `fda53209c7621a01bc71b2f00f44cd80b3284345`; FR `b1b0b6694543e08ae03ff66d71eebee82e3655ff`.
+- This is a development-branch source correction only. It has not been deployed to production, and Google Search Console has not yet revalidated the live pages. After the user authorizes deployment, allow Google to recrawl and then use the relevant Search Console enhancement reports to validate resolution.
+- Do not add fabricated reviews, aggregate ratings, GTINs, brand identifiers, shipping details or return policies. If MyToolX later creates individual product detail pages, add Product structured data only when it accurately matches visible page content and the real purchase/fulfilment terms.
+- No GitHub Actions workflow was run. No merge, deployment, publishing-source change or main-branch change was made.
+
