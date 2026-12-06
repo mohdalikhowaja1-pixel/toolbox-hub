@@ -157,3 +157,61 @@ This candidate remains on hold until the outstanding validation is completed wit
 - The full metadata-length distribution across all 168 pages remains unmeasured; only the four corrected localized pages and representative page samples have been checked directly.
 - Playwright and Axe have not been run. Their source syntax is valid, but runtime selectors, browser behavior, and accessibility results remain unverified.
 - Live HTTP, Search Console, indexing, and deployment checks remain pending. No production branch, `main`, Pages setting, or live site was changed.
+
+
+## Candidate scope comparison — 2026-12-06
+
+- Compared `release-audit-fixes-2026-12` directly with `safe-maintenance-audit`.
+- Candidate is 73 commits ahead and 0 commits behind the publishing base; the comparison reports 48 changed files.
+- This comparison is informational only. It does not authorize a merge, branch update, or deployment.
+- Exact changed-file inventory:
+
+- `.github/workflows/free-playwright-browser-qa.yml`
+- `.github/workflows/multilingual-validation.yml`
+- `RELEASE-CANDIDATE-2026-12-06.md`
+- `blog.html`
+- `cv-maker.html`
+- `es/about.html`
+- `es/ai-bio-generator.html`
+- `es/article-outline.html`
+- `es/base64-tool.html`
+- `es/blog.html`
+- `es/color-converter.html`
+- `es/community.html`
+- `es/contact.html`
+- `es/cv-maker.html`
+- `es/fee-calculator.html`
+- `es/giveaway.html`
+- `es/grammar-checker.html`
+- `es/image-compressor.html`
+- `es/index.html`
+- `es/json-formatter.html`
+- `es/loan-emi.html`
+- `es/love-calculator.html`
+- `es/math-sprint.html`
+- `es/password-generator.html`
+- `es/premium.html`
+- `es/privacy.html`
+- `es/prompt-studio.html`
+- `es/qr-code-generator.html`
+- `es/reaction-time-test.html`
+- `es/sip-calculator.html`
+- `es/terms.html`
+- `es/text-suite.html`
+- `es/text-summarizer.html`
+- `es/typing-test.html`
+- `es/unit-converter.html`
+- `es/word-scramble.html`
+- `es/wordstorm.html`
+- `fr/about.html`
+- `fr/blog.html`
+- `fr/cv-maker.html`
+- `fr/index.html`
+- `fr/premium.html`
+- `fr/terms.html`
+- `index.html`
+- `premium.html`
+- `scripts/validate-multilingual.js`
+- `styles.css`
+- `terms.html`
+- `tests/browser-smoke.spec.cjs`
