@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const ROOT = process.cwd();
 const BASE = 'https://mytoolx.org';
 const errors = [];
-const stats = { urls: 0, en: 0, es: 0, fr: 0, blogArticles: 0, identifierTriplets: 0, jsonLdBlocks: 0 };
+const stats = { urls: 0, en: 0, es: 0, fr: 0, blogArticles: 0, identifierTriplets: 0, jsonLdBlocks: 0, schemaTypes: 0, shortTitles: 0, shortDescriptions: 0 };
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const fail = message => errors.push(message);
 function attr(tag, name) {
@@ -20,6 +20,51 @@ function walkJson(v, visit) {
   if (Array.isArray(v)) return v.forEach(x => walkJson(x, visit));
   if (!v || typeof v !== 'object') return;
   visit(v); Object.values(v).forEach(x => walkJson(x, visit));
+}
+
+function schemaTypesOf(object) {
+  const value = object && object['@type'];
+  return Array.isArray(value) ? value : value ? [value] : [];
+}
+function plainText(value) {
+  return value.replace(/<[^>]*>/g, ' ')
+    .replace(/&(?:amp|#38);/gi, '&').replace(/&(?:quot|#34);/gi, '"')
+    .replace(/&#(?:39|x27);/gi, "'").replace(/&nbsp;/gi, ' ')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#([0-9]+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+    .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/\s+/g, ' ').trim();
+}
+function validateSchemaDocument(document, file, blockIndex) {
+  const context = document && document['@context'];
+  const contextValues = Array.isArray(context) ? context : [context];
+  if (!contextValues.some(value => typeof value === 'string' && /schema\.org\/?$/i.test(value))) fail(file + ': JSON-LD block ' + blockIndex + ' missing Schema.org @context');
+  const nodes = [];
+  walkJson(document, object => {
+    const types = schemaTypesOf(object);
+    if (types.length) { stats.schemaTypes += types.length; nodes.push({ object, types }); }
+  });
+  if (!nodes.length) fail(file + ': JSON-LD block ' + blockIndex + ' contains no typed schema nodes');
+  const language = file.startsWith('es/') ? 'es' : file.startsWith('fr/') ? 'fr' : 'en';
+  for (const { object, types } of nodes) {
+    if (types.includes('Article') || types.includes('BlogPosting')) {
+      const pageUrl = object.url || object.mainEntityOfPage?.['@id'] || object.mainEntityOfPage;
+      if (!object.headline || !object.author || !object.datePublished || !object.dateModified || !pageUrl || object.inLanguage !== language) fail(file + ': Article/BlogPosting schema missing headline, author, dates, page URL or correct inLanguage');
+    }
+    if (types.includes('BreadcrumbList')) {
+      const items = object.itemListElement;
+      if (!Array.isArray(items) || items.length < 2 || items.some(item => !schemaTypesOf(item).includes('ListItem') || !item.name || !(item.item || item.url) || !Number.isFinite(Number(item.position)))) fail(file + ': BreadcrumbList must contain at least two complete, positioned ListItem entries');
+    }
+    if (types.includes('CollectionPage')) {
+      const list = object.mainEntity, items = list && list.itemListElement;
+      if (!object.name || !object.url || object.inLanguage !== language || !list || !schemaTypesOf(list).includes('ItemList') || !Array.isArray(items) || !items.length) fail(file + ': CollectionPage requires name, URL, correct language and a non-empty ItemList mainEntity');
+      if (file === 'premium.html' || file === 'es/premium.html' || file === 'fr/premium.html') {
+        if (nodes.some(node => node.types.includes('Product') || node.types.includes('Offer'))) fail(file + ': Premium enquiry showcase must not use Product or Offer types');
+        if (items && items.some(item => !schemaTypesOf(item).includes('ListItem') || !item.item || !schemaTypesOf(item.item).includes('Thing') || !item.item.name || !item.item.description)) fail(file + ': Premium ItemList entries must describe named Things with descriptions');
+      }
+    }
+    if (types.includes('WebPage') || types.includes('AboutPage')) if (!object.name || !object.url || object.inLanguage !== language) fail(file + ': WebPage schema missing name, URL or correct inLanguage');
+    if (types.includes('WebSite') || types.includes('Organization')) if (!object.name || !object.url) fail(file + ': ' + types.join('/') + ' schema missing name or URL');
+  }
 }
 function checkLocalTargets(source, file) {
   const baseUrl = new URL(file, BASE + '/');
@@ -136,8 +181,9 @@ for (const row of pageRows) {
   const jsonLdBlocks = [...source.matchAll(/<script\b[^>]*type=["\x27]application\/ld\+json["\x27][^>]*>([\s\S]*?)<\/script>/gi)];
   jsonLdBlocks.forEach((block, index) => {
     try {
-      JSON.parse(block[1]);
+      const document = JSON.parse(block[1]);
       stats.jsonLdBlocks++;
+      validateSchemaDocument(document, row.file, index);
     } catch (error) {
       fail(row.file + ': invalid JSON-LD block ' + index + ': ' + error.message);
     }
@@ -147,12 +193,22 @@ for (const row of pageRows) {
   const links = [...source.matchAll(/<link\b[^>]*>/gi)].map(x => x[0]);
   const canonical = links.find(x => attr(x, 'rel') === 'canonical');
   if (!canonical || attr(canonical, 'href') !== row.loc) fail(row.file + ': canonical mismatch');
-  const titles = [...source.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)];
+  const titles = [...source.matchAll(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/gi)];
   if (titles.length !== 1 || !titles[0][1].trim()) fail(row.file + ': expected exactly one non-empty title element');
-  const descriptions = [...source.matchAll(/<meta\b[^>]*>/gi)]
+  else {
+    const titleLength = plainText(titles[0][1]).length;
+    if (titleLength > 70) fail(row.file + ': title exceeds 70 characters (' + titleLength + ')');
+    if (titleLength > 0 && titleLength < 25) stats.shortTitles++;
+  }
+  const descriptions = [...source.matchAll(/<meta\\b[^>]*>/gi)]
     .map(match => match[0])
     .filter(tag => (attr(tag, 'name') || '').toLowerCase() === 'description');
   if (descriptions.length !== 1 || !attr(descriptions[0], 'content')?.trim()) fail(row.file + ': expected exactly one non-empty meta description');
+  else {
+    const descriptionLength = plainText(attr(descriptions[0], 'content')).length;
+    if (descriptionLength > 170) fail(row.file + ': meta description exceeds 170 characters (' + descriptionLength + ')');
+    if (descriptionLength > 0 && descriptionLength < 70) stats.shortDescriptions++;
+  }
   const h1Count = [...source.matchAll(/<h1\b[^>]*>/gi)].length;
   if (h1Count !== 1) fail(row.file + ': expected exactly one H1, found ' + h1Count);
   if ((source.match(/href=["\x27]\/lang-switcher\.css["\x27]/g) || []).length !== 1) fail(row.file + ': switcher CSS must be linked exactly once');
@@ -197,3 +253,4 @@ if (errors.length) {
 }
 console.log('PASSED: multilingual static validation');
 console.log(JSON.stringify(stats, null, 2));
+if (stats.shortTitles || stats.shortDescriptions) console.warn('REVIEW: short metadata values are listed for editorial review; they do not fail validation.');
