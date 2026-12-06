@@ -66,38 +66,78 @@
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
     <!-- STRUCTURED DATA -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX WordStorm",
+      "url": "https://mytoolx.org/fr/wordstorm.html",
+      "description": "Un jeu de frappe avec des mots qui tombent, cinq univers thématiques, trois vies, des multiplicateurs de combo et une prise en charge du clavier et de l’écran tactile. Gratuit et entièrement exécuté dans votre navigateur.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX WordStorm",
-          "url": "https://mytoolx.org/fr/wordstorm.html",
-          "description": "Un jeu de frappe avec des mots qui tombent, cinq univers thématiques, trois vies, des multiplicateurs de combo et une prise en charge du clavier et de l’écran tactile. Gratuit et entièrement exécuté dans votre navigateur.",
-          "applicationCategory": "GameApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "WordStorm", "item": "https://mytoolx.org/fr/wordstorm.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "WordStorm",
+          "item": "https://mytoolx.org/fr/wordstorm.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment jouer à WordStorm ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les phrases tombent du haut de l’écran. Tapez leurs lettres avant qu’elles n’atteignent le bas. Une phrase terminée disparaît et rapporte des points. Une phrase qui touche le sol vous coûte une vie."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Comment jouer à WordStorm ?", "acceptedAnswer": { "@type": "Answer", "text": "Les phrases tombent du haut de l’écran. Tapez leurs lettres avant qu’elles n’atteignent le bas. Une phrase terminée disparaît et rapporte des points. Une phrase qui touche le sol vous coûte une vie." } },
-            { "@type": "Question", "name": "Puis-je jouer sur un téléphone ou une tablette ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Sur les appareils tactiles, le jeu passe en mode tactile. Au lieu de taper, touchez une phrase qui tombe pour l’éliminer. Les deux modes partagent les vies, les combos, les mondes et les scores." } },
-            { "@type": "Question", "name": "Combien y a-t-il de mondes ?", "acceptedAnswer": { "@type": "Answer", "text": "Il y a cinq univers : Océan, Ciel, Montagne, Espace et Ville nocturne. Chacun possède son arrière-plan, ses phrases et sa vitesse. Vous devez éliminer 10 phrases pour passer au suivant." } },
-            { "@type": "Question", "name": "Le jeu enregistre-t-il mon meilleur score ?", "acceptedAnswer": { "@type": "Answer", "text": "Votre meilleur score, votre multiplicateur et le monde atteint sont enregistrés localement dans votre navigateur et ne sont pas envoyés par le jeu. Les statistiques générales du site peuvent toutefois traiter des données d’utilisation ; consultez notre Politique de confidentialité." } }
-          ]
+          "@type": "Question",
+          "name": "Puis-je jouer sur un téléphone ou une tablette ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Sur les appareils tactiles, le jeu passe en mode tactile. Au lieu de taper, touchez une phrase qui tombe pour l’éliminer. Les deux modes partagent les vies, les combos, les mondes et les scores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien y a-t-il de mondes ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il y a cinq univers : Océan, Ciel, Montagne, Espace et Ville nocturne. Chacun possède son arrière-plan, ses phrases et sa vitesse. Vous devez éliminer 10 phrases pour passer au suivant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le jeu enregistre-t-il mon meilleur score ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Votre meilleur score, votre multiplicateur et le monde atteint sont enregistrés localement dans votre navigateur et ne sont pas envoyés par le jeu. Les statistiques générales du site peuvent toutefois traiter des données d’utilisation ; consultez notre Politique de confidentialité."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         /* ===== THEME VARIABLES ===== */

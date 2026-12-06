@@ -147,36 +147,69 @@
     <script src="/lang-switcher.js" defer></script>
 
     <!-- STRUCTURED DATA -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebPage",
+      "name": "MyToolX Communauté Hub",
+      "url": "https://mytoolx.org/fr/community.html",
+      "description": "Avis, évaluations et suggestions de fonctionnalités approuvés par la communauté pour les outils et jeux gratuits de MyToolX.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "MyToolX",
+        "url": "https://mytoolx.org/"
+      },
+      "inLanguage": "fr"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebPage",
-          "name": "MyToolX Communauté Hub",
-          "url": "https://mytoolx.org/fr/community.html",
-          "description": "Avis, évaluations et suggestions de fonctionnalités approuvés par la communauté pour les outils et jeux gratuits de MyToolX.",
-          "isPartOf": { "@type": "WebSite", "name": "MyToolX", "url": "https://mytoolx.org/" },
-          "inLanguage": "fr"
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Communauté", "item": "https://mytoolx.org/fr/community.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Communauté",
+          "item": "https://mytoolx.org/fr/community.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Dois-je créer un compte pour laisser un avis ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Vous pouvez envoyer une note, un avis ou une idée en moins de 30 secondes, sans inscription ni données personnelles."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Dois-je créer un compte pour laisser un avis ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Vous pouvez envoyer une note, un avis ou une idée en moins de 30 secondes, sans inscription ni données personnelles." } },
-            { "@type": "Question", "name": "Quand mon avis apparaîtra-t-il sur cette page ?", "acceptedAnswer": { "@type": "Answer", "text": "Toutes les contributions passent d’abord par une file de modération. Après vérification, votre avis est publié et les statistiques de la communauté sont mises à jour." } },
-            { "@type": "Question", "name": "L’utilisation normale des outils MyToolX téléverse-t-elle mes fichiers ?", "acceptedAnswer": { "@type": "Answer", "text": "De nombreux outils traitent les fichiers et les textes localement dans votre navigateur, mais certaines fonctionnalités transmettent le contenu nécessaire à des fournisseurs externes. Consultez l’avis de confidentialité de chaque outil avant de l’utiliser. Seuls les commentaires que vous choisissez volontairement d’envoyer via ce formulaire sont transmis à notre espace de modération." } }
-          ]
+          "@type": "Question",
+          "name": "Quand mon avis apparaîtra-t-il sur cette page ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Toutes les contributions passent d’abord par une file de modération. Après vérification, votre avis est publié et les statistiques de la communauté sont mises à jour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L’utilisation normale des outils MyToolX téléverse-t-elle mes fichiers ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De nombreux outils traitent les fichiers et les textes localement dans votre navigateur, mais certaines fonctionnalités transmettent le contenu nécessaire à des fournisseurs externes. Consultez l’avis de confidentialité de chaque outil avant de l’utiliser. Seuls les commentaires que vous choisissez volontairement d’envoyer via ce formulaire sont transmis à notre espace de modération."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
     <!-- HREFLANG -->
     <link rel="alternate" hreflang="en" href="https://mytoolx.org/community.html">
     <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/community.html">

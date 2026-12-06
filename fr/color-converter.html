@@ -60,35 +60,54 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX : convertisseur universel de couleurs",
+      "url": "https://mytoolx.org/fr/color-converter.html",
+      "description": "Convertissez les couleurs HEX, RGB et les noms CSS instantanément dans votre navigateur.",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX : convertisseur universel de couleurs",
-          "url": "https://mytoolx.org/fr/color-converter.html",
-          "description": "Convertissez les couleurs HEX, RGB et les noms CSS instantanément dans votre navigateur.",
-          "applicationCategory": "DesignApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Convertisseur de couleurs", "item": "https://mytoolx.org/fr/color-converter.html" }
-          ]
-        },
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Convertisseur de couleurs",
+          "item": "https://mytoolx.org/fr/color-converter.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Comment convertir entre différents formats de couleur ?", "acceptedAnswer": { "@type": "Answer", "text": "Sélectionnez une couleur dans le menu déroulant ou saisissez un code HEX, une valeur RGB ou un nom CSS standard pour obtenir une conversion instantanée." } }
-          ]
+          "@type": "Question",
+          "name": "Comment convertir entre différents formats de couleur ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sélectionnez une couleur dans le menu déroulant ou saisissez un code HEX, une valeur RGB ou un nom CSS standard pour obtenir une conversion instantanée."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {

@@ -13,7 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>📬 Contacto y asistencia de MyToolX</title>
-    <meta name="description" content="Ponte en contacto con el equipo de MyToolX. Envíanos tus comentarios, informes de errores, solicitudes de plantillas personalizadas o simplemente un saludo. Una persona real lee cada mensaje.">
+    <meta name="description" content="Contacta con MyToolX para enviar comentarios, informar de errores o solicitar plantillas personalizadas. Una persona real lee cada mensaje.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/es/contact.html">
 
@@ -180,7 +180,7 @@
             <h1 class="text-2xl sm:text-3xl font-black border-b pb-4 mb-4" style="color: var(--text); border-color: var(--card-border);">📬 Contacta con nosotros</h1>
             
             <p class="text-sm leading-relaxed mb-8 muted">
-                ¿Tienes alguna pregunta, sugerencia o has encontrado un error en alguna herramienta? ¿Quieres una plantilla personalizada para tu equipo? Nos encantará saber de ti. Completa el formulario y una persona te responderá lo antes posible. Sin bots ni respuestas automáticas.
+                Tienes alguna pregunta, sugerencia o has encontrado un error en alguna herramienta? Quieres una plantilla personalizada para tu equipo? Nos encantará saber de ti. Completa el formulario y una persona te responderá lo antes posible. Sin bots ni respuestas automáticas.
             </p>
 
             <form action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
@@ -343,7 +343,7 @@
 
             <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
                 <div>
-                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. ¿Qué te gustaría compartir? *</label>
+                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                         <option value="review">⭐ Valorar y reseñar una herramienta o juego</option>
                         <option value="suggestion">💡 Sugerir una herramienta o función</option>
@@ -704,30 +704,40 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
     <!-- JSON-LD Schema -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "ContactPage",
+      "@id": "https://mytoolx.org/es/contact.html#webpage",
+      "url": "https://mytoolx.org/es/contact.html",
+      "name": "Contacto | MyToolX",
+      "isPartOf": {
+        "@id": "https://mytoolx.org/#website"
+      },
+      "inLanguage": "es",
+      "description": "Contacta con el equipo de MyToolX para enviarnos comentarios, informar de errores, solicitar plantillas personalizadas o simplemente saludarnos."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mytoolx.org/es/contact.html#breadcrumb",
+      "itemListElement": [
         {
-          "@type": "ContactPage",
-          "@id": "https://mytoolx.org/es/contact.html#webpage",
-          "url": "https://mytoolx.org/es/contact.html",
-          "name": "Contacto | MyToolX",
-          "isPartOf": { "@id": "https://mytoolx.org/#website" },
-          "inLanguage": "es",
-          "description": "Contacta con el equipo de MyToolX para enviarnos comentarios, informar de errores, solicitar plantillas personalizadas o simplemente saludarnos."
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://mytoolx.org/es/contact.html#breadcrumb",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Contacto", "item": "https://mytoolx.org/es/contact.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contacto",
+          "item": "https://mytoolx.org/es/contact.html"
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
 </body>
 </html>

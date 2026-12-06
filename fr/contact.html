@@ -13,7 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>📬 Contacter MyToolX | Assistance et commentaires</title>
-    <meta name="description" content="Contactez l’équipe MyToolX. Envoyez vos commentaires, signalements de bugs, demandes de modèles personnalisés ou simplement un petit mot. Chaque message est lu par une personne réelle.">
+    <meta name="description" content="Contactez MyToolX pour vos commentaires, signalements de bugs ou demandes de modèles personnalisés. Chaque message est lu par une personne.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/fr/contact.html">
 
@@ -704,30 +704,40 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
     <!-- JSON-LD Schema -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "ContactPage",
+      "@id": "https://mytoolx.org/fr/contact.html#webpage",
+      "url": "https://mytoolx.org/fr/contact.html",
+      "name": "Contact | MyToolX",
+      "isPartOf": {
+        "@id": "https://mytoolx.org/#website"
+      },
+      "inLanguage": "fr",
+      "description": "Contactez l’équipe MyToolX pour nous envoyer vos commentaires, signaler un bug, demander un modèle personnalisé ou simplement nous saluer."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mytoolx.org/fr/contact.html#breadcrumb",
+      "itemListElement": [
         {
-          "@type": "ContactPage",
-          "@id": "https://mytoolx.org/fr/contact.html#webpage",
-          "url": "https://mytoolx.org/fr/contact.html",
-          "name": "Contact | MyToolX",
-          "isPartOf": { "@id": "https://mytoolx.org/#website" },
-          "inLanguage": "fr",
-          "description": "Contactez l’équipe MyToolX pour nous envoyer vos commentaires, signaler un bug, demander un modèle personnalisé ou simplement nous saluer."
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://mytoolx.org/fr/contact.html#breadcrumb",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://mytoolx.org/fr/contact.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contact",
+          "item": "https://mytoolx.org/fr/contact.html"
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
 </body>
 </html>

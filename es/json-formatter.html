@@ -60,39 +60,86 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX: formateador y minificador JSON",
+      "url": "https://mytoolx.org/es/json-formatter.html",
+      "description": "Embellece, valida y minifica datos JSON al instante en tu navegador.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX: formateador y minificador JSON",
-          "url": "https://mytoolx.org/es/json-formatter.html",
-          "description": "Embellece, valida y minifica datos JSON al instante en tu navegador.",
-          "applicationCategory": "DeveloperApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Formateador JSON", "item": "https://mytoolx.org/es/json-formatter.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Formateador JSON",
+          "item": "https://mytoolx.org/es/json-formatter.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Esta herramienta valida la sintaxis JSON incorrecta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Si tu JSON contiene errores de sintaxis, el analizador integrado detecta el problema y muestra el mensaje de error para ayudarte a corregir rápidamente la estructura."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "¿Esta herramienta valida la sintaxis JSON incorrecta?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Si tu JSON contiene errores de sintaxis, el analizador integrado detecta el problema y muestra el mensaje de error para ayudarte a corregir rápidamente la estructura." } },
-            { "@type": "Question", "name": "¿Mi código JSON se sube a algún servidor externo?", "acceptedAnswer": { "@type": "Answer", "text": "El contenido JSON se procesa localmente en tu navegador y esta herramienta no lo sube a ningún servidor. Las estadísticas básicas del sitio pueden procesar información general de uso, como se explica en nuestra Política de privacidad." } },
-            { "@type": "Question", "name": "¿Qué ventajas tiene minificar JSON?", "acceptedAnswer": { "@type": "Answer", "text": "La minificación elimina espacios de formato, saltos de línea y tabulaciones. Así se reduce el tamaño de los datos y se acelera su transmisión a través de las API de aplicaciones web." } },
-            { "@type": "Question", "name": "¿Existe un tamaño máximo de archivo para el formato?", "acceptedAnswer": { "@type": "Answer", "text": "El límite práctico depende de la memoria disponible en tu navegador y de la capacidad de tu dispositivo. Los archivos muy grandes pueden tardar más en procesarse y consumir bastante memoria." } },
-            { "@type": "Question", "name": "¿Puedo utilizar comillas simples en JSON estándar?", "acceptedAnswer": { "@type": "Answer", "text": "No. Según la especificación oficial JSON (RFC 8259), las claves y los valores de texto deben ir entre comillas dobles estándar." } }
-          ]
+          "@type": "Question",
+          "name": "Mi código JSON se sube a algún servidor externo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El contenido JSON se procesa localmente en tu navegador y esta herramienta no lo sube a ningún servidor. Las estadísticas básicas del sitio pueden procesar información general de uso, como se explica en nuestra Política de privacidad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qué ventajas tiene minificar JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La minificación elimina espacios de formato, saltos de línea y tabulaciones. Así se reduce el tamaño de los datos y se acelera su transmisión a través de las API de aplicaciones web."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Existe un tamaño máximo de archivo para el formato?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El límite práctico depende de la memoria disponible en tu navegador y de la capacidad de tu dispositivo. Los archivos muy grandes pueden tardar más en procesarse y consumir bastante memoria."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puedo utilizar comillas simples en JSON estándar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Según la especificación oficial JSON (RFC 8259), las claves y los valores de texto deben ir entre comillas dobles estándar."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {
@@ -509,7 +556,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
             <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
                 <div>
-                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. ¿Qué te gustaría compartir? *</label>
+                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                         <option value="review">⭐ Valorar y reseñar una herramienta o juego</option>
                         <option value="suggestion">💡 Sugerir una herramienta o función</option>

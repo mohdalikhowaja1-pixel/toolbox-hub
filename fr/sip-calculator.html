@@ -60,37 +60,70 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX : calculateur SIP de fonds et de patrimoine",
+      "url": "https://mytoolx.org/fr/sip-calculator.html",
+      "description": "Estimez la croissance du patrimoine en combinant un dépôt initial facultatif avec des versements SIP mensuels sur une période définie.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX : calculateur SIP de fonds et de patrimoine",
-          "url": "https://mytoolx.org/fr/sip-calculator.html",
-          "description": "Estimez la croissance du patrimoine en combinant un dépôt initial facultatif avec des versements SIP mensuels sur une période définie.",
-          "applicationCategory": "FinanceApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Calculateur SIP", "item": "https://mytoolx.org/fr/sip-calculator.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculateur SIP",
+          "item": "https://mytoolx.org/fr/sip-calculator.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment la valeur à l’échéance du SIP est-elle calculée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les versements SIP mensuels sont calculés avec la formule de la valeur future d’une annuité, en supposant qu’ils sont effectués à la fin de chaque mois. Les dépôts initiaux sont capitalisés comme un montant unique."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Comment la valeur à l’échéance du SIP est-elle calculée ?", "acceptedAnswer": { "@type": "Answer", "text": "Les versements SIP mensuels sont calculés avec la formule de la valeur future d’une annuité, en supposant qu’ils sont effectués à la fin de chaque mois. Les dépôts initiaux sont capitalisés comme un montant unique." } },
-            { "@type": "Question", "name": "Quelle est la différence entre un dépôt initial et un SIP mensuel ?", "acceptedAnswer": { "@type": "Answer", "text": "Un dépôt initial est un montant unique investi dès le départ, tandis qu’un SIP mensuel est un investissement récurrent. Les deux produisent des intérêts au fil du temps, mais le capital initial dispose d’une période plus longue pour croître." } },
-            { "@type": "Question", "name": "Pourquoi les rendements estimés diffèrent-ils de ceux de mon application de fonds ?", "acceptedAnswer": { "@type": "Answer", "text": "Ce calculateur suppose un taux de rendement constant et une capitalisation mensuelle. Les rendements réels des fonds varient chaque jour selon les conditions du marché et les frais de gestion." } }
-          ]
+          "@type": "Question",
+          "name": "Quelle est la différence entre un dépôt initial et un SIP mensuel ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un dépôt initial est un montant unique investi dès le départ, tandis qu’un SIP mensuel est un investissement récurrent. Les deux produisent des intérêts au fil du temps, mais le capital initial dispose d’une période plus longue pour croître."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi les rendements estimés diffèrent-ils de ceux de mon application de fonds ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ce calculateur suppose un taux de rendement constant et une capitalisation mensuelle. Les rendements réels des fonds varient chaque jour selon les conditions du marché et les frais de gestion."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {

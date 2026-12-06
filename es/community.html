@@ -147,36 +147,69 @@
     <script src="/lang-switcher.js" defer></script>
 
     <!-- STRUCTURED DATA -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebPage",
+      "name": "MyToolX Comunidad Hub",
+      "url": "https://mytoolx.org/es/community.html",
+      "description": "Reseñas, valoraciones e ideas de funciones de la comunidad aprobadas para las herramientas y los juegos gratuitos de MyToolX.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "MyToolX",
+        "url": "https://mytoolx.org/"
+      },
+      "inLanguage": "es"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebPage",
-          "name": "MyToolX Comunidad Hub",
-          "url": "https://mytoolx.org/es/community.html",
-          "description": "Reseñas, valoraciones e ideas de funciones de la comunidad aprobadas para las herramientas y los juegos gratuitos de MyToolX.",
-          "isPartOf": { "@type": "WebSite", "name": "MyToolX", "url": "https://mytoolx.org/" },
-          "inLanguage": "es"
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Comunidad", "item": "https://mytoolx.org/es/community.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comunidad",
+          "item": "https://mytoolx.org/es/community.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Necesito una cuenta para dejar una reseña?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Puedes enviar una valoración, reseña o idea en menos de 30 segundos, sin registrarte ni facilitar datos personales."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "¿Necesito una cuenta para dejar una reseña?", "acceptedAnswer": { "@type": "Answer", "text": "No. Puedes enviar una valoración, reseña o idea en menos de 30 segundos, sin registrarte ni facilitar datos personales." } },
-            { "@type": "Question", "name": "¿Cuándo aparecerá mi reseña en esta página?", "acceptedAnswer": { "@type": "Answer", "text": "Todas las publicaciones pasan primero por una cola de moderación. Una vez verificadas, la reseña se publica y actualiza las estadísticas de la comunidad." } },
-            { "@type": "Question", "name": "¿El uso habitual de las herramientas MyToolX sube mis archivos?", "acceptedAnswer": { "@type": "Answer", "text": "Muchas herramientas procesan archivos y textos localmente en tu navegador, pero algunas funciones envían el contenido necesario a proveedores externos. Consulta el aviso de privacidad de cada herramienta antes de utilizarla. Solo se envían al espacio de moderación los comentarios que compartes voluntariamente mediante este formulario." } }
-          ]
+          "@type": "Question",
+          "name": "Cuándo aparecerá mi reseña en esta página?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Todas las publicaciones pasan primero por una cola de moderación. Una vez verificadas, la reseña se publica y actualiza las estadísticas de la comunidad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "El uso habitual de las herramientas MyToolX sube mis archivos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Muchas herramientas procesan archivos y textos localmente en tu navegador, pero algunas funciones envían el contenido necesario a proveedores externos. Consulta el aviso de privacidad de cada herramienta antes de utilizarla. Solo se envían al espacio de moderación los comentarios que compartes voluntariamente mediante este formulario."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
     <!-- HREFLANG -->
     <link rel="alternate" hreflang="en" href="https://mytoolx.org/community.html">
     <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/community.html">
@@ -395,21 +428,21 @@
                 <div class="space-y-3">
                     <details class="p-3.5 rounded-2xl" style="background: var(--chip-bg);">
                         <summary class="font-bold text-xs sm:text-sm cursor-pointer flex items-center justify-between gap-2" style="color: var(--text);">
-                            <span>¿Necesito una cuenta para dejar una reseña?</span>
+                            <span>Necesito una cuenta para dejar una reseña?</span>
                             <span class="chev" aria-hidden="true">▾</span>
                         </summary>
                         <p class="text-xs muted mt-2 leading-relaxed">No. Puedes enviar una valoración, reseña o idea en menos de 30 segundos, sin registrarte ni facilitar datos personales.</p>
                     </details>
                     <details class="p-3.5 rounded-2xl" style="background: var(--chip-bg);">
                         <summary class="font-bold text-xs sm:text-sm cursor-pointer flex items-center justify-between gap-2" style="color: var(--text);">
-                            <span>¿Cuándo aparecerá mi reseña en esta página?</span>
+                            <span>Cuándo aparecerá mi reseña en esta página?</span>
                             <span class="chev" aria-hidden="true">▾</span>
                         </summary>
                         <p class="text-xs muted mt-2 leading-relaxed">Todas las publicaciones pasan primero por una cola de moderación. Una vez verificadas, la reseña se publica y actualiza las estadísticas de la comunidad.</p>
                     </details>
                     <details class="p-3.5 rounded-2xl" style="background: var(--chip-bg);">
                         <summary class="font-bold text-xs sm:text-sm cursor-pointer flex items-center justify-between gap-2" style="color: var(--text);">
-                            <span>¿El uso habitual de las herramientas MyToolX sube mis archivos?</span>
+                            <span>El uso habitual de las herramientas MyToolX sube mis archivos?</span>
                             <span class="chev" aria-hidden="true">▾</span>
                         </summary>
                         <p class="text-xs muted mt-2 leading-relaxed">Muchas herramientas procesan archivos y textos localmente en tu navegador, pero algunas funciones envían el contenido necesario a proveedores externos. Consulta el aviso de privacidad de cada herramienta antes de utilizarla. Solo se envían al espacio de moderación los comentarios que compartes voluntariamente mediante este formulario.</p>
@@ -433,7 +466,7 @@
 
             <form id="communityForm" onsubmit="submitComunidadFeedback(event)" class="space-y-4">
                 <div>
-                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. ¿Qué te gustaría compartir? *</label>
+                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                         <option value="review">⭐ Valorar y reseñar una herramienta o juego</option>
                         <option value="suggestion">💡 Sugerir una herramienta o función</option>

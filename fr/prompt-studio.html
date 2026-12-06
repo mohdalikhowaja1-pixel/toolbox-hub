@@ -60,35 +60,54 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX : studio de prompts",
+      "url": "https://mytoolx.org/fr/prompt-studio.html",
+      "description": "Créateur de prompts, générateur de publications sociales et optimiseur de métadonnées YouTube dans le navigateur.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX : studio de prompts",
-          "url": "https://mytoolx.org/fr/prompt-studio.html",
-          "description": "Créateur de prompts, générateur de publications sociales et optimiseur de métadonnées YouTube dans le navigateur.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Studio de prompts", "item": "https://mytoolx.org/fr/prompt-studio.html" }
-          ]
-        },
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Studio de prompts",
+          "item": "https://mytoolx.org/fr/prompt-studio.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Cet outil fournit-il de véritables réponses IA ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Prompt Studio prépare des prompts pour des applications comme ChatGPT, Gemini, Claude, GitHub Copilot, Midjourney ou DALL·E. Les outils pour les réseaux sociaux et YouTube utilisent des règles et des modèles prédéfinis, pas un modèle d’IA." } }
-          ]
+          "@type": "Question",
+          "name": "Cet outil fournit-il de véritables réponses IA ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Prompt Studio prépare des prompts pour des applications comme ChatGPT, Gemini, Claude, GitHub Copilot, Midjourney ou DALL·E. Les outils pour les réseaux sociaux et YouTube utilisent des règles et des modèles prédéfinis, pas un modèle d’IA."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {

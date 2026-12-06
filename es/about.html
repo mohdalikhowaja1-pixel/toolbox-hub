@@ -241,7 +241,7 @@
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h2 class="text-lg font-bold mb-2" style="color: var(--text);">Una invitación</h2>
                 <p class="text-sm sm:text-base leading-relaxed muted">
-                    ¿Tienes alguna pregunta, una idea para una función o un problema con alguna herramienta? Puedes contactarme mediante el <a href="/es/contact.html" class="text-indigo-500 font-bold hover:underline">formulario de contacto</a>, o deja un mensaje en el <a href="/es/community.html" class="text-indigo-500 font-bold hover:underline">espacio de la comunidad</a>. Soy una sola persona, así que quizá no responda en una hora, pero sí responderé. Es una promesa que mantengo desde el primer día.
+                    Tienes alguna pregunta, una idea para una función o un problema con alguna herramienta? Puedes contactarme mediante el <a href="/es/contact.html" class="text-indigo-500 font-bold hover:underline">formulario de contacto</a>, o deja un mensaje en el <a href="/es/community.html" class="text-indigo-500 font-bold hover:underline">espacio de la comunidad</a>. Soy una sola persona, así que quizá no responda en una hora, pero sí responderé. Es una promesa que mantengo desde el primer día.
                 </p>
             </div>
 
@@ -403,58 +403,72 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
     <!-- JSON-LD SCHEMA -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "Organization",
+      "@id": "https://mytoolx.org/#organization",
+      "name": "MyToolX",
+      "url": "https://mytoolx.org/",
+      "founder": {
+        "@type": "Person",
+        "name": "Muhammad Ali Khowaja",
+        "alternateName": "MAK",
+        "jobTitle": "Freelance Developer and Google Certified Professional"
+      },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://mytoolx.org/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "description": "Herramientas gratuitas para el navegador creadas por Muhammad Ali Khowaja, profesional independiente certificado por Google. Tus archivos permanecen en tu dispositivo."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mytoolx.org/#website",
+      "url": "https://mytoolx.org/",
+      "name": "MyToolX",
+      "publisher": {
+        "@id": "https://mytoolx.org/#organization"
+      },
+      "inLanguage": "es"
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://mytoolx.org/es/about.html#aboutpage",
+      "url": "https://mytoolx.org/es/about.html",
+      "name": "Sobre MyToolX y Muhammad Ali Khowaja",
+      "isPartOf": {
+        "@id": "https://mytoolx.org/#website"
+      },
+      "about": {
+        "@id": "https://mytoolx.org/#organization"
+      },
+      "inLanguage": "es",
+      "description": "La historia de MyToolX: un profesional independiente certificado por Google. Muchas herramientas procesan los datos localmente y algunas funciones utilizan servicios externos."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mytoolx.org/about.html#breadcrumb",
+      "itemListElement": [
         {
-          "@type": "Organization",
-          "@id": "https://mytoolx.org/#organization",
-          "name": "MyToolX",
-          "url": "https://mytoolx.org/",
-          "founder": {
-            "@type": "Person",
-            "name": "Muhammad Ali Khowaja",
-            "alternateName": "MAK",
-            "jobTitle": "Freelance Developer and Google Certified Professional"
-          },
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://mytoolx.org/og-image.png",
-            "width": 1200,
-            "height": 630
-          },
-          "description": "Herramientas gratuitas para el navegador creadas por Muhammad Ali Khowaja, profesional independiente certificado por Google. Tus archivos permanecen en tu dispositivo."
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
         },
         {
-          "@type": "WebSite",
-          "@id": "https://mytoolx.org/#website",
-          "url": "https://mytoolx.org/",
-          "name": "MyToolX",
-          "publisher": { "@id": "https://mytoolx.org/#organization" },
-          "inLanguage": "es"
-        },
-        {
-          "@type": "AboutPage",
-          "@id": "https://mytoolx.org/es/about.html#aboutpage",
-          "url": "https://mytoolx.org/about.html",
-          "name": "Sobre MyToolX y Muhammad Ali Khowaja",
-          "isPartOf": { "@id": "https://mytoolx.org/#website" },
-          "about": { "@id": "https://mytoolx.org/#organization" },
-          "inLanguage": "en",
-          "description": "La historia de MyToolX: un profesional independiente certificado por Google. Muchas herramientas procesan los datos localmente y algunas funciones utilizan servicios externos."
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "https://mytoolx.org/about.html#breadcrumb",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Acerca de nosotros", "item": "https://mytoolx.org/about.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Acerca de nosotros",
+          "item": "https://mytoolx.org/es/about.html"
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <!-- FEEDBACK MODAL (GENERALIZED WITH DROPDOWN) -->
     <div id="feedbackModal" class="mtx-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleBackdropClick(event)">
@@ -469,7 +483,7 @@
 
             <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
                 <div>
-                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. ¿Qué te gustaría compartir? *</label>
+                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                         <option value="review">⭐ Valorar y reseñar una herramienta o juego</option>
                         <option value="suggestion">💡 Sugerir una herramienta o función</option>

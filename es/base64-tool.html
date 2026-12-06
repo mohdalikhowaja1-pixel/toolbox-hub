@@ -61,37 +61,70 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
     
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX: codificador y decodificador Base64",
+      "url": "https://mytoolx.org/es/base64-tool.html",
+      "description": "Convierte texto a Base64 y decodifica cadenas directamente en tu navegador.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX: codificador y decodificador Base64",
-          "url": "https://mytoolx.org/es/base64-tool.html",
-          "description": "Convierte texto a Base64 y decodifica cadenas directamente en tu navegador.",
-          "applicationCategory": "DeveloperApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Herramienta Base64", "item": "https://mytoolx.org/es/base64-tool.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Herramienta Base64",
+          "item": "https://mytoolx.org/es/base64-tool.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qué es la codificación Base64?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Base64 es un sistema de codificación de binario a texto que representa datos binarios mediante caracteres ASCII para utilizarlos en formatos y protocolos de texto compatibles. Base64 no cifra los datos; la seguridad del transporte depende del protocolo, como HTTPS."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "¿Qué es la codificación Base64?", "acceptedAnswer": { "@type": "Answer", "text": "Base64 es un sistema de codificación de binario a texto que representa datos binarios mediante caracteres ASCII para utilizarlos en formatos y protocolos de texto compatibles. Base64 no cifra los datos; la seguridad del transporte depende del protocolo, como HTTPS." } },
-            { "@type": "Question", "name": "¿Base64 es seguro?", "acceptedAnswer": { "@type": "Answer", "text": "No. Base64 no es cifrado y no proporciona seguridad. Es simplemente una forma de representar datos binarios mediante caracteres ASCII." } },
-            { "@type": "Question", "name": "¿Qué es Base64 seguro para URL?", "acceptedAnswer": { "@type": "Answer", "text": "Base64 estándar utiliza «+» y «/», caracteres que pueden causar problemas en las URL. La variante segura para URL los sustituye por «-» y «_»." } }
-          ]
+          "@type": "Question",
+          "name": "Base64 es seguro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Base64 no es cifrado y no proporciona seguridad. Es simplemente una forma de representar datos binarios mediante caracteres ASCII."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qué es Base64 seguro para URL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Base64 estándar utiliza «+» y «/», caracteres que pueden causar problemas en las URL. La variante segura para URL los sustituye por «-» y «_»."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {
@@ -525,7 +558,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
             <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
                 <div>
-                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. ¿Qué te gustaría compartir? *</label>
+                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                         <option value="review">⭐ Valorar y reseñar una herramienta o juego</option>
                         <option value="suggestion">💡 Sugerir una herramienta o función</option>

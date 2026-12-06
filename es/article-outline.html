@@ -61,36 +61,62 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
     
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX: generador de esquemas de artículos",
+      "url": "https://mytoolx.org/es/article-outline.html",
+      "description": "Crea estructuras H1, H2 y H3 profesionales con notas de redacción para cualquier tema en tu navegador.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX: generador de esquemas de artículos",
-          "url": "https://mytoolx.org/es/article-outline.html",
-          "description": "Crea estructuras H1, H2 y H3 profesionales con notas de redacción para cualquier tema en tu navegador.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Generador de esquemas de artículos", "item": "https://mytoolx.org/es/article-outline.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Generador de esquemas de artículos",
+          "item": "https://mytoolx.org/es/article-outline.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cómo funciona el generador de esquemas de artículos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Introduces un tema. La herramienta reconoce la intención (guía práctica, comparación, lista, etc.) y crea un H1, títulos alternativos y encabezados estructurados adecuados."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "¿Cómo funciona el generador de esquemas de artículos?", "acceptedAnswer": { "@type": "Answer", "text": "Introduces un tema. La herramienta reconoce la intención (guía práctica, comparación, lista, etc.) y crea un H1, títulos alternativos y encabezados estructurados adecuados." } },
-            { "@type": "Question", "name": "¿La herramienta escribe el artículo por mí?", "acceptedAnswer": { "@type": "Answer", "text": "No. Crea la estructura e indica qué debes incluir en cada apartado. Tú añades los datos, ejemplos y fuentes para que el artículo final sea original y preciso." } }
-          ]
+          "@type": "Question",
+          "name": "La herramienta escribe el artículo por mí?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Crea la estructura e indica qué debes incluir en cada apartado. Tú añades los datos, ejemplos y fuentes para que el artículo final sea original y preciso."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {
@@ -488,7 +514,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
             <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
                 <div>
-                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. ¿Qué te gustaría compartir? *</label>
+                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                         <option value="review">⭐ Valorar y reseñar una herramienta o juego</option>
                         <option value="suggestion">💡 Sugerir una herramienta o función</option>
@@ -657,7 +683,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                     sec('Qué es ' + a.a + '?', ['Descripción general', 'Ventajas', 'Limitaciones']),
                     sec('Qué es ' + a.b + '?', ['Descripción general', 'Ventajas', 'Limitaciones']),
                     sec('Diferencias clave', ['Coste', 'Facilidad de uso', 'Funciones', 'Soporte y comunidad'], ['Utiliza únicamente criterios pertinentes para esta comparación y respalda las afirmaciones con fuentes.']),
-                    sec('¿Cuál deberías elegir?', ['Elige ' + a.a + ' si...', 'Elige ' + a.b + ' si...'], ['Relaciona cada opción con un tipo concreto de lector o caso de uso.']),
+                    sec('Cuál deberías elegir?', ['Elige ' + a.a + ' si...', 'Elige ' + a.b + ' si...'], ['Relaciona cada opción con un tipo concreto de lector o caso de uso.']),
                     faq,
                     sec('Conclusión', [], ['Repite el veredicto e indica el siguiente paso.'])] };
             }
@@ -672,7 +698,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             }
             if (a.type === 'review') {
                 var R = titleCase(a.subject);
-                return { title: 'Reseña de ' + R + ': funciones, ventajas, desventajas y veredicto', alts: [R + ': ¿vale la pena?', 'Reseña de ' + R + ': para quién es más adecuado'], secs: [
+                return { title: 'Reseña de ' + R + ': funciones, ventajas, desventajas y veredicto', alts: [R + ': vale la pena?', 'Reseña de ' + R + ': para quién es más adecuado'], secs: [
                     sec('Resumen y veredicto', [], ['Presenta primero un veredicto breve y después desarrolla los detalles.']),
                     sec('Qué es ' + a.subject + '?', [], ['Un párrafo breve que explique qué es y quién lo desarrolla.']),
                     sec('Características principales', [], ['Incluye únicamente funciones que hayas probado o confirmado en fuentes oficiales.']),
@@ -680,7 +706,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                     sec('Ventajas e inconvenientes', ['Ventajas', 'Desventajas']),
                     sec('Precios', [], ['Comprueba el precio actual en el sitio oficial antes de publicar.']),
                     sec('Alternativas', [], ['Presenta dos o tres alternativas e indica cuándo conviene más cada una.']),
-                    sec('¿Para quién es?', []),
+                    sec('Para quién es?', []),
                     faq,
                     sec('Veredicto final', [], ['Repite el veredicto y explica el motivo.'])] };
             }

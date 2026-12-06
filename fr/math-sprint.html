@@ -63,39 +63,86 @@
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
     <!-- STRUCTURED DATA -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX Mental Math Sprint",
+      "url": "https://mytoolx.org/fr/math-sprint.html",
+      "description": "Un jeu rapide de calcul mental avec difficulté adaptative, compte à rebours 3-2-1 et réponses à quatre choix. Entraînez-vous aux pourcentages, additions, calculs financiers, pourcentages inversés, remises successives, partage de l’addition, commissions et taxes. Trois durées : 30, 60 et 90 secondes.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX Mental Math Sprint",
-          "url": "https://mytoolx.org/fr/math-sprint.html",
-          "description": "Un jeu rapide de calcul mental avec difficulté adaptative, compte à rebours 3-2-1 et réponses à quatre choix. Entraînez-vous aux pourcentages, additions, calculs financiers, pourcentages inversés, remises successives, partage de l’addition, commissions et taxes. Trois durées : 30, 60 et 90 secondes.",
-          "applicationCategory": "GameApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Math Sprint", "item": "https://mytoolx.org/fr/math-sprint.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Math Sprint",
+          "item": "https://mytoolx.org/fr/math-sprint.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Combien de temps dure une manche du sprint de calcul mental ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vous pouvez choisir 30, 60 ou 90 secondes avant de commencer la manche. Un bref compte à rebours 3-2-1 vous prépare ; le chronomètre démarre ensuite à la première question et chaque bonne réponse ajoute des points."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Combien de temps dure une manche du sprint de calcul mental ?", "acceptedAnswer": { "@type": "Answer", "text": "Vous pouvez choisir 30, 60 ou 90 secondes avant de commencer la manche. Un bref compte à rebours 3-2-1 vous prépare ; le chronomètre démarre ensuite à la première question et chaque bonne réponse ajoute des points." } },
-            { "@type": "Question", "name": "Le jeu devient-il plus difficile à mesure que je progresse ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Les cinq niveaux se débloquent à mesure que votre score et votre précision augmentent. Les niveaux 4 et 5 ajoutent les pourcentages inversés, les remises à plusieurs étapes, le partage d’addition, les commissions et les taxes. Votre meilleure précision est mémorisée pour commencer à un niveau supérieur la prochaine fois." } },
-            { "@type": "Question", "name": "Comment les quatre choix sont-ils générés ?", "acceptedAnswer": { "@type": "Answer", "text": "Chaque question comporte une bonne réponse et trois réponses incorrectes plausibles, fondées sur des erreurs courantes comme confondre le pourcentage et la base, oublier la deuxième remise ou confondre le total et le montant par personne." } },
-            { "@type": "Question", "name": "Le jeu enregistre-t-il mon meilleur score ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Votre meilleur score, votre meilleure série et votre meilleure précision sont enregistrés localement dans votre navigateur avec localStorage et ne sont pas envoyés par le jeu. Les statistiques générales du site peuvent toutefois traiter des données d’utilisation ; consultez notre Politique de confidentialité." } },
-            { "@type": "Question", "name": "Les questions sont-elles aléatoires ou fixes ?", "acceptedAnswer": { "@type": "Answer", "text": "Le jeu génère chaque question à la volée. Il mémorise les 25 dernières questions et évite de les répéter pendant cette période, afin que chaque session reste différente." } }
-          ]
+          "@type": "Question",
+          "name": "Le jeu devient-il plus difficile à mesure que je progresse ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Les cinq niveaux se débloquent à mesure que votre score et votre précision augmentent. Les niveaux 4 et 5 ajoutent les pourcentages inversés, les remises à plusieurs étapes, le partage d’addition, les commissions et les taxes. Votre meilleure précision est mémorisée pour commencer à un niveau supérieur la prochaine fois."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment les quatre choix sont-ils générés ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chaque question comporte une bonne réponse et trois réponses incorrectes plausibles, fondées sur des erreurs courantes comme confondre le pourcentage et la base, oublier la deuxième remise ou confondre le total et le montant par personne."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le jeu enregistre-t-il mon meilleur score ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Votre meilleur score, votre meilleure série et votre meilleure précision sont enregistrés localement dans votre navigateur avec localStorage et ne sont pas envoyés par le jeu. Les statistiques générales du site peuvent toutefois traiter des données d’utilisation ; consultez notre Politique de confidentialité."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les questions sont-elles aléatoires ou fixes ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le jeu génère chaque question à la volée. Il mémorise les 25 dernières questions et évite de les répéter pendant cette période, afin que chaque session reste différente."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         /* ===== MASTER THEME VARIABLES ===== */

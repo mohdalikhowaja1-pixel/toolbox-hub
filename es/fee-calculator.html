@@ -62,38 +62,78 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
     
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "Freelance Fee & Rate Calculator",
+      "url": "https://mytoolx.org/es/fee-calculator.html",
+      "description": "Calcula las comisiones de Stripe y PayPal, el pago neto, el importe de factura y los ingresos como profesional independiente según tarifas por hora, objetivos mensuales e ingresos anuales.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceMoneda": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "Freelance Fee & Rate Calculator",
-          "url": "https://mytoolx.org/es/fee-calculator.html",
-          "description": "Calcula las comisiones de Stripe y PayPal, el pago neto, el importe de factura y los ingresos como profesional independiente según tarifas por hora, objetivos mensuales e ingresos anuales.",
-          "applicationCategory": "FinanceApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceMoneda": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Calculadoras de comisiones", "item": "https://mytoolx.org/es/fee-calculator.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculadoras de comisiones",
+          "item": "https://mytoolx.org/es/fee-calculator.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qué significa «Importe a solicitar o facturar»?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es el importe bruto que debes cobrar para que, después de descontar la comisión estimada, recibas el pago neto que deseas."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "¿Qué significa «Importe a solicitar o facturar»?", "acceptedAnswer": { "@type": "Answer", "text": "Es el importe bruto que debes cobrar para que, después de descontar la comisión estimada, recibas el pago neto que deseas." } },
-            { "@type": "Question", "name": "¿Qué moneda utiliza la calculadora de comisiones de pago?", "acceptedAnswer": { "@type": "Answer", "text": "La calculadora de comisiones utiliza únicamente USD y no convierte divisas. El selector de moneda solo se aplica a la calculadora independiente de ingresos por contrato." } },
-            { "@type": "Question", "name": "¿Son estas las comisiones exactas para todas las cuentas de Stripe o PayPal?", "acceptedAnswer": { "@type": "Answer", "text": "No. Son estimaciones estándar para pagos nacionales en Estados Unidos. Las tarifas reales pueden variar según el país, el método de pago, el tipo de tarjeta, el acuerdo de la cuenta, los pagos internacionales y la conversión de divisas. Consulta las tarifas actuales del proveedor para tu cuenta." } },
-            { "@type": "Question", "name": "¿Puedo utilizar estas tarifas para pagos fuera de Estados Unidos?", "acceptedAnswer": { "@type": "Answer", "text": "No. La calculadora no estima tarifas de otros países ni pagos transfronterizos. Consulta las tarifas locales del proveedor e incluye los posibles recargos internacionales o de conversión de divisas." } }
-          ]
+          "@type": "Question",
+          "name": "Qué moneda utiliza la calculadora de comisiones de pago?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La calculadora de comisiones utiliza únicamente USD y no convierte divisas. El selector de moneda solo se aplica a la calculadora independiente de ingresos por contrato."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Son estas las comisiones exactas para todas las cuentas de Stripe o PayPal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Son estimaciones estándar para pagos nacionales en Estados Unidos. Las tarifas reales pueden variar según el país, el método de pago, el tipo de tarjeta, el acuerdo de la cuenta, los pagos internacionales y la conversión de divisas. Consulta las tarifas actuales del proveedor para tu cuenta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puedo utilizar estas tarifas para pagos fuera de Estados Unidos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. La calculadora no estima tarifas de otros países ni pagos transfronterizos. Consulta las tarifas locales del proveedor e incluye los posibles recargos internacionales o de conversión de divisas."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {
@@ -627,7 +667,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
             <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
                 <div>
-                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. ¿Qué te gustaría compartir? *</label>
+                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                         <option value="review">⭐ Valorar y reseñar una herramienta o juego</option>
                         <option value="suggestion">💡 Sugerir una herramienta o función</option>

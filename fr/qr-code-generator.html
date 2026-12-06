@@ -63,37 +63,70 @@
     <!-- QR CODE LIBRARY (Must be loaded before tool usage) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer onerror="window.qrLibraryFailed=true"></script>
 
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX : générateur instantané de QR codes",
+      "url": "https://mytoolx.org/fr/qr-code-generator.html",
+      "description": "Créez des QR codes téléchargeables pour les liens web et le texte directement dans votre navigateur.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX : générateur instantané de QR codes",
-          "url": "https://mytoolx.org/fr/qr-code-generator.html",
-          "description": "Créez des QR codes téléchargeables pour les liens web et le texte directement dans votre navigateur.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Générateur de QR codes", "item": "https://mytoolx.org/fr/qr-code-generator.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Générateur de QR codes",
+          "item": "https://mytoolx.org/fr/qr-code-generator.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment générer et télécharger un QR code ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Saisissez votre texte ou l’URL de votre site dans le champ prévu. Le QR code est généré instantanément. Cliquez sur « Télécharger le QR haute résolution » pour enregistrer une image PNG de haute qualité."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Comment générer et télécharger un QR code ?", "acceptedAnswer": { "@type": "Answer", "text": "Saisissez votre texte ou l’URL de votre site dans le champ prévu. Le QR code est généré instantanément. Cliquez sur « Télécharger le QR haute résolution » pour enregistrer une image PNG de haute qualité." } },
-            { "@type": "Question", "name": "Les QR codes générés sont-ils permanents ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Les QR codes statiques créés avec cet outil n’expirent pas et peuvent être scannés indéfiniment." } },
-            { "@type": "Question", "name": "Ce générateur de QR codes est-il entièrement gratuit ?", "acceptedAnswer": { "@type": "Answer", "text": "Le générateur est gratuit et ne nécessite aucune inscription. Les codes statiques n’ont pas de limite de scans ni de date d’expiration intégrée, mais la destination liée doit rester disponible et le code doit pouvoir être lu." } }
-          ]
+          "@type": "Question",
+          "name": "Les QR codes générés sont-ils permanents ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Les QR codes statiques créés avec cet outil n’expirent pas et peuvent être scannés indéfiniment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce générateur de QR codes est-il entièrement gratuit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le générateur est gratuit et ne nécessite aucune inscription. Les codes statiques n’ont pas de limite de scans ni de date d’expiration intégrée, mais la destination liée doit rester disponible et le code doit pouvoir être lu."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {

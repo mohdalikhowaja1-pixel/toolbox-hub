@@ -61,36 +61,62 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
     
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX : générateur de plans d’articles",
+      "url": "https://mytoolx.org/fr/article-outline.html",
+      "description": "Créez des structures H1, H2 et H3 professionnelles avec des notes de rédaction pour tout sujet dans votre navigateur.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX : générateur de plans d’articles",
-          "url": "https://mytoolx.org/fr/article-outline.html",
-          "description": "Créez des structures H1, H2 et H3 professionnelles avec des notes de rédaction pour tout sujet dans votre navigateur.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://mytoolx.org/fr/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Générateur de plans d’articles", "item": "https://mytoolx.org/fr/article-outline.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Générateur de plans d’articles",
+          "item": "https://mytoolx.org/fr/article-outline.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment fonctionne le générateur de plans d’articles ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vous saisissez un sujet. L’outil identifie l’intention (guide pratique, comparaison, liste, etc.) et crée un H1, des titres alternatifs et des intertitres adaptés."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "Comment fonctionne le générateur de plans d’articles ?", "acceptedAnswer": { "@type": "Answer", "text": "Vous saisissez un sujet. L’outil identifie l’intention (guide pratique, comparaison, liste, etc.) et crée un H1, des titres alternatifs et des intertitres adaptés." } },
-            { "@type": "Question", "name": "L’outil rédige-t-il l’article à ma place ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Il crée une structure suggérée et des notes sur les éléments à traiter sous chaque titre. Vous devez rédiger un contenu original, vérifier les faits, ajouter des sources fiables et relire l’article final." } }
-          ]
+          "@type": "Question",
+          "name": "L’outil rédige-t-il l’article à ma place ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Il crée une structure suggérée et des notes sur les éléments à traiter sous chaque titre. Vous devez rédiger un contenu original, vérifier les faits, ajouter des sources fiables et relire l’article final."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {

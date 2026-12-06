@@ -64,36 +64,62 @@
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX: generador de biografías",
+      "url": "https://mytoolx.org/es/ai-bio-generator.html",
+      "description": "Crea biografías profesionales para LinkedIn, X, Upwork e Instagram directamente en tu navegador.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX: generador de biografías",
-          "url": "https://mytoolx.org/es/ai-bio-generator.html",
-          "description": "Crea biografías profesionales para LinkedIn, X, Upwork e Instagram directamente en tu navegador.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "Generador de plantillas para biografías", "item": "https://mytoolx.org/es/ai-bio-generator.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Generador de plantillas para biografías",
+          "item": "https://mytoolx.org/es/ai-bio-generator.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cómo funciona el generador de biografías?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Introduces tu profesión y tus habilidades. La herramienta crea varias versiones de biografía que respetan los límites de caracteres de LinkedIn, X, Upwork e Instagram."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "¿Cómo funciona el generador de biografías?", "acceptedAnswer": { "@type": "Answer", "text": "Introduces tu profesión y tus habilidades. La herramienta crea varias versiones de biografía que respetan los límites de caracteres de LinkedIn, X, Upwork e Instagram." } },
-            { "@type": "Question", "name": "¿Esta herramienta es gratuita?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, es 100 % gratuita y no requiere registro." } }
-          ]
+          "@type": "Question",
+          "name": "Esta herramienta es gratuita?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, es 100 % gratuita y no requiere registro."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         :root {
@@ -502,7 +528,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
 
             <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
                 <div>
-                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. ¿Qué te gustaría compartir? *</label>
+                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                         <option value="review">⭐ Valorar y reseñar una herramienta o juego</option>
                         <option value="suggestion">💡 Sugerir una herramienta o función</option>

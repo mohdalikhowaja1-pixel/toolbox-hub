@@ -1,0 +1,304 @@
+# MyToolX scoped release candidate
+
+Date: 2026-12-06
+
+## Branch and release safety
+
+- Candidate branch: `release-audit-fixes-2026-12`
+- Base publishing branch: `safe-maintenance-audit`
+- Base commit: `833540278c1e26e2052e41a8732d156cf548f365`
+- Source of reviewed corrections: `multilingual-expansion`
+- This branch is a release candidate only. It is not the publishing branch.
+- PR #9 is open against `safe-maintenance-audit`. No merge or deployment has occurred; `main` and GitHub Pages settings remain unchanged.
+- Do not merge the full development branch. The development and publishing branches are heavily diverged.
+
+## Files included
+
+- `styles.css`
+- `index.html`, `es/index.html`, `fr/index.html`
+- `cv-maker.html`, `es/cv-maker.html`, `fr/cv-maker.html`
+- `premium.html`, `es/premium.html`, `fr/premium.html`
+- `terms.html`, `es/terms.html`, `fr/terms.html`
+- `blog.html`, `es/blog.html`, `fr/blog.html`
+
+## Corrections in this candidate
+
+### Accessibility contrast
+
+- Homepage amber primary CTA uses `#b45309` with hover `#92400e`, white text and a visible focus outline.
+- Homepage green referral CTA uses `#047857` with darker hover `#065f46`.
+- CV Maker uses scoped dark-red danger text, dark-indigo proofread text and a dark-green referral background.
+- No app/game logic, IDs, event handlers or calculations were changed.
+
+### Premium showcase and structured data
+
+- Premium pages now describe a showcase and email enquiry process, not an online checkout or one-time digital purchase.
+- Prices are labelled indicative; five showcase items use email enquiry actions and custom work uses an email request.
+- Removed Buy Now labels, one-time-purchase claims and crossed-out comparison prices.
+- English, Spanish and French CollectionPage structured data retains ItemList/Thing entries and no longer marks collection items as Product or Offer.
+- Spanish and French collection item descriptions are localized.
+
+### Terms
+
+- Terms pages explain that scope, final price, payment method, delivery schedule and revisions are agreed individually by email.
+- Digital delivery only; no physical shipping and no direct online checkout.
+- No monetary refunds for digital products or custom work to the extent permitted by law; custom project payments become non-refundable once work starts, subject to mandatory consumer rights.
+- Campaign-specific privacy wording outside sections 4 and 5 was preserved from the publishing branch.
+
+### Blog collection schema
+
+- Replaced incomplete Article stubs in the three blog listing pages with a CollectionPage mainEntity ItemList.
+- Each list contains 24 ordered ListItem entries with the actual article URLs.
+
+## Static verification completed
+
+- Premium pages: two JSON-LD blocks each parse; zero Product and zero Offer types; no Buy Now, one-time-purchase or crossed-out-price wording; six email enquiry links per page; indicative-price labels; one canonical and one H1.
+- Blog listing pages: CollectionPage and ItemList present; 24 entries per language; valid JSON-LD; one canonical, one H1 and four hreflang links per page.
+- Terms pages: one canonical, one H1 and four hreflang links per page; updated showcase, delivery and refund sections are present.
+- Homepages and CV Maker pages: expected accessibility classes and CSS rules are present; one canonical and one H1 per page.
+- Static contrast calculation: white on `#b45309` is 5.02:1; white on `#92400e` is 7.09:1.
+
+## Still required before release
+
+- Fresh full 168-page static validator on this exact candidate.
+- Browser/Playwright and axe regression, including the six homepage/CV Maker representative pages.
+- Targeted app/game runtime checks beyond the representative CV Maker tests.
+- Live HTTP, sitemap, canonical and hreflang verification after an approved deployment.
+- Complete native-language editorial proofreading.
+- Legal review of the Terms wording for the jurisdictions where MyToolX serves customers.
+
+The Playwright workflow is manual-only and has not been run for this candidate. Do not trigger it without the owner's explicit approval. No paid service or API was used.
+
+## Release gate
+
+Do not merge or deploy this candidate until the owner explicitly approves. Once QA is complete, present the exact changed-file list, validation results and deployment target for final approval.
+
+
+## Spanish punctuation cleanup added — 2026-12-06
+
+- Rechecked all 56 Spanish HTML pages on the publishing-base candidate. The old publishing source contained 169 occurrences of the unwanted `¿` character across 31 pages.
+- Removed only the `¿` character from those 31 files; surrounding text and source logic were left unchanged.
+- Re-fetched and checked all 56 Spanish HTML pages after the edits: **zero remaining occurrences**.
+- This is source-level verification; it does not replace browser testing or native-language proofreading.
+
+
+## Sitemap and contrast verification — 2026-12-06
+
+- Rechecked the release candidate's sitemap against the recursive repository tree: 168 unique URLs, 56 English, 56 Spanish and 56 French; all 168 target HTML files exist; zero duplicate URLs; every sitemap URL block has four alternate declarations.
+- Rechecked all 56 Spanish HTML files after punctuation cleanup: zero remaining `¿` characters.
+- Calculated text/background contrast ratios for the candidate styles:
+  - White on amber default `#b45309`: 5.02:1
+  - White on amber hover `#92400e`: 7.09:1
+  - White on green default `#047857`: 5.48:1
+  - White on green hover `#065f46`: 7.68:1
+  - Dark red `#991b1b` on white: 8.31:1
+  - Dark indigo `#3730a3` on indigo-50 `#eef2ff`: 8.88:1
+- These are source/inventory and mathematical contrast checks, not a browser/axe accessibility pass.
+
+
+## GitHub source-level validation review — 2026-12-06
+
+- Confirmed the sitemap contains 168 unique URLs: 56 English, 56 Spanish and 56 French. All 168 URL blocks contain four alternate declarations (en, es, fr and x-default).
+- Reviewed the source validator. It iterates every sitemap URL and checks page-file presence, language, canonical, one title, one non-empty meta description, one H1, four HTML hreflang links, same-origin href/src targets, inline/local JavaScript syntax, language-switcher assets and cross-language IDs/function names/inline handlers/form names.
+- Extended the validator to parse every JSON-LD script block on every sitemap page. Blog article pages also receive semantic Article/BlogPosting canonical and inLanguage checks plus BreadcrumbList checks.
+- Reviewed the browser suite: nine Playwright tests cover six representative pages (three homepages and three CV Maker pages), language switching, CV Maker preview/repeatable sections/PDF printing, local request failures, theme persistence, responsive overflow, Axe scans and Spanish heading punctuation.
+- Corrected the Axe assertion so every WCAG 2.1 A/AA violation, including color contrast, fails the test instead of being reported but ignored.
+- Both GitHub Actions workflows on this candidate are now manual-only (workflow_dispatch). Removed the remaining push trigger from multilingual-validation.yml to prevent push-triggered failed-run email noise.
+- No workflow was dispatched or run. No GitHub Actions email was triggered by this work.
+
+### Validation limitations still open
+
+- The 168-page inventory and sitemap alternates were checked from GitHub source. The full Node validator has not been executed; therefore its 168-page checks are not yet reported as passed.
+- The validator checks that titles and meta descriptions exist, but does not yet enforce title/description character-length ranges.
+- JSON-LD syntax is now checked across all 168 pages, but semantic schema validation is still targeted to the 72 blog article pages; Premium schema is not yet covered by a dedicated automated semantic assertion in the validator.
+- Browser/Axe tests are prepared but unexecuted. They cover six representative pages, not all 168 pages or every interactive tool.
+- No production HTTP checks, Search Console inspections, merge or deployment were performed.
+
+This candidate remains on hold until the outstanding validation is completed without triggering automatic workflows or notification noise.
+
+
+## Metadata and structured-data validator strengthened — 2026-12-06
+
+- Metadata checks now calculate readable title and meta-description lengths after removing markup and decoding common HTML entities.
+- Titles over 70 characters and meta descriptions over 170 characters fail validation. Short titles under 25 characters and descriptions under 70 characters are counted for editorial review without automatically failing; these are practical review thresholds, not claims about fixed Google display widths.
+- Every JSON-LD block on every sitemap page is parsed and checked for a Schema.org context and typed schema nodes.
+- Added semantic checks for Article/BlogPosting required fields and language, exact canonical page URL, WebPage/AboutPage and CollectionPage language/URL, BreadcrumbList entries, and ItemList entry order, unique positions, targets and numberOfItems consistency.
+- Premium CollectionPage entries are checked as descriptive Thing items and rejected if Product or Offer types are introduced for the enquiry-only showcase.
+- Organization author nodes are allowed to omit an optional URL; Organization name remains required.
+- JavaScript syntax parsing of the updated validator passed using the GitHub-fetched source. This confirms parser syntax only, not execution against the repository files.
+- Re-fetched both workflows: each has workflow_dispatch and neither contains push or schedule triggers. No workflow was run or dispatched.
+
+### Remaining verification boundary
+
+- The strengthened validator has not yet been executed against the complete checked-out 168-page repository. Its new rules are implemented but their full-repository pass/fail result remains unverified.
+- Browser/Axe validation remains unexecuted. Live HTTP and production checks remain pending deployment approval.
+
+
+## Localized schema and metadata corrections — 2026-12-06
+
+- Compared the strengthened schema rules with the actual Spanish and French About pages. Found that both AboutPage nodes incorrectly pointed to the English URL and declared `inLanguage` as `en`, despite having localized page identifiers and content.
+- Corrected the Spanish AboutPage URL to `https://mytoolx.org/es/about.html` and its language to `es`.
+- Corrected the French AboutPage URL to `https://mytoolx.org/fr/about.html` and its language to `fr`.
+- Found Spanish and French Terms meta descriptions above the candidate's 170-character limit (171 and 175 characters respectively). Rewrote them concisely; verified current lengths are 127 and 121 characters.
+- Re-fetched all four changed pages after the commits. These corrections are source-level verified only; the full 168-page validator and browser/Axe suite remain unexecuted.
+
+
+## Final source-review batch — 2026-12-06
+
+- Re-fetched the corrected Spanish and French About and Terms pages. The localized AboutPage canonical URLs now match their page paths; Spanish/French Terms meta descriptions are 127/121 characters, below the 170-character limit.
+- Rechecked the JavaScript parser syntax for `scripts/validate-multilingual.js`: pass. Rechecked parser syntax for `tests/browser-smoke.spec.cjs`: pass.
+- Reviewed the nine Playwright test cases. They cover six representative homepage/CV Maker pages, language-switcher destinations, CV Maker preview/repeatable sections/print output, local request failures, theme persistence, responsive overflow at five widths, Axe WCAG 2.1 A/AA scans, Spanish heading punctuation, and known English remnants in localized CV Maker schema.
+- Re-fetched the two candidate workflows and confirmed both contain `workflow_dispatch` only, with no `push` or `schedule` trigger. No workflow was run or dispatched.
+- Current candidate head after this batch: `c931c96150f05d0b6e0cd77a667b9004fc55f6ef`.
+
+### Still not verified
+
+- The Node static validator has not been executed against the complete 168-page repository because this review environment does not provide a checked-out working tree and repository cloning is unavailable. Parser syntax is not a substitute for execution.
+- The full metadata-length distribution across all 168 pages remains unmeasured; only the four corrected localized pages and representative page samples have been checked directly.
+- Playwright and Axe have not been run. Their source syntax is valid, but runtime selectors, browser behavior, and accessibility results remain unverified.
+- Live HTTP, Search Console, indexing, and deployment checks remain pending. No production branch, `main`, Pages setting, or live site was changed.
+
+
+
+
+## Superseding source validation update — 2026-12-06
+
+This section supersedes earlier notes that said the complete metadata distribution had not been measured. The source review has now been completed across all sitemap pages using direct GitHub blob reads and in-memory checks. The repository's Node CLI validator itself was not executed as a Node process.
+
+### Completed source-level checks
+
+- Sitemap: 168 URL blocks, 168 unique URLs, exactly 56 English, 56 Spanish and 56 French. All four sitemap alternate declarations were checked against the expected language URLs on every block; no mismatches found.
+- All 168 sitemap pages were checked for exactly one non-empty title, exactly one non-empty meta description, one H1, correct HTML language, canonical URL, and four HTML hreflang links.
+- All 168 pages were checked for same-origin href/src targets against the complete repository tree. No missing local targets were found. The language-switcher CSS and JS assets are each linked exactly once on all 168 pages.
+- The initial complete metadata sweep found 31 overlength metadata fields across 29 localized pages: 26 descriptions and 5 titles. All 31 fields have now been rewritten and all 29 affected pages re-fetched. Every corrected title is at most 70 characters and every corrected description is at most 170 characters. No short metadata values were flagged in the full sweep.
+- JSON-LD blocks on all 168 pages were parsed and checked for Schema.org context, typed nodes, applicable Article/BlogPosting fields, BreadcrumbList completeness, CollectionPage structure, ItemList ordering/counts, WebSite and Organization essentials, and localized page URL/language consistency.
+- All 24 blog articles and their Spanish/French counterparts (72 pages) were separately checked for Article schema matching the page canonical and language, plus a BreadcrumbList.
+- All three Premium pages were checked: each has a CollectionPage with five ItemList entries, all entries are named Things with descriptions, and no Product or Offer nodes are present.
+- A valid schema pattern was found on six blog article pages: a WebPage node used only as a mainEntityOfPage reference contains an @id without descriptive fields. The validator was corrected to validate the reference URL without incorrectly requiring name/url/inLanguage on a reference-only node. Full AboutPage nodes still require their name, canonical URL and correct language.
+- All 56 English/Spanish/French page triplets were compared for matching ID sequences, function declaration names, inline event-handler names, and form-control name sequences. No mismatches found.
+- 654 inline classic-script blocks across the 168 pages were syntax-compiled without errors. The four repository JavaScript files (community.js, lang-switcher.js, tailwind.config.js and scripts/validate-multilingual.js) also passed syntax compilation.
+- The Playwright test source and static validator source both pass JavaScript syntax compilation.
+- Both GitHub Actions workflows were re-fetched: workflow_dispatch is the only trigger; no push or schedule trigger exists. No workflow was run or dispatched and no Actions notification was generated by this work.
+
+### Remaining release gates
+
+- The exact command `node scripts/validate-multilingual.js` has not been run as a Node process. The checks above reproduce its relevant source-level checks in-memory, but do not substitute for executing the repository script in a checked-out Node environment.
+- Playwright and Axe browser tests have not been executed. Their test code is prepared and syntax-valid, but runtime behavior, responsive layout, PDF print behavior, and WCAG 2.1 A/AA results remain unverified.
+- Live HTTP, production Search Console/indexing checks, merge, and deployment remain pending. No production branch, `main`, Pages setting, or live site was changed.
+
+### Current branch and comparison
+
+- Candidate branch: `release-audit-fixes-2026-12`
+- Candidate head: `2c83a02c152d4f6c107a16e0b3b0534a60f064f2`
+- Compared with `safe-maintenance-audit`: 106 commits ahead, 0 behind, 75 changed files.
+- This comparison is informational only; no merge or deployment is authorized.
+
+Changed-file inventory:
+- `.github/workflows/free-playwright-browser-qa.yml`
+- `.github/workflows/multilingual-validation.yml`
+- `RELEASE-CANDIDATE-2026-12-06.md`
+- `blog.html`
+- `cv-maker.html`
+- `es/about.html`
+- `es/ai-bio-generator.html`
+- `es/article-outline.html`
+- `es/base64-tool.html`
+- `es/blog-ai-prompts.html`
+- `es/blog-base64.html`
+- `es/blog-loan-emi.html`
+- `es/blog-love-calculator.html`
+- `es/blog-qr-codes.html`
+- `es/blog-reaction-time.html`
+- `es/blog-sip-investing.html`
+- `es/blog-unit-conversion.html`
+- `es/blog-word-scramble.html`
+- `es/blog-wordstorm.html`
+- `es/blog.html`
+- `es/color-converter.html`
+- `es/community.html`
+- `es/contact.html`
+- `es/cv-maker.html`
+- `es/fee-calculator.html`
+- `es/giveaway.html`
+- `es/grammar-checker.html`
+- `es/image-compressor.html`
+- `es/index.html`
+- `es/json-formatter.html`
+- `es/loan-emi.html`
+- `es/love-calculator.html`
+- `es/math-sprint.html`
+- `es/password-generator.html`
+- `es/premium.html`
+- `es/privacy.html`
+- `es/prompt-studio.html`
+- `es/qr-code-generator.html`
+- `es/reaction-time-test.html`
+- `es/sip-calculator.html`
+- `es/terms.html`
+- `es/text-suite.html`
+- `es/text-summarizer.html`
+- `es/typing-test.html`
+- `es/unit-converter.html`
+- `es/word-scramble.html`
+- `es/wordstorm.html`
+- `fr/about.html`
+- `fr/blog-ai-prompts.html`
+- `fr/blog-base64.html`
+- `fr/blog-grammar-guide.html`
+- `fr/blog-linkedin-bio.html`
+- `fr/blog-loan-emi.html`
+- `fr/blog-love-calculator.html`
+- `fr/blog-password-security.html`
+- `fr/blog-qr-codes.html`
+- `fr/blog-reaction-time.html`
+- `fr/blog-sip-investing.html`
+- `fr/blog-text-summarizer.html`
+- `fr/blog-unit-conversion.html`
+- `fr/blog-word-scramble.html`
+- `fr/blog.html`
+- `fr/contact.html`
+- `fr/cv-maker.html`
+- `fr/giveaway.html`
+- `fr/index.html`
+- `fr/premium.html`
+- `fr/privacy.html`
+- `fr/terms.html`
+- `index.html`
+- `premium.html`
+- `scripts/validate-multilingual.js`
+- `styles.css`
+- `terms.html`
+- `tests/browser-smoke.spec.cjs`
+
+
+## Final localized metadata and structured-data correction batch — 2026-12-06
+
+- Rechecked the candidate's localized JSON-LD directly and found 63 Spanish/French BreadcrumbList home targets pointing to the English homepage. Corrected those 63 localized pages so the first breadcrumb item points to the matching /es/ or /fr/ homepage.
+- Corrected four localized BreadcrumbList current-page targets that pointed to English URLs: Spanish/French About and Grammar Checker.
+- Corrected Spanish/French Grammar Checker WebApplication schema URLs to their own canonical URLs.
+- Reviewed game breadcrumbs and localized the intermediate #games category targets on Spanish/French Reaction Time and Word Scramble pages.
+- Corrected Spanish/French Grammar Checker Twitter URL metadata to match their canonical URLs. Added missing Twitter URL metadata to the English, Spanish and French Giveaway pages.
+- Repaired malformed Spanish/French Privacy meta-description tags that contained a literal $3 suffix. New descriptions are 153 and 156 characters respectively.
+- Re-fetched and rechecked all 63 corrected localized breadcrumb pages. No remaining English homepage/current-page breadcrumb targets or cross-language internal breadcrumb destinations were found in that corrected set.
+- Extended scripts/validate-multilingual.js to enforce localized BreadcrumbList home/current targets, reject cross-language internal breadcrumb targets, verify WebApplication/SoftwareApplication canonical URLs, and require Open Graph and Twitter URL metadata to match the page canonical.
+- The candidate remains isolated from safe-maintenance-audit; no publishing branch, main, Pages setting or live website has been changed.
+
+### Verification still running
+- A one-time GitHub Actions verification workflow has been added to this candidate only. It runs the exact 168-page Node validator, sitemap XML validation, and the Playwright/Axe regression suite. The temporary workflow will be removed after the run.
+- Do not merge or deploy until the run result is inspected and the exact final candidate head is confirmed.
+
+
+## Final verification and release position — 2026-12-06
+
+- The candidate's 168-page static validator passed after the final corrections. Inventory: 56 English, 56 Spanish and 56 French sitemap pages.
+- Sitemap XML validation passed.
+- Metadata and URL checks passed, including canonical, hreflang, Open Graph URL and Twitter URL parity, JSON-LD parsing, localized BreadcrumbList home/current destinations, cross-language breadcrumb rejection and WebApplication/SoftwareApplication canonical URLs.
+- Corrected 63 localized breadcrumb home targets, four localized breadcrumb current-page targets, Spanish/French Grammar Checker WebApplication URLs, Grammar Checker Twitter URLs, and missing Giveaway Twitter URL declarations.
+- Repaired 24 malformed Spanish/French meta-description tags that had a literal $3 suffix and lacked closing attribute quotes. The validator now explicitly rejects malformed meta tags and unclosed double-quoted attributes.
+- Repaired Spanish/French Privacy descriptions and translated all six CV Maker WebApplication featureList entries in both languages.
+- Corrected homepage contrast and accessible names. Corrected CV Maker logo and PDF accessible labels without changing the print handler.
+- GitHub Actions verification run **47656758098** passed: **9/9 Playwright tests**. The six representative pages (EN/ES/FR homepages and CV Maker pages) each reported zero Axe WCAG 2.1 A/AA violations. The browser suite also passed language switching, CV Maker field/section behavior, PDF print invocation, responsive overflow, JavaScript/local asset checks, theme persistence, Spanish heading punctuation and localized CV Maker schema checks.
+- Browser testing was performed on six representative pages, not every one of the 168 pages. The full 168-page coverage was static validation.
+- Temporary verification workflow was removed after the successful run. Existing manual-only workflows were left unchanged.
+- PR #9 remains open and targets only the current publishing branch. The latest release-candidate commit includes documentation and temporary-workflow cleanup after the successful code test; no application source changed after run 47656758098.
+- No merge, deployment, Search Console URL inspection/request-indexing action, or live-site change has occurred yet. Merge PR #9 only after confirming the PR base is still the recorded publishing commit and mergeability is clean. Then verify the GitHub Pages deployment and proceed with Search Console sitemap/indexing checks.

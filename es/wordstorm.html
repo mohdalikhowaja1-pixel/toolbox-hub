@@ -64,38 +64,78 @@
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
     <!-- STRUCTURED DATA -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "name": "MyToolX WordStorm",
+      "url": "https://mytoolx.org/es/wordstorm.html",
+      "description": "Un juego de mecanografía con palabras que caen, cinco mundos temáticos, tres vidas, multiplicadores de combos y controles mediante teclado o pantalla táctil. Gratis y ejecutado íntegramente en tu navegador.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebApplication",
-          "name": "MyToolX WordStorm",
-          "url": "https://mytoolx.org/es/wordstorm.html",
-          "description": "Un juego de mecanografía con palabras que caen, cinco mundos temáticos, tres vidas, multiplicadores de combos y controles mediante teclado o pantalla táctil. Gratis y ejecutado íntegramente en tu navegador.",
-          "applicationCategory": "GameApplication",
-          "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mytoolx.org/es/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "WordStorm", "item": "https://mytoolx.org/es/wordstorm.html" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "WordStorm",
+          "item": "https://mytoolx.org/es/wordstorm.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cómo se juega a WordStorm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las frases caen desde la parte superior de la pantalla. Escribe sus letras antes de que lleguen abajo. Al completar una frase, desaparece y ganas puntos. Si una frase llega al suelo, pierdes una vida."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "¿Cómo se juega a WordStorm?", "acceptedAnswer": { "@type": "Answer", "text": "Las frases caen desde la parte superior de la pantalla. Escribe sus letras antes de que lleguen abajo. Al completar una frase, desaparece y ganas puntos. Si una frase llega al suelo, pierdes una vida." } },
-            { "@type": "Question", "name": "¿Puedo jugar en un teléfono o una tableta?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. En dispositivos táctiles, el juego cambia al modo táctil. En lugar de escribir, toca cualquier frase que caiga para eliminarla. Ambos modos comparten vidas, combos, mundos y puntuaciones." } },
-            { "@type": "Question", "name": "¿Cuántos mundos hay?", "acceptedAnswer": { "@type": "Answer", "text": "Hay cinco mundos: Océano, Cielo, Montaña, Espacio y Ciudad nocturna. Cada uno tiene su propio fondo, frases y velocidad. Debes eliminar 10 frases para pasar al siguiente mundo." } },
-            { "@type": "Question", "name": "¿El juego guarda mi puntuación máxima?", "acceptedAnswer": { "@type": "Answer", "text": "Tu mejor puntuación, multiplicador y mundo alcanzado se guardan localmente en tu navegador y el juego no los sube a ningún servidor. Las estadísticas básicas del sitio aún pueden procesar información de uso; consulta nuestra Política de privacidad." } }
-          ]
+          "@type": "Question",
+          "name": "Puedo jugar en un teléfono o una tableta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. En dispositivos táctiles, el juego cambia al modo táctil. En lugar de escribir, toca cualquier frase que caiga para eliminarla. Ambos modos comparten vidas, combos, mundos y puntuaciones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cuántos mundos hay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hay cinco mundos: Océano, Cielo, Montaña, Espacio y Ciudad nocturna. Cada uno tiene su propio fondo, frases y velocidad. Debes eliminar 10 frases para pasar al siguiente mundo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "El juego guarda mi puntuación máxima?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tu mejor puntuación, multiplicador y mundo alcanzado se guardan localmente en tu navegador y el juego no los sube a ningún servidor. Las estadísticas básicas del sitio aún pueden procesar información de uso; consulta nuestra Política de privacidad."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
 
     <style>
         /* ===== THEME VARIABLES ===== */
@@ -1057,7 +1097,7 @@
 
         <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
             <div>
-                <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. ¿Qué te gustaría compartir? *</label>
+                <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
                 <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
                     <option value="review">⭐ Rate &amp; Review WordStorm</option>
                     <option value="suggestion">💡 Sugerir una mejora para WordStorm</option>
