@@ -9,7 +9,7 @@
 - Sitemap XML validation passed.
 - Multilingual static validator passed: 168 URLs total (56 EN, 56 ES, 56 FR), 24 blog articles, 56 identifier triplets.
 - Run used GitHub Actions free runner only. No TinyFish profile, third-party browser login, or separate service account was used.
-- Temporary workflow `.github/workflows/temporary-multilingual-qa.yml` was created only on `multilingual-expansion` to trigger the run and is being removed after successful completion. Existing manual-only workflows remain unchanged.
+- Temporary workflow `.github/workflows/temporary-multilingual-qa.yml` was created only on `multilingual-expansion`, triggered the successful run, and was then deleted. Cleanup commit: `5d1a52c6e8d651b9ec3395d3e8defe9508438668`. Existing manual-only workflows remain unchanged.
 - No edits to `main`, publishing configuration, or live website. This is a development-branch QA pass, not approval to merge or deploy.
 
 ## Next steps
