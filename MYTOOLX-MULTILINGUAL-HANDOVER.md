@@ -4072,3 +4072,20 @@ Results:
 - Premium pages: 2 JSON-LD blocks per language parse as valid JSON; five email-enquiry CTAs remain on each page; no old “Buy Now” CTA, one-time-purchase wording, limited-time discount badge or crossed-out comparison price remains in the inspected Premium page source. Indicative-price labels are present for all five showcased items. Prefilled email links now ask for details and confirmation of final scope, price, payment arrangements and digital delivery.
 - Terms pages: 1 JSON-LD block per language parses as valid JSON; each page contains the no-refund policy, confirms no monetary refunds subject to non-waivable applicable law, states no physical shipping, and explains that final price and terms are agreed by email.
 - This was source-level/static verification only. No browser rendering, legal review, payment flow test, workflow run, merge or production deployment was performed. No production branch or main was changed.
+
+
+## Homepage accessibility contrast correction — 2026-12-06
+
+- Resumed work on the actual development branch `multilingual-expansion`; the separate `visual-seo-v2` branch was left untouched.
+- Rechecked the current homepage source after the earlier contrast remediation. The primary amber call-to-action still used white text on the light amber background that failed the earlier Axe contrast scan.
+- Added a narrowly scoped `.home-a11y-cta` style in `styles.css` and applied it to the primary CTA on `index.html`, `es/index.html` and `fr/index.html`. Default background is `#b45309`; hover background is `#92400e`; white text and a visible keyboard focus outline are retained.
+- Static contrast calculations: white on `#b45309` = 5.02:1; white on `#92400e` = 7.09:1. Both exceed the WCAG AA 4.5:1 target for normal text.
+- Static source re-fetch confirmed exactly one updated CTA per homepage, no remaining old light-amber CTA class on those buttons, one canonical and one H1 per homepage, and both CSS rules present.
+- Commits:
+  - `styles.css`: `c3500691b03974f0ae7c5e23319df220fbcd51d8`
+  - `index.html`: `48013b6c4c79228f28571adf2115e6c484c9de91`
+  - `es/index.html`: `20d7d9f222bf6be453ac35a9671036d3ca04690f`
+  - `fr/index.html`: `3c81102ed24a94f9290a9413a89f591a2f6e72ac`
+- This is a source-level correction, not a browser/axe pass. The manual-only Playwright workflow was NOT run. Do not claim the full accessibility audit has passed until a future approved browser/axe re-run confirms the computed styles.
+- No tool/game logic, page layout, language routing, sitemap, canonical, hreflang, `main`, publishing branch, GitHub Pages settings or production deployment was changed.
+- Release planning remains a minimal, separately reviewed patch from `safe-maintenance-audit`; the two branch histories are heavily diverged, so never merge the full `multilingual-expansion` branch.
