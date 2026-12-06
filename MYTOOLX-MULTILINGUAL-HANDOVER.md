@@ -4198,3 +4198,40 @@ Results:
 - Static contrast calculations for the candidate: white on amber default 5.02:1 and hover 7.09:1; white on green default 5.48:1 and hover 7.68:1; dark red on white 8.31:1; dark indigo on indigo-50 8.88:1.
 - These are not a full browser/axe pass. The manual-only Playwright workflow remains unrun pending explicit approval.
 - No PR, merge, deployment, publishing-branch edit, Pages setting change or `main` edit has occurred.
+
+
+# Metadata and structured-data audit checkpoint — 2026-12-06
+
+## Scope reviewed on `multilingual-expansion`
+- Read the current `sitemap.xml` and fetched all 168 sitemap HTML files directly from the development branch (56 EN, 56 ES, 56 FR).
+- Title and meta-description presence was confirmed throughout the inventory. The expanded audit measured title and description lengths against the project's editorial targets of approximately 60 and 160 characters; these are snippet-quality guidelines, not hard Google ranking limits.
+- **11 title tags exceed 60 characters**:
+  - `ai-bio-generator.html`
+  - `es/blog-cv-guide.html`
+  - `fr/blog-typing-speed.html`
+  - `es/blog-grammar-guide.html`, `fr/blog-grammar-guide.html`
+  - `es/blog-freelance-finance.html`, `fr/blog-freelance-finance.html`
+  - `es/blog-sip-investing.html`, `fr/blog-sip-investing.html`
+  - `es/privacy.html`, `fr/privacy.html`
+- **49 meta descriptions exceed 160 characters**. Findings are concentrated in CV Guide, Typing Speed, Grammar Guide, Freelance Finance, SIP Investing, Loan EMI, QR Codes, Password Security, Unit Conversion, Base64, Color Tools, AI Prompts, Text Summarizer, Love Calculator, Word Scramble, Reaction Time, Giveaway, About, Privacy and Contact pages. Exact source text and file blob SHAs were collected for the overlength batch during this audit.
+- These length findings are editorial optimization opportunities. They do not mean Google applies a hard penalty at these character counts. Preserve natural language, meaning, privacy qualifications and financial disclaimers when shortening.
+- All 168 sitemap pages contain at least one JSON-LD script. Every JSON-LD block fetched in this pass parsed successfully as JSON; no syntax errors or missing JSON-LD blocks were found.
+- The existing validator still does not fully check structured-data breadcrumb destinations or all page-specific schema requirements.
+
+## Structured-data defects found
+- **63 localized pages** have a BreadcrumbList first item pointing to the English homepage `https://mytoolx.org/` instead of the matching localized homepage (`/es/` or `/fr/`). The affected pages are mostly tool and utility pages; blog article breadcrumbs were consistent in the reviewed batches.
+- **Four localized pages** also have the final BreadcrumbList item pointing to the English page instead of their own localized canonical:
+  - `es/grammar-checker.html` → `https://mytoolx.org/grammar-checker.html` instead of its Spanish canonical.
+  - `fr/grammar-checker.html` → `https://mytoolx.org/grammar-checker.html` instead of its French canonical.
+  - `es/about.html` → `https://mytoolx.org/about.html` instead of its Spanish canonical.
+  - `fr/about.html` → `https://mytoolx.org/about.html` instead of its French canonical.
+- These are structured-data localization mismatches. They do not alter the visible breadcrumb or app behavior, but should be corrected before release.
+- The localized homepages' ItemList entries and sampled page-level WebApplication/Article URLs matched their intended language paths. JSON-LD language values checked in the homepage and article samples matched the page language. A complete type-specific property audit and FAQPage-to-visible-content parity check remain pending.
+- Social preview titles/descriptions are not required to be character-for-character identical to the HTML title and meta description; some current pages deliberately use different social copy. Do not overwrite those differences automatically. OG URL/canonical and Twitter URL/canonical parity still require a consolidated full-inventory assertion.
+
+## Work status
+- This was a read-only source audit. No HTML, schema, metadata, validator, workflow, sitemap, publishing branch, `main`, or live-site file was changed in this checkpoint.
+- No GitHub Actions workflow was launched.
+- Next correction batch: shorten the 11 overlength titles and 49 overlength descriptions with natural localized wording, preserving Article descriptions and required financial/privacy qualifications; then correct the 63 localized breadcrumb-home URLs and four current-page breadcrumb URLs.
+- Extend `scripts/validate-multilingual.js` to enforce metadata length targets as warnings or a configurable report, plus localized BreadcrumbList home/current URL checks and OG/Twitter URL parity. Re-run the manual workflow only with the user's explicit go-ahead, to avoid unwanted GitHub Actions email notifications.
+- Keep `main`, the publishing branch, GitHub Pages settings and production deployment untouched until separately authorized.
