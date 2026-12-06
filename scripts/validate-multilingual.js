@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const ROOT = process.cwd();
 const BASE = 'https://mytoolx.org';
 const errors = [];
-const stats = { urls: 0, en: 0, es: 0, fr: 0, blogArticles: 0, identifierTriplets: 0 };
+const stats = { urls: 0, en: 0, es: 0, fr: 0, blogArticles: 0, identifierTriplets: 0, jsonLdBlocks: 0 };
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const fail = message => errors.push(message);
 function attr(tag, name) {
@@ -131,6 +131,15 @@ for (const row of pageRows) {
         try { new vm.Script(read(local), { filename: local }); }
         catch (error) { fail(local + ': JavaScript syntax error: ' + error.message); }
       }
+    }
+  });
+  const jsonLdBlocks = [...source.matchAll(/<script\b[^>]*type=["\x27]application\/ld\+json["\x27][^>]*>([\s\S]*?)<\/script>/gi)];
+  jsonLdBlocks.forEach((block, index) => {
+    try {
+      JSON.parse(block[1]);
+      stats.jsonLdBlocks++;
+    } catch (error) {
+      fail(row.file + ': invalid JSON-LD block ' + index + ': ' + error.message);
     }
   });
   const html = source.match(/<html\b[^>]*>/i);
