@@ -323,8 +323,8 @@
                 </div>
 
                 <div class="flex flex-wrap justify-center gap-3 w-full max-w-sm">
-                    <button id="downloadBtn" type="button" onclick="downloadHDQR()" class="btn-3d btn-accent flex-1 px-5 py-2.5 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">⬇️ Télécharger le QR haute résolution</button>
-                    <button id="shareBtn" type="button" onclick="shareQR()" class="btn-3d btn-primary flex-1 px-5 py-2.5 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">📋 Copier le lien ou le texte</button>
+                    <button id="downloadBtn" type="button" disabled onclick="downloadHDQR()" class="btn-3d btn-accent flex-1 px-5 py-2.5 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">⬇️ Télécharger le QR haute résolution</button>
+                    <button id="shareBtn" type="button" disabled onclick="shareQR()" class="btn-3d btn-primary flex-1 px-5 py-2.5 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">📋 Copier le lien ou le texte</button>
                 </div>
             </div>
 
@@ -685,9 +685,11 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 qrContainer.textContent = 'La bibliothèque de codes QR n’a pas pu être chargée. Vérifiez votre connexion et rechargez cette page.';
                 qrObj = null;
                 downloadBtn.disabled = true;
+                shareBtn.disabled = true;
                 return;
             }
             downloadBtn.disabled = false;
+            shareBtn.disabled = false;
             qrContainer.innerHTML = '';
             // Give the container a white background specifically for the QR code
             var qrWrapper = document.createElement('div');
