@@ -168,12 +168,12 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
   if (actionFailures.length) console.log('MYTOOLX_ACTION_FAILURES ' + JSON.stringify(actionFailures.slice(0, 60)));
   console.log('MYTOOLX_NO_SAFE_ACTION_BUTTON ' + JSON.stringify(actionNotFound));
   await context.close();
-  expect(pageFailures, 'page, metadata, hreflang, heading and switcher failures').toEqual([]);
-  expect(runtimeErrors, 'uncaught JavaScript runtime errors').toEqual([]);
-  expect(localResourceFailures, 'failed same-origin resources').toEqual([]);
-  expect(overflowFailures, 'horizontal overflow at tested viewport widths').toEqual([]);
-  expect(accessibilityFailures, 'automated WCAG 2.1 A/AA violations').toEqual([]);
-  expect(actionFailures, 'safe primary action click failures').toEqual([]);
+  expect.soft(pageFailures, 'page, metadata, hreflang, heading and switcher failures').toEqual([]);
+  expect.soft(runtimeErrors, 'uncaught JavaScript runtime errors').toEqual([]);
+  expect.soft(localResourceFailures, 'failed same-origin resources').toEqual([]);
+  expect.soft(overflowFailures, 'horizontal overflow at tested viewport widths').toEqual([]);
+  expect.soft(accessibilityFailures, 'automated WCAG 2.1 A/AA violations').toEqual([]);
+  expect.soft(actionFailures, 'safe primary action click failures').toEqual([]);
 });
 
 
