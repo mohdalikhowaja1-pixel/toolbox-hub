@@ -261,11 +261,11 @@ html[data-theme="dark"] a[style*="color: var(--primary)"],
 html[data-theme="dark"] a[style*="color:var(--primary)"] {
     color: #A5B4FC !important;
 }
-html[data-theme="dark"] .btn-primary {
+html[data-theme="dark"] .btn-primary:not(#startBtn) {
     background-color: #4F46E5 !important;
     color: #FFFFFF !important;
 }
-html[data-theme="dark"] .btn-primary:hover {
+html[data-theme="dark"] .btn-primary:not(#startBtn):hover {
     background-color: #4338CA !important;
 }
 html[data-theme="dark"] .btn-primary.text-indigo-500 {
