@@ -238,3 +238,8 @@ html[data-theme="dark"] .footer-game-link:hover {
 
 /* Accessibility: ensure white text on the remote-jobs CTA meets WCAG AA contrast. */
 a.bg-emerald-600 { background-color: #047857; }
+
+
+/* Accessibility: improve contrast for accent action buttons without changing their layout. */
+.btn-accent { background-color: #047857 !important; color: #fff !important; }
+.btn-accent:hover { background-color: #065f46 !important; }
