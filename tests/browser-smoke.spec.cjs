@@ -176,3 +176,22 @@ test('localized CV Maker structured data contains no known English feature remna
     for (const phrase of knownEnglish) expect(source, file + ' residual phrase: ' + phrase).not.toContain(phrase);
   }
 });
+
+
+test('QR generator actions are disabled until content is ready in all languages', async ({ page }) => {
+  for (const path of ['/qr-code-generator.html', '/es/qr-code-generator.html', '/fr/qr-code-generator.html']) {
+    await openLocalPage(page, path);
+    const downloadButton = page.locator('#downloadBtn');
+    const shareButton = page.locator('#shareBtn');
+    await expect(downloadButton, path + ' download disabled before content').toBeDisabled();
+    await expect(shareButton, path + ' share disabled before content').toBeDisabled();
+
+    await page.locator('#qrInput').fill('https://mytoolx.org/');
+    await expect(downloadButton, path + ' download enabled after QR generation').toBeEnabled();
+    await expect(shareButton, path + ' share enabled after QR generation').toBeEnabled();
+
+    await page.locator('#qrInput').fill('');
+    await expect(downloadButton, path + ' download disabled after clearing content').toBeDisabled();
+    await expect(shareButton, path + ' share disabled after clearing content').toBeDisabled();
+  }
+});
