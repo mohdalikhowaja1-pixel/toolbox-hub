@@ -4368,3 +4368,12 @@ Results:
 - Latest stored indexing snapshot (2026-12-05): 168 submitted URLs; 56 indexed, 111 not indexed, 0 pending, 1 tracker error; 93 unknown to Google and 18 discovered but not indexed. Sitemap last downloaded 2026-12-04 with zero sitemap errors/warnings. This is a historical checkpoint, not a fresh 2026-12-07 GSC pull.
 - Current note: policy text and Premium schema corrections are already in the publishing branch; no live code change was necessary. The remaining external dependency is Google's recrawl/revalidation and an updated GSC report.
 
+## Production status confirmation — 2026-12-07 (user follow-up)
+
+- User asked whether the refund/purchasing-terms and Premium structured-data corrections had been fixed in the live version.
+- Reconfirmed the prior source audit: all six production files on `safe-maintenance-audit` (`premium.html`, `es/premium.html`, `fr/premium.html`, `terms.html`, `es/terms.html`, and `fr/terms.html`) already contain the approved policy wording and corrected schema.
+- Production publishing commit remains `9276fbc1d0c185aab0ec9251506c4d82f0d4f3f0`. GitHub Pages workflow run `47679742695` completed successfully, including build and deploy jobs.
+- No additional production source edit, merge, or deployment was made in this follow-up because the required corrections were already present in the publishing branch. `main` and the Pages publishing configuration remain untouched.
+- Important verification boundary: the publishing source and successful Pages workflow are confirmed, but an independent public HTTP fetch of the live pages was unavailable in this session. Do not describe that as a fresh external live-page fetch.
+- Google Search Console's recrawl/revalidation remains pending. User reports that indexing and validation have been resubmitted. Do not claim Google has marked the Premium issue as fixed until the relevant GSC validation report updates.
+- Resume by checking the user's latest GSC validation outcome when available. Do not repeat URL inspections already completed or spend quota unnecessarily.
