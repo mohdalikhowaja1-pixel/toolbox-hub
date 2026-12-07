@@ -93,7 +93,10 @@ jobs:
           if [ "$PLAYWRIGHT_RC" -eq 0 ]; then echo "**Playwright result: PASS**" >> "$GITHUB_STEP_SUMMARY"; else echo "**Playwright result: ISSUES FOUND (details below)**" >> "$GITHUB_STEP_SUMMARY"; fi
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "Playwright log excerpt:" >> "$GITHUB_STEP_SUMMARY"
-          tail -n 240 /tmp/mytoolx-playwright.log >> "$GITHUB_STEP_SUMMARY"
+          tail -n 160 /tmp/mytoolx-playwright.log >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Machine-readable audit summary:" >> "$GITHUB_STEP_SUMMARY"
+          grep -E 'MYTOOLX_FULL_AUDIT_SUMMARY|MYTOOLX_PAGE_FAILURES|MYTOOLX_RUNTIME_ERRORS|MYTOOLX_LOCAL_RESOURCE_FAILURES|MYTOOLX_OVERFLOW_FAILURES|MYTOOLX_ACCESSIBILITY_FAILURES|MYTOOLX_ACTION_FAILURES|MYTOOLX_NO_SAFE_ACTION_BUTTON' /tmp/mytoolx-playwright.log | cut -c1-12000 >> "$GITHUB_STEP_SUMMARY" || true
           kill "$SERVER_PID" 2>/dev/null
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "The workflow intentionally keeps its conclusion non-failing and reports test outcomes above, to avoid failure-notification emails. A green workflow badge alone is not evidence of a test pass." >> "$GITHUB_STEP_SUMMARY"
