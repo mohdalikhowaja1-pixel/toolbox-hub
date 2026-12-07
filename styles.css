@@ -253,3 +253,21 @@ html[data-theme="dark"] .btn-3d.btn-chip:hover {
                 0 4px 6px -1px rgba(0,0,0,0.10),
                 0 2px 4px -2px rgba(0,0,0,0.06) !important;
 }
+
+
+/* Dark-theme indigo links and primary actions must remain readable on dark surfaces. */
+html[data-theme="dark"] .text-indigo-500,
+html[data-theme="dark"] a[style*="color: var(--primary)"],
+html[data-theme="dark"] a[style*="color:var(--primary)"] {
+    color: #A5B4FC !important;
+}
+html[data-theme="dark"] .btn-primary {
+    background-color: #4F46E5 !important;
+    color: #FFFFFF !important;
+}
+html[data-theme="dark"] .btn-primary:hover {
+    background-color: #4338CA !important;
+}
+html[data-theme="dark"] .btn-primary.text-indigo-500 {
+    color: #FFFFFF !important;
+}
