@@ -103,7 +103,7 @@
     Array.prototype.forEach.call(
       document.querySelectorAll('a[href^="mailto:"][aria-label].btn-3d'),
       function (link) {
-        var visibleName = (link.textContent || '').replace(/\\s+/g, ' ').trim();
+        var visibleName = (link.textContent || '').replace(/\s+/g, ' ').trim();
         var accessibleName = (link.getAttribute('aria-label') || '').trim();
         if (visibleName && accessibleName.indexOf(visibleName) === -1) {
           link.setAttribute('aria-label', visibleName + ' ' + accessibleName);
