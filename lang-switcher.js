@@ -69,10 +69,17 @@
   function init() {
     if (!document.body || document.getElementById('mtx-lang-switcher')) return;
 
-    // Keep the accessible name inclusive of the visible MyToolX logo text.
+    // Keep each logo link's accessible name inclusive of its visible brand text.
     Array.prototype.forEach.call(
-      document.querySelectorAll('a[aria-label="MyToolX home"]'),
-      function (link) { link.setAttribute('aria-label', 'MX MyToolX home'); }
+      document.querySelectorAll('a[aria-label]'),
+      function (link) {
+        if (!link.querySelector('.logo-mark, .logo-wordmark')) return;
+        var visibleName = (link.innerText || link.textContent || '').replace(/\s+/g, ' ').trim();
+        var accessibleName = (link.getAttribute('aria-label') || '').trim();
+        if (visibleName && accessibleName.indexOf(visibleName) === -1) {
+          link.setAttribute('aria-label', visibleName + ' ' + accessibleName);
+        }
+      }
     );
 
     var route = getRoute();
