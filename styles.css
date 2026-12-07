@@ -289,3 +289,20 @@ html[data-theme="light"] .hero-badge.text-indigo-500 { color: #4338CA !important
 html[data-theme="light"] .text-red-500.p-4.font-bold { color: #B91C1C !important; }
 html[data-theme="light"] .text-amber-500.mt-6.text-xs { color: #92400E !important; }
 html[data-theme="dark"] .cv-a11y-danger { color: #FDA4AF !important; }
+
+
+/* PR #10 WCAG AA corrections: theme-aware text, badges, and code examples. */
+html[data-theme="light"] .brand { color: #4338CA !important; }
+html[data-theme="dark"] .brand { color: #A5B4FC !important; }
+html[data-theme="light"] .text-amber-500 { color: #92400E !important; }
+.bg-amber-500.text-white { background-color: #92400E !important; }
+.bg-emerald-600.text-white { background-color: #047857 !important; }
+html[data-theme="light"] #campaignStatusBadge,
+html[data-theme="light"] [style*="--festive-green"] { color: #047857 !important; }
+html[data-theme="light"] [style*="--accent"] { color: #047857 !important; }
+html[data-theme="dark"] code.text-slate-800 {
+    color: #E2E8F0 !important;
+    background-color: #334155 !important;
+}
+html[data-theme="light"] .cta-box h3 { color: #92400E !important; }
+html[data-theme="dark"] .cta-box h3 { color: var(--text) !important; }
