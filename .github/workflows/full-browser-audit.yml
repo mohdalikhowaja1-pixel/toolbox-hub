@@ -97,4 +97,5 @@ jobs:
           kill "$SERVER_PID" 2>/dev/null
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "The workflow intentionally keeps its conclusion non-failing and reports test outcomes above, to avoid failure-notification emails. A green workflow badge alone is not evidence of a test pass." >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
           exit 0
