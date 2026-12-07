@@ -845,10 +845,10 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             stopBtnWrap.classList.remove('hidden');
             input.focus();
             isTyping = true;
-            startTemps = new Date().getTemps();
+            startTemps = new Date().getTime();
             
             timer = setInterval(function() {
-                var timeElapsed = (new Date().getTemps() - startTemps) / 1000;
+                var timeElapsed = (new Date().getTime() - startTemps) / 1000;
                 timeDisplay.textContent = Math.floor(timeElapsed) + 's';
                 updateStats(timeElapsed);
             }, 1000);
@@ -1126,7 +1126,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                     successBox.textContent = "🎉 Merci ! Votre contribution est en attente de modération.";
                     successBox.classList.remove("hidden");
                     document.getElementById("communityForm").reset();
-                    setTempsout(() => { 
+                    setTimeout(() => { 
                         closeFeedbackModal(); 
                         submitBtn.disabled = false; 
                         submitBtn.textContent = "🚀 Envoyer le commentaire"; 
