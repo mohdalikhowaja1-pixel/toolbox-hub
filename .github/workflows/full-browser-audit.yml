@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - full-browser-audit-2026-12
+  pull_request:
+    branches:
+      - safe-maintenance-audit
   workflow_dispatch:
 
 permissions:
