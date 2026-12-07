@@ -234,3 +234,7 @@ html[data-theme="dark"] .footer-game-link:hover {
 .cv-a11y-danger{color:#991b1b!important}
 .cv-a11y-proofread{color:#3730a3!important}
 .cv-a11y-emerald{background-color:#047857!important}
+
+
+/* Accessibility: ensure white text on the remote-jobs CTA meets WCAG AA contrast. */
+a.bg-emerald-600 { background-color: #047857; }
