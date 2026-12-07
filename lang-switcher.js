@@ -74,7 +74,12 @@
       document.querySelectorAll('a[aria-label]'),
       function (link) {
         if (!link.querySelector('.logo-mark, .logo-wordmark')) return;
-        var visibleName = (link.innerText || link.textContent || '').replace(/\s+/g, ' ').trim();
+        var logoMark = link.querySelector('.logo-mark');
+        var wordmark = link.querySelector('.logo-wordmark');
+        var visibleName = [
+          logoMark ? logoMark.textContent.replace(/\s+/g, '') : '',
+          wordmark ? wordmark.textContent.replace(/\s+/g, '') : ''
+        ].filter(Boolean).join(' ');
         var accessibleName = (link.getAttribute('aria-label') || '').trim();
         if (visibleName && accessibleName.indexOf(visibleName) === -1) {
           link.setAttribute('aria-label', visibleName + ' ' + accessibleName);
