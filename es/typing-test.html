@@ -845,10 +845,10 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
             stopBtnWrap.classList.remove('hidden');
             input.focus();
             isTyping = true;
-            startTiempo = new Date().getTiempo();
+            startTiempo = new Date().getTime();
             
             timer = setInterval(function() {
-                var timeElapsed = (new Date().getTiempo() - startTiempo) / 1000;
+                var timeElapsed = (new Date().getTime() - startTiempo) / 1000;
                 timeDisplay.textContent = Math.floor(timeElapsed) + 's';
                 updateStats(timeElapsed);
             }, 1000);
@@ -1126,7 +1126,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                     successBox.textContent = "🎉 ¡Gracias! Tu envío está pendiente de moderación.";
                     successBox.classList.remove("hidden");
                     document.getElementById("communityForm").reset();
-                    setTiempoout(() => { 
+                    setTimeout(() => { 
                         closeFeedbackModal(); 
                         submitBtn.disabled = false; 
                         submitBtn.textContent = "🚀 Enviar comentario"; 
