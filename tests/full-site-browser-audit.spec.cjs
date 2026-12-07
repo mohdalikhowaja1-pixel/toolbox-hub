@@ -124,7 +124,7 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
         const value = await select.locator('option:not([disabled])').evaluateAll(nodes => nodes.find(n => n.value !== '')?.value);
         if (value) { try { await select.selectOption(value, { timeout: 700 }); } catch {} }
       }
-      const candidate = await page.locator('button:not([type="submit"]), [role="button"]').evaluateAll(nodes => {
+      const candidate = await page.locator('button[type="button"], [role="button"]').evaluateAll(nodes => {
         const include = /(calculate|convert|generate|compress|encode|decode|format|validate|summari[sz]e|analy[sz]e|check|start|play|test|create|add|search|estimate|scan|count|sort|shorten|reverse|uppercase|lowercase|resize|rotate|translate|rewrite|proofread|grammar|build|run|split|merge|extract)/i;
         const exclude = /(delete|remove|reset|clear|send|submit|pay|purchase|checkout|claim|subscribe|save|download|print|email|share|logout|cancel)/i;
         for (let i = 0; i < nodes.length; i++) {
@@ -136,7 +136,7 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
       });
       if (candidate) {
         try {
-          await page.locator('button:not([type="submit"]), [role="button"]').nth(candidate.index).click({ timeout: 2000 });
+          await page.locator('button[type="button"], [role="button"]').nth(candidate.index).click({ timeout: 2000 });
           await page.waitForTimeout(120);
           actionsTested++;
         } catch (error) { actionFailures.push({ path, label: candidate.label, error: error.message }); }
