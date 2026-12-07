@@ -33,13 +33,14 @@ jobs:
 
           git init -q
           git remote add origin https://github.com/mohdalikhowaja1-pixel/toolbox-hub.git
-          git fetch --depth=1 origin "$GITHUB_SHA" >/tmp/mytoolx-git.log 2>&1
+          git fetch --depth=1 origin full-browser-audit-2026-12 >/tmp/mytoolx-git.log 2>&1
           GIT_RC=$?
           if [ "$GIT_RC" -eq 0 ]; then git checkout -q --detach FETCH_HEAD; GIT_RC=$?; fi
           if [ "$GIT_RC" -ne 0 ]; then
             echo "| Source checkout | FAILED |" >> "$GITHUB_STEP_SUMMARY"
             tail -n 60 /tmp/mytoolx-git.log >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            cat "$GITHUB_STEP_SUMMARY"
+          exit 0
           fi
           echo "| Source checkout | PASS |" >> "$GITHUB_STEP_SUMMARY"
 
