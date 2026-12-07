@@ -69,6 +69,12 @@
   function init() {
     if (!document.body || document.getElementById('mtx-lang-switcher')) return;
 
+    // Keep the accessible name inclusive of the visible MyToolX logo text.
+    Array.prototype.forEach.call(
+      document.querySelectorAll('a[aria-label="MyToolX home"]'),
+      function (link) { link.setAttribute('aria-label', 'MX MyToolX home'); }
+    );
+
     var route = getRoute();
     var currentUrl = new URL(window.location.href);
     var destinations = getDestinations(route);
