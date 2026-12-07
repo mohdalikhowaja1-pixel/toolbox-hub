@@ -94,11 +94,17 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
       }
       await page.setViewportSize({ width: 1440, height: 900 });
       try {
-        const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-        if (axe.violations.length) accessibilityFailures.push({
-          path,
-          violations: axe.violations.map(v => ({ id: v.id, impact: v.impact, description: v.description, nodes: v.nodes.length, targets: v.nodes.slice(0, 3).map(n => ({ target: n.target, html: n.html, failureSummary: n.failureSummary })) }))
-        });
+        const originalTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme') || 'light');
+        for (const theme of ['light', 'dark']) {
+          await page.evaluate(nextTheme => document.documentElement.setAttribute('data-theme', nextTheme), theme);
+          const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+          if (axe.violations.length) accessibilityFailures.push({
+            path,
+            theme,
+            violations: axe.violations.map(v => ({ id: v.id, impact: v.impact, description: v.description, nodes: v.nodes.length, targets: v.nodes.slice(0, 3).map(n => ({ target: n.target, html: n.html, failureSummary: n.failureSummary })) }))
+          });
+        }
+        await page.evaluate(theme => document.documentElement.setAttribute('data-theme', theme), originalTheme);
       } catch (error) { accessibilityFailures.push({ path, issue: 'Axe scan failed', detail: error.message }); }
 
       // Use synthetic inputs only. Never submit forms or transmit data to external APIs.
