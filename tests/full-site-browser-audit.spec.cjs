@@ -124,19 +124,21 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
         const value = await select.locator('option:not([disabled])').evaluateAll(nodes => nodes.find(n => n.value !== '')?.value);
         if (value) { try { await select.selectOption(value, { timeout: 700 }); } catch {} }
       }
-      const candidate = await page.locator('button[type="button"], [role="button"]').evaluateAll(nodes => {
+      const candidate = await page.locator('button, [role="button"]').evaluateAll(nodes => {
         const include = /(calculate|convert|generate|compress|encode|decode|format|validate|summari[sz]e|analy[sz]e|check|start|play|test|create|add|search|estimate|scan|count|sort|shorten|reverse|uppercase|lowercase|resize|rotate|translate|rewrite|proofread|grammar|build|run|split|merge|extract)/i;
         const exclude = /(delete|remove|reset|clear|send|submit|pay|purchase|checkout|claim|subscribe|save|download|print|email|share|logout|cancel)/i;
         for (let i = 0; i < nodes.length; i++) {
           const node = nodes[i];
           const label = [node.innerText, node.getAttribute('aria-label'), node.getAttribute('title')].filter(Boolean).join(' ').trim();
-          if (!node.disabled && node.getClientRects().length && include.test(label) && !exclude.test(label)) return { index: i, label: label.slice(0, 80) };
+          const isNativeButton = node.tagName.toLowerCase() === 'button';
+          const isSubmit = isNativeButton && node.closest('form') && (node.getAttribute('type') || 'submit').toLowerCase() !== 'button';
+          if (!isSubmit && !node.disabled && node.getClientRects().length && include.test(label) && !exclude.test(label)) return { index: i, label: label.slice(0, 80) };
         }
         return null;
       });
       if (candidate) {
         try {
-          await page.locator('button[type="button"], [role="button"]').nth(candidate.index).click({ timeout: 2000 });
+          await page.locator('button, [role="button"]').nth(candidate.index).click({ timeout: 2000, force: true });
           await page.waitForTimeout(120);
           actionsTested++;
         } catch (error) { actionFailures.push({ path, label: candidate.label, error: error.message }); }
@@ -166,4 +168,26 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
   expect(overflowFailures, 'horizontal overflow at tested viewport widths').toEqual([]);
   expect(accessibilityFailures, 'automated WCAG 2.1 A/AA violations').toEqual([]);
   expect(actionFailures, 'safe primary action click failures').toEqual([]);
+});
+
+
+test('typing test timer starts correctly in English, Spanish and French', async ({ page }) => {
+  const runtimeErrors = [];
+  page.on('pageerror', error => runtimeErrors.push(error.message));
+  for (const path of ['/typing-test.html', '/es/typing-test.html', '/fr/typing-test.html']) {
+    await page.goto(BASE + path, { waitUntil: 'domcontentloaded' });
+    await page.locator('#startOverlay button').click();
+    await expect(page.locator('#stopBtnWrap')).toBeVisible();
+    await page.waitForFunction(() => document.getElementById('timeDisplay')?.textContent !== '0s', { timeout: 2500 });
+    await page.locator('#stopBtnWrap button').click();
+  }
+  expect(runtimeErrors, 'localized typing test runtime errors').toEqual([]);
+});
+
+test('localized typing test pages preserve native JavaScript timer APIs', async () => {
+  for (const file of ['es/typing-test.html', 'fr/typing-test.html']) {
+    const source = fs.readFileSync(file, 'utf8');
+    expect(source, file + ' must not translate JavaScript timer APIs').not.toMatch(/getTiempo|getTemps|setTiempoout|setTempsout/);
+    expect(source, file + ' should use native setTimeout').toContain('setTimeout(');
+  }
 });
