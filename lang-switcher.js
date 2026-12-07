@@ -87,6 +87,18 @@
       }
     );
 
+    // Keep localized Premium links' visible label inside their accessible name.
+    Array.prototype.forEach.call(
+      document.querySelectorAll('a.link-premium-gold[aria-label]'),
+      function (link) {
+        var visibleName = (link.textContent || '').replace(/⭐/g, '').replace(/\s+/g, ' ').trim();
+        var accessibleName = (link.getAttribute('aria-label') || '').trim();
+        if (visibleName && accessibleName.indexOf(visibleName) === -1) {
+          link.setAttribute('aria-label', visibleName + ' ' + accessibleName);
+        }
+      }
+    );
+
     var route = getRoute();
     var currentUrl = new URL(window.location.href);
     var destinations = getDestinations(route);
