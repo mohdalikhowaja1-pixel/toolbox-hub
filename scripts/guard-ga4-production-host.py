@@ -81,9 +81,16 @@ def migrate_file(path: Path) -> str:
     if LOADER_RE.search(updated) or PRODUCTION_GATE not in updated:
         raise RuntimeError(f"{path}: post-migration verification failed")
 
-    newline = "\r\n" if b"\r\n" in raw else "\n"
-    normalized = updated.replace("\r\n", "\n").replace("\n", newline)
-    path.write_bytes(normalized.encode("utf-8"))
+    local_newline_match = re.search(r"\r\n|\n|\r", original[loader.start():inline_config.end()])
+    local_newline = local_newline_match.group(0) if local_newline_match else "\n"
+    replacement = REPLACEMENT.replace("\n", local_newline)
+    updated = (
+        original[:loader.start()]
+        + original[loader.end():inline_config.start()]
+        + replacement
+        + original[inline_config.end():]
+    )
+    path.write_bytes(updated.encode("utf-8"))
     return "updated"
 
 
