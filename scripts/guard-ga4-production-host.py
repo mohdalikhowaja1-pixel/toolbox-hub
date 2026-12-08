@@ -33,29 +33,43 @@ REPLACEMENT = f"""<script>
   window.dataLayer = window.dataLayer || [];
   function gtag() {{ window.dataLayer.push(arguments); }}
   window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', '{MEASUREMENT_ID}');
 
   var googleTag = document.createElement('script');
   googleTag.async = true;
   googleTag.src = 'https://www.googletagmanager.com/gtag/js?id={MEASUREMENT_ID}';
-  googleTag.onload = function () {{
-    gtag('js', new Date());
-    gtag('config', '{MEASUREMENT_ID}');
-  }};
   document.head.appendChild(googleTag);
 }})();
 </script>"""
 
 
+def replace_script_block(original: str, start: int, end: int) -> str:
+    newline_match = re.search(r"\r\n|\n|\r", original[start:end])
+    local_newline = newline_match.group(0) if newline_match else "\n"
+    replacement = REPLACEMENT.replace("\n", local_newline)
+    return original[:start] + replacement + original[end:]
+
+
 def migrate_file(path: Path) -> str:
-    raw = path.read_bytes()
-    original = raw.decode("utf-8")
+    original = path.read_bytes().decode("utf-8")
     if MEASUREMENT_ID not in original:
         return "not-applicable"
 
     if PRODUCTION_GATE in original and "document.createElement('script')" in original:
-        if LOADER_RE.search(original):
-            raise RuntimeError(f"{path}: guarded code still contains a parser-loaded GA4 script")
-        return "already-guarded"
+        guarded_blocks = [
+            candidate for candidate in INLINE_SCRIPT_RE.finditer(original)
+            if PRODUCTION_GATE in candidate.group(0)
+            and "document.createElement('script')" in candidate.group(0)
+        ]
+        if len(guarded_blocks) != 1:
+            raise RuntimeError(f"{path}: expected one guarded GA4 script, found {len(guarded_blocks)}")
+        guarded = guarded_blocks[0]
+        if "googleTag.onload" not in guarded.group(0):
+            return "already-guarded"
+        updated = replace_script_block(original, guarded.start(), guarded.end())
+        path.write_bytes(updated.encode("utf-8"))
+        return "updated"
 
     loaders = list(LOADER_RE.finditer(original))
     if len(loaders) != 1:
@@ -74,22 +88,11 @@ def migrate_file(path: Path) -> str:
     updated = (
         original[:loader.start()]
         + original[loader.end():inline_config.start()]
-        + REPLACEMENT
-        + original[inline_config.end():]
+        + replace_script_block(original, inline_config.start(), inline_config.end())[inline_config.start():]
     )
-
     if LOADER_RE.search(updated) or PRODUCTION_GATE not in updated:
         raise RuntimeError(f"{path}: post-migration verification failed")
 
-    local_newline_match = re.search(r"\r\n|\n|\r", original[loader.start():inline_config.end()])
-    local_newline = local_newline_match.group(0) if local_newline_match else "\n"
-    replacement = REPLACEMENT.replace("\n", local_newline)
-    updated = (
-        original[:loader.start()]
-        + original[loader.end():inline_config.start()]
-        + replacement
-        + original[inline_config.end():]
-    )
     path.write_bytes(updated.encode("utf-8"))
     return "updated"
 
