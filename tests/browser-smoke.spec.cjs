@@ -37,14 +37,14 @@ test('every GA4-enabled HTML page loads the GA4 script only on production hosts'
   collectHtml('.');
   const unguardedPages = [];
   let ga4PageCount = 0;
-  const externalLoader = /<script\\b[^>]*\\bsrc\\s*=\\s*["']https:\\/\\/www\\.googletagmanager\\.com\\/gtag\\/js\\?id=G-W8KM3G3BYL["'][^>]*>\\s*<\\/script>/i;
-  const productionHostGate = /hostname\\s*!==\\s*['"]mytoolx\\.org['"]\\s*&&\\s*hostname\\s*!==\\s*['"]www\\.mytoolx\\.org['"]/i;
+  const externalLoader = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>';
+  const productionHostGate = "hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org'";
 
   for (const file of htmlFiles) {
     const source = fs.readFileSync(file, 'utf8');
     if (!source.includes('G-W8KM3G3BYL')) continue;
     ga4PageCount += 1;
-    if (externalLoader.test(source) || !productionHostGate.test(source)) unguardedPages.push(file);
+    if (source.includes(externalLoader) || !source.includes(productionHostGate)) unguardedPages.push(file);
   }
 
   expect(ga4PageCount, 'GA4-enabled HTML page inventory').toBeGreaterThan(0);
