@@ -247,7 +247,8 @@
                 <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/wordstorm.html" />
                 <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/wordstorm.html" />
                 <lastmod>2026-11-10</lastmod>
-                <changefreq>monthly</changefreq>                <priority>0.9</priority>
+                <changefreq>monthly</changefreq>
+                <priority>0.9</priority>
     </url>
     <url>
         <loc>https://mytoolx.org/es/wordstorm.html</loc>
@@ -496,7 +497,8 @@
                 <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/text-summarizer.html" />
                 <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/text-summarizer.html" />
                 <lastmod>2026-11-27</lastmod>
-                <changefreq>monthly</changefreq>                <priority>0.8</priority>
+                <changefreq>monthly</changefreq>
+                <priority>0.8</priority>
     </url>
     <url>
         <loc>https://mytoolx.org/fr/text-summarizer.html</loc>
@@ -745,7 +747,8 @@
                 <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/base64-tool.html" />
                 <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/base64-tool.html" />
                 <lastmod>2026-11-27</lastmod>
-                <changefreq>monthly</changefreq>                <priority>0.8</priority>
+                <changefreq>monthly</changefreq>
+                <priority>0.8</priority>
     </url>
     <url>
         <loc>https://mytoolx.org/color-converter.html</loc>
@@ -994,7 +997,8 @@
                 <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-qr-codes.html" />
                 <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-qr-codes.html" />
                 <lastmod>2026-11-08</lastmod>
-                <changefreq>monthly</changefreq>                <priority>0.7</priority>
+                <changefreq>monthly</changefreq>
+                <priority>0.7</priority>
     </url>
     <url>
         <loc>https://mytoolx.org/es/blog-qr-codes.html</loc>
@@ -1243,7 +1247,8 @@
                 <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-content-outline.html" />
                 <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-content-outline.html" />
                 <lastmod>2026-11-08</lastmod>
-                <changefreq>monthly</changefreq>                <priority>0.7</priority>
+                <changefreq>monthly</changefreq>
+                <priority>0.7</priority>
     </url>
     <url>
         <loc>https://mytoolx.org/fr/blog-content-outline.html</loc>
@@ -1492,7 +1497,8 @@
                 <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-reaction-time.html" />
                 <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-reaction-time.html" />
                 <lastmod>2026-11-15</lastmod>
-                <changefreq>monthly</changefreq>                <priority>0.7</priority>
+                <changefreq>monthly</changefreq>
+                <priority>0.7</priority>
     </url>
     <url>
         <loc>https://mytoolx.org/community.html</loc>
