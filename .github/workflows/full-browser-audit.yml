@@ -1,9 +1,6 @@
-name: MyToolX full browser audit (free, isolated)
+name: MyToolX full browser audit
 
 on:
-  push:
-    branches:
-      - full-browser-audit-2026-12
   pull_request:
     branches:
       - safe-maintenance-audit
@@ -15,90 +12,52 @@ permissions:
 jobs:
   full-browser-audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
-      - name: Run isolated audit without external repository access
+      - name: Check out the exact pull request revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install browser test dependencies
         shell: bash
         run: |
-          set +e
-          WORK="$RUNNER_TEMP/mytoolx-audit"
-          mkdir -p "$WORK"
-          cd "$WORK"
-          echo "## MyToolX Full Browser Audit" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "Isolated audit branch only. No deployment, merge, form submission, or external API test data." >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Stage | Result |" >> "$GITHUB_STEP_SUMMARY"
-          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          npm install --no-save --package-lock=false @playwright/test @axe-core/playwright
+          npx playwright install --with-deps chromium
 
-          git init -q
-          git remote add origin https://github.com/mohdalikhowaja1-pixel/toolbox-hub.git
-          git fetch --depth=1 origin full-browser-audit-2026-12 >/tmp/mytoolx-git.log 2>&1
-          GIT_RC=$?
-          if [ "$GIT_RC" -eq 0 ]; then git checkout -q --detach FETCH_HEAD; GIT_RC=$?; fi
-          if [ "$GIT_RC" -ne 0 ]; then
-            echo "| Source checkout | FAILED |" >> "$GITHUB_STEP_SUMMARY"
-            tail -n 60 /tmp/mytoolx-git.log >> "$GITHUB_STEP_SUMMARY"
-            cat "$GITHUB_STEP_SUMMARY"
-          exit 0
-          fi
-          echo "| Source checkout | PASS |" >> "$GITHUB_STEP_SUMMARY"
-
-          node --version
-          npm --version
-          npm install --no-save --package-lock=false @playwright/test @axe-core/playwright >/tmp/mytoolx-npm.log 2>&1
-          NPM_RC=$?
-          if [ "$NPM_RC" -ne 0 ]; then
-            echo "| Playwright dependency install | FAILED |" >> "$GITHUB_STEP_SUMMARY"
-            tail -n 60 /tmp/mytoolx-npm.log >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          echo "| Playwright dependency install | PASS |" >> "$GITHUB_STEP_SUMMARY"
-
-          npx playwright install --with-deps chromium >/tmp/mytoolx-browser-install.log 2>&1
-          BROWSER_RC=$?
-          if [ "$BROWSER_RC" -ne 0 ]; then
-            echo "| Chromium install | FAILED |" >> "$GITHUB_STEP_SUMMARY"
-            tail -n 60 /tmp/mytoolx-browser-install.log >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          echo "| Chromium install | PASS |" >> "$GITHUB_STEP_SUMMARY"
-
+      - name: Validate sitemap and multilingual inventory
+        shell: bash
+        run: |
+          set -euo pipefail
           python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml'); print('sitemap.xml is well-formed')"
-          XML_RC=$?
-          node scripts/validate-multilingual.js >/tmp/mytoolx-static.log 2>&1
-          STATIC_RC=$?
-          if [ "$XML_RC" -eq 0 ]; then echo "| Sitemap XML | PASS |" >> "$GITHUB_STEP_SUMMARY"; else echo "| Sitemap XML | FAILED |" >> "$GITHUB_STEP_SUMMARY"; fi
-          if [ "$STATIC_RC" -eq 0 ]; then echo "| 168-page static multilingual validation | PASS |" >> "$GITHUB_STEP_SUMMARY"; else echo "| 168-page static multilingual validation | FAILED |" >> "$GITHUB_STEP_SUMMARY"; fi
-          cat /tmp/mytoolx-static.log >> "$GITHUB_STEP_SUMMARY"
+          node scripts/validate-multilingual.js
 
-          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/mytoolx-http.log 2>&1 &
+      - name: Run browser regression and full-site audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 >"$RUNNER_TEMP/mytoolx-http.log" 2>&1 &
           SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
           READY=0
           for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then READY=1; break; fi
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then
+              READY=1
+              break
+            fi
             sleep 1
           done
           if [ "$READY" -ne 1 ]; then
-            echo "| Local test server | FAILED |" >> "$GITHUB_STEP_SUMMARY"
-            cat /tmp/mytoolx-http.log >> "$GITHUB_STEP_SUMMARY"
-            kill "$SERVER_PID" 2>/dev/null
-            exit 0
+            cat "$RUNNER_TEMP/mytoolx-http.log"
+            echo "Local test server did not become ready."
+            exit 1
           fi
-          echo "| Local test server | PASS |" >> "$GITHUB_STEP_SUMMARY"
 
-          npx playwright test tests/browser-smoke.spec.cjs tests/full-site-browser-audit.spec.cjs --reporter=list --workers=1 >/tmp/mytoolx-playwright.log 2>&1
-          PLAYWRIGHT_RC=$?
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$PLAYWRIGHT_RC" -eq 0 ]; then echo "**Playwright result: PASS**" >> "$GITHUB_STEP_SUMMARY"; else echo "**Playwright result: ISSUES FOUND (details below)**" >> "$GITHUB_STEP_SUMMARY"; fi
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "Playwright log excerpt:" >> "$GITHUB_STEP_SUMMARY"
-          tail -n 160 /tmp/mytoolx-playwright.log >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "Machine-readable audit summary:" >> "$GITHUB_STEP_SUMMARY"
-          grep -E 'MYTOOLX_FULL_AUDIT_SUMMARY|MYTOOLX_PAGE_FAILURES|MYTOOLX_RUNTIME_ERRORS|MYTOOLX_LOCAL_RESOURCE_FAILURES|MYTOOLX_OVERFLOW_FAILURES|MYTOOLX_ACCESSIBILITY_FAILURES|MYTOOLX_ACTION_FAILURES|MYTOOLX_NO_SAFE_ACTION_BUTTON' /tmp/mytoolx-playwright.log | cut -c1-12000 >> "$GITHUB_STEP_SUMMARY" || true
-          kill "$SERVER_PID" 2>/dev/null
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "The workflow intentionally keeps its conclusion non-failing and reports test outcomes above, to avoid failure-notification emails. A green workflow badge alone is not evidence of a test pass." >> "$GITHUB_STEP_SUMMARY"
-          cat "$GITHUB_STEP_SUMMARY"
-          exit 0
+          npx playwright test tests/browser-smoke.spec.cjs tests/full-site-browser-audit.spec.cjs --reporter=list --workers=1
