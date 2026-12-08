@@ -37,12 +37,14 @@ test('every GA4-enabled HTML page loads the GA4 script only on production hosts'
 
   collectHtml('.');
   const unguardedPages = [];
+  const tagManagerLoaderPages = [];
   let ga4PageCount = 0;
   const externalLoader = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>';
   const productionHostGate = "hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org'";
 
   for (const file of htmlFiles) {
     const source = fs.readFileSync(file, 'utf8');
+    if (/googletagmanager\\.com\\/gtm\\.js/i.test(source)) tagManagerLoaderPages.push(file);
     if (!source.includes('G-W8KM3G3BYL')) continue;
     ga4PageCount += 1;
     if (source.includes(externalLoader) || !source.includes(productionHostGate)) unguardedPages.push(file);
@@ -50,6 +52,7 @@ test('every GA4-enabled HTML page loads the GA4 script only on production hosts'
 
   expect(ga4PageCount, 'GA4-enabled HTML page inventory').toBeGreaterThan(0);
   expect(unguardedPages, 'GA4 must load only on the two production hostnames').toEqual([]);
+  expect(tagManagerLoaderPages, 'no separate unguarded GTM container loader may bypass the GA4 hostname gate').toEqual([]);
 });
 
 test('GA4 loads on both production hostnames and remains disabled elsewhere', async () => {
