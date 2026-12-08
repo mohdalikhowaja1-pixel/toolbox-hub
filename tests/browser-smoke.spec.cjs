@@ -44,7 +44,7 @@ test('every GA4-enabled HTML page loads the GA4 script only on production hosts'
 
   for (const file of htmlFiles) {
     const source = fs.readFileSync(file, 'utf8');
-    if (/googletagmanager\\.com\\/gtm\\.js/i.test(source)) tagManagerLoaderPages.push(file);
+    if (source.includes('googletagmanager.com/gtm.js')) tagManagerLoaderPages.push(file);
     if (!source.includes('G-W8KM3G3BYL')) continue;
     ga4PageCount += 1;
     if (source.includes(externalLoader) || !source.includes(productionHostGate)) unguardedPages.push(file);
