@@ -20,7 +20,7 @@ async function openLocalPage(page, path) {
   await page.locator('h1').first().waitFor({ state: 'visible' });
 }
 
-test('every GA4-enabled HTML page loads the shared local analytics guard', async () => {
+test('every GA4-enabled HTML page loads the GA4 script only on production hosts', async () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const htmlFiles = [];
@@ -36,21 +36,30 @@ test('every GA4-enabled HTML page loads the shared local analytics guard', async
 
   collectHtml('.');
   const unguardedPages = [];
+  let ga4PageCount = 0;
+  const externalLoader = /<script\\b[^>]*\\bsrc\\s*=\\s*["']https:\\/\\/www\\.googletagmanager\\.com\\/gtag\\/js\\?id=G-W8KM3G3BYL["'][^>]*>\\s*<\\/script>/i;
+  const productionHostGate = /hostname\\s*!==\\s*['"]mytoolx\\.org['"]\\s*&&\\s*hostname\\s*!==\\s*['"]www\\.mytoolx\\.org['"]/i;
+
   for (const file of htmlFiles) {
     const source = fs.readFileSync(file, 'utf8');
-    if (source.includes('G-W8KM3G3BYL') && !source.includes('lang-switcher.js')) {
-      unguardedPages.push(file);
-    }
+    if (!source.includes('G-W8KM3G3BYL')) continue;
+    ga4PageCount += 1;
+    if (externalLoader.test(source) || !productionHostGate.test(source)) unguardedPages.push(file);
   }
-  expect(unguardedPages, 'all GA4-enabled pages must load lang-switcher.js').toEqual([]);
+
+  expect(ga4PageCount, 'GA4-enabled HTML page inventory').toBeGreaterThan(0);
+  expect(unguardedPages, 'GA4 must load only on the two production hostnames').toEqual([]);
 });
 
-test('GA4 configuration is suppressed on local development hosts', async ({ page }) => {
-  const analyticsCollectionRequests = [];
+test('local development pages do not load the GA4 tag or send collection requests', async ({ page }) => {
+  const analyticsRequests = [];
   page.on('request', request => {
-    if (request.url().includes('google-analytics.com/g/collect') || request.url().includes('analytics.google.com/g/collect')) {
-      analyticsCollectionRequests.push(request.url());
-    }
+    const url = request.url();
+    if (
+      url.includes('googletagmanager.com/gtag/js?id=G-W8KM3G3BYL') ||
+      url.includes('google-analytics.com/g/collect') ||
+      url.includes('analytics.google.com/g/collect')
+    ) analyticsRequests.push(url);
   });
 
   for (const item of PAGES) {
@@ -64,7 +73,7 @@ test('GA4 configuration is suppressed on local development hosts', async ({ page
   }
 
   await page.waitForTimeout(300);
-  expect(analyticsCollectionRequests, 'localhost must not send GA4 collection requests').toEqual([]);
+  expect(analyticsRequests, 'localhost must not load GA4 or send collection requests').toEqual([]);
 });
 
 test('all primary language and CV pages load with correct metadata and local assets', async ({ page }) => {
