@@ -176,3 +176,57 @@ test('localized CV Maker structured data contains no known English feature remna
     for (const phrase of knownEnglish) expect(source, file + ' residual phrase: ' + phrase).not.toContain(phrase);
   }
 });
+
+
+test('QR generator actions are disabled until content is ready in all languages', async ({ page }) => {
+  for (const path of ['/qr-code-generator.html', '/es/qr-code-generator.html', '/fr/qr-code-generator.html']) {
+    await openLocalPage(page, path);
+    const downloadButton = page.locator('#downloadBtn');
+    const shareButton = page.locator('#shareBtn');
+    await expect(downloadButton, path + ' download disabled before content').toBeDisabled();
+    await expect(shareButton, path + ' share disabled before content').toBeDisabled();
+
+    await page.locator('#qrInput').fill('https://mytoolx.org/');
+    await expect(downloadButton, path + ' download enabled after QR generation').toBeEnabled();
+    await expect(shareButton, path + ' share enabled after QR generation').toBeEnabled();
+
+    await page.locator('#qrInput').fill('');
+    await expect(downloadButton, path + ' download disabled after clearing content').toBeDisabled();
+    await expect(shareButton, path + ' share disabled after clearing content').toBeDisabled();
+  }
+});
+
+
+test('Spanish Word Scramble and Loan EMI social metadata is localized and preserves primary SEO metadata', async ({ page }) => {
+  const cases = [
+    {
+      path: '/es/word-scramble.html',
+      title: 'Juego gratuito de palabras desordenadas online | MyToolX',
+      description: 'Juega gratis a ordenar palabras mezcladas contra el reloj. Pon a prueba tu vocabulario, supera tu puntuación y desafíate.',
+      socialTitle: 'Palabras desordenadas: juego de palabras de 60 segundos | MyToolX',
+      socialDescription: 'Tienes 60 segundos para resolver tantas palabras desordenadas como puedas. Sin registro y compatible con cualquier móvil. Supera tu mejor puntuación y reta a un amigo.'
+    },
+    {
+      path: '/es/loan-emi.html',
+      title: 'Calculadora gratuita de cuotas mensuales de préstamos | MyToolX',
+      description: 'Calcula cuotas mensuales, intereses y coste total de préstamos personales, de coche y vivienda.',
+      socialTitle: 'Calculadora de cuotas de préstamos: pago mensual 🏦 | MyToolX',
+      socialDescription: 'Calcula las cuotas mensuales, los intereses totales y el coste total de cualquier préstamo. Gratis y directamente en tu navegador.'
+    }
+  ];
+
+  for (const item of cases) {
+    await openLocalPage(page, item.path);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page).toHaveTitle(item.title);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', item.description);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', item.socialTitle);
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', item.socialTitle);
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', item.socialDescription);
+    await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', item.path.includes('word-scramble') 
+      ? 'Resuelve tantas palabras desordenadas como puedas en 60 segundos. Sin registro y compatible con cualquier móvil.'
+      : item.socialDescription);
+    const social = await page.locator('meta[property^="og:"], meta[name^="twitter:"]').evaluateAll(nodes => nodes.map(node => node.content).join(' '));
+    expect(social).not.toMatch(/You get 60 seconds|Solve as many scrambled words|Calculate monthly installments|Free Calculadora de cuotas/i);
+  }
+});

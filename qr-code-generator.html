@@ -290,8 +290,8 @@
                 </div>
 
                 <div class="flex flex-wrap justify-center gap-3 w-full max-w-sm">
-                    <button id="downloadBtn" type="button" onclick="downloadHDQR()" class="btn-3d btn-accent flex-1 px-5 py-2.5 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">⬇️ Download HD QR</button>
-                    <button id="shareBtn" type="button" onclick="shareQR()" class="btn-3d btn-primary flex-1 px-5 py-2.5 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">📋 Copy Link or Text</button>
+                    <button id="downloadBtn" type="button" disabled onclick="downloadHDQR()" class="btn-3d btn-accent flex-1 px-5 py-2.5 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">⬇️ Download HD QR</button>
+                    <button id="shareBtn" type="button" disabled onclick="shareQR()" class="btn-3d btn-primary flex-1 px-5 py-2.5 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">📋 Copy Link or Text</button>
                 </div>
             </div>
 
@@ -640,6 +640,8 @@ MyToolX offers free browser-based tools for writers, freelancers and developers.
             if (!val) {
                 qrContainer.innerHTML = '<div class="qr-placeholder w-[220px] h-[220px] rounded-xl flex items-center justify-center text-sm font-semibold">Enter text to preview</div>';
                 qrObj = null;
+                downloadBtn.disabled = true;
+                shareBtn.disabled = true;
                 downloadBtn.style.opacity = '0.5';
                 shareBtn.style.opacity = '0.5';
                 return;
@@ -652,9 +654,11 @@ MyToolX offers free browser-based tools for writers, freelancers and developers.
                 qrContainer.textContent = 'QR code library could not be loaded. Please check your connection and reload this page.';
                 qrObj = null;
                 downloadBtn.disabled = true;
+                shareBtn.disabled = true;
                 return;
             }
             downloadBtn.disabled = false;
+            shareBtn.disabled = false;
             qrContainer.innerHTML = '';
             // Give the container a white background specifically for the QR code
             var qrWrapper = document.createElement('div');

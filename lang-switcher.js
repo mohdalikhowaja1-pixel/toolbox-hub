@@ -69,6 +69,64 @@
   function init() {
     if (!document.body || document.getElementById('mtx-lang-switcher')) return;
 
+    // Keep each logo link's accessible name inclusive of its visible brand text.
+    Array.prototype.forEach.call(
+      document.querySelectorAll('a[aria-label]'),
+      function (link) {
+        if (!link.querySelector('.logo-mark, .logo-wordmark')) return;
+        var logoMark = link.querySelector('.logo-mark');
+        var wordmark = link.querySelector('.logo-wordmark');
+        var visibleName = [
+          logoMark ? logoMark.textContent.replace(/\s+/g, '') : '',
+          wordmark ? wordmark.textContent.replace(/\s+/g, '') : ''
+        ].filter(Boolean).join(' ');
+        var accessibleName = (link.getAttribute('aria-label') || '').trim();
+        if (visibleName && accessibleName.indexOf(visibleName) === -1) {
+          link.setAttribute('aria-label', visibleName + ' ' + accessibleName);
+        }
+      }
+    );
+
+    // Keep localized Premium links' visible label inside their accessible name.
+    Array.prototype.forEach.call(
+      document.querySelectorAll('a.link-premium-gold[aria-label]'),
+      function (link) {
+        var visibleName = (link.textContent || '').replace(/⭐/g, '').replace(/\s+/g, ' ').trim();
+        var accessibleName = (link.getAttribute('aria-label') || '').trim();
+        if (visibleName && accessibleName.indexOf(visibleName) === -1) {
+          link.setAttribute('aria-label', visibleName + ' ' + accessibleName);
+        }
+      }
+    );
+
+    // Keep visible text in premium email links' accessible names.
+    Array.prototype.forEach.call(
+      document.querySelectorAll('a[href^="mailto:"][aria-label].btn-3d'),
+      function (link) {
+        var visibleName = (link.textContent || '').replace(/\s+/g, ' ').trim();
+        var accessibleName = (link.getAttribute('aria-label') || '').trim();
+        if (visibleName && accessibleName.indexOf(visibleName) === -1) {
+          link.setAttribute('aria-label', visibleName + ' ' + accessibleName);
+        }
+      }
+    );
+
+    // Use accessible contrast for premium-store CTAs that retain legacy inline colors.
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.cta-box a[href*="premium.html"]'),
+      function (link) {
+        link.style.setProperty('background-color', '#B45309', 'important');
+        link.style.setProperty('color', '#FFFFFF', 'important');
+      }
+    );
+    Array.prototype.forEach.call(
+      document.querySelectorAll('a[href^="mailto:"][style*="#0891B2"]'),
+      function (link) {
+        link.style.setProperty('background-color', '#0E7490', 'important');
+        link.style.setProperty('color', '#FFFFFF', 'important');
+      }
+    );
+
     var route = getRoute();
     var currentUrl = new URL(window.location.href);
     var destinations = getDestinations(route);

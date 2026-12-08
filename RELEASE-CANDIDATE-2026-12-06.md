@@ -302,3 +302,167 @@ Changed-file inventory:
 - Temporary verification workflow was removed after the successful run. Existing manual-only workflows were left unchanged.
 - PR #9 remains open and targets only the current publishing branch. The latest release-candidate commit includes documentation and temporary-workflow cleanup after the successful code test; no application source changed after run 47656758098.
 - No merge, deployment, Search Console URL inspection/request-indexing action, or live-site change has occurred yet. Merge PR #9 only after confirming the PR base is still the recorded publishing commit and mergeability is clean. Then verify the GitHub Pages deployment and proceed with Search Console sitemap/indexing checks.
+
+
+## Google Search Console structured-data validation — 2026-12-08
+
+- The owner supplied Google's validation record for the missing `aggregateRating` field.
+- Validation status: **Passed**.
+- Validation started: **2026-12-07**.
+- Validation passed: **2026-12-08**.
+- Affected items: **0**.
+- Google classifies the missing `aggregateRating` property as a **non-critical issue**. The reported items remain valid; the property is an enhancement opportunity, not a blocking structured-data error.
+- No `aggregateRating` value has been fabricated or added. Only implement aggregate ratings if MyToolX has genuine, representative review data and a valid basis for publishing it.
+- This is a user-provided Google validation record. It does not by itself establish that every URL has been re-crawled, that rich-result display is guaranteed, or that indexing has completed.
+- This documentation update does not change application code, production branches, GitHub Pages settings, or the live website.
+
+
+## Google Search Console Merchant listings validation — 2026-12-08
+
+- The owner supplied Google's validation notification for the Merchant listings structured-data issue: missing `hasMerchantReturnPolicy` within `offers`.
+- Validation status: **Passed**.
+- Validation started: **2026-12-07**.
+- Validation passed: **2026-12-08**.
+- Google reported **5 pages validated as fixed** and **0 affected items** remaining.
+- Google classifies the missing property as a **non-critical issue**. The affected structured-data items remain valid; the property is an enhancement opportunity rather than a blocking error.
+- Do not invent a return policy or add a policy that does not accurately reflect MyToolX's actual sales and refund terms. Any future policy markup must match the published policy and the relevant offer.
+- This is a user-provided Google validation record. It confirms Google's validation result for the reported issue; it does not by itself establish that every URL has been re-crawled, that rich-result display is guaranteed, or that indexing has completed.
+- This documentation update does not change application code, production branches, GitHub Pages settings, or the live website.
+
+
+## Google Search Console indexing and traffic review — 2026-12-08
+
+### URL Inspection sweep
+
+- Retrieved the 168 `<loc>` URLs from `sitemap.xml` on the publishing branch `safe-maintenance-audit` and inspected all 168 URLs through the connected MyToolX Google Search Console property using OpenSEO URL Inspection.
+- Latest complete sweep: **56 of 168 URLs (33.3%) were reported as submitted and indexed**; **73** were reported as **Discovered — currently not indexed**; **39** were reported as **URL is unknown to Google**. No inspection request errors were returned.
+- Language split for indexed URLs: **English 54/56**, **Spanish 1/56**, **French 1/56**. The indexed Spanish and French pages are the language homepages.
+- A preceding complete sweep also returned 56 indexed URLs, but its split between the two non-indexed states was 77 discovered and 35 unknown. The indexed total was stable; four URLs differed in their returned non-indexed classification between the two sweeps. Treat the 56 indexed count as the stable result and recheck the detailed non-indexed classifications later rather than interpreting the difference as a confirmed indexing trend.
+- This is a direct URL Inspection sweep of the sitemap URLs, not the aggregate Page indexing report. It does not cover URLs outside the sitemap and does not guarantee search impressions or ranking.
+
+### Search performance
+
+- Connected Search Console performance data for **2026-11-08 through 2026-12-05** returned **3 clicks**, **137 impressions**, and **41 pages with impressions**.
+- The homepage received 2 clicks and 17 impressions. Grammar Checker received 1 click and 2 impressions. The remaining reported pages had impressions but no clicks in this window.
+- Query-level rows returned 11 visible queries. Query rows are not a complete substitute for property totals because Google may omit anonymized queries.
+
+### Existing OpenSEO crawl findings
+
+- The latest saved crawl began **2026-12-03** and completed with **50/50 pages crawled**. It was a capped crawl, not a full 168-page audit; the report recorded 119 URLs not crawled.
+- Findings in that crawl: one crawl-page-limit warning, 11 meta descriptions over the crawler's 160-character guideline, six titles over its 60-character guideline, and 15 heading-order skips (informational).
+- These are crawler findings on the publishing-site snapshot. Confirm each page against the exact proposed release branch before editing; do not treat heading-order skips or metadata length thresholds as Google indexing errors.
+
+### Current Google Search Central developments relevant to MyToolX
+
+- Google's **2026-12-07** documentation update clarified W3C Datetime requirements for sitemap `lastmod` values when a time is included, guidance on redirects to robots.txt-blocked destinations, and accented-character matching in multilingual search. MyToolX's date-only `lastmod` values use the permitted date-only format.
+- Google's **2026-12-02** update consolidated AI Search documentation into the AI optimization guide. Its **2026-12-01** update also described newer Search Console reporting for generative-AI search performance and Insights, including AI query groups and impression share.
+- Source: Google Search Central documentation updates at https://developers.google.com/search/updates.
+
+### Access and tooling limitations
+
+- The GSC Wizard connector currently returns `payment_required` because its trial/subscription is inactive. The OpenSEO project's existing Search Console connection remained readable for performance data and URL Inspection, so no subscription was purchased.
+- Reviewed the public `every-app/open-seo` GitHub project. Its source is MIT-licensed, but its README says SEO data retrieval requires a DataForSEO API key (or supported provider account); self-hosting the code does not make keyword/backlink data free. No paid API credits were spent in this review.
+- No application code, publishing branch, `main`, GitHub Pages setting, or live website was changed as part of this audit record.
+
+
+## Focused Spanish and French Google indexing investigation — 2026-12-08
+
+### Fresh URL Inspection of all 112 localized sitemap URLs
+
+- Re-read the 168-URL sitemap from the publishing branch `safe-maintenance-audit` (56 English, 56 Spanish, 56 French). Sitemap blob SHA: `3016d12dc0764649268bf34da09adb8b0f743851`.
+- Inspected all 56 Spanish and all 56 French URLs through the connected Search Console URL Inspection integration. No inspection request errors were returned.
+- Latest Spanish status: **1 indexed**, **38 discovered — currently not indexed**, **17 URL unknown to Google**.
+- Latest French status: **1 indexed**, **38 discovered — currently not indexed**, **17 URL unknown to Google**.
+- Therefore, **2 of 112 localized URLs are indexed** in this latest snapshot. The two indexed URLs are the Spanish and French homepages. Both report successful mobile crawls on 2026-12-05 and Google-selected canonical equal to the declared canonical.
+- The other 110 localized URLs have no last-crawl timestamp in these inspection results. For the 34 URLs reported as unknown, URL Inspection returned no sitemap association or referring URL, even though those URLs are present in the current publishing-branch sitemap. Most discovered URLs do report the sitemap; their referring-URL data is generally empty. This points to Google discovery/crawl lag, but the inspection data alone does not establish the precise reason for every URL.
+- Compared with the previous complete localized inspection snapshot (ES: 1 indexed / 36 discovered / 19 unknown; FR: 1 indexed / 35 discovered / 20 unknown), five URLs have shifted from unknown to discovered. The indexed count remains unchanged. Treat these as snapshots, not a guaranteed trend.
+
+### Technical checks against the publishing branch
+
+- `robots.txt` contains `User-agent: *`, `Allow: /`, and the sitemap declaration. Blob SHA: `e857b51dacf0158fa8c4110444962e50e742ef64`.
+- The sitemap contains 168 URLs and language alternate references for `en`, `es`, `fr`, and `x-default`.
+- Representative Spanish and French CV Maker pages each declare their own self-referencing canonical, the correct HTML language, `index, follow`, and all four expected hreflang links. Their blob SHAs: ES `800dbabb79f5f15df60d1b1ee3c12bf4fea19ef3`; FR `c28fed5d45dcb254fc14bdf5c9c6d1f4b9f39959`.
+- The multilingual validator in the publishing branch explicitly checks every sitemap page for its self-canonical, correct `html lang`, and exact reciprocal EN/ES/FR/x-default hreflang targets, as well as local link targets. This is the existing validation logic; no new validation run was performed in this investigation.
+- Spanish and French homepages each contain 68 anchors and link to the localized tool pages; representative localized CV Maker pages each contain 47 anchors and link to their language-specific homepage, related guide, tools, and navigation. The latest saved 50-page OpenSEO crawl reported zero orphan-page issues, zero canonical-conflict issues, and zero thin-content issues. It did stop at the 50-page cap, so these crawl findings do not represent all 168 URLs.
+- The capped crawl's remaining findings were one page-limit warning, 11 overlength meta descriptions, six overlength titles, and 15 informational heading-order skips. These are not evidence of a canonical or robots blocking problem.
+
+### Diagnosis and next actions
+
+- No confirmed sitewide robots.txt block, noindex directive, representative canonical mismatch, missing language alternates, or orphan-page pattern was identified in this focused pass.
+- The strongest supported diagnosis is that most localized pages have not yet been crawled by Google, and 34 still lack a current Google discovery record despite appearing in the sitemap. Do not change canonical tags or mass-resubmit all 112 URLs based on the current evidence.
+- Next, compare Google URL Inspection for a small priority set of tool pages against their last meaningful content-change dates and the sitemap's truthful `lastmod` values; verify live responses and Googlebot access for those pages; then request indexing for a few high-value corrected URLs only.
+- Do not artificially refresh every sitemap `lastmod` date. Change it only when the page's significant content has actually changed.
+- This investigation was read-only. No website files, publishing settings, production branch, `main`, merge, or deployment were changed.
+
+
+### Follow-up: live checks of URLs Google reports as unknown — 2026-12-08
+
+- Repeated the complete URL Inspection sweep of all 112 localized sitemap URLs. This snapshot returned:
+  - Spanish: **1 indexed, 40 discovered — currently not indexed, 15 Google does not recognize**.
+  - French: **1 indexed, 42 discovered — currently not indexed, 13 Google does not recognize**.
+  - Combined: **2 indexed, 82 discovered, 28 unknown**.
+- Status classifications moved again between inspection sweeps. This is a snapshot, not evidence that Google indexed additional pages: the indexed count remains two. The current 28 unknown URLs were fetched from production in three batches; all returned extracted page content successfully, resolved to the same URL without a redirect, declared a self-referencing canonical, and exposed `index, follow` robots metadata. No fetch errors were returned.
+- The 28 pages are listed below for traceability:
+  - ES: `cv-maker.html`, `word-scramble.html`, `math-sprint.html`, `image-compressor.html`, `grammar-checker.html`, `ai-bio-generator.html`, `article-outline.html`, `fee-calculator.html`, `loan-emi.html`, `unit-converter.html`, `blog-cv-guide.html`, `blog-grammar-guide.html`, `blog-sip-investing.html`, `blog-color-tools.html`, `terms.html`.
+  - FR: `love-calculator.html`, `reaction-time-test.html`, `grammar-checker.html`, `loan-emi.html`, `qr-code-generator.html`, `json-formatter.html`, `blog-grammar-guide.html`, `blog-freelance-finance.html`, `blog-qr-codes.html`, `blog-content-outline.html`, `blog-text-suite.html`, `blog-love-calculator.html`, `blog-premium-bundles.html`.
+- **Two confirmed social-metadata localization defects** were found in the current publishing-branch source:
+  - `es/word-scramble.html`: the primary HTML title and meta description are Spanish, but `og:description` and `twitter:description` remain English. Blob SHA: `405383dd43ee3479d17ef09a59864b51f9514706`.
+  - `es/loan-emi.html`: the primary HTML title and meta description are Spanish, but `og:title`, `twitter:title` are corrupted mixed-language text, and both social descriptions remain English. Blob SHA: `494c21af7099a46fa3e1b8a6617863a80aa0ec30`.
+- These are confirmed social-sharing metadata defects, not confirmed Google indexing blockers. Do not change the correct primary HTML title/description or infer that Open Graph metadata caused the Google unknown status.
+- The 28 production pages were reachable during this fetch check, but successful retrieval by this crawler does not prove Google's own crawler fetched them. Their Search Console results still show no Google last-crawl timestamp. The leading diagnosis remains Google discovery/crawl delay; no cause for that delay has been conclusively isolated.
+- Recommended correction batch: update only the four affected social metadata fields across the two Spanish files, then run the multilingual validator and inspect the rendered page heads. Keep changes on the isolated audit branch; do not merge or deploy without explicit approval.
+
+
+## Follow-up: Spanish social metadata corrections — 2026-12-08
+
+Corrected only social-sharing metadata in the isolated `full-browser-audit-2026-12` branch:
+
+- `es/word-scramble.html`: localized `og:description` and `twitter:description` into Spanish.
+- `es/loan-emi.html`: corrected the malformed `og:title` and `twitter:title`, and localized `og:description` and `twitter:description` into Spanish.
+
+The primary HTML `<title>` and `meta name="description"` values were preserved unchanged in both files. Both files were fetched again after the updates; all six social metadata tags now contain Spanish text, and the previously identified English/corrupted strings are absent.
+
+Commits:
+- Word Scramble: `89c9c704dfb08fff4bf104593285f3e0190b50ea`
+- Loan EMI: `a66a48fc1f6ed8cc564c95a7d5cf1090789290d3`
+
+This was a focused source-level verification only. The full multilingual validator and browser regression suite have not yet been run for this batch. No merge, publishing-branch change, deployment, or live-site change was made.
+
+
+
+## Final PR #10 release review and verification — 2026-12-08
+
+### Final verification at candidate head
+- Candidate branch: `full-browser-audit-2026-12`.
+- Candidate head: `46a38642ad002904c224edad98ef9cc52e1eb12f`.
+- Pull request: [PR #10](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/10), base `safe-maintenance-audit`, recorded base commit `9276fbc1d0c185aab0ec9251506c4d82f0d4f3f0`.
+- GitHub Actions push run **48029749978** and pull-request run **48029761025** both completed with conclusion `success`. The workflow intentionally exits successfully even when tests fail to avoid failure-only notifications; therefore the actual job logs were inspected.
+- Push run **48029749978**, job **147351408172**, explicitly reported **14 Playwright tests passed**. The new test, `Spanish Word Scramble and Loan EMI social metadata is localized and preserves primary SEO metadata`, passed.
+- The static multilingual validator passed: 168 sitemap URLs (56 EN, 56 ES, 56 FR), 24 blog articles, 56 identifier triplets, 258 JSON-LD blocks, 1,848 schema types, zero short titles, and zero short descriptions.
+- Sitemap XML validation passed.
+- Full browser audit summary: 168 sitemap pages; zero page failures, JavaScript runtime errors, same-origin resource failures, responsive overflows, accessibility pages with violations, and safe-action click failures.
+- The audit recognized safe interactive actions on 16 pages; 152 pages had no recognizable safe-action button. This is an audit coverage limitation, not a reported page failure. Form submissions and external API interactions were intentionally not performed.
+- The complete Playwright suite passed 14/14 tests. The accessibility scan reported zero WCAG 2.1 A/AA violations across the audited sitemap pages and both tested themes.
+
+### Scope of PR #10
+The PR changes 26 files: 22 application files (20 HTML pages plus the shared stylesheet and language-switcher script), two test files, one isolated audit workflow, and this release report. The changes fall into these groups:
+- Accessibility and contrast corrections across shared styling, Premium, Giveaway, game pages, and logo/premium CTA links.
+- Accessible labels for Community review sorting and Typing Test inputs in English, Spanish, and French.
+- Corrections to localized Typing Test JavaScript API typos (`getTiempo/getTemps` to `getTime`, and `setTiempoout/setTempsout` to `setTimeout`).
+- QR Generator action-state corrections in EN/ES/FR so download/share are disabled until a QR code exists and disabled again when input is cleared or the QR library fails.
+- Spanish Open Graph and Twitter metadata corrections on Word Scramble and Loan EMI. Primary HTML titles and descriptions remain unchanged.
+- Browser regression tests and the full sitemap audit test, plus the isolated GitHub Actions workflow.
+
+### Review cautions and limitations
+- The workflow is deliberately non-gating: its green conclusion is not itself a test pass. The 14/14 Playwright result and validator output above were confirmed from the job logs.
+- The 168-page run exercised only safe, synthetic interactions and deliberately blocked form submissions and external API calls. It does not prove every form, external integration, or every possible app/game path works.
+- The full-site browser audit recognized actionable controls on 16 pages; the remaining 152 pages were still checked for page loading, metadata, responsive overflow, accessibility, and runtime/resource failures, but no safe action was executed on them.
+- The PR includes several cross-page visual contrast adjustments. Although the current Axe scans passed, visual appearance should still be spot-checked after deployment, particularly Premium, Giveaway, Reaction Time, Love Calculator, and dark-theme code examples.
+- The social metadata corrections improve localized link previews; they are not evidence or a guarantee of improved Google indexing.
+- No new Google indexing increase is claimed. The latest recorded localized indexing snapshot remains two indexed pages out of 112 localized URLs.
+- The PR description still contains an older verification section referring to a previous failing run. The final log results in this report supersede that older status; the PR description should be refreshed before the PR is marked ready.
+
+### Release position
+- PR #10 is still a draft and unmerged. The base branch remains `safe-maintenance-audit`; the publishing branch and `main` have not been modified by this review.
+- No merge, deployment, GitHub Pages publishing-source change, or live-site modification has occurred.
+- **Recommendation:** the candidate is technically test-passing and can be considered for release after the owner reviews and approves the exact 26-file scope. Because the PR contains site-wide accessibility/contrast adjustments as well as functional and metadata fixes, publish only after explicit approval of this scope. After approval and deployment, verify the Pages deployment and recheck the changed live pages; then request indexing only for the few materially updated URLs where appropriate.
