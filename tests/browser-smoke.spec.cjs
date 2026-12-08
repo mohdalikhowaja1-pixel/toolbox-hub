@@ -331,3 +331,12 @@ test('Spanish Word Scramble and Loan EMI social metadata is localized and preser
     expect(social).not.toMatch(/You get 60 seconds|Solve as many scrambled words|Calculate monthly installments|Free Calculadora de cuotas/i);
   }
 });
+
+test('Spanish Math Sprint title stays within OpenSEO title-length guidance', async ({ page }) => {
+  await openLocalPage(page, '/es/math-sprint.html');
+  await expect(page).toHaveTitle('Juego de cálculo mental online | MyToolX');
+  const title = await page.title();
+  const description = await page.locator('meta[name="description"]').getAttribute('content');
+  expect([...title].length).toBeLessThanOrEqual(60);
+  expect([...description].length).toBeLessThanOrEqual(160);
+});
