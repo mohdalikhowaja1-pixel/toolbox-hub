@@ -393,3 +393,21 @@ Changed-file inventory:
 - Next, compare Google URL Inspection for a small priority set of tool pages against their last meaningful content-change dates and the sitemap's truthful `lastmod` values; verify live responses and Googlebot access for those pages; then request indexing for a few high-value corrected URLs only.
 - Do not artificially refresh every sitemap `lastmod` date. Change it only when the page's significant content has actually changed.
 - This investigation was read-only. No website files, publishing settings, production branch, `main`, merge, or deployment were changed.
+
+
+### Follow-up: live checks of URLs Google reports as unknown — 2026-12-08
+
+- Repeated the complete URL Inspection sweep of all 112 localized sitemap URLs. This snapshot returned:
+  - Spanish: **1 indexed, 40 discovered — currently not indexed, 15 Google does not recognize**.
+  - French: **1 indexed, 42 discovered — currently not indexed, 13 Google does not recognize**.
+  - Combined: **2 indexed, 82 discovered, 28 unknown**.
+- Status classifications moved again between inspection sweeps. This is a snapshot, not evidence that Google indexed additional pages: the indexed count remains two. The current 28 unknown URLs were fetched from production in three batches; all returned extracted page content successfully, resolved to the same URL without a redirect, declared a self-referencing canonical, and exposed `index, follow` robots metadata. No fetch errors were returned.
+- The 28 pages are listed below for traceability:
+  - ES: `cv-maker.html`, `word-scramble.html`, `math-sprint.html`, `image-compressor.html`, `grammar-checker.html`, `ai-bio-generator.html`, `article-outline.html`, `fee-calculator.html`, `loan-emi.html`, `unit-converter.html`, `blog-cv-guide.html`, `blog-grammar-guide.html`, `blog-sip-investing.html`, `blog-color-tools.html`, `terms.html`.
+  - FR: `love-calculator.html`, `reaction-time-test.html`, `grammar-checker.html`, `loan-emi.html`, `qr-code-generator.html`, `json-formatter.html`, `blog-grammar-guide.html`, `blog-freelance-finance.html`, `blog-qr-codes.html`, `blog-content-outline.html`, `blog-text-suite.html`, `blog-love-calculator.html`, `blog-premium-bundles.html`.
+- **Two confirmed social-metadata localization defects** were found in the current publishing-branch source:
+  - `es/word-scramble.html`: the primary HTML title and meta description are Spanish, but `og:description` and `twitter:description` remain English. Blob SHA: `405383dd43ee3479d17ef09a59864b51f9514706`.
+  - `es/loan-emi.html`: the primary HTML title and meta description are Spanish, but `og:title`, `twitter:title` are corrupted mixed-language text, and both social descriptions remain English. Blob SHA: `494c21af7099a46fa3e1b8a6617863a80aa0ec30`.
+- These are confirmed social-sharing metadata defects, not confirmed Google indexing blockers. Do not change the correct primary HTML title/description or infer that Open Graph metadata caused the Google unknown status.
+- The 28 production pages were reachable during this fetch check, but successful retrieval by this crawler does not prove Google's own crawler fetched them. Their Search Console results still show no Google last-crawl timestamp. The leading diagnosis remains Google discovery/crawl delay; no cause for that delay has been conclusively isolated.
+- Recommended correction batch: update only the four affected social metadata fields across the two Spanish files, then run the multilingual validator and inspect the rendered page heads. Keep changes on the isolated audit branch; do not merge or deploy without explicit approval.
