@@ -306,3 +306,18 @@ html[data-theme="dark"] code.text-slate-800 {
 }
 html[data-theme="light"] .cta-box h3 { color: #92400E !important; }
 html[data-theme="dark"] .cta-box h3 { color: var(--text) !important; }
+
+
+/* PR #10 giveaway contrast follow-up */
+html[data-theme="light"] [style*="--festive-gold"] {
+    color: #92400E !important;
+}
+html[data-theme="dark"] [style*="--festive-gold"] {
+    color: #FBBF24 !important;
+}
+html[data-theme="light"] .text-emerald-500 {
+    color: #047857 !important;
+}
+html[data-theme="dark"] .pb-4.px-4.items-center > .text-amber-500 {
+    color: #FBBF24 !important;
+}
