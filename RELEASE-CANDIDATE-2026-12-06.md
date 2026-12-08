@@ -315,3 +315,16 @@ Changed-file inventory:
 - No `aggregateRating` value has been fabricated or added. Only implement aggregate ratings if MyToolX has genuine, representative review data and a valid basis for publishing it.
 - This is a user-provided Google validation record. It does not by itself establish that every URL has been re-crawled, that rich-result display is guaranteed, or that indexing has completed.
 - This documentation update does not change application code, production branches, GitHub Pages settings, or the live website.
+
+
+## Google Search Console Merchant listings validation — 2026-12-08
+
+- The owner supplied Google's validation notification for the Merchant listings structured-data issue: missing `hasMerchantReturnPolicy` within `offers`.
+- Validation status: **Passed**.
+- Validation started: **2026-12-07**.
+- Validation passed: **2026-12-08**.
+- Google reported **5 pages validated as fixed** and **0 affected items** remaining.
+- Google classifies the missing property as a **non-critical issue**. The affected structured-data items remain valid; the property is an enhancement opportunity rather than a blocking error.
+- Do not invent a return policy or add a policy that does not accurately reflect MyToolX's actual sales and refund terms. Any future policy markup must match the published policy and the relevant offer.
+- This is a user-provided Google validation record. It confirms Google's validation result for the reported issue; it does not by itself establish that every URL has been re-crawled, that rich-result display is guaranteed, or that indexing has completed.
+- This documentation update does not change application code, production branches, GitHub Pages settings, or the live website.
