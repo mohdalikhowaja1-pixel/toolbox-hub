@@ -491,7 +491,7 @@ The PR changes 26 files: 22 application files (20 HTML pages plus the shared sty
 - An earlier, insufficient guard was rejected by the first browser test because a parser-loaded Google tag still sent a page-view request. The final implementation gates the loader itself. HTML line endings were preserved during the migration.
 - The one-time migration script and write-enabled migration workflow were removed after the migration completed. The retained PR contains the application changes, regression tests, and read-only validation workflow.
 - No Google Analytics Admin settings or internal-traffic data filters were changed. Historical localhost sessions already collected by GA4 remain in historical reports; this code change affects future visits only after deployment.
-- PR #11 remains unmerged and undeployed. The publishing branch and live website have not been changed by this GA4 work.
+- Status when this historical entry was written: PR #11 was still unmerged and undeployed. This was superseded on 8 December 2026; see the completed deployment record below.
 
 
 ## OpenSEO audit refresh and targeted correction — 8 December 2026
@@ -502,3 +502,18 @@ The PR changes 26 files: 22 application files (20 HTML pages plus the shared sty
 - Added a browser regression test for the Spanish Math Sprint title and description length limits.
 - The crawl-page-limit warning remains an audit-coverage limitation: the free audit crawled 50 pages and reported 118 discovered URLs not crawled. This is not a page error. No robots.txt exclusions were added because blocking useful site sections from the audit would hide coverage rather than resolve SEO.
 - Changes are isolated on branch `openseo-issue-cleanup-2026-12`; the publishing branch, `main`, and live website have not been changed by this correction.
+
+
+## Full release audit and PR #12 merge — 8 December 2026
+
+- Created and verified the pre-merge recovery branch `pre-pr12-backup-2026-12-08` at publishing commit `5339654df596c6660d59b7715c8745fb7600a09d`. This backup is the exact state before PR #12 was merged.
+- PR #12 (`openseo-issue-cleanup-2026-12` → `safe-maintenance-audit`) passed its exact-head GitHub Actions checks and was merged on 8 December 2026. Merge commit: `7e2b34f2f07c157c840683e2007ead4b9c7ff115`.
+- The remaining OpenSEO page-level title notice on `/es/math-sprint.html` was corrected from 61 characters to `Juego de cálculo mental online | MyToolX` (40 characters). Existing description, social metadata, canonical, hreflang, structured data, page layout and game logic were preserved.
+- The refreshed OpenSEO crawl was limited to 50 pages by the free-plan cap and reported 118 discovered URLs not crawled. It found one page-level title notice plus the crawl-coverage warning. The 32 other findings from the earlier 33-finding snapshot did not reappear in this refreshed partial crawl; this must not be described as proof that all 33 were independently rechecked across all 168 pages.
+- The full-browser workflow was corrected to check out the exact PR head and fail on dependency, sitemap, validator, server-start or Playwright errors rather than swallowing failures. It now supports both pull-request validation and manual `workflow_dispatch` runs.
+- Exact PR head validation run: `48059454286` — **success**. Sitemap XML parsed successfully. `scripts/validate-multilingual.js` passed with 168 URLs (56 EN, 56 ES, 56 FR), 24 blog articles, 56 identifier triplets, 258 JSON-LD blocks, 1,848 schema types, zero short titles and zero short descriptions.
+- Playwright result: **18/18 tests passed**. Full sitemap browser audit covered all 168 pages and reported zero page failures, uncaught runtime errors, same-origin resource failures, responsive overflows at 320/375/768/1440px, automated WCAG 2.1 A/AA violations, or safe-action click failures. The audit exercised 16 recognizable safe actions; 152 pages had no recognized safe action. It used synthetic field values and did not submit forms or test external APIs.
+- Targeted tests also passed for production-only GA4 loading, localhost analytics exclusion, representative EN/ES/FR homepage and CV Maker behavior, CV Maker PDF print invocation, language switching, theme persistence, QR Generator readiness, localized Spanish social metadata, Spanish heading punctuation, localized CV Maker schema text, Math Sprint title length, and localized typing-test timers.
+- Source spot-checks on the publishing branch found valid UTF-8 Spanish/French CV Maker text, localized PDF controls, and Community navigation links in the previously reported blog files. The CI audit did not replace a manual visual review on every device/browser.
+- PR #12 was merged into `safe-maintenance-audit`; `main` was not changed. At the time this note was committed, post-merge GitHub Pages deployment confirmation and post-deployment live HTTP verification were still pending. Do not mark this release live until the deployment run and production URLs are verified.
+- Remaining scope limitations: the OpenSEO free crawl still does not cover 118 discovered URLs; browser testing did not submit forms, exercise external APIs, or exhaust every app/game workflow. Continue only with targeted checks for those uncovered areas; do not repeat the completed 168-page audit without a specific regression or changed source.
