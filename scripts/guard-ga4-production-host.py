@@ -9,19 +9,19 @@ MEASUREMENT_ID = "G-W8KM3G3BYL"
 PRODUCTION_GATE = "hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org'"
 
 LOADER_RE = re.compile(
-    r'<script\\b(?=[^>]*\\bsrc\\s*=\\s*["\\']https://www\\.googletagmanager\\.com/gtag/js\\?id='
+    r"""<script\b(?=[^>]*\bsrc\s*=\s*["']https://www\.googletagmanager\.com/gtag/js\?id="""
     + re.escape(MEASUREMENT_ID)
-    + r'["\\'])[^>]*>\\s*</script\\s*>',
+    + r"""["'])[^>]*>\s*</script\s*>""",
     re.IGNORECASE,
 )
 INLINE_SCRIPT_RE = re.compile(
-    r'<script\\b(?![^>]*\\bsrc\\s*=)[^>]*>.*?</script\\s*>',
+    r"""<script\b(?![^>]*\bsrc\s*=)[^>]*>.*?</script\s*>""",
     re.IGNORECASE | re.DOTALL,
 )
 CONFIG_RE = re.compile(
-    r"gtag\\s*\\(\\s*['\\"]config['\\"]\\s*,\\s*['\\"]"
+    r"""gtag\s*\(\s*['"]config['"]\s*,\s*['"]"""
     + re.escape(MEASUREMENT_ID)
-    + r"['\\"]",
+    + r"""['"]""",
     re.IGNORECASE,
 )
 
@@ -47,7 +47,8 @@ REPLACEMENT = f"""<script>
 
 
 def migrate_file(path: Path) -> str:
-    original = path.read_text(encoding="utf-8")
+    raw = path.read_bytes()
+    original = raw.decode("utf-8")
     if MEASUREMENT_ID not in original:
         return "not-applicable"
 
@@ -80,7 +81,9 @@ def migrate_file(path: Path) -> str:
     if LOADER_RE.search(updated) or PRODUCTION_GATE not in updated:
         raise RuntimeError(f"{path}: post-migration verification failed")
 
-    path.write_text(updated, encoding="utf-8", newline="")
+    newline = "\r\n" if b"\r\n" in raw else "\n"
+    normalized = updated.replace("\r\n", "\n").replace("\n", newline)
+    path.write_bytes(normalized.encode("utf-8"))
     return "updated"
 
 
