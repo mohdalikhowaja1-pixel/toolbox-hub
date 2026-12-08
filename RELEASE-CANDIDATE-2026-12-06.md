@@ -363,3 +363,33 @@ Changed-file inventory:
 - The GSC Wizard connector currently returns `payment_required` because its trial/subscription is inactive. The OpenSEO project's existing Search Console connection remained readable for performance data and URL Inspection, so no subscription was purchased.
 - Reviewed the public `every-app/open-seo` GitHub project. Its source is MIT-licensed, but its README says SEO data retrieval requires a DataForSEO API key (or supported provider account); self-hosting the code does not make keyword/backlink data free. No paid API credits were spent in this review.
 - No application code, publishing branch, `main`, GitHub Pages setting, or live website was changed as part of this audit record.
+
+
+## Focused Spanish and French Google indexing investigation — 2026-12-08
+
+### Fresh URL Inspection of all 112 localized sitemap URLs
+
+- Re-read the 168-URL sitemap from the publishing branch `safe-maintenance-audit` (56 English, 56 Spanish, 56 French). Sitemap blob SHA: `3016d12dc0764649268bf34da09adb8b0f743851`.
+- Inspected all 56 Spanish and all 56 French URLs through the connected Search Console URL Inspection integration. No inspection request errors were returned.
+- Latest Spanish status: **1 indexed**, **38 discovered — currently not indexed**, **17 URL unknown to Google**.
+- Latest French status: **1 indexed**, **38 discovered — currently not indexed**, **17 URL unknown to Google**.
+- Therefore, **2 of 112 localized URLs are indexed** in this latest snapshot. The two indexed URLs are the Spanish and French homepages. Both report successful mobile crawls on 2026-12-05 and Google-selected canonical equal to the declared canonical.
+- The other 110 localized URLs have no last-crawl timestamp in these inspection results. For the 34 URLs reported as unknown, URL Inspection returned no sitemap association or referring URL, even though those URLs are present in the current publishing-branch sitemap. Most discovered URLs do report the sitemap; their referring-URL data is generally empty. This points to Google discovery/crawl lag, but the inspection data alone does not establish the precise reason for every URL.
+- Compared with the previous complete localized inspection snapshot (ES: 1 indexed / 36 discovered / 19 unknown; FR: 1 indexed / 35 discovered / 20 unknown), five URLs have shifted from unknown to discovered. The indexed count remains unchanged. Treat these as snapshots, not a guaranteed trend.
+
+### Technical checks against the publishing branch
+
+- `robots.txt` contains `User-agent: *`, `Allow: /`, and the sitemap declaration. Blob SHA: `e857b51dacf0158fa8c4110444962e50e742ef64`.
+- The sitemap contains 168 URLs and language alternate references for `en`, `es`, `fr`, and `x-default`.
+- Representative Spanish and French CV Maker pages each declare their own self-referencing canonical, the correct HTML language, `index, follow`, and all four expected hreflang links. Their blob SHAs: ES `800dbabb79f5f15df60d1b1ee3c12bf4fea19ef3`; FR `c28fed5d45dcb254fc14bdf5c9c6d1f4b9f39959`.
+- The multilingual validator in the publishing branch explicitly checks every sitemap page for its self-canonical, correct `html lang`, and exact reciprocal EN/ES/FR/x-default hreflang targets, as well as local link targets. This is the existing validation logic; no new validation run was performed in this investigation.
+- Spanish and French homepages each contain 68 anchors and link to the localized tool pages; representative localized CV Maker pages each contain 47 anchors and link to their language-specific homepage, related guide, tools, and navigation. The latest saved 50-page OpenSEO crawl reported zero orphan-page issues, zero canonical-conflict issues, and zero thin-content issues. It did stop at the 50-page cap, so these crawl findings do not represent all 168 URLs.
+- The capped crawl's remaining findings were one page-limit warning, 11 overlength meta descriptions, six overlength titles, and 15 informational heading-order skips. These are not evidence of a canonical or robots blocking problem.
+
+### Diagnosis and next actions
+
+- No confirmed sitewide robots.txt block, noindex directive, representative canonical mismatch, missing language alternates, or orphan-page pattern was identified in this focused pass.
+- The strongest supported diagnosis is that most localized pages have not yet been crawled by Google, and 34 still lack a current Google discovery record despite appearing in the sitemap. Do not change canonical tags or mass-resubmit all 112 URLs based on the current evidence.
+- Next, compare Google URL Inspection for a small priority set of tool pages against their last meaningful content-change dates and the sitemap's truthful `lastmod` values; verify live responses and Googlebot access for those pages; then request indexing for a few high-value corrected URLs only.
+- Do not artificially refresh every sitemap `lastmod` date. Change it only when the page's significant content has actually changed.
+- This investigation was read-only. No website files, publishing settings, production branch, `main`, merge, or deployment were changed.
