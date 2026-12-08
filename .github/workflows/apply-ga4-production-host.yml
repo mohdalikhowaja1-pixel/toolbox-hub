@@ -1,0 +1,40 @@
+name: Apply production-only GA4 loader
+
+on:
+  push:
+    branches:
+      - ga4-localhost-exclusion-2026-12
+    paths:
+      - 'scripts/guard-ga4-production-host.py'
+      - '.github/workflows/apply-ga4-production-host.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  migrate-ga4-loaders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the isolated maintenance branch
+        uses: actions/checkout@v4
+        with:
+          ref: ga4-localhost-exclusion-2026-12
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Gate GA4 loading to production hostnames on every HTML page
+        run: python3 scripts/guard-ga4-production-host.py
+      - name: Commit the verified HTML migration to this branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          if git diff --cached --quiet; then
+            echo "No HTML migration changes were required."
+            exit 0
+          fi
+          git diff --cached --stat
+          git commit -m "Load GA4 only on MyToolX production hosts [skip ci]"
+          git push origin HEAD:ga4-localhost-exclusion-2026-12
