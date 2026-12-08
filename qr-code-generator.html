@@ -640,6 +640,8 @@ MyToolX offers free browser-based tools for writers, freelancers and developers.
             if (!val) {
                 qrContainer.innerHTML = '<div class="qr-placeholder w-[220px] h-[220px] rounded-xl flex items-center justify-center text-sm font-semibold">Enter text to preview</div>';
                 qrObj = null;
+                downloadBtn.disabled = true;
+                shareBtn.disabled = true;
                 downloadBtn.style.opacity = '0.5';
                 shareBtn.style.opacity = '0.5';
                 return;
