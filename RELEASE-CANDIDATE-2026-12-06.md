@@ -427,3 +427,42 @@ Commits:
 - Loan EMI: `a66a48fc1f6ed8cc564c95a7d5cf1090789290d3`
 
 This was a focused source-level verification only. The full multilingual validator and browser regression suite have not yet been run for this batch. No merge, publishing-branch change, deployment, or live-site change was made.
+
+
+
+## Final PR #10 release review and verification — 2026-12-08
+
+### Final verification at candidate head
+- Candidate branch: `full-browser-audit-2026-12`.
+- Candidate head: `46a38642ad002904c224edad98ef9cc52e1eb12f`.
+- Pull request: [PR #10](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/10), base `safe-maintenance-audit`, recorded base commit `9276fbc1d0c185aab0ec9251506c4d82f0d4f3f0`.
+- GitHub Actions push run **48029749978** and pull-request run **48029761025** both completed with conclusion `success`. The workflow intentionally exits successfully even when tests fail to avoid failure-only notifications; therefore the actual job logs were inspected.
+- Push run **48029749978**, job **147351408172**, explicitly reported **14 Playwright tests passed**. The new test, `Spanish Word Scramble and Loan EMI social metadata is localized and preserves primary SEO metadata`, passed.
+- The static multilingual validator passed: 168 sitemap URLs (56 EN, 56 ES, 56 FR), 24 blog articles, 56 identifier triplets, 258 JSON-LD blocks, 1,848 schema types, zero short titles, and zero short descriptions.
+- Sitemap XML validation passed.
+- Full browser audit summary: 168 sitemap pages; zero page failures, JavaScript runtime errors, same-origin resource failures, responsive overflows, accessibility pages with violations, and safe-action click failures.
+- The audit recognized safe interactive actions on 16 pages; 152 pages had no recognizable safe-action button. This is an audit coverage limitation, not a reported page failure. Form submissions and external API interactions were intentionally not performed.
+- The complete Playwright suite passed 14/14 tests. The accessibility scan reported zero WCAG 2.1 A/AA violations across the audited sitemap pages and both tested themes.
+
+### Scope of PR #10
+The PR changes 26 files: 21 application/content files, two test files, one isolated audit workflow, this release report, and the shared stylesheet/language-switcher assets included in that application-file count. The changes fall into these groups:
+- Accessibility and contrast corrections across shared styling, Premium, Giveaway, game pages, and logo/premium CTA links.
+- Accessible labels for Community review sorting and Typing Test inputs in English, Spanish, and French.
+- Corrections to localized Typing Test JavaScript API typos (`getTiempo/getTemps` to `getTime`, and `setTiempoout/setTempsout` to `setTimeout`).
+- QR Generator action-state corrections in EN/ES/FR so download/share are disabled until a QR code exists and disabled again when input is cleared or the QR library fails.
+- Spanish Open Graph and Twitter metadata corrections on Word Scramble and Loan EMI. Primary HTML titles and descriptions remain unchanged.
+- Browser regression tests and the full sitemap audit test, plus the isolated GitHub Actions workflow.
+
+### Review cautions and limitations
+- The workflow is deliberately non-gating: its green conclusion is not itself a test pass. The 14/14 Playwright result and validator output above were confirmed from the job logs.
+- The 168-page run exercised only safe, synthetic interactions and deliberately blocked form submissions and external API calls. It does not prove every form, external integration, or every possible app/game path works.
+- The full-site browser audit recognized actionable controls on 16 pages; the remaining 152 pages were still checked for page loading, metadata, responsive overflow, accessibility, and runtime/resource failures, but no safe action was executed on them.
+- The PR includes several cross-page visual contrast adjustments. Although the current Axe scans passed, visual appearance should still be spot-checked after deployment, particularly Premium, Giveaway, Reaction Time, Love Calculator, and dark-theme code examples.
+- The social metadata corrections improve localized link previews; they are not evidence or a guarantee of improved Google indexing.
+- No new Google indexing increase is claimed. The latest recorded localized indexing snapshot remains two indexed pages out of 112 localized URLs.
+- The PR description still contains an older verification section referring to a previous failing run. The final log results in this report supersede that older status; the PR description should be refreshed before the PR is marked ready.
+
+### Release position
+- PR #10 is still a draft and unmerged. The base branch remains `safe-maintenance-audit`; the publishing branch and `main` have not been modified by this review.
+- No merge, deployment, GitHub Pages publishing-source change, or live-site modification has occurred.
+- **Recommendation:** the candidate is technically test-passing and can be considered for release after the owner reviews and approves the exact 26-file scope. Because the PR contains site-wide accessibility/contrast adjustments as well as functional and metadata fixes, publish only after explicit approval of this scope. After approval and deployment, verify the Pages deployment and recheck the changed live pages; then request indexing only for the few materially updated URLs where appropriate.
