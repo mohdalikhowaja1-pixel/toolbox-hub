@@ -708,14 +708,12 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
 
   var googleTag = document.createElement('script');
   googleTag.async = true;
   googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
-  googleTag.onload = function () {
-    gtag('js', new Date());
-    gtag('config', 'G-W8KM3G3BYL');
-  };
   document.head.appendChild(googleTag);
 })();
 </script>
