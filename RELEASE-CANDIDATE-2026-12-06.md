@@ -480,3 +480,15 @@ The PR changes 26 files: 22 application files (20 HTML pages plus the shared sty
 - The production check confirms these metadata corrections are live. It does not establish an increase in Google indexing or ranking.
 - Rollback procedure if a regression is found: create a normal revert commit on `safe-maintenance-audit` for merge commit `774d348e755759fe5056989ae91f715c6c47bb74` using mainline parent 1 (`git revert -m 1 774d348e755759fe5056989ae91f715c6c47bb74`), then allow GitHub Pages to publish the reverted state. Do not force-push or reset the publishing branch. The preserved backup branch remains available as an additional recovery reference.
 - Post-release visual spot-checking and exhaustive testing of every form, external integration, and every possible app/game path remain outside the completed automated coverage.
+
+## GA4 local development exclusion — 8 December 2026
+
+- Draft PR **#11**: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/11
+- The direct GA4 loader was changed on **170 of 174 HTML files**. The four remaining HTML files did not contain the MyToolX GA4 measurement ID.
+- The GA4 script is now injected only when the hostname is exactly `mytoolx.org` or `www.mytoolx.org`. Localhost, loopback IP addresses, and other preview hosts return before creating or requesting the Google tag script.
+- The existing GA4 measurement ID remains `G-W8KM3G3BYL`; production page-view configuration is queued using the standard `dataLayer` pattern after the hostname check.
+- Regression workflow run **48054712696** passed all three targeted tests: every GA4-enabled page has the production-host gate, both production hostnames retain GA4 loading, and local development pages make no GA4 loader or collection requests.
+- An earlier, insufficient guard was rejected by the first browser test because a parser-loaded Google tag still sent a page-view request. The final implementation gates the loader itself. HTML line endings were preserved during the migration.
+- The one-time migration script and write-enabled migration workflow were removed after the migration completed. The retained PR contains the application changes, regression tests, and read-only validation workflow.
+- No Google Analytics Admin settings or internal-traffic data filters were changed. Historical localhost sessions already collected by GA4 remain in historical reports; this code change affects future visits only after deployment.
+- PR #11 remains unmerged and undeployed. The publishing branch and live website have not been changed by this GA4 work.
