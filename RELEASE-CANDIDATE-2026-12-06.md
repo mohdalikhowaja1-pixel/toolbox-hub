@@ -302,3 +302,16 @@ Changed-file inventory:
 - Temporary verification workflow was removed after the successful run. Existing manual-only workflows were left unchanged.
 - PR #9 remains open and targets only the current publishing branch. The latest release-candidate commit includes documentation and temporary-workflow cleanup after the successful code test; no application source changed after run 47656758098.
 - No merge, deployment, Search Console URL inspection/request-indexing action, or live-site change has occurred yet. Merge PR #9 only after confirming the PR base is still the recorded publishing commit and mergeability is clean. Then verify the GitHub Pages deployment and proceed with Search Console sitemap/indexing checks.
+
+
+## Google Search Console structured-data validation — 2026-12-08
+
+- The owner supplied Google's validation record for the missing `aggregateRating` field.
+- Validation status: **Passed**.
+- Validation started: **2026-12-07**.
+- Validation passed: **2026-12-08**.
+- Affected items: **0**.
+- Google classifies the missing `aggregateRating` property as a **non-critical issue**. The reported items remain valid; the property is an enhancement opportunity, not a blocking structured-data error.
+- No `aggregateRating` value has been fabricated or added. Only implement aggregate ratings if MyToolX has genuine, representative review data and a valid basis for publishing it.
+- This is a user-provided Google validation record. It does not by itself establish that every URL has been re-crawled, that rich-result display is guaranteed, or that indexing has completed.
+- This documentation update does not change application code, production branches, GitHub Pages settings, or the live website.
