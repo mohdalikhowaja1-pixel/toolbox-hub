@@ -48,7 +48,7 @@ test('every GA4-enabled HTML page loads the shared local analytics guard', async
 test('GA4 configuration is suppressed on local development hosts', async ({ page }) => {
   const analyticsCollectionRequests = [];
   page.on('request', request => {
-    if (/https?:\\/\\/(?:www\\.)?google-analytics\\.com\\/g\\/collect|https?:\\/\\/analytics\\.google\\.com\\/g\\/collect/i.test(request.url())) {
+    if (request.url().includes('google-analytics.com/g/collect') || request.url().includes('analytics.google.com/g/collect')) {
       analyticsCollectionRequests.push(request.url());
     }
   });
