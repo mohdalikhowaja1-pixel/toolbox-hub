@@ -492,3 +492,13 @@ The PR changes 26 files: 22 application files (20 HTML pages plus the shared sty
 - The one-time migration script and write-enabled migration workflow were removed after the migration completed. The retained PR contains the application changes, regression tests, and read-only validation workflow.
 - No Google Analytics Admin settings or internal-traffic data filters were changed. Historical localhost sessions already collected by GA4 remain in historical reports; this code change affects future visits only after deployment.
 - PR #11 remains unmerged and undeployed. The publishing branch and live website have not been changed by this GA4 work.
+
+
+## OpenSEO audit refresh and targeted correction — 8 December 2026
+
+- Re-ran the OpenSEO Site Audit against production on 8 December 2026. Audit ID: `c3e33811-8dcd-419d-9f26-a2db4b9e0369`.
+- The refreshed 50-page crawl reported **two findings**: one crawl-page-limit warning and one title-length notice. The previous December 3 report's 11 long descriptions, six long titles, and 15 heading-order notices no longer appeared in the refreshed crawl.
+- The only remaining page-level SEO notice was `/es/math-sprint.html`, whose title was 61 characters against OpenSEO's 60-character guideline. Shortened it to `Juego de cálculo mental online | MyToolX`; the page description remains unchanged and within 160 characters. Social metadata, canonical, hreflang, structured data, and app logic were not changed.
+- Added a browser regression test for the Spanish Math Sprint title and description length limits.
+- The crawl-page-limit warning remains an audit-coverage limitation: the free audit crawled 50 pages and reported 118 discovered URLs not crawled. This is not a page error. No robots.txt exclusions were added because blocking useful site sections from the audit would hide coverage rather than resolve SEO.
+- Changes are isolated on branch `openseo-issue-cleanup-2026-12`; the publishing branch, `main`, and live website have not been changed by this correction.
