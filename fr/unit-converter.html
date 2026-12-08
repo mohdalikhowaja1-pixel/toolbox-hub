@@ -888,26 +888,15 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
     </script>
 
 <!-- Moved Google Analytics to the bottom to speed up page load -->
-    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
     <script>
-(function () {
-  var hostname = (window.location.hostname || '').toLowerCase();
-  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
-
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  window.gtag = gtag;
-
-  var googleTag = document.createElement('script');
-  googleTag.async = true;
-  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
-  googleTag.onload = function () {
-    gtag('js', new Date());
-    gtag('config', 'G-W8KM3G3BYL');
-  };
-  document.head.appendChild(googleTag);
-})();
-</script>
+      window.addEventListener('load', function() {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-W8KM3G3BYL');
+      });
+    </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
 </body>
