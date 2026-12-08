@@ -5,35 +5,6 @@
 (function () {
   'use strict';
 
-  // Keep development and preview traffic out of the MyToolX GA4 property.
-  // Production tracking remains enabled only on the canonical site hosts.
-  function guardLocalAnalytics() {
-    var hostname = (window.location.hostname || '').toLowerCase();
-    if (hostname === 'mytoolx.org' || hostname === 'www.mytoolx.org') return;
-
-    var layer = window.dataLayer = window.dataLayer || [];
-    var currentPush = layer.push;
-    if (currentPush && currentPush.__mytoolxLocalAnalyticsGuard) return;
-
-    function guardedPush() {
-      for (var i = 0; i < arguments.length; i += 1) {
-        var command = arguments[i];
-        if (command && command[0] === 'config' && command[1] === 'G-W8KM3G3BYL') {
-          return layer.length;
-        }
-      }
-      return currentPush.apply(layer, arguments);
-    }
-
-    guardedPush.__mytoolxLocalAnalyticsGuard = true;
-    layer.push = guardedPush;
-  }
-
-  guardLocalAnalytics();
-  // The page's legacy inline GA4 snippet configures the tag on window.load.
-  // Reapply in capture phase in case the async Google tag initialized later.
-  window.addEventListener('load', guardLocalAnalytics, true);
-
   var LANGUAGES = {
     en: { name: 'English', flag: '🇬🇧', changeLanguage: 'Change language' },
     es: { name: 'Español', flag: '🇪🇸', changeLanguage: 'Cambiar idioma' },
