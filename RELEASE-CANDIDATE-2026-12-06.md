@@ -445,7 +445,7 @@ This was a focused source-level verification only. The full multilingual validat
 - The complete Playwright suite passed 14/14 tests. The accessibility scan reported zero WCAG 2.1 A/AA violations across the audited sitemap pages and both tested themes.
 
 ### Scope of PR #10
-The PR changes 26 files: 21 application/content files, two test files, one isolated audit workflow, this release report, and the shared stylesheet/language-switcher assets included in that application-file count. The changes fall into these groups:
+The PR changes 26 files: 22 application files (20 HTML pages plus the shared stylesheet and language-switcher script), two test files, one isolated audit workflow, and this release report. The changes fall into these groups:
 - Accessibility and contrast corrections across shared styling, Premium, Giveaway, game pages, and logo/premium CTA links.
 - Accessible labels for Community review sorting and Typing Test inputs in English, Spanish, and French.
 - Corrections to localized Typing Test JavaScript API typos (`getTiempo/getTemps` to `getTime`, and `setTiempoout/setTempsout` to `setTimeout`).
