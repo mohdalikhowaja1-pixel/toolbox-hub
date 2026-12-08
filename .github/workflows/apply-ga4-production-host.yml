@@ -24,6 +24,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: Restore original HTML before applying the line-ending-safe migration
+        run: git revert --no-edit fe2a28d290febcb16556b0af8410374b34234f6c
       - name: Gate GA4 loading to production hostnames on every HTML page
         run: python3 scripts/guard-ga4-production-host.py
       - name: Commit the verified HTML migration to this branch only
