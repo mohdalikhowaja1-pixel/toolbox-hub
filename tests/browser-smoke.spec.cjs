@@ -20,6 +20,31 @@ async function openLocalPage(page, path) {
   await page.locator('h1').first().waitFor({ state: 'visible' });
 }
 
+test('every GA4-enabled HTML page loads the shared local analytics guard', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const htmlFiles = [];
+
+  function collectHtml(directory) {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (entry.name === '.git' || entry.name === 'node_modules') continue;
+      const fullPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) collectHtml(fullPath);
+      else if (entry.isFile() && entry.name.endsWith('.html')) htmlFiles.push(fullPath);
+    }
+  }
+
+  collectHtml('.');
+  const unguardedPages = [];
+  for (const file of htmlFiles) {
+    const source = fs.readFileSync(file, 'utf8');
+    if (source.includes('G-W8KM3G3BYL') && !source.includes('lang-switcher.js')) {
+      unguardedPages.push(file);
+    }
+  }
+  expect(unguardedPages, 'all GA4-enabled pages must load lang-switcher.js').toEqual([]);
+});
+
 test('GA4 configuration is suppressed on local development hosts', async ({ page }) => {
   const analyticsCollectionRequests = [];
   page.on('request', request => {
