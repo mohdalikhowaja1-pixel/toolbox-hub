@@ -20,6 +20,28 @@ async function openLocalPage(page, path) {
   await page.locator('h1').first().waitFor({ state: 'visible' });
 }
 
+test('GA4 configuration is suppressed on local development hosts', async ({ page }) => {
+  const analyticsCollectionRequests = [];
+  page.on('request', request => {
+    if (/https?:\\/\\/(?:www\\.)?google-analytics\\.com\\/g\\/collect|https?:\\/\\/analytics\\.google\\.com\\/g\\/collect/i.test(request.url())) {
+      analyticsCollectionRequests.push(request.url());
+    }
+  });
+
+  for (const item of PAGES) {
+    await openLocalPage(page, item.path);
+    const configuredMeasurementIds = await page.evaluate(() => {
+      return (window.dataLayer || [])
+        .filter(command => command && command[0] === 'config')
+        .map(command => command[1]);
+    });
+    expect(configuredMeasurementIds, item.path + ' must not configure GA4 on localhost').not.toContain('G-W8KM3G3BYL');
+  }
+
+  await page.waitForTimeout(300);
+  expect(analyticsCollectionRequests, 'localhost must not send GA4 collection requests').toEqual([]);
+});
+
 test('all primary language and CV pages load with correct metadata and local assets', async ({ page }) => {
   for (const item of PAGES) {
     await openLocalPage(page, item.path);
