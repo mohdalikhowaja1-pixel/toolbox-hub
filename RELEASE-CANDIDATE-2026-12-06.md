@@ -411,3 +411,19 @@ Changed-file inventory:
 - These are confirmed social-sharing metadata defects, not confirmed Google indexing blockers. Do not change the correct primary HTML title/description or infer that Open Graph metadata caused the Google unknown status.
 - The 28 production pages were reachable during this fetch check, but successful retrieval by this crawler does not prove Google's own crawler fetched them. Their Search Console results still show no Google last-crawl timestamp. The leading diagnosis remains Google discovery/crawl delay; no cause for that delay has been conclusively isolated.
 - Recommended correction batch: update only the four affected social metadata fields across the two Spanish files, then run the multilingual validator and inspect the rendered page heads. Keep changes on the isolated audit branch; do not merge or deploy without explicit approval.
+
+
+## Follow-up: Spanish social metadata corrections — 2026-12-08
+
+Corrected only social-sharing metadata in the isolated `full-browser-audit-2026-12` branch:
+
+- `es/word-scramble.html`: localized `og:description` and `twitter:description` into Spanish.
+- `es/loan-emi.html`: corrected the malformed `og:title` and `twitter:title`, and localized `og:description` and `twitter:description` into Spanish.
+
+The primary HTML `<title>` and `meta name="description"` values were preserved unchanged in both files. Both files were fetched again after the updates; all six social metadata tags now contain Spanish text, and the previously identified English/corrupted strings are absent.
+
+Commits:
+- Word Scramble: `89c9c704dfb08fff4bf104593285f3e0190b50ea`
+- Loan EMI: `a66a48fc1f6ed8cc564c95a7d5cf1090789290d3`
+
+This was a focused source-level verification only. The full multilingual validator and browser regression suite have not yet been run for this batch. No merge, publishing-branch change, deployment, or live-site change was made.
