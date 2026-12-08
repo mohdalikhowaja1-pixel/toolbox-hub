@@ -466,3 +466,17 @@ The PR changes 26 files: 22 application files (20 HTML pages plus the shared sty
 - PR #10 is still a draft and unmerged. The base branch remains `safe-maintenance-audit`; the publishing branch and `main` have not been modified by this review.
 - No merge, deployment, GitHub Pages publishing-source change, or live-site modification has occurred.
 - **Recommendation:** the candidate is technically test-passing and can be considered for release after the owner reviews and approves the exact 26-file scope. Because the PR contains site-wide accessibility/contrast adjustments as well as functional and metadata fixes, publish only after explicit approval of this scope. After approval and deployment, verify the Pages deployment and recheck the changed live pages; then request indexing only for the few materially updated URLs where appropriate.
+
+
+## Release execution and production verification — 2026-12-08
+
+- Owner approval to merge PR #10 was received in this conversation.
+- PR #10 was merged into the publishing branch `safe-maintenance-audit` using a merge commit. Merge commit: `774d348e755759fe5056989ae91f715c6c47bb74`.
+- The publishing branch now points to that merge commit. The `main` branch was not changed.
+- Pre-merge recovery point preserved as branch `pre-pr10-backup-2026-12-08`, pointing to the exact previous publishing commit `9276fbc1d0c185aab0ec9251506c4d82f0d4f3f0`.
+- The final PR-triggered validation run on candidate head `1f53da33172fd6d5fb502f1648544df8246a5cbe` completed successfully. Its actual logs reported **14/14 Playwright tests passed**, sitemap XML validation passed, and multilingual validation passed for all 168 URLs. The full-site audit summary reported zero page failures, runtime errors, same-origin resource failures, responsive overflows, Axe accessibility violations, or safe-action click failures. Only 16 pages had recognizable safe actions; 152 pages had no safe action executed. Form submission and external API interactions were not tested.
+- GitHub Pages deployment run **48037852930** completed successfully, including the Jekyll build and deployment jobs.
+- A fresh production fetch after deployment verified the corrected Spanish Open Graph and Twitter metadata on `/es/word-scramble.html` and `/es/loan-emi.html`. The earlier pre-deployment fetch had returned old metadata; the post-deployment fetch returned the new Spanish values for both pages.
+- The production check confirms these metadata corrections are live. It does not establish an increase in Google indexing or ranking.
+- Rollback procedure if a regression is found: create a normal revert commit on `safe-maintenance-audit` for merge commit `774d348e755759fe5056989ae91f715c6c47bb74` using mainline parent 1 (`git revert -m 1 774d348e755759fe5056989ae91f715c6c47bb74`), then allow GitHub Pages to publish the reverted state. Do not force-push or reset the publishing branch. The preserved backup branch remains available as an additional recovery reference.
+- Post-release visual spot-checking and exhaustive testing of every form, external integration, and every possible app/game path remain outside the completed automated coverage.
