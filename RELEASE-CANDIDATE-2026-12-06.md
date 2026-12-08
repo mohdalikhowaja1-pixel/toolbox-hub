@@ -328,3 +328,38 @@ Changed-file inventory:
 - Do not invent a return policy or add a policy that does not accurately reflect MyToolX's actual sales and refund terms. Any future policy markup must match the published policy and the relevant offer.
 - This is a user-provided Google validation record. It confirms Google's validation result for the reported issue; it does not by itself establish that every URL has been re-crawled, that rich-result display is guaranteed, or that indexing has completed.
 - This documentation update does not change application code, production branches, GitHub Pages settings, or the live website.
+
+
+## Google Search Console indexing and traffic review — 2026-12-08
+
+### URL Inspection sweep
+
+- Retrieved the 168 `<loc>` URLs from `sitemap.xml` on the publishing branch `safe-maintenance-audit` and inspected all 168 URLs through the connected MyToolX Google Search Console property using OpenSEO URL Inspection.
+- Latest complete sweep: **56 of 168 URLs (33.3%) were reported as submitted and indexed**; **73** were reported as **Discovered — currently not indexed**; **39** were reported as **URL is unknown to Google**. No inspection request errors were returned.
+- Language split for indexed URLs: **English 54/56**, **Spanish 1/56**, **French 1/56**. The indexed Spanish and French pages are the language homepages.
+- A preceding complete sweep also returned 56 indexed URLs, but its split between the two non-indexed states was 77 discovered and 35 unknown. The indexed total was stable; four URLs differed in their returned non-indexed classification between the two sweeps. Treat the 56 indexed count as the stable result and recheck the detailed non-indexed classifications later rather than interpreting the difference as a confirmed indexing trend.
+- This is a direct URL Inspection sweep of the sitemap URLs, not the aggregate Page indexing report. It does not cover URLs outside the sitemap and does not guarantee search impressions or ranking.
+
+### Search performance
+
+- Connected Search Console performance data for **2026-11-08 through 2026-12-05** returned **3 clicks**, **137 impressions**, and **41 pages with impressions**.
+- The homepage received 2 clicks and 17 impressions. Grammar Checker received 1 click and 2 impressions. The remaining reported pages had impressions but no clicks in this window.
+- Query-level rows returned 11 visible queries. Query rows are not a complete substitute for property totals because Google may omit anonymized queries.
+
+### Existing OpenSEO crawl findings
+
+- The latest saved crawl began **2026-12-03** and completed with **50/50 pages crawled**. It was a capped crawl, not a full 168-page audit; the report recorded 119 URLs not crawled.
+- Findings in that crawl: one crawl-page-limit warning, 11 meta descriptions over the crawler's 160-character guideline, six titles over its 60-character guideline, and 15 heading-order skips (informational).
+- These are crawler findings on the publishing-site snapshot. Confirm each page against the exact proposed release branch before editing; do not treat heading-order skips or metadata length thresholds as Google indexing errors.
+
+### Current Google Search Central developments relevant to MyToolX
+
+- Google's **2026-12-07** documentation update clarified W3C Datetime requirements for sitemap `lastmod` values when a time is included, guidance on redirects to robots.txt-blocked destinations, and accented-character matching in multilingual search. MyToolX's date-only `lastmod` values use the permitted date-only format.
+- Google's **2026-12-02** update consolidated AI Search documentation into the AI optimization guide. Its **2026-12-01** update also described newer Search Console reporting for generative-AI search performance and Insights, including AI query groups and impression share.
+- Source: Google Search Central documentation updates at https://developers.google.com/search/updates.
+
+### Access and tooling limitations
+
+- The GSC Wizard connector currently returns `payment_required` because its trial/subscription is inactive. The OpenSEO project's existing Search Console connection remained readable for performance data and URL Inspection, so no subscription was purchased.
+- Reviewed the public `every-app/open-seo` GitHub project. Its source is MIT-licensed, but its README says SEO data retrieval requires a DataForSEO API key (or supported provider account); self-hosting the code does not make keyword/backlink data free. No paid API credits were spent in this review.
+- No application code, publishing branch, `main`, GitHub Pages setting, or live website was changed as part of this audit record.
