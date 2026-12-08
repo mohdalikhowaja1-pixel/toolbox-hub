@@ -20,7 +20,7 @@ async function openLocalPage(page, path) {
   await page.locator('h1').first().waitFor({ state: 'visible' });
 }
 
-// These checks protect all GA4-enabled pages, not only the six browser smoke pages.
+// These checks protect all GA4-enabled pages, including all three published languages.
 test('every GA4-enabled HTML page loads the GA4 script only on production hosts', async () => {
   const fs = require('node:fs');
   const path = require('node:path');
