@@ -1,6 +1,9 @@
 name: MyToolX QR Chrome Extension QA
 
 on:
+  push:
+    branches:
+      - chrome-extension-qr-mvp-2026-12
   workflow_dispatch:
 
 permissions:
