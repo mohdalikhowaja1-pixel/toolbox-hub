@@ -342,3 +342,20 @@ Current `multilingual-expansion` head after the validator and documentation foll
 - Rechecked the shared language-switcher source: it contains no `fetch()`, `XMLHttpRequest` or HEAD request probe. It continues to derive destinations from declared page alternates and uses the current origin for local previews.
 - The `fetch()` calls in `community.js` are expected application API requests, not language-switcher existence probes. Syntax parsing does not test the remote API, request responses, form submission or runtime behavior.
 - This is a complete syntax pass for the four standalone JavaScript files only. Inline scripts across the 168 HTML pages still require execution of the repository validator or equivalent full-checkout test.
+
+
+## Full live multilingual structure scan and parity correction — 2026-12-09
+
+- Audited all 56 public page families across English, Spanish and French (168 live public pages) for heading hierarchy, paragraph/list/table/section/article structure, and interactive-control counts.
+- Initial structural flags: CV Maker, Privacy Policy, Terms of Service, Typing Test, Word Scramble and WordStorm.
+- Corrected the QR extension privacy disclosure and terms section placement/numbering in ES/FR; removed the duplicate English privacy disclosure; translated English-only labels in the privacy bullet list; aligned CV Maker translation meaning and removed invalid nested paragraph wrappers; added equivalent English-only game-content notices to English Typing Test, Word Scramble and WordStorm; and aligned the translated typing-test claims with English.
+- Rechecked all six affected triplets from the isolated branch. Heading-level sequence and visible structure counts now match EN/ES/FR for each affected page family.
+- Enhanced `scripts/validate-multilingual.js` to check visible content structure for every triplet, not only code identifiers and named controls. JavaScript syntax compilation passed. Full repository validator execution remains pending.
+- Work is isolated on `multilingual-parity-audit-2026-12`, created from `safe-maintenance-audit`. Production and `main` are unchanged. No merge or deployment occurred.
+- Important limitation: structural parity does not prove sentence-level translation equivalence. A semantic/native-language audit of all 56 families, full validator execution, browser/mobile/functionality testing, metadata/JSON-LD review, and final live verification remain release blockers.
+
+### Prioritized next work
+1. Run the full static validator and fix confirmed failures.
+2. Complete semantic EN-to-ES/FR content comparison across all page families, including SEO metadata and JSON-LD.
+3. Test all page families in a working local HTTP browser preview for responsive layout, theme, language navigation, accessibility, console/network, and feature behavior.
+4. Compare the final candidate to production and prepare a selective release only after explicit owner approval.
