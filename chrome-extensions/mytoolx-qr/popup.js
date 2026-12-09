@@ -46,11 +46,21 @@ function makeQrData(text, size) {
     colorLight: "#ffffff",
     correctLevel: QRCode.CorrectLevel.M
   });
-  const canvas = holder.querySelector("canvas");
-  if (canvas) return canvas.toDataURL("image/png");
-  const image = holder.querySelector("img");
-  if (image && image.src) return image.src;
-  throw new Error("The QR image could not be generated. Try shorter text.");
+  const sourceCanvas = holder.querySelector("canvas");
+  if (!sourceCanvas) throw new Error("The QR image could not be generated. Try shorter text.");
+
+  // Add the QR standard's clear quiet zone so phone cameras and image decoders
+  // can reliably locate the finder patterns, including in downloaded PNGs.
+  const outputCanvas = document.createElement("canvas");
+  outputCanvas.width = size;
+  outputCanvas.height = size;
+  const outputContext = outputCanvas.getContext("2d");
+  outputContext.fillStyle = "#ffffff";
+  outputContext.fillRect(0, 0, size, size);
+  outputContext.imageSmoothingEnabled = false;
+  const margin = Math.round(size * 0.12);
+  outputContext.drawImage(sourceCanvas, margin, margin, size - margin * 2, size - margin * 2);
+  return outputCanvas.toDataURL("image/png");
 }
 
 function renderQr() {
