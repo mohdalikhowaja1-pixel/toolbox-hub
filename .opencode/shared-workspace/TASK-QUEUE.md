@@ -5,6 +5,7 @@
 | HANDOFF-001 | Read-only repository and multilingual validator handoff test | COMPLETE | OpenCode | Validator exit code 0; no files changed |
 | HANDOFF-002 | Inspect a narrowly scoped local report-writing permission | COMPLETE | OpenCode | Inspection only; recommended no permission change |
 | HANDOFF-003 | Read-only SEO inspection of the three language versions of Freelance Fee & Rate Calculator | COMPLETE | OpenCode | No defects found in local source; no files changed; indexing/deployed output not verified |
+| HANDOFF-004 | Read-only SEO and discoverability inspection of 20 Spanish and French URLs across 10 selected page types | READY | OpenCode | Exact URLs must be resolved from sitemap and source; no Google access or indexing submissions |
 
 ## Status definitions
 - READY: OpenCode may begin the bounded task.
