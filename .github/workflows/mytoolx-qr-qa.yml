@@ -32,12 +32,21 @@ jobs:
           node --check chrome-extensions/mytoolx-qr/qrcode.js
           node --check chrome-extensions/mytoolx-qr/jsQR.js
           node --check tests/extension-smoke.spec.cjs
+          node --check tests/create-store-screenshot.cjs
       - name: Install Playwright
-        run: npm install --no-save --package-lock=false @playwright/test
+        run: npm install --no-save --package-lock=false @playwright/test sharp
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run extension browser smoke test
         run: xvfb-run -a npx playwright test tests/extension-smoke.spec.cjs --reporter=list --workers=1
+      - name: Compose Chrome Web Store screenshot from the real popup capture
+        run: node tests/create-store-screenshot.cjs
+      - name: Upload Chrome Web Store screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: mytoolx-qr-store-screenshot
+          path: store-assets/mytoolx-qr-store-screenshot-1.png
+          retention-days: 14
       - name: Package extension ZIP with manifest at archive root
         run: |
           cd chrome-extensions/mytoolx-qr
