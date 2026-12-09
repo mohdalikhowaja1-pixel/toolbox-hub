@@ -172,3 +172,18 @@ Read `MYTOOLX-MULTILINGUAL-HANDOVER.md` first for the authoritative resume point
 - Latest handover commit: `04d8243abeae8609a02093a297baf9f130a725c8`. Exact content commits and validation limits are recorded in `MYTOOLX-MULTILINGUAL-HANDOVER.md`.
 - Source-level checks only. Browser/runtime, form and CV print tests, payment checkout, responsive/theme/accessibility, console/network and live HTTP/indexability checks remain outstanding.
 - Next: review Blog index, Community, About, Contact, Privacy, Terms and Giveaway pages, then continue with remaining tool interfaces. No merge or deployment without explicit approval.
+
+
+## Multilingual parity release gate update — 2026-12-09
+
+- A complete live structural comparison was run across 56 EN/ES/FR page families (168 public pages). Six page families were flagged for structure/content-block differences and reviewed. Privacy Policy, Terms of Service, CV Maker, Typing Test, Word Scramble and WordStorm were corrected on the isolated branch; their heading hierarchy and visible structure counts now match across all three languages.
+- English remains the structural and meaning reference. Translations must preserve section order, claims, disclosures, feature limits, formulas, dates, metadata and structured-data meaning while remaining natural in Spanish and French. Do not force literal English wording where native translation is required.
+- The validator now checks heading hierarchy and visible content-block/control counts across each triplet. Syntax compilation passed, but the full validator has not yet run.
+- Current working branch: `multilingual-parity-audit-2026-12`, based on production `safe-maintenance-audit`. The older `multilingual-expansion` branch is diverged (2,607 ahead / 328 behind) and must not be merged wholesale.
+- Production remains unchanged. Do not submit a broad release until the full validator, semantic audit, browser/mobile/functionality QA, metadata/JSON-LD checks and final live route/sitemap verification are complete and explicitly approved.
+
+### Next milestone order
+1. Full validator execution and fixes.
+2. Sentence-level semantic review of all 56 page families, including translated titles, descriptions, Open Graph/Twitter fields and JSON-LD.
+3. Browser QA for all tools, games, forms, downloads, CV PDF/print, calculators and external integrations across EN/ES/FR.
+4. Final source diff and selective release proposal; wait for explicit approval before merging or publishing.
