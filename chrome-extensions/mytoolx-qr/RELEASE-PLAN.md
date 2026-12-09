@@ -73,16 +73,15 @@ This site-wide production integration is intentionally deferred. It requires a s
 
 ## Current status
 
-Development is in progress on `chrome-extension-qr-mvp-2026-12`.
+Version 2.0.0 is prepared on development branch `chrome-extension-qr-mvp-2026-12`.
 
-- Manifest V3 and JavaScript syntax validation: passed in GitHub Actions.
-- Playwright extension smoke test: passed on the current Chromium-based test runtime in workflow run `48255656642`.
-- The test generated a QR PNG, scanned it back to the exact original URL, round-tripped multilingual text including an emoji, verified the decoded link was not opened automatically, and confirmed the extension made no external HTTP(S) requests during QR work.
-- ZIP packaging: passed. The archive has the extension manifest at its root.
-- Tested package artifact: `mytoolx-qr-extension`, 82,956 bytes, available from the workflow run page until 23 December 2026.
-- The development-branch privacy policy source includes a draft extension disclosure. The production branch's live privacy policy does not yet include this disclosure; it must be updated and verified before store submission, with separate approval for the production edit.
-- Chrome Web Store screenshot: generated from the real extension popup at 1280 × 800 and uploaded as `mytoolx-qr-store-screenshot` in workflow run `48256556528` (available until 23 December 2026).
-- Latest tested extension ZIP: `mytoolx-qr-extension`, 83,052 bytes, SHA-256 `94b37855fa3980c6b2ed16403b1d0b37a96f027761988f03d8783144717d89b8`, available from the same run until 23 December 2026.
-- Remaining before release: manual loading in the user's installed stable Chrome, final permission/privacy and store asset review, production privacy-policy disclosure update after approval, user-controlled developer registration/payment and store submission, and separate approval for live website promotion.
+- Automated QA passed in workflow run [48276064695](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/48276064695), commit `0ab52856abfcfdf2f64237f54a125bd9d89114df`. Manifest V3 validation, JavaScript syntax checks, Playwright browser smoke test, screenshot composition, and ZIP packaging all passed.
+- Latest extension ZIP artifact: [mytoolx-qr-extension](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/48276064695), 86,572 bytes, SHA-256 `d278c4c6fad43c79e02b83faee11cdfc92c2d9c1bed1381454a2ea370af3c8cf`. Artifact expires 23 December 2026.
+- Latest store screenshot artifact: [mytoolx-qr-store-screenshot](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/48276064695). Artifact expires 23 December 2026.
+- Website Privacy Policy and Terms of Service source files were amended on `safe-maintenance-audit` to describe the free extension, local processing, activeTab use, user-directed sharing, manual link opening, and absence of extension analytics or QR-content uploads. Production deployment of those policy changes has not yet been independently verified.
+- README and Chrome Web Store listing draft now describe version 2.0.0 and the permanent free model. The native share-sheet handoff is disclosed accurately.
+- The extension remains free permanently: no subscriptions, paid features, in-extension ads, or extension usage tracking.
+- Remaining release gates: user completes a manual install and test in stable Chrome; publisher confirms their Chrome Web Store developer account and 2-Step Verification; user completes the Chrome Web Store dashboard privacy declarations, listing details, and submission. Google must review and approve the item before it can become public.
+- No Chrome Web Store submission or publication has occurred. No extension merge, website promotion component, or extension deployment to the website has been performed.
 
-No production files have been changed. No merge, deployment, store registration, payment or publication has occurred.
+The Chrome Web Store submission must be made from the publisher's authenticated Developer Dashboard. Do not request or share the user's Google password or 2-Step Verification codes. The publisher should review the final privacy declarations and click Submit for Review personally.
