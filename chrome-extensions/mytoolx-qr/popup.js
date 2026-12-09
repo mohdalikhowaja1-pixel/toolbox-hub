@@ -187,7 +187,9 @@ function loadImage(file) {
 
 async function scanFile(file) {
   const supportedTypes = ["image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp"];
-  if (!file || !supportedTypes.includes(file.type)) {
+  const supportedExtensions = ["png", "jpg", "jpeg", "gif", "webp", "bmp"];
+  const extension = file && file.name ? file.name.toLowerCase().split(".").pop() : "";
+  if (!file || (!supportedTypes.includes(file.type) && !supportedExtensions.includes(extension))) {
     setScanStatus("Please choose a PNG, JPG, GIF, WebP or BMP image.", true);
     return;
   }
