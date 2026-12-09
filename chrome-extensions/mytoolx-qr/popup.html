@@ -3,65 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MyToolX QR</title>
+  <meta name="color-scheme" content="light">
+  <title>MyToolX QR Generator & Scanner</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <main class="app">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">M<span>X</span></span>
-        <span><strong>MyToolX</strong><small>QR Generator & Scanner</small></span>
+        <span class="brand-mark" aria-hidden="true"><span class="mark-m">M</span><span class="mark-x">X</span></span>
+        <span class="brand-copy"><strong>MyToolX</strong><small>QR Generator &amp; Scanner</small></span>
       </div>
-      <a class="site-link" href="https://mytoolx.org/qr-code-generator.html" target="_blank" rel="noopener">Website ↗</a>
+      <a class="site-link" href="https://mytoolx.org" target="_blank" rel="noopener noreferrer">mytoolx.org <span aria-hidden="true">↗</span></a>
     </header>
 
     <nav class="tabs" aria-label="QR tools">
-      <button class="tab active" id="generateTab" type="button" aria-selected="true">Generate</button>
-      <button class="tab" id="scanTab" type="button" aria-selected="false">Scan image</button>
+      <button class="tab active" id="generateTab" type="button" aria-selected="true">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h2v2h-2zM15 12h2v5h-5v-2h3z"/></svg>
+        Generate
+      </button>
+      <button class="tab" id="scanTab" type="button" aria-selected="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V4a1 1 0 0 1 1-1h3v2H5v2zm9-4h3a2 2 0 0 1 2 2v2h-2V5h-3zM3 13h2v2h2v2H4a1 1 0 0 1-1-1zm12 2v-2h2v3a1 1 0 0 1-1 1h-3v-2zM6 8h8v5H6z"/></svg>
+        Scan image
+      </button>
     </nav>
 
-    <section id="generatePanel" class="panel">
-      <label for="qrText">Website URL or text</label>
-      <textarea id="qrText" rows="3" maxlength="4000" placeholder="Paste a URL or enter any text…"></textarea>
-      <div class="actions two">
-        <button class="button secondary" id="currentPage" type="button">Use current page</button>
-        <button class="button secondary" id="clearText" type="button">Clear</button>
+    <section id="generatePanel" class="panel generate-panel">
+      <div class="input-heading"><label for="qrText">Your content</label><span>URL or plain text</span></div>
+      <div class="input-shell">
+        <svg class="input-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.2 11.8a3.5 3.5 0 0 0 5 0l2.2-2.2a3.5 3.5 0 0 0-5-5L9.1 5.9l1.4 1.4 1.3-1.3a1.5 1.5 0 1 1 2.1 2.1l-2.2 2.2a1.5 1.5 0 0 1-2.1 0zM11.8 8.2a3.5 3.5 0 0 0-5 0L4.6 10.4a3.5 3.5 0 0 0 5 5l1.3-1.3-1.4-1.4-1.3 1.3a1.5 1.5 0 0 1-2.1-2.1l2.2-2.2a1.5 1.5 0 0 1 2.1 0z"/></svg>
+        <input id="qrText" type="text" maxlength="4000" autocomplete="off" spellcheck="false" placeholder="Paste URL or enter text…" aria-label="URL or text for QR code">
+        <button class="inline-action current-page" id="currentPage" type="button" title="Use current page URL">Current page</button>
+        <button class="clear-button" id="clearText" type="button" aria-label="Clear input" title="Clear">×</button>
       </div>
-      <div class="preview-wrap">
-        <div id="qrPreview" class="preview empty" aria-live="polite">
-          <span class="placeholder-icon" aria-hidden="true">▦</span>
-          <span>Your QR code will appear here</span>
+
+      <div class="preview-card">
+        <div class="preview-topline"><span class="preview-label">LIVE PREVIEW</span><span class="preview-state" id="previewState">Ready when you are</span></div>
+        <div class="preview-stage">
+          <div id="qrPreview" class="preview empty" aria-live="polite">
+            <span class="placeholder-grid" aria-hidden="true">▦</span>
+            <span>Your QR code appears here</span>
+          </div>
+          <span class="corner corner-tl"></span><span class="corner corner-tr"></span><span class="corner corner-bl"></span><span class="corner corner-br"></span>
         </div>
+        <div class="preview-caption"><span class="secure-dot"></span><span>Generated privately on this device</span></div>
       </div>
-      <div class="actions two">
-        <button class="button primary" id="downloadQr" type="button" disabled>Download PNG</button>
-        <button class="button secondary" id="copyQr" type="button" disabled>Copy QR image</button>
+
+      <div class="action-grid">
+        <button class="button primary" id="downloadQr" type="button" disabled><span class="button-icon">↓</span>Download PNG</button>
+        <button class="button secondary" id="copyQr" type="button" disabled><span class="button-icon">▣</span>Copy QR</button>
+        <button class="button secondary" id="shareQr" type="button" disabled><span class="button-icon">↗</span>Share code</button>
+        <button class="button secondary customize-button" id="customizeColor" type="button" disabled><span class="color-swatch" id="colorSwatch"></span>Customize color</button>
       </div>
-      <p class="hint" id="generateStatus" role="status">Your content is processed locally. Nothing is uploaded.</p>
+      <input id="qrColor" class="visually-hidden" type="color" value="#312e81" aria-label="Choose QR color">
+      <p class="hint" id="generateStatus" role="status">Your content never leaves this browser.</p>
     </section>
 
-    <section id="scanPanel" class="panel hidden">
+    <section id="scanPanel" class="panel scan-panel hidden">
+      <div class="scan-intro"><strong>Decode a QR image</strong><span>Choose an image and we'll read it locally.</span></div>
       <label class="upload-zone" id="dropZone" for="imageFile">
         <span class="upload-icon" aria-hidden="true">↑</span>
-        <strong>Choose a QR image</strong>
-        <span>PNG, JPG, GIF or WebP. You can also drop an image here.</span>
+        <strong>Choose an image</strong>
+        <span>PNG, JPG, GIF, WebP or BMP</span>
+        <small>or drag and drop it here</small>
       </label>
       <input id="imageFile" class="visually-hidden" type="file" accept=".png,.jpg,.jpeg,.gif,.webp,.bmp,image/png,image/jpeg,image/gif,image/webp,image/bmp">
-      <div id="scanStatus" class="hint" role="status">Images are decoded on your device.</div>
+      <div id="scanStatus" class="hint scan-status" role="status">Images are decoded on your device.</div>
       <div id="scanResult" class="result hidden">
         <label for="decodedText">Decoded content</label>
-        <textarea id="decodedText" rows="3" readonly></textarea>
-        <div class="actions two">
+        <textarea id="decodedText" rows="2" readonly></textarea>
+        <div class="scan-actions">
           <button class="button primary" id="copyDecoded" type="button">Copy content</button>
-          <button class="button secondary hidden" id="openDecoded" type="button">Open link</button>
+          <button class="button secondary hidden" id="openDecoded" type="button">Open link ↗</button>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>Free • Private • Local processing</span>
-      <a href="https://mytoolx.org" target="_blank" rel="noopener">mytoolx.org</a>
+      <span class="privacy-label"><span class="privacy-icon">✓</span> Local processing <span class="footer-separator">•</span> Private &amp; Free</span>
+      <span class="version-tag">v0.2</span>
     </footer>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </main>
