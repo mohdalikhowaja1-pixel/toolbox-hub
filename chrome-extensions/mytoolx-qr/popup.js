@@ -117,6 +117,7 @@ function renderQr() {
     icon.className = "placeholder-grid";
     icon.textContent = "▦";
     const label = document.createElement("span");
+    label.className = "placeholder-title";
     label.textContent = "Your QR code appears here";
     preview.append(icon, label);
     $("previewState").textContent = "Ready when you are";
