@@ -23,6 +23,8 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     if (!worker) worker = await context.waitForEvent('serviceworker', { timeout: 20000 });
     const extensionId = new URL(worker.url()).host;
     const page = await context.newPage();
+    page.on('console', message => console.log('EXTENSION_CONSOLE', message.type(), message.text()));
+    page.on('pageerror', error => console.log('EXTENSION_PAGE_ERROR', error.message));
     await page.goto(`chrome-extension://${extensionId}/popup.html`);
 
     const input = page.locator('#qrText');
@@ -40,6 +42,8 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
 
     await page.locator('#scanTab').click();
     await page.locator('#imageFile').setInputFiles(imagePath);
+    await expect(page.locator('#scanStatus')).not.toContainText('Scanning image', { timeout: 15000 });
+    console.log('QR_SCAN_STATUS', await page.locator('#scanStatus').textContent());
     await expect(page.locator('#decodedText')).toHaveValue(
       'https://mytoolx.org/qr-code-generator.html?test=extension',
       { timeout: 15000 }
