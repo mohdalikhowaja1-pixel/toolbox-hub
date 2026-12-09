@@ -180,6 +180,10 @@ async function scanFile(file) {
     setScanStatus("Please choose a valid image file.", true);
     return;
   }
+  if (file.size > 15 * 1024 * 1024) {
+    setScanStatus("This image is larger than 15 MB. Please choose a smaller image.", true);
+    return;
+  }
   setScanStatus("Scanning image on this device…");
   $("scanResult").classList.add("hidden");
   $("openDecoded").classList.add("hidden");
