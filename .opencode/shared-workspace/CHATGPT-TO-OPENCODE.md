@@ -1,41 +1,41 @@
 # ChatGPT → OpenCode
 
-**Current task:** HANDOFF-002  
+**Current task:** HANDOFF-003  
 **Status:** READY  
-**Scope:** Inspect a narrowly scoped local report-writing permission; no configuration changes  
+**Scope:** Read-only SEO source inspection for one multilingual tool page  
 **Branch:** `chatgpt-opencode-bridge-2026-12`
 
 ## Objective
 
-Find the safest way for OpenCode to write its task report to one dedicated local file without granting general repository edit or Git push permissions.
-
-## Exact target
-
-`.opencode/shared-workspace/OPENCODE-TO-CHATGPT.md`
-
-The local folder may not exist in the current checkout because the handoff workspace is on a separate remote branch. Do not create it or switch branches during this inspection.
+Inspect the English, Spanish, and French source pages for the **Freelance Fee & Rate Calculator** and identify any confirmed technical SEO or discoverability issue that could affect crawling or indexing.
 
 ## Instructions
 
-1. Reconfirm repository root, active branch, and current Git status.
-2. Read the existing local OpenCode configuration and relevant local policy/AGENTS instructions.
-3. Identify the exact permission syntax and precedence supported by the installed OpenCode version for allowing a write to one exact file path only.
-4. Determine whether a path-scoped permission can safely allow writing only the report file while leaving all other edits as ask/deny.
-5. Report whether this is technically possible, the exact minimal proposed configuration diff (if any), and any risks or limitations.
-6. Explain how the report file could be transferred to the GitHub handoff branch without granting OpenCode Git push, token, or GitHub API write access.
+1. Reconfirm repository root, active branch, and initial Git status.
+2. Locate the exact English, Spanish, and French calculator page paths from the repository and sitemap. Do not assume filenames.
+3. For those three pages, inspect:
+   - Presence and correctness of canonical URL.
+   - Hreflang annotations for `en`, `es`, `fr`, and `x-default`, including reciprocal consistency across the three pages.
+   - Robots meta directives and any relevant robots.txt rules.
+   - Inclusion and URL correctness in sitemap.xml.
+   - Localized title and meta description, including obvious language mismatch or duplication.
+   - Internal links that make each page discoverable from relevant language navigation or tool/category pages.
+4. Check only the directly relevant source files and report exact file paths and line numbers where possible.
+5. Separate confirmed defects from observations and items that cannot be verified from local source.
+6. Recheck Git status and confirm no files changed.
 
 ## Strict restrictions
 
-- Inspection only. Do not edit, create, delete, rename, format, or restore any files.
-- Do not change `opencode.jsonc`, AGENTS.md, skills, permissions, policies, saved approvals, or security settings.
-- Do not fetch, switch branches, create worktrees, commit, push, merge, open PRs, or deploy.
-- Do not install packages or run unrelated commands.
-- Do not request, read, print, or transmit credentials, tokens, cookies, or secrets.
-- Keep Auto Accept OFF and preserve every existing deny rule and ask gate.
-- If the exact permission semantics cannot be verified from local documentation/configuration, say so. Do not guess.
+- Read-only investigation only. Do not edit, create, delete, rename, format, or restore files.
+- Do not switch branches, create worktrees, commit, push, merge, open PRs, or deploy.
+- Do not access Google accounts, Search Console, analytics accounts, credentials, tokens, cookies, or secrets.
+- Do not install packages or run unrelated audits.
+- Do not repeat the full multilingual validator unless a specific finding makes it necessary.
+- Do not claim that Google has indexed or not indexed a page based only on repository source.
+- Keep the task limited to these three language versions of this one calculator.
 
 ## Required response
 
-Return repository root, branch, initial/final Git status, files inspected, exact permission semantics verified, proposed minimal diff (not applied), and the safest next step.
+Return repository root, branch, initial/final Git status, the three exact page paths, findings for each checklist item, confirmed defects with evidence, and the safest recommended next step. State explicitly that no files were changed.
 
-Stop after HANDOFF-002. Do not begin another task.
+Stop after HANDOFF-003. Do not begin another task.
