@@ -2354,3 +2354,43 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 2. Inspect inline scripts for logic drift, especially PDF generation, game state and API-backed tools.
 3. Complete browser-based app, mobile, theme, accessibility and console/network checks using the local HTTP preview.
 4. Recheck production URLs before release; no production action is authorized without Ali's explicit approval.
+
+
+## Full multilingual structural parity audit and correction batch — 2026-12-09
+
+### Branch and release safety
+- Created isolated branch `multilingual-parity-audit-2026-12` from production branch `safe-maintenance-audit` at source commit `59a0611aadf3f23a20d6d8c2b44addef965cef6c`. All changes in this batch are confined to the isolated audit branch.
+- Production branch `safe-maintenance-audit` and backup branch `main` were not changed. No merge, deployment, publishing-source change, or release was performed.
+- The existing `multilingual-expansion` branch is now substantially diverged from production (2,607 commits ahead and 328 behind at this checkpoint). Do not merge it wholesale or use it as the base for a production release. Any future release must be based on a fresh comparison and a selective, reviewed change set.
+
+### Full public-page structure scan
+- Rechecked the live public multilingual inventory: 56 English page families with Spanish and French counterparts, 168 public language pages total.
+- Compared each EN/ES/FR triplet for heading-level sequence, paragraph/list/table/section/article counts, and interactive control counts. The first scan identified six page families requiring review: CV Maker, Privacy Policy, Terms of Service, Typing Test, Word Scramble, and WordStorm.
+- This was a structural parity scan, not a claim that all 168 pages have completed a new native-speaker or sentence-by-sentence translation review. The prior editorial QA record remains useful, but the remaining semantic review is explicitly still required.
+
+### Findings and corrections made on this branch
+- Privacy Policy: the QR extension disclosure was duplicated inside English Section 1 while Spanish and French placed it there without a dedicated section. Removed the duplicate introductory disclosure, added a fully localized Section 6 in Spanish and French, aligned Contact as Section 7 in all languages, and aligned the introductory scope sentence. Also translated the remaining English bullet labels and corrected the Spanish/French conjunction in the advertising-choice link.
+- Terms of Service: the English QR extension terms were Section 7, but Spanish and French omitted that section. Added equivalent localized Section 7 text and aligned Contact as Section 8 in all three languages.
+- CV Maker: aligned the Spanish and French resume-tailoring guidance with the English meaning, including the caution to use job-description wording only when accurate and that tailoring cannot guarantee an interview. Removed invalid nested paragraph tags from all three pages (five redundant wrappers in English and three in each translation).
+- Typing Test: added the English-only practice-passage notice to English, matching the notice already present in Spanish and French. Revised the Spanish and French explanatory copy to match the more measured English statements about typing efficiency, practice levels, and score variation; removed the unsupported claim that typing saves hours every week.
+- Word Scramble: added the English-word-list notice to English, matching the existing Spanish and French disclosures.
+- WordStorm: added the English-phrase notice to English, matching the existing Spanish and French disclosures.
+- Application/game logic, calculations, IDs, event handlers, form names, API payloads, scoring, timers, and game mechanics were not intentionally changed.
+
+### Source verification after corrections
+- The six affected triplets now have matching heading-level sequences and matching visible content structure across EN/ES/FR. This includes paragraph, list, table, semantic section/article, and interactive-control counts.
+- CV Maker now has matching 22 paragraph elements, heading hierarchy, 3 unordered lists, 1 ordered list, 21 list items, 6 inputs, 4 textareas, and 11 buttons in each language.
+- The multilingual validator was extended to compare visible content structure across every triplet in addition to its existing ID, function, handler, and named-control checks. The updated validator passes JavaScript syntax compilation. The full validator has not yet been executed on this branch, so no full-validator pass is claimed.
+- These changes are branch-source verified only. The live website still reflects the production branch until a separately approved release is made.
+
+### Next actions — in priority order
+1. Execute the full multilingual validator on this branch and resolve every reported issue, one confirmed issue at a time. Do not treat a syntax pass as a full validation pass.
+2. Complete the semantic content audit across all 56 page families: compare every section and paragraph for missing/extra claims, translated UI labels, English leftovers, factual accuracy, privacy/data-flow disclosures, dates, limits, formulas, and feature descriptions. Preserve English as the structural/content reference while using natural Spanish and French translations.
+3. Audit page metadata and structured data in all 168 pages: title, meta description, Open Graph/Twitter text, canonical, hreflang, JSON-LD names/descriptions/inLanguage, breadcrumb destinations, and FAQ/article content. Confirm localized schema text is not left in English.
+4. Run browser QA across EN/ES/FR using a working local HTTP preview: mobile/responsive layouts, light/dark theme, language switcher, keyboard/accessibility, console/network errors, forms, PDF/print, calculator boundary cases, downloads/copy, games, and external integrations.
+5. Review shared headers, navigation, footer, community links, local asset paths, and cross-language links across all pages. Confirm no language switcher route or relative asset path breaks on nested URLs.
+6. Perform a final source diff against `safe-maintenance-audit`, retain only justified corrections, and prepare a selective release checklist. Verify live HTTP, sitemap, canonical, hreflang, and Search Console/Bing effects only after explicit release approval.
+7. Obtain native-speaker proofreading where practical for legal, privacy, financial, and high-visibility marketing copy.
+
+### Release gate
+- No production deployment or merge is authorized by this audit record. Keep `safe-maintenance-audit` and `main` unchanged until all validation and browser checks pass and Ali explicitly approves the exact release.
