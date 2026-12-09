@@ -34,7 +34,7 @@ jobs:
       - name: Install Playwright
         run: npm install --no-save --package-lock=false @playwright/test
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chrome
       - name: Run extension browser smoke test
         run: xvfb-run -a npx playwright test tests/extension-smoke.spec.cjs --reporter=list --workers=1
       - name: Package extension ZIP with manifest at archive root
