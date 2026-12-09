@@ -2,6 +2,9 @@ name: Multilingual static validation
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - multilingual-parity-audit-2026-12
 
 jobs:
   validate:
