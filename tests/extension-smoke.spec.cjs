@@ -1,0 +1,53 @@
+const { test, expect, chromium } = require('@playwright/test');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+
+const extensionPath = path.resolve('chrome-extensions/mytoolx-qr');
+
+test('MyToolX QR extension generates and scans QR images locally', async () => {
+  test.setTimeout(90000);
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mytoolx-qr-chrome-'));
+  let context;
+  try {
+    context = await chromium.launchPersistentContext(userDataDir, {
+      headless: false,
+      args: [
+        '--no-sandbox',
+        `--disable-extensions-except=${extensionPath}`,
+        `--load-extension=${extensionPath}`
+      ]
+    });
+
+    let worker = context.serviceWorkers()[0];
+    if (!worker) worker = await context.waitForEvent('serviceworker', { timeout: 20000 });
+    const extensionId = new URL(worker.url()).host;
+    const page = await context.newPage();
+    await page.goto(`chrome-extension://${extensionId}/popup.html`);
+
+    const input = page.locator('#qrText');
+    await input.fill('https://mytoolx.org/qr-code-generator.html?test=extension');
+    const preview = page.locator('#qrPreview img');
+    await expect(preview).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('#downloadQr')).toBeEnabled();
+
+    const downloadPromise = page.waitForEvent('download');
+    await page.locator('#downloadQr').click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('mytoolx-qr-code.png');
+    const imagePath = await download.path();
+    expect(fs.statSync(imagePath).size).toBeGreaterThan(100);
+
+    await page.locator('#scanTab').click();
+    await page.locator('#imageFile').setInputFiles(imagePath);
+    await expect(page.locator('#decodedText')).toHaveValue(
+      'https://mytoolx.org/qr-code-generator.html?test=extension',
+      { timeout: 15000 }
+    );
+    await expect(page.locator('#openDecoded')).toBeVisible();
+    await expect(page.locator('#scanStatus')).toContainText('decoded successfully');
+  } finally {
+    if (context) await context.close();
+    fs.rmSync(userDataDir, { recursive: true, force: true });
+  }
+});
