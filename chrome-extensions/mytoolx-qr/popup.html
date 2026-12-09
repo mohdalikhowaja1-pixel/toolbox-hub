@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyToolX QR</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">M<span>X</span></span>
+        <span><strong>MyToolX</strong><small>QR Generator & Scanner</small></span>
+      </div>
+      <a class="site-link" href="https://mytoolx.org/qr-code-generator.html" target="_blank" rel="noopener">Website ↗</a>
+    </header>
+
+    <nav class="tabs" aria-label="QR tools">
+      <button class="tab active" id="generateTab" type="button" aria-selected="true">Generate</button>
+      <button class="tab" id="scanTab" type="button" aria-selected="false">Scan image</button>
+    </nav>
+
+    <section id="generatePanel" class="panel">
+      <label for="qrText">Website URL or text</label>
+      <textarea id="qrText" rows="3" maxlength="4000" placeholder="Paste a URL or enter any text…"></textarea>
+      <div class="actions two">
+        <button class="button secondary" id="currentPage" type="button">Use current page</button>
+        <button class="button secondary" id="clearText" type="button">Clear</button>
+      </div>
+      <div class="preview-wrap">
+        <div id="qrPreview" class="preview empty" aria-live="polite">
+          <span class="placeholder-icon" aria-hidden="true">▦</span>
+          <span>Your QR code will appear here</span>
+        </div>
+      </div>
+      <div class="actions two">
+        <button class="button primary" id="downloadQr" type="button" disabled>Download PNG</button>
+        <button class="button secondary" id="copyQr" type="button" disabled>Copy QR image</button>
+      </div>
+      <p class="hint" id="generateStatus" role="status">Your content is processed locally. Nothing is uploaded.</p>
+    </section>
+
+    <section id="scanPanel" class="panel hidden">
+      <label class="upload-zone" id="dropZone" for="imageFile">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <strong>Choose a QR image</strong>
+        <span>PNG, JPG, GIF or WebP. You can also drop an image here.</span>
+      </label>
+      <input id="imageFile" class="visually-hidden" type="file" accept="image/*">
+      <div id="scanStatus" class="hint" role="status">Images are decoded on your device.</div>
+      <div id="scanResult" class="result hidden">
+        <label for="decodedText">Decoded content</label>
+        <textarea id="decodedText" rows="3" readonly></textarea>
+        <div class="actions two">
+          <button class="button primary" id="copyDecoded" type="button">Copy content</button>
+          <button class="button secondary hidden" id="openDecoded" type="button">Open link</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Free • Private • Local processing</span>
+      <a href="https://mytoolx.org" target="_blank" rel="noopener">mytoolx.org</a>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="qrcode.js"></script>
+  <script src="jsQR.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
