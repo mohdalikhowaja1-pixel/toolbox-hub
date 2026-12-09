@@ -6,7 +6,7 @@
 | HANDOFF-002 | Inspect a narrowly scoped local report-writing permission | COMPLETE | OpenCode | Inspection only; recommended no permission change |
 | HANDOFF-003 | Read-only SEO inspection of the three language versions of Freelance Fee & Rate Calculator | COMPLETE | OpenCode | No defects found in local source; no files changed; indexing/deployed output not verified |
 | HANDOFF-004 | Read-only SEO and discoverability inspection of 20 Spanish and French URLs across 10 selected page types | COMPLETE | OpenCode | No source-level blockers found; actual indexing/live output not verified; no files changed |
-| HANDOFF-005 | Read-only indexing-barrier and discoverability inspection of all remaining eligible Spanish and French URLs | READY | OpenCode | Excludes HANDOFF-003 Fee Calculator ES/FR and HANDOFF-004 20 URLs; unknown 8 Dec GSC batch may overlap and is not guessed; no edits or GSC submissions |
+| HANDOFF-005 | Read-only indexing-barrier and discoverability inspection of all remaining eligible Spanish and French URLs | COMPLETE | OpenCode | 90 URLs inspected (45 ES, 45 FR); 90/90 live HTTP 200; no confirmed barriers; up to 10 may overlap unknown 8 Dec GSC batch; no files changed or indexing requests |
 
 ## Status definitions
 - READY: OpenCode may begin the bounded task.
