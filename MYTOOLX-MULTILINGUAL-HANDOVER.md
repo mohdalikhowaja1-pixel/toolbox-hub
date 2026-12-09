@@ -4388,3 +4388,11 @@ Results:
 - Changes committed to the publishing branch `safe-maintenance-audit`: Spanish Privacy `76147cb4d4f83560fd85cc8dad97958f259c42ea`; French Privacy `8277e588bf42bbc82a9a61bf0353976055740910`; Spanish Terms `2fefb0aa82734444f6f7d4a820b67677b70161ff`; French Terms `38bb5a14c3869da4abc357a989a5764fd72fec87`.
 - GitHub Pages deployment for the latest commit `38bb5a14c3869da4abc357a989a5764fd72fec87` was queued at the time of this update. Public HTTP verification remains pending; do not report the pages as live until deployment succeeds and all six URLs are checked.
 - Remaining release checks: complete and verify GA4 internal-traffic filtering; fix Spanish CV Maker structured-data English copy; resolve/verify the CV Maker PDF action; rerun browser smoke tests with the local server running; verify the live sitemap, hreflang, and Google Search Console revalidation/indexing. Bing's previous site scan reported zero errors and zero warnings.
+
+
+## 2026-12-09 Privacy and Terms live deployment verification
+
+- GitHub Pages workflow run `48362998971` for publishing commit `38bb5a14c3869da4abc357a989a5764fd72fec87` completed successfully (`conclusion: success`).
+- Fetched all six production URLs after deployment with a live page-content check: `/privacy.html`, `/terms.html`, `/es/privacy.html`, `/es/terms.html`, `/fr/privacy.html`, and `/fr/terms.html`. All six returned successfully with the expected final URL and self-referencing canonical URL; the fetched content contains the expected localized QR extension section (Privacy section 6; Terms section 7), and the campaign delivery/deletion timeline remains 30 days.
+- Spanish and French Privacy pages include the detailed Chrome `activeTab` permission disclosure and user-controlled native sharing explanation. All three Terms pages include the localized QR extension terms. The three Privacy pages retain the external-service, analytics/advertising and campaign processing disclosures.
+- Public verification returned no per-URL fetch errors. This confirms the six updated legal pages are live; it does not imply legal advice or a jurisdiction-specific legal review.
