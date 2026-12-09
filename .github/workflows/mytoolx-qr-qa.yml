@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: mytoolx-qr-extension-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   extension-qa:
     runs-on: ubuntu-latest
@@ -33,3 +37,13 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run extension browser smoke test
         run: xvfb-run -a npx playwright test tests/extension-smoke.spec.cjs --reporter=list --workers=1
+      - name: Package extension ZIP with manifest at archive root
+        run: |
+          cd chrome-extensions/mytoolx-qr
+          zip -r "$GITHUB_WORKSPACE/mytoolx-qr-extension.zip" .
+      - name: Upload tested extension package
+        uses: actions/upload-artifact@v4
+        with:
+          name: mytoolx-qr-extension
+          path: mytoolx-qr-extension.zip
+          retention-days: 14
