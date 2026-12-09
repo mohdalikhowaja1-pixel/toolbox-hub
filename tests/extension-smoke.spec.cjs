@@ -29,6 +29,9 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     page.on('pageerror', error => console.log('EXTENSION_PAGE_ERROR', error.message));
     await page.goto(`chrome-extension://${extensionId}/popup.html`);
 
+    const appBox = await page.locator('.app').boundingBox();
+    expect(appBox.width).toBe(400);
+    expect(appBox.height).toBe(530);
     const input = page.locator('#qrText');
     await input.fill('https://mytoolx.org/qr-code-generator.html?test=extension');
     const preview = page.locator('#qrPreview img');
@@ -46,6 +49,8 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     expect(fs.statSync(imagePath).size).toBeGreaterThan(100);
 
     await page.locator('#scanTab').click();
+    await expect(page.locator('#scanPanel')).toBeVisible();
+    await expect(page.locator('#dropZone')).toBeVisible();
     await page.locator('#imageFile').setInputFiles({ name: 'mytoolx-qr-code.png', mimeType: 'image/png', buffer: fs.readFileSync(imagePath) });
     await expect(page.locator('#scanStatus')).not.toContainText('Scanning image', { timeout: 15000 });
     console.log('QR_SCAN_STATUS', await page.locator('#scanStatus').textContent());
@@ -69,6 +74,17 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     await page.locator('#scanTab').click();
     await page.locator('#imageFile').setInputFiles({ name: 'mytoolx-qr-unicode.png', mimeType: 'image/png', buffer: fs.readFileSync(unicodeImagePath) });
     await expect(page.locator('#decodedText')).toHaveValue(unicodeText, { timeout: 15000 });
+
+    await page.locator('#generateTab').click();
+    await page.locator('#qrColor').evaluate((element) => {
+      element.value = '#b42318';
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await expect(page.locator('#colorSwatch')).toHaveCSS('background-color', 'rgb(180, 35, 24)');
+    await expect(page.locator('#qrPreview img')).toBeVisible();
+    await page.locator('#clearText').click();
+    await expect(input).toHaveValue('');
+    await expect(page.locator('#downloadQr')).toBeDisabled();
   } finally {
     if (context) await context.close();
     fs.rmSync(userDataDir, { recursive: true, force: true });
