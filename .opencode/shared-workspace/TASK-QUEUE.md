@@ -2,7 +2,8 @@
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| HANDOFF-001 | Read-only repository and multilingual validator handoff test | READY | OpenCode | No file changes permitted |
+| HANDOFF-001 | Read-only repository and multilingual validator handoff test | COMPLETE | OpenCode | Validator exit code 0; no files changed |
+| HANDOFF-002 | Inspect a narrowly scoped local report-writing permission | READY | OpenCode | Inspect only; do not modify security configuration |
 
 ## Status definitions
 - READY: OpenCode may begin the bounded task.
