@@ -80,7 +80,9 @@ Development is in progress on `chrome-extension-qr-mvp-2026-12`.
 - The test generated a QR PNG, scanned it back to the exact original URL, round-tripped multilingual text including an emoji, verified the decoded link was not opened automatically, and confirmed the extension made no external HTTP(S) requests during QR work.
 - ZIP packaging: passed. The archive has the extension manifest at its root.
 - Tested package artifact: `mytoolx-qr-extension`, 82,956 bytes, available from the workflow run page until 23 December 2026.
-- The current privacy policy source includes a draft disclosure for the extension, and a Chrome Web Store listing draft is prepared.
-- Remaining before release: manual loading in the user's installed stable Chrome, final permission/privacy and store asset review, user-controlled developer registration/payment and store submission, and separate approval for live website promotion.
+- The development-branch privacy policy source includes a draft extension disclosure. The production branch's live privacy policy does not yet include this disclosure; it must be updated and verified before store submission, with separate approval for the production edit.
+- Chrome Web Store screenshot: generated from the real extension popup at 1280 × 800 and uploaded as `mytoolx-qr-store-screenshot` in workflow run `48256556528` (available until 23 December 2026).
+- Latest tested extension ZIP: `mytoolx-qr-extension`, 83,052 bytes, SHA-256 `94b37855fa3980c6b2ed16403b1d0b37a96f027761988f03d8783144717d89b8`, available from the same run until 23 December 2026.
+- Remaining before release: manual loading in the user's installed stable Chrome, final permission/privacy and store asset review, production privacy-policy disclosure update after approval, user-controlled developer registration/payment and store submission, and separate approval for live website promotion.
 
 No production files have been changed. No merge, deployment, store registration, payment or publication has occurred.
