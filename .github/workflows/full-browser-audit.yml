@@ -4,6 +4,9 @@ on:
   pull_request:
     branches:
       - safe-maintenance-audit
+  push:
+    branches:
+      - multilingual-parity-audit-2026-12
   workflow_dispatch:
 
 permissions:
