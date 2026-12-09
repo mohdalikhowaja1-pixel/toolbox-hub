@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const ROOT = process.cwd();
 const BASE = 'https://mytoolx.org';
 const errors = [];
-const stats = { urls: 0, en: 0, es: 0, fr: 0, blogArticles: 0, identifierTriplets: 0, jsonLdBlocks: 0, schemaTypes: 0, shortTitles: 0, shortDescriptions: 0 };
+const stats = { urls: 0, en: 0, es: 0, fr: 0, blogArticles: 0, identifierTriplets: 0, structureTriplets: 0, jsonLdBlocks: 0, schemaTypes: 0, shortTitles: 0, shortDescriptions: 0 };
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const fail = message => errors.push(message);
 function attr(tag, name) {
@@ -130,19 +130,62 @@ function compareTriplet(relative) {
   const files = [relative, 'es/' + relative, 'fr/' + relative];
   const sources = files.map(read);
   const checks = [
-    ['id', /\bid=["\x27]([^"\x27]+)["\x27]/g],
-    ['function', /\bfunction\s*\*?\s+([\p{ID_Start}_$][\p{ID_Continue}$]*)\s*\(/gu],
-    ['handler', /\b(on(?:click|input|change|submit|keyup|keydown|load|error))=/gi]
+    ['id', /\\bid=["\\x27]([^"\\x27]+)["\\x27]/g],
+    ['function', /\\bfunction\\s*\\*?\\s+([\\p{ID_Start}_$][\\p{ID_Continue}$]*)\\s*\\(/gu],
+    ['handler', /\\b(on(?:click|input|change|submit|keyup|keydown|load|error))=/gi]
   ];
   for (const [label, re] of checks) {
     const base = sequence(sources[0], re);
     for (let i = 1; i < 3; i++) if (JSON.stringify(base) !== JSON.stringify(sequence(sources[i], re))) fail(files[i] + ': ' + label + ' sequence differs from English');
   }
-  const namedControls = source => [...source.matchAll(/<(?:form|input|select|textarea|button|fieldset|output)\b[^>]*>/gi)]
+  const namedControls = source => [...source.matchAll(/<(?:form|input|select|textarea|button|fieldset|output)\\b[^>]*>/gi)]
     .map(match => attr(match[0], 'name')).filter(Boolean);
   const baseNames = namedControls(sources[0]);
   for (let i = 1; i < 3; i++) if (JSON.stringify(baseNames) !== JSON.stringify(namedControls(sources[i]))) fail(files[i] + ': form-control name sequence differs from English');
+
+  // Compare visible content structure as well as code hooks. This catches missing,
+  // duplicated or reordered headings and content blocks without requiring translated
+  // heading or paragraph text to be identical.
+  const contentRoot = source => {
+    const visible = source
+      .replace(/<!--[\\s\\S]*?-->/g, '')
+      .replace(/<script\\b[\\s\\S]*?<\\/script>/gi, '')
+      .replace(/<style\\b[\\s\\S]*?<\\/style>/gi, '');
+    const main = visible.match(/<main\\b[\\s\\S]*?<\\/main>/i);
+    return main ? main[0] : visible;
+  };
+  const structure = source => {
+    const root = contentRoot(source);
+    const count = re => [...root.matchAll(re)].length;
+    return {
+      headingLevels: sequence(root, /<h([1-6])\\b[^>]*>/gi).join(','),
+      paragraphs: count(/<p\\b/gi),
+      unorderedLists: count(/<ul\\b/gi),
+      orderedLists: count(/<ol\\b/gi),
+      listItems: count(/<li\\b/gi),
+      tables: count(/<table\\b/gi),
+      tableRows: count(/<tr\\b/gi),
+      sections: count(/<section\\b/gi),
+      articles: count(/<article\\b/gi),
+      forms: count(/<form\\b/gi),
+      inputs: count(/<input\\b/gi),
+      selects: count(/<select\\b/gi),
+      textareas: count(/<textarea\\b/gi),
+      buttons: count(/<button\\b/gi)
+    };
+  };
+  const baseStructure = structure(sources[0]);
+  for (let i = 1; i < 3; i++) {
+    const localizedStructure = structure(sources[i]);
+    for (const key of Object.keys(baseStructure)) {
+      if (baseStructure[key] !== localizedStructure[key]) {
+        fail(files[i] + ': visible content structure ' + key + ' differs from English (' +
+          localizedStructure[key] + ' vs ' + baseStructure[key] + ')');
+      }
+    }
+  }
   stats.identifierTriplets++;
+  stats.structureTriplets++;
 }
 const sitemap = read('sitemap.xml');
 const blocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)];
