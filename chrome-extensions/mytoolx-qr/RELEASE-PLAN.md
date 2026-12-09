@@ -76,9 +76,11 @@ This site-wide production integration is intentionally deferred. It requires a s
 Development is in progress on `chrome-extension-qr-mvp-2026-12`.
 
 - Manifest V3 and JavaScript syntax validation: passed in GitHub Actions.
-- Chromium Playwright smoke test: passed on commit `ae1fbd14b87997514c568690a31752f4275f1c57` (workflow run `48255046713`).
-- The browser smoke test generated a QR PNG, scanned it back to the exact original URL, and round-tripped multilingual text including an emoji.
-- The successful run predates the latest packaging step. The updated workflow will rerun against the current branch and publish a ZIP artifact only after the tests pass.
-- Manual testing in the user's stable Chrome installation, final permissions/privacy review, store listing assets, and live-site promotion remain outstanding.
+- Playwright extension smoke test: passed on the current Chromium-based test runtime in workflow run `48255656642`.
+- The test generated a QR PNG, scanned it back to the exact original URL, round-tripped multilingual text including an emoji, verified the decoded link was not opened automatically, and confirmed the extension made no external HTTP(S) requests during QR work.
+- ZIP packaging: passed. The archive has the extension manifest at its root.
+- Tested package artifact: `mytoolx-qr-extension`, 82,956 bytes, available from the workflow run page until 23 December 2026.
+- The current privacy policy source includes a draft disclosure for the extension, and a Chrome Web Store listing draft is prepared.
+- Remaining before release: manual loading in the user's installed stable Chrome, final permission/privacy and store asset review, user-controlled developer registration/payment and store submission, and separate approval for live website promotion.
 
 No production files have been changed. No merge, deployment, store registration, payment or publication has occurred.
