@@ -46,6 +46,18 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     );
     await expect(page.locator('#openDecoded')).toBeVisible();
     await expect(page.locator('#scanStatus')).toContainText('decoded successfully');
+
+    const unicodeText = 'MyToolX QR — café — مرحبا — 🚀';
+    await page.locator('#generateTab').click();
+    await input.fill(unicodeText);
+    await expect(preview).toBeVisible();
+    const unicodeDownloadPromise = page.waitForEvent('download');
+    await page.locator('#downloadQr').click();
+    const unicodeDownload = await unicodeDownloadPromise;
+    const unicodeImagePath = await unicodeDownload.path();
+    await page.locator('#scanTab').click();
+    await page.locator('#imageFile').setInputFiles(unicodeImagePath);
+    await expect(page.locator('#decodedText')).toHaveValue(unicodeText, { timeout: 15000 });
   } finally {
     if (context) await context.close();
     fs.rmSync(userDataDir, { recursive: true, force: true });
