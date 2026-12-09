@@ -4377,3 +4377,14 @@ Results:
 - Important verification boundary: the publishing source and successful Pages workflow are confirmed, but an independent public HTTP fetch of the live pages was unavailable in this session. Do not describe that as a fresh external live-page fetch.
 - Google Search Console's recrawl/revalidation remains pending. User reports that indexing and validation have been resubmitted. Do not claim Google has marked the Premium issue as fixed until the relevant GSC validation report updates.
 - Resume by checking the user's latest GSC validation outcome when available. Do not repeat URL inspections already completed or spend quota unnecessarily.
+
+
+## 2026-12-09 Privacy and Terms alignment update
+
+- Reviewed the six English, Spanish, and French Privacy Policy and Terms pages on `safe-maintenance-audit` against the approved English disclosures and the current QR extension behavior.
+- Added the full localized QR extension privacy disclosure to `es/privacy.html` and `fr/privacy.html`. The duplicated short extension paragraphs were removed from the introductory local-processing sections, and the detailed disclosure now has its own numbered section 6. Contact is section 7.
+- Added the missing QR extension terms section to `es/terms.html` and `fr/terms.html`, matching the English Terms section. Contact is now section 8 in all three languages.
+- Rechecked all six pages: English, Spanish, and French canonical URLs and four hreflang alternates are present; campaign prize delivery and campaign-specific deletion timelines remain aligned at 30 days; premium pages retain email-agreed scope, price, payment, and digital delivery terms; no direct checkout and the legally qualified no-refund wording remain in all three Terms pages.
+- Changes committed to the publishing branch `safe-maintenance-audit`: Spanish Privacy `76147cb4d4f83560fd85cc8dad97958f259c42ea`; French Privacy `8277e588bf42bbc82a9a61bf0353976055740910`; Spanish Terms `2fefb0aa82734444f6f7d4a820b67677b70161ff`; French Terms `38bb5a14c3869da4abc357a989a5764fd72fec87`.
+- GitHub Pages deployment for the latest commit `38bb5a14c3869da4abc357a989a5764fd72fec87` was queued at the time of this update. Public HTTP verification remains pending; do not report the pages as live until deployment succeeds and all six URLs are checked.
+- Remaining release checks: complete and verify GA4 internal-traffic filtering; fix Spanish CV Maker structured-data English copy; resolve/verify the CV Maker PDF action; rerun browser smoke tests with the local server running; verify the live sitemap, hreflang, and Google Search Console revalidation/indexing. Bing's previous site scan reported zero errors and zero warnings.
