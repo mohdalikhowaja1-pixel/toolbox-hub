@@ -11,7 +11,6 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
   let context;
   try {
     context = await chromium.launchPersistentContext(userDataDir, {
-      channel: 'chrome',
       headless: false,
       args: [
         '--no-sandbox',
