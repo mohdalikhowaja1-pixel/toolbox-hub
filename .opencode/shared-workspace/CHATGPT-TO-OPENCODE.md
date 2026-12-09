@@ -1,7 +1,7 @@
 # ChatGPT → OpenCode
 
 **Current task:** HANDOFF-005  
-**Status:** READY  
+**Status:** COMPLETE  
 **Scope:** Read-only indexing-barrier and discoverability inspection of all remaining eligible Spanish and French URLs  
 **Branch:** `chatgpt-opencode-bridge-2026-12`
 
