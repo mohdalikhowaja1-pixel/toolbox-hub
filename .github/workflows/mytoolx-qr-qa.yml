@@ -1,0 +1,32 @@
+name: MyToolX QR Chrome Extension QA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extension-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out extension development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Manifest V3 and JavaScript syntax
+        run: |
+          node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('chrome-extensions/mytoolx-qr/manifest.json','utf8')); if(m.manifest_version!==3) throw new Error('Manifest V3 required'); for(const p of ['popup.html','popup.css','popup.js','qrcode.js','jsQR.js','background.js','icons/icon-16.png','icons/icon-32.png','icons/icon-48.png','icons/icon-128.png']) if(!fs.existsSync('chrome-extensions/mytoolx-qr/'+p)) throw new Error('Missing '+p); console.log('Manifest and required assets OK');"
+          node --check chrome-extensions/mytoolx-qr/popup.js
+          node --check chrome-extensions/mytoolx-qr/background.js
+          node --check chrome-extensions/mytoolx-qr/qrcode.js
+          node --check chrome-extensions/mytoolx-qr/jsQR.js
+      - name: Install Playwright
+        run: npm install --no-save --package-lock=false @playwright/test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run extension browser smoke test
+        run: xvfb-run -a npx playwright test tests/extension-smoke.spec.cjs --reporter=list --workers=1
