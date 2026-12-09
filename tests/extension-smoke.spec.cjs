@@ -30,8 +30,8 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     await page.goto(`chrome-extension://${extensionId}/popup.html`);
 
     const appBox = await page.locator('.app').boundingBox();
-    expect(appBox.width).toBe(400);
-    expect(appBox.height).toBe(530);
+    expect(appBox.width).toBe(380);
+    expect(appBox.height).toBe(500);
     const input = page.locator('#qrText');
     await input.fill('https://mytoolx.org/qr-code-generator.html?test=extension');
     const preview = page.locator('#qrPreview img');
@@ -39,7 +39,7 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     await expect(page.locator('#downloadQr')).toBeEnabled();
 
     fs.mkdirSync('store-assets', { recursive: true });
-    await page.screenshot({ path: 'store-assets/mytoolx-qr-popup-capture.png', clip: { x: 0, y: 0, width: 400, height: 530 } });
+    await page.screenshot({ path: 'store-assets/mytoolx-qr-popup-capture.png', clip: { x: 0, y: 0, width: 380, height: 500 } });
 
     const downloadPromise = page.waitForEvent('download');
     await page.locator('#downloadQr').click();
