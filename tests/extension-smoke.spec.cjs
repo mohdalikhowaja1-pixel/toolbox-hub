@@ -41,7 +41,7 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     expect(fs.statSync(imagePath).size).toBeGreaterThan(100);
 
     await page.locator('#scanTab').click();
-    await page.locator('#imageFile').setInputFiles(imagePath);
+    await page.locator('#imageFile').setInputFiles({ name: 'mytoolx-qr-code.png', mimeType: 'image/png', buffer: fs.readFileSync(imagePath) });
     await expect(page.locator('#scanStatus')).not.toContainText('Scanning image', { timeout: 15000 });
     console.log('QR_SCAN_STATUS', await page.locator('#scanStatus').textContent());
     await expect(page.locator('#decodedText')).toHaveValue(
@@ -60,7 +60,7 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     const unicodeDownload = await unicodeDownloadPromise;
     const unicodeImagePath = await unicodeDownload.path();
     await page.locator('#scanTab').click();
-    await page.locator('#imageFile').setInputFiles(unicodeImagePath);
+    await page.locator('#imageFile').setInputFiles({ name: 'mytoolx-qr-unicode.png', mimeType: 'image/png', buffer: fs.readFileSync(unicodeImagePath) });
     await expect(page.locator('#decodedText')).toHaveValue(unicodeText, { timeout: 15000 });
   } finally {
     if (context) await context.close();
