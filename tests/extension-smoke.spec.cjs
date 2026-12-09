@@ -36,7 +36,7 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     await expect(page.locator('#downloadQr')).toBeEnabled();
 
     fs.mkdirSync('store-assets', { recursive: true });
-    await page.screenshot({ path: 'store-assets/mytoolx-qr-popup-capture.png', fullPage: true });
+    await page.screenshot({ path: 'store-assets/mytoolx-qr-popup-capture.png', clip: { x: 0, y: 0, width: 400, height: 530 } });
 
     const downloadPromise = page.waitForEvent('download');
     await page.locator('#downloadQr').click();
