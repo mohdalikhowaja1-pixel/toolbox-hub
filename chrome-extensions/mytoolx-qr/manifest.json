@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "MyToolX QR Code Generator & Scanner",
-  "version": "0.1.0",
-  "description": "Create QR codes from text or the current webpage, and scan QR codes from images. Works locally in your browser.",
+  "version": "0.2.0",
+  "description": "Create, customize, share and scan QR codes locally in your browser.",
   "permissions": [
     "activeTab"
   ],
