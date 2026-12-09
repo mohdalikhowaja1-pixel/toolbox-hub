@@ -2451,3 +2451,10 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 2. Obtain native-speaker review for legal/privacy/financial copy where practical.
 3. Present the exact selective release set for owner approval. Do not merge or publish without explicit approval.
 4. After approval and deployment, verify the live EN/ES/FR URLs, sitemap, canonical and hreflang responses, then monitor Google Search Console and Bing Webmaster indexing.
+
+
+### Final branch housekeeping after verification — 2026-12-09
+- The verified page/source candidate remains commit `dc1b59a0d36afc536e9aa652d52846599c45a3d1`. The static validator and full 168-page browser audit both passed on that source revision.
+- The three project notes were then updated in a documentation-only commit. Temporary push triggers added solely to execute the audit workflows were reverted, restoring the original manual/PR-only workflow triggers. The workflow files are therefore not part of the production diff.
+- Current comparison after cleanup: the audit branch is 0 commits behind `safe-maintenance-audit`, with 33 changed files. Those changes are the intended page/content corrections, validator enhancement and three audit notes. Production and `main` remain unchanged.
+- A subsequent static validation run on the documentation update also passed. A further browser run for the documentation-only update was still in progress at the time of this note; it contains no page/source changes beyond the already browser-tested `dc1b59a0` candidate.

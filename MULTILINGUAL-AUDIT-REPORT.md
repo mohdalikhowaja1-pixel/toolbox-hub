@@ -381,3 +381,9 @@ Current `multilingual-expansion` head after the validator and documentation foll
 
 ### Release gate
 - No production merge or deployment has been made. Next: review the 35-file diff, obtain any final language review, present a selective release set, and wait for explicit owner approval. After an approved release, recheck live routes/sitemap/canonical/hreflang and then monitor Search Console and Bing indexing.
+
+
+### Final branch cleanup — 2026-12-09
+- Final page/source candidate tested: `dc1b59a0d36afc536e9aa652d52846599c45a3d1`. Both static validation and the full 168-page browser audit passed on this source revision.
+- Three audit notes were updated afterward. Temporary push triggers used to launch the audit workflows were reverted, restoring their original manual/pull-request triggers; workflow files are not part of the final production diff.
+- After cleanup, the audit branch is 0 commits behind production and has 33 changed files. Production and `main` remain unchanged. A static validation after the documentation update passed; a further browser run on that documentation-only update was still in progress, with no page-source differences from the tested candidate.
