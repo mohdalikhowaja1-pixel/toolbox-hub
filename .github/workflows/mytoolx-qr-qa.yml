@@ -31,10 +31,11 @@ jobs:
           node --check chrome-extensions/mytoolx-qr/background.js
           node --check chrome-extensions/mytoolx-qr/qrcode.js
           node --check chrome-extensions/mytoolx-qr/jsQR.js
+          node --check tests/extension-smoke.spec.cjs
       - name: Install Playwright
         run: npm install --no-save --package-lock=false @playwright/test
       - name: Install Chromium
-        run: npx playwright install --with-deps chrome
+        run: npx playwright install --with-deps chromium
       - name: Run extension browser smoke test
         run: xvfb-run -a npx playwright test tests/extension-smoke.spec.cjs --reporter=list --workers=1
       - name: Package extension ZIP with manifest at archive root
