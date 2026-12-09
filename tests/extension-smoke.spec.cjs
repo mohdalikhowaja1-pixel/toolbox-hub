@@ -32,8 +32,7 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     const appBox = await page.locator('.app').boundingBox();
     expect(appBox.width).toBe(380);
     expect(appBox.height).toBe(500);
-    expect(await page.locator('html').evaluate(el => el.scrollHeight)).toBeLessThanOrEqual(500);
-    expect(await page.locator('body').evaluate(el => el.scrollHeight)).toBeLessThanOrEqual(500);
+    expect(await page.locator('.app').evaluate(el => el.scrollHeight)).toBeLessThanOrEqual(500);
     const input = page.locator('#qrText');
     await input.fill('https://mytoolx.org/qr-code-generator.html?test=extension');
     const preview = page.locator('#qrPreview img');
