@@ -36,6 +36,16 @@ var QRCode;
 			var byteArray = [];
 			var code = this.data.charCodeAt(i);
 
+			// Combine UTF-16 surrogate pairs so supplementary Unicode characters
+			// (including emoji) are encoded as valid four-byte UTF-8 sequences.
+			if (code >= 0xD800 && code <= 0xDBFF && i + 1 < l) {
+				var lowSurrogate = this.data.charCodeAt(i + 1);
+				if (lowSurrogate >= 0xDC00 && lowSurrogate <= 0xDFFF) {
+					code = ((code - 0xD800) << 10) + (lowSurrogate - 0xDC00) + 0x10000;
+					i++;
+				}
+			}
+
 			if (code > 0x10000) {
 				byteArray[0] = 0xF0 | ((code & 0x1C0000) >>> 18);
 				byteArray[1] = 0x80 | ((code & 0x3F000) >>> 12);
