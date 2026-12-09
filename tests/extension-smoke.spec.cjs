@@ -25,7 +25,7 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     const extensionId = new URL(worker.url()).host;
     const page = await context.newPage();
     const externalRequests = [];
-    page.on('request', request => { if (/^https?:\\/\\//i.test(request.url())) externalRequests.push(request.url()); });
+    page.on('request', request => { const protocol = new URL(request.url()).protocol; if (protocol === 'http:' || protocol === 'https:') externalRequests.push(request.url()); });
     page.on('console', message => console.log('EXTENSION_CONSOLE', message.type(), message.text()));
     page.on('pageerror', error => console.log('EXTENSION_PAGE_ERROR', error.message));
     await page.goto(`chrome-extension://${extensionId}/popup.html`);
