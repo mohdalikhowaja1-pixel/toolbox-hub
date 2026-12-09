@@ -2394,3 +2394,11 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 
 ### Release gate
 - No production deployment or merge is authorized by this audit record. Keep `safe-maintenance-audit` and `main` unchanged until all validation and browser checks pass and Ali explicitly approves the exact release.
+
+
+### Additional localization and accessibility polish — 2026-12-09
+- A separate scan screened 110 Spanish/French pages for common English UI phrases. The candidate words were checked in their actual HTML context; the sampled utility, game, contact, community and premium controls were translated, not English controls left in the UI.
+- Confirmed and corrected localized attribute text on the community and premium pages: Spanish/French community section `aria-label` values and premium bundle image `alt` descriptions.
+- Localized remaining form placeholders: the contact-name example and the “e.g.” prefixes on the Love Calculator name fields in Spanish and French.
+- No event handlers, IDs, calculations, app logic or game mechanics were changed for these attribute/placeholder corrections.
+- The attribute and placeholder review is a targeted pass, not a completed sentence-by-sentence accessibility audit of every page. Continue reviewing `aria-label`, `alt`, `title`, placeholders, image descriptions and translated metadata during the remaining semantic audit.
