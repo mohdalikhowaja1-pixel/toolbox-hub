@@ -367,3 +367,17 @@ Current `multilingual-expansion` head after the validator and documentation foll
 - Localized remaining form placeholders: the contact-name example and the “e.g.” prefixes on the Love Calculator name fields in Spanish and French.
 - No event handlers, IDs, calculations, app logic or game mechanics were changed for these attribute/placeholder corrections.
 - The attribute and placeholder review is a targeted pass, not a completed sentence-by-sentence accessibility audit of every page. Continue reviewing `aria-label`, `alt`, `title`, placeholders, image descriptions and translated metadata during the remaining semantic audit.
+
+
+## Final sitewide parity and browser verification — 2026-12-09
+
+- Final candidate: `multilingual-parity-audit-2026-12` at `dc1b59a0d36afc536e9aa652d52846599c45a3d1`; 52 commits ahead of `safe-maintenance-audit`, 0 behind, 35 changed files. Production and `main` remain unchanged; no merge or deployment.
+- Static validator PASSED on the final source: 168 URLs (56 EN/56 ES/56 FR), 56 structure triplets, 24 blog articles, 258 JSON-LD blocks, 1,848 schema types, 0 short titles and 0 short descriptions. It now compares visible content-block order as well as counts and code/control identities.
+- Full browser audit PASSED on the final source: 18 Playwright tests. Across 168 pages it reported 0 page failures, 0 runtime errors, 0 same-origin resource failures, 0 tested responsive overflows, 0 pages with automated WCAG 2.1 A/AA violations and 0 safe-action click failures. 16 safe actions were exercised with synthetic data; forms were not submitted and external API requests were blocked.
+- Community navigation was checked in the header on all 168 pages; no missing links. The Community page itself is excluded from a self-link requirement.
+- Reviewed headings and SEO metadata across the 56 page families; reviewed the 24 blog article heading sequences. Corrected the Math Sprint translated section headings where they did not match the English section meaning.
+- Corrections in this batch include privacy/terms extension-section alignment, CV Maker copy and invalid markup, Typing Test notice placement and copy, game-language notices, Contact response expectations, Article Outline and Text Summarizer metadata, French JSON terminology, localized accessibility attributes and form placeholders.
+- Limitation: structural and targeted semantic review is complete, but this does not certify native-speaker proofreading of every paragraph. Legal, privacy, financial and high-visibility marketing copy should receive a native-speaker review where practical.
+
+### Release gate
+- No production merge or deployment has been made. Next: review the 35-file diff, obtain any final language review, present a selective release set, and wait for explicit owner approval. After an approved release, recheck live routes/sitemap/canonical/hreflang and then monitor Search Console and Bing indexing.

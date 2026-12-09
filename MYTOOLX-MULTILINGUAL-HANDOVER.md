@@ -2402,3 +2402,52 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Localized remaining form placeholders: the contact-name example and the “e.g.” prefixes on the Love Calculator name fields in Spanish and French.
 - No event handlers, IDs, calculations, app logic or game mechanics were changed for these attribute/placeholder corrections.
 - The attribute and placeholder review is a targeted pass, not a completed sentence-by-sentence accessibility audit of every page. Continue reviewing `aria-label`, `alt`, `title`, placeholders, image descriptions and translated metadata during the remaining semantic audit.
+
+
+## Final multilingual parity verification — 2026-12-09
+
+### Verified branch and release safety
+- Final audited source revision: `dc1b59a0d36afc536e9aa652d52846599c45a3d1` on `multilingual-parity-audit-2026-12`.
+- Compared with production `safe-maintenance-audit`: 52 commits ahead, 0 behind, 35 changed files. The audit branch was created from production commit `59a0611aadf3f23a20d6d8c2b44addef965cef6c`.
+- Production `safe-maintenance-audit` and backup `main` were not changed. No merge, production deployment, publishing-source change, or live release occurred.
+
+### Final static validation — PASSED on the final source revision
+- GitHub Actions run: `48333082447` (multilingual static validation for commit `dc1b59a0`).
+- Sitemap XML is well formed; 168 sitemap URLs are present: 56 English, 56 Spanish and 56 French.
+- All 56 EN/ES/FR page triplets passed identifier, named-control, heading hierarchy, visible content-block count and content-block order checks.
+- 24 blog article families; 258 JSON-LD blocks; 1,848 schema types; 0 short titles; 0 short descriptions.
+- The validator also checks sitemap hreflang, HTML hreflang, canonical URLs, Open Graph/Twitter canonical URLs, local same-origin targets, inline/local JavaScript syntax, JSON-LD structure, page language, one H1, language-switcher assets and header anchors.
+
+### Final full browser audit — PASSED on the final source revision
+- GitHub Actions run: `48333082384`, commit `dc1b59a0`.
+- 18 Playwright tests passed.
+- Full sitemap browser scan covered all 168 pages (56 per language): 0 page failures, 0 uncaught runtime errors, 0 failed same-origin resources, 0 responsive overflow failures at tested widths, 0 pages with automated WCAG 2.1 A/AA violations, and 0 safe-action click failures.
+- 16 safe primary actions were exercised using synthetic inputs; forms were not submitted and external API requests were blocked by the test harness.
+- The smoke suite also checks language switching, CV Maker preview/print/PDF behavior, theme persistence, GA4 exclusion on localhost, and Spanish heading rules.
+
+### Shared navigation and editorial checks
+- Checked Community navigation in the header of all 56 English pages and all 112 localized pages. No missing Community links were found; the Community page itself is intentionally not required to link to itself.
+- Reviewed heading sequences across the 24 blog article families and the main tool/legal page groups. Corrected the Math Sprint article headings in Spanish and French where the translated headings described faster decisions rather than the English section on everyday estimates.
+- Reviewed title and meta description triplets for all 56 page families. The static validator confirms one title and description per page, title length at most 70 characters, description length at most 170 characters, canonical and hreflang consistency, and localized page language.
+
+### Corrections completed in this audit batch
+- Privacy Policy: removed the duplicate English extension disclosure and aligned the QR extension disclosure as Section 6 across all three languages; aligned Contact as Section 7.
+- Terms of Service: added the missing localized QR extension terms section and aligned it as Section 7, with Contact as Section 8 in all languages; aligned the introductory scope and metadata to mention the browser extension.
+- CV Maker: aligned translated resume guidance with English, corrected the Spanish/French structured copy, and removed invalid nested paragraph wrappers from all three files.
+- Typing Test: aligned the English practice-language notice with Spanish/French and placed it immediately after the H1 in all three versions. Corrected translated explanatory claims to match English meaning.
+- Word Scramble and WordStorm: aligned English notices explaining that the game content uses English word lists/phrases.
+- Contact: corrected Spanish/French response-time promises to match the English statement that messages are reviewed personally and replies are sent when available.
+- Article Outline: clarified the template-based/no-live-AI limitation in English metadata and aligned localized Open Graph/Twitter title and description values.
+- Text Summarizer article: removed unsupported privacy/time-saving claims from Spanish/French metadata and aligned the descriptions with English.
+- French JSON Formatter: corrected the term for single quotation marks to `guillemets simples` rather than `apostrophes`.
+- Community and Premium: localized remaining Spanish/French accessibility labels and image descriptions; localized Contact and Love Calculator placeholders.
+- Multilingual validator: added visible content-block order parity in addition to structure counts and code/control identity checks. It caught the misplaced Typing Test notice before it was corrected.
+
+### Remaining editorial limitation
+- The automated and targeted manual review establishes structural parity, metadata consistency, navigation parity and successful browser behavior. It is not a certified sentence-by-sentence native-speaker proofread of every paragraph on all 168 pages. Native-speaker review is still recommended for legal, privacy, financial and high-visibility marketing copy before a major public multilingual promotion.
+
+### Next steps
+1. Review the 35-file diff against `safe-maintenance-audit` and retain only the intended parity corrections, validator changes and audit notes.
+2. Obtain native-speaker review for legal/privacy/financial copy where practical.
+3. Present the exact selective release set for owner approval. Do not merge or publish without explicit approval.
+4. After approval and deployment, verify the live EN/ES/FR URLs, sitemap, canonical and hreflang responses, then monitor Google Search Console and Bing Webmaster indexing.
