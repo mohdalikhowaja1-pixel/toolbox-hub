@@ -11,6 +11,7 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
   let context;
   try {
     context = await chromium.launchPersistentContext(userDataDir, {
+      channel: 'chrome',
       headless: false,
       args: [
         '--no-sandbox',
@@ -23,6 +24,8 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     if (!worker) worker = await context.waitForEvent('serviceworker', { timeout: 20000 });
     const extensionId = new URL(worker.url()).host;
     const page = await context.newPage();
+    const externalRequests = [];
+    page.on('request', request => { if (/^https?:\\/\\//i.test(request.url())) externalRequests.push(request.url()); });
     page.on('console', message => console.log('EXTENSION_CONSOLE', message.type(), message.text()));
     page.on('pageerror', error => console.log('EXTENSION_PAGE_ERROR', error.message));
     await page.goto(`chrome-extension://${extensionId}/popup.html`);
@@ -50,6 +53,8 @@ test('MyToolX QR extension generates and scans QR images locally', async () => {
     );
     await expect(page.locator('#openDecoded')).toBeVisible();
     await expect(page.locator('#scanStatus')).toContainText('decoded successfully');
+    expect(context.pages()).toHaveLength(2); // The extension must not auto-open the decoded URL.
+    expect(externalRequests).toEqual([]); // All QR work and libraries stay local.
 
     const unicodeText = 'MyToolX QR — café — مرحبا — 🚀';
     await page.locator('#generateTab').click();
