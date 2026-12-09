@@ -159,6 +159,7 @@ function compareTriplet(relative) {
     const count = re => [...root.matchAll(re)].length;
     return {
       headingLevels: sequence(root, /<h([1-6])\b[^>]*>/gi).join(','),
+      blockOrder: [...root.matchAll(/<(h[1-6]|p|ul|ol|table|tr|section|article|form|input|select|textarea|button)\b/gi)].map(match => match[1].toLowerCase()).join(','),
       paragraphs: count(/<p\b/gi),
       unorderedLists: count(/<ul\b/gi),
       orderedLists: count(/<ol\b/gi),
