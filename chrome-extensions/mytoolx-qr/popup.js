@@ -206,9 +206,11 @@ async function scanFile(file) {
       return;
     }
 
-    $("decodedText").value = result.data;
+    // qrcodejs marks UTF-8 payloads with a BOM; omit that transport marker from the displayed text.
+    const decodedText = result.data.charCodeAt(0) === 0xFEFF ? result.data.slice(1) : result.data;
+    $("decodedText").value = decodedText;
     $("scanResult").classList.remove("hidden");
-    if (isWebUrl(result.data)) $("openDecoded").classList.remove("hidden");
+    if (isWebUrl(decodedText)) $("openDecoded").classList.remove("hidden");
     setScanStatus("QR code decoded successfully. Review the result before opening any link.");
   } catch (error) {
     setScanStatus(error.message || "The image could not be scanned.", true);
