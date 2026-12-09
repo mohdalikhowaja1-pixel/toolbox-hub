@@ -176,8 +176,9 @@ function loadImage(file) {
 }
 
 async function scanFile(file) {
-  if (!file || !file.type.startsWith("image/")) {
-    setScanStatus("Please choose a valid image file.", true);
+  const supportedTypes = ["image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp"];
+  if (!file || !supportedTypes.includes(file.type)) {
+    setScanStatus("Please choose a PNG, JPG, GIF, WebP or BMP image.", true);
     return;
   }
   if (file.size > 15 * 1024 * 1024) {
@@ -190,6 +191,10 @@ async function scanFile(file) {
 
   try {
     const image = await loadImage(file);
+    if (image.naturalWidth * image.naturalHeight > 40000000) {
+      setScanStatus("This image has too many pixels to scan safely. Please resize it and try again.", true);
+      return;
+    }
     const scale = Math.min(1, 1800 / Math.max(image.naturalWidth, image.naturalHeight));
     const width = Math.max(1, Math.round(image.naturalWidth * scale));
     const height = Math.max(1, Math.round(image.naturalHeight * scale));
@@ -197,6 +202,8 @@ async function scanFile(file) {
     canvas.width = width;
     canvas.height = height;
     const context = canvas.getContext("2d", { willReadFrequently: true });
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, width, height);
     context.drawImage(image, 0, 0, width, height);
     const pixels = context.getImageData(0, 0, width, height);
     const result = jsQR(pixels.data, width, height, { inversionAttempts: "attemptBoth" });
