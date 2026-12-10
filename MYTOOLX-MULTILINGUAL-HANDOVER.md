@@ -2364,3 +2364,55 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Copy describes the published extension's supported functions: generating a QR code for the current page, creating/customizing QR codes, and scanning QR images. The extension is described as free and locally processed, consistent with its approved listing.
 - No global promotional banner, homepage redesign, QR generation/scanning logic, extension package, privacy policy or unrelated page was changed.
 - Changes are isolated on `chrome-web-store-promotion-2026-12`, based on `safe-maintenance-audit`. They have not been merged or deployed. Production remains unchanged pending Ali's approval.
+
+
+## Continuity checkpoint — 10 December 2026 (current session)
+
+### Source control and safety
+- Current publishing-safe branch checked: `safe-maintenance-audit`, head at start of this checkpoint: `620e84cc1db7a9209a9411a5fde3c0fe85db8c9d`.
+- Repository: `mohdalikhowaja1-pixel/toolbox-hub`; production site: https://mytoolx.org.
+- No application source, styles, scripts, workflows, branch refs, production pages, GitHub Pages settings, or main branch were changed during this session.
+- No source-code commit, merge, deployment, workflow dispatch, or production action was performed during the current SEO metadata audit.
+- Owner's standing requirement remains: never merge/deploy or change publishing source/main without explicit approval; preserve existing design, app/game logic, IDs, handlers, API payloads and privacy wording; no third-party account access.
+
+### Chrome Web Store promotion — live visual check completed
+- Chrome Web Store listing is published: MyToolX QR Code Generator & Scanner; listing URL: https://chrome.google.com/webstore/detail/hbhdhomkknbobejohcacmlohkhcfhphj.
+- Promotion branch: `chrome-web-store-promotion-2026-12`.
+- Read-only comparison established that the six relevant page files are byte-for-byte identical between that branch and `safe-maintenance-audit`: English/Spanish/French QR Code Generator and English/Spanish/French QR Guide (`blog-qr-codes.html` equivalents).
+- The branch history is divergent (promotion branch was reported 13 commits ahead and 1 behind at comparison time). Do not merge the whole branch; the relevant six-file content is already present on the safe branch.
+- Owner manually confirmed all three live QR Generator extension cards are present. Earlier manual live checks also confirmed all three QR Guide pages are accessible and correct. This visual verification is complete; do not repeat unless a regression is reported.
+- The cards are localized, non-blocking and contextual; no global popup/banner was added. The listing is published. No merge/deploy was needed in this session.
+
+### Privacy deployment verification
+- Owner manually confirmed HTTP 200 for all three live privacy routes: `/privacy.html`, `/es/privacy.html`, `/fr/privacy.html`.
+- Privacy-page live status check is complete for these six language routes (three privacy pages and three QR guides); no need to repeat without a reported issue.
+- Privacy requirements remain: Grammar & Spelling Checker sends text to LanguageTool; optional AI functionality may use an AI service; community submissions, campaign entries, analytics and advertising are not purely local. Campaign records should be retained until all prizes have been delivered; digital prizes are emailed within 30 days.
+
+### GA4 internal traffic — paused at owner's request
+- Property/stream: MyToolX Web; Measurement ID `G-W8KM3G3BYL`; stream ID `16210675191`; site `https://mytoolx.org`.
+- Internal rule saved: `MyToolX Internal Traffic`; parameter `traffic_type=internal`; IP conditions include IPv4 `153.117.119.9` and the IPv6 address supplied by the owner on 10 Dec 2026; filter operation Exclude; filter state Testing.
+- Browser Network inspection showed a GA4 `page_view` request to the correct measurement ID. Realtime later showed 1 active user in the last 30 minutes and 14 views across nine paths. Owner confirmed the earlier collection warning disappeared and Realtime activity was present.
+- Explore test dimension `Test data filter name` continued to show `(not set)` for the inspected events. Successful internal-traffic classification has therefore NOT been proven.
+- Owner explicitly asked to leave GA4 and move on. Do not change tag code, create duplicate tags, alter IP rules, or activate the filter. Leave it in Testing until the owner explicitly resumes this work.
+
+### SEO metadata audit — current status and important correction
+- User approved a read-only metadata audit on 10 Dec 2026.
+- Confirmed sitemap source on `safe-maintenance-audit`: 168 URLs (56 EN, 56 ES, 56 FR). Sitemap blob SHA at audit time: `3016d12dc0764649268bf34da09adb8b0f743851`.
+- The current branch head at audit time was `620e84cc1db7a9209a9411a5fde3c0fe85db8c9d`.
+- An attempt to fetch and inspect all page metadata through the connected GitHub tool was interrupted by its per-execution tool-call limit. No complete page-by-page inventory was produced and no title/description count from this attempt is authoritative.
+- IMPORTANT: Do not assume the previously quoted 11 overlength titles and 49 overlength descriptions are still current. An older release-candidate handover (not the current safe branch) documents a later candidate sweep that found 5 overlength titles and 26 overlength descriptions and says they were corrected on that candidate. The candidate branch is not interchangeable with `safe-maintenance-audit`; its changes must not be assumed present or merged wholesale.
+- Therefore the exact current safe-branch overlength list remains UNVERIFIED. Next session should resume from this checkpoint, fetch current safe-branch HTML in controlled batches (avoid the connector call limit), measure title and description lengths consistently, compare duplicate metadata, and output exact URLs/text/lengths before proposing edits.
+- Do not modify metadata until the current inventory is complete and the owner has reviewed the proposed corrections. Work only on a separate, appropriately based working branch after confirming its base and divergence.
+
+### Previously completed multilingual work — preserve and do not restart
+- Historical static/source audit recorded 168 sitemap URLs (56 per language), canonical/hreflang/language checks, 24 blog article families, JSON-LD checks, and structural parity sampling. Some later candidate notes record full 168-page source-level checks and a successful full Playwright run on a specific PR candidate; those results are candidate/commit-specific, not automatic certification of the current branch head.
+- A historical candidate CI run recorded validator success for 168 URLs, 24 blog articles, 56 identifier triplets, 258 JSON-LD blocks and 1,848 schema types, and 18/18 Playwright tests. Do not rerun the full suite without a source change or specific regression; first verify whether the tested commit is an ancestor of the current publishing branch.
+- Known historic localized issue: unwanted Spanish opening question mark before headings was removed across 31 pages on a release candidate and rechecked with zero remaining occurrences there. Confirm current safe-branch inheritance only if this issue is revisited.
+- Native-speaker proofreading, page-family runtime checks, live indexing/HTTP checks, and some structured-data/FAQ parity checks remain separate scopes; do not claim all are complete based solely on source-level checks.
+- Earlier GSC / Bing status and remaining tasks are recorded in this file and the audit report. Reuse those checkpoints rather than restarting audits.
+
+### Next approved work item
+1. Resume the exact current-branch metadata inventory on `safe-maintenance-audit` only.
+2. Report verified exceptions and duplicates with URLs, current values and character counts.
+3. Propose concise EN/ES/FR alternatives that preserve search intent and localization.
+4. Make no source edits, commits, merge or deployment until the owner reviews and approves the proposed corrections.
