@@ -2354,3 +2354,13 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 2. Inspect inline scripts for logic drift, especially PDF generation, game state and API-backed tools.
 3. Complete browser-based app, mobile, theme, accessibility and console/network checks using the local HTTP preview.
 4. Recheck production URLs before release; no production action is authorized without Ali's explicit approval.
+
+
+## Chrome Web Store launch integration — 2026-12-10
+
+- Added a localized, prominent but non-blocking Chrome Web Store installation card immediately below the QR generator on the English, Spanish and French QR Code Generator pages.
+- Added a contextual extension installation callout to the English, Spanish and French static QR code guides so readers can discover the browser extension while learning about QR codes.
+- All six calls to action link directly to the public MyToolX QR Code Generator & Scanner listing: https://chrome.google.com/webstore/detail/hbhdhomkknbobejohcacmlohkhcfhphj
+- Copy describes the published extension's supported functions: generating a QR code for the current page, creating/customizing QR codes, and scanning QR images. The extension is described as free and locally processed, consistent with its approved listing.
+- No global promotional banner, homepage redesign, QR generation/scanning logic, extension package, privacy policy or unrelated page was changed.
+- Changes are isolated on `chrome-web-store-promotion-2026-12`, based on `safe-maintenance-audit`. They have not been merged or deployed. Production remains unchanged pending Ali's approval.
