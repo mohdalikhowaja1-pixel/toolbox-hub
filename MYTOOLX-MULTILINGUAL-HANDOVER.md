@@ -2554,3 +2554,17 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Current draft sitemap still contains 168 unique URLs.
 - Accurate recent lastmod distribution after the privacy and blog-index copy corrections: 31 URLs dated 2026-12-11, 4 dated 2026-12-10, 3 dated 2026-12-09 and 1 dated 2026-12-08 (39 recently changed URLs total).
 - The remaining dates were not mass-refreshed; only meaningful page changes were reflected.
+
+
+### Full browser audit result — successful tested revision
+- Full workflow run: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/48779219620.
+- Tested commit: \`16ab7abad401f1e072abea55a8335713e3ac589d\`.
+- Result: 21/21 Playwright tests passed in 3.8 minutes.
+- The run included all 168-page browser scans, the new calculator and browser-only utility interaction tests, the FAQ parity audit, internal-link audit, metadata audit and live indexability check.
+- SEO metadata result on that tested revision: 168 pages, 56 per language, zero duplicate title groups, zero duplicate description groups, zero editorial length warnings, zero hard errors.
+- FAQ result: 69 pages with FAQPage markup, 23 FAQ-enabled triplets, all localized question counts matched.
+- Internal links: 7,419 checked, zero language-crossing errors, zero unlabeled links and zero orphan URLs.
+- Live indexability: 168/168 pages HTTP 200, sitemap 200, robots.txt 200, zero errors.
+- Full browser result: zero page failures, runtime errors, local resource failures, responsive overflows or accessibility violations. 32 safe primary actions were recognized and tested (11 EN, 9 ES, 12 FR), with zero click failures.
+- Follow-up workflow on commit \`cb2115d4f489a8e802f4f92d73d727fb08a19a95\` has also passed static validation and live indexability; its full browser step was still running at this checkpoint. Subsequent changes since the 21/21 tested revision are limited to French privacy title localization, localized blog-index copy, accurate sitemap lastmod updates and handover documentation; no application logic was changed.
+- Latest documentation checkpoint commit: \`0bb429812147d39cba249fee74fad2638933f0c4\`. The code/test snapshot with 21/21 passing remains \`16ab7abad401f1e072abea55a8335713e3ac589d\`.
