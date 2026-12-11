@@ -2416,3 +2416,49 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 2. Report verified exceptions and duplicates with URLs, current values and character counts.
 3. Propose concise EN/ES/FR alternatives that preserve search intent and localization.
 4. Make no source edits, commits, merge or deployment until the owner reviews and approves the proposed corrections.
+
+
+## Full SEO, live indexability and browser audit — 11 December 2026
+
+### Exact source-control state
+- Working branch: `seo-audit-remediation-2026-12`.
+- Draft PR: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/15.
+- PR base: `safe-maintenance-audit`, base SHA `b03bb7190de0e5f9509d131fad4f146a4e9b5b35`.
+- At the time of the audit, head SHA: `1da32d3a9c6064f12aceac97f453d6dfc98cbd4d`.
+- Publishing branch `safe-maintenance-audit` was rechecked and remained at `b03bb7190de0e5f9509d131fad4f146a4e9b5b35`.
+- PR #15 is open and draft, not merged. No production deployment, main-branch change, publishing-source change, or Google account change was made.
+- PR contains QA-only additions: `scripts/audit-seo-metadata.js`, `scripts/audit-live-indexability.js`, and the workflow invocation in `.github/workflows/full-browser-audit.yml`. No user-facing page, style, app/game logic, privacy copy, analytics tag, sitemap or production setting was modified.
+
+### CI run completed successfully
+- Workflow run: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/48757882422.
+- Exact tested head: `1da32d3a9c6064f12aceac97f453d6dfc98cbd4d`.
+- Result: success. All 18 Playwright tests passed.
+- Static multilingual inventory: 168 pages, 56 EN + 56 ES + 56 FR.
+- SEO metadata audit: zero duplicate title groups, zero duplicate description groups, zero hard errors. Exactly one non-empty title and description per page; canonical, Open Graph URL, Twitter URL, HTML language and four hreflang destinations passed.
+- Editorial-only warnings: 25 items (16 titles above 60 characters; 9 descriptions above 160 characters). The audit's hard guardrails are 70 title characters and 170 description characters. These are editorial review thresholds, not Google ranking rules. Do not shorten automatically; preserve query intent and natural Spanish/French.
+- Live production audit: sitemap HTTP 200, 168 unique URLs, all 168 pages returned HTTP 200, robots.txt HTTP 200, zero live audit errors. Each page passed the tested canonical, HTML language, hreflang and noindex checks.
+- Full browser audit across all 168 sitemap pages: zero page failures, zero uncaught runtime errors, zero local resource failures, zero horizontal overflow at 320, 375, 768 and 1440 pixel widths, zero WCAG 2.1 A/AA violations in light/dark scans, and zero safe-action click failures.
+- Existing regression checks also passed for GA4 host gating, language switcher destinations, CV Maker preview/print controls, theme persistence, unwanted Spanish opening question marks, localized CV Maker schema text, QR action readiness, Spanish social metadata and typing-test timer behavior.
+- Interaction coverage limitation: the audit recognized and clicked a safe primary action on 16 pages. Its action-label matcher currently uses English verbs, so it did not recognize candidate actions on 152 pages, many of which are Spanish/French pages or static content. This is NOT a recorded click failure, but it means this run does not prove every translated tool's primary action works. Expand the matcher with Spanish/French labels and/or explicit per-tool selectors before claiming complete interaction coverage.
+
+### Structured data coverage boundary
+- Existing `scripts/validate-multilingual.js` validates several Schema.org types and general JSON-LD structure, but the current validator does not contain explicit `FAQPage`, `Question` or `acceptedAnswer` validation/parity checks.
+- FAQ structured-data parity across EN/ES/FR remains outstanding and must be audited separately. Do not claim FAQ parity passed.
+- Search Console sitemap submission, URL inspection and Google indexing status were not checked in this run because the owner does not authorize third-party access to Google accounts. Keep these as owner-side checks.
+
+### Do not repeat
+- Do not repeat the 168-page live HTTP/indexability check, the metadata uniqueness/canonical/hreflang inventory, or the full browser run for the exact tested source snapshot unless the source changes or a regression is reported.
+- Do not restart the privacy deployment verification, Chrome Web Store promotion verification or GA4 setup; their prior checkpoints remain above.
+- Keep GA4 internal traffic filter in Testing; do not activate or modify it without explicit owner instruction.
+
+### Remaining work, in priority order
+1. Improve the browser audit's Spanish/French action detection and add explicit safe interactions for tool pages; rerun only after this test change.
+2. Add explicit FAQPage/Question/acceptedAnswer structured-data checks and compare equivalent FAQ coverage across the three locales.
+3. Review the 25 editorial metadata candidates in context. Keep the existing copy if it better preserves intent; only change proven weak or overly long snippets.
+4. Complete native-level proofreading of the 112 translated pages and page-family copy, especially guides and tool interfaces. Automated tests do not certify linguistic quality.
+5. Continue semantic internal-link and keyword ownership/cannibalization review.
+6. Owner-side: inspect GSC sitemap processing, URL indexing and excluded-page reasons after confirming the intended live release. No GSC access was performed here.
+7. Do not merge or deploy PR #15 or change `safe-maintenance-audit` / `main` without explicit owner approval.
+
+### Resume point
+- Start by checking PR #15 and its latest Actions run, then continue from the remaining-work list above. Use the latest handover and exact branch state; do not repeat completed checks.
