@@ -2615,3 +2615,4 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Search Console indexing remains an owner-side task. Inspect the listed Spanish/French priority URLs and record the actual Google Index status and exclusion reason; HTTP 200 is not proof of indexing.
 - The three live privacy title tags still differ from the updated draft titles until an approved deployment.
 - Keep PR #15 draft and unmerged. Do not merge or deploy without explicit owner approval.
+- Additional French blog terminology cleanup: replaced remaining “résumeur” labels and phrases with natural “outil de résumé” wording in `fr/blog-text-summarizer.html`.
