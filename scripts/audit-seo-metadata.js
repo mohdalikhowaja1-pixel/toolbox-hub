@@ -135,8 +135,8 @@ for (const field of ['title', 'description']) {
     if (files.length > 1) duplicates[field === 'title' ? 'titles' : 'descriptions'].push({ value: key.split('|').slice(1).join('|'), language: key.split('|')[0], files });
   }
 }
-for (const item of duplicates.titles) warnings.push({ type: 'duplicate-title', ...item });
-for (const item of duplicates.descriptions) warnings.push({ type: 'duplicate-description', ...item });
+for (const item of duplicates.titles) errors.push('Duplicate title in ' + item.language + ': ' + item.files.join(', ') + ' (' + item.value + ')');
+for (const item of duplicates.descriptions) errors.push('Duplicate description in ' + item.language + ': ' + item.files.join(', ') + ' (' + item.value + ')');
 
 console.log('MYTOOLX_SEO_METADATA_AUDIT ' + JSON.stringify({
   pages: records.length,
