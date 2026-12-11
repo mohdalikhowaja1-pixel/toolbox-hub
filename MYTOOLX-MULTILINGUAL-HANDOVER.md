@@ -2540,3 +2540,17 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - The three Terms page titles match the safe branch. This indicates a privacy-page title metadata deployment mismatch, not a missing live route or missing core privacy body disclosure. The live pages still return content; no production edit was made.
 - The draft PR further refines the three privacy titles. After an approved merge/deployment, re-fetch these three live pages, verify their title tags, then inspect/request recrawling in Search Console if appropriate.
 - Added the three privacy URLs to the post-release section of \`INDEXING-PRIORITY-2026-12.md\`. Do not request indexing for draft-only metadata changes before they are live.
+
+
+### Complete localized title and heading sweep — 11 December 2026
+- Reviewed live title metadata and visible H1/H2/H3 headings for all 56 Spanish page families and all 56 French page families (112 localized URLs), including all 24 guide/article families and all core tool, campaign, policy, community and navigation pages.
+- No widespread English-only heading/title leakage was found. Technical names and product terms such as JSON, Base64, PDF, QR, AI, WPM, NLP, WordStorm and ChatGPT were retained where appropriate.
+- Confirmed that the Spanish headings continue to avoid the unwanted inverted opening question mark, per the owner's explicit preference. Do not reintroduce it as part of generic Spanish grammar normalization.
+- Clear copy defects corrected on the draft branch include the English “Text & Word Counter” label on Spanish/French Fee Calculator pages, awkward homepage CV Maker and freelance-fee card wording, Spanish CV Maker “en línea” wording, and unnatural Spanish/French blog-index phrasing for the space-themed typing game.
+- The French privacy title was localized on the draft branch. The live privacy title mismatch is separately recorded above.
+- This sweep covers titles and headings plus selected full-page text samples. It is not a paragraph-by-paragraph native-speaker certification of all 112 pages; that final linguistic pass remains open.
+
+### Latest sitemap lastmod inventory
+- Current draft sitemap still contains 168 unique URLs.
+- Accurate recent lastmod distribution after the privacy and blog-index copy corrections: 31 URLs dated 2026-12-11, 4 dated 2026-12-10, 3 dated 2026-12-09 and 1 dated 2026-12-08 (39 recently changed URLs total).
+- The remaining dates were not mass-refreshed; only meaningful page changes were reflected.
