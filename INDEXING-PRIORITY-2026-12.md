@@ -59,6 +59,16 @@ Submit or inspect these after the core pages, especially when their related tool
 
 Google's own guidance recommends URL Inspection for a small number of URLs and sitemap submission for larger sets. Requests do not guarantee indexing, and the daily inspection/request quota is property-specific.
 
+## Compliance and policy pages after approved deployment
+
+These are not popularity targets, but they deserve URL Inspection after the privacy-title updates are deployed:
+
+- https://mytoolx.org/privacy.html
+- https://mytoolx.org/es/privacy.html
+- https://mytoolx.org/fr/privacy.html
+
+The current live privacy-page bodies contain the LanguageTool disclosure, optional AI processing, community/campaign data handling, analytics and advertising information, and the campaign prize-delivery timing. However, the live title tags do not currently match the safe publishing branch's updated titles. Inspect these pages again after the approved release before requesting recrawling.
+
 ## Bing and other participating engines
 
 - Use Bing Webmaster Tools URL Submission for manual Bing submissions.
