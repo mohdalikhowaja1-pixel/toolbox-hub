@@ -2568,3 +2568,13 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - Full browser result: zero page failures, runtime errors, local resource failures, responsive overflows or accessibility violations. 32 safe primary actions were recognized and tested (11 EN, 9 ES, 12 FR), with zero click failures.
 - Follow-up workflow on commit \`cb2115d4f489a8e802f4f92d73d727fb08a19a95\` has also passed static validation and live indexability; its full browser step was still running at this checkpoint. Subsequent changes since the 21/21 tested revision are limited to French privacy title localization, localized blog-index copy, accurate sitemap lastmod updates and handover documentation; no application logic was changed.
 - Latest documentation checkpoint commit: \`0bb429812147d39cba249fee74fad2638933f0c4\`. The code/test snapshot with 21/21 passing remains \`16ab7abad401f1e072abea55a8335713e3ac589d\`.
+
+
+## Additional localized navigation copy audit — 11 December 2026
+
+- Rechecked the Spanish and French QR Generator, Grammar Checker, CV Maker, JSON Formatter, Password Generator, Unit Converter, Fee Calculator, Loan EMI, SIP Calculator and AI Bio Generator pages on the draft branch.
+- Found the English footer/popular-tools link label “Grammar Checker” repeated on the reviewed Spanish and French QR Generator, JSON Formatter, Password Generator, Unit Converter and SIP Calculator pages. Localized the label to “Corrector gramatical” in Spanish and “Correcteur grammatical” in French on those eight reviewed pages.
+- The edits are limited to link text; href destinations, layout, application logic, IDs, event handlers and external-service behavior were not changed.
+- Reviewed key headings, metadata and representative explanatory paragraphs on the same localized page families. The sampled financial calculator copy clearly states USD-only payment fees and that the selected currency applies only to contract income; SIP copy correctly frames returns as estimates rather than guarantees; AI Bio Generator copy clearly states that it uses editable templates and does not connect to a live AI model.
+- This is a focused sample, not a complete audit of all 112 localized pages. Continue searching other page families for English navigation leakage and complete paragraph-level proofreading in batches.
+- Current branch head after these eight label corrections: `0fb61a748e22d0ad6b9fa89065782d19bd9dc713`. The new full-browser and local-analytics workflow checks for this head must be confirmed before treating these edits as validated. PR #15 remains draft/open/unmerged; `safe-maintenance-audit` and `main` remain unchanged.
