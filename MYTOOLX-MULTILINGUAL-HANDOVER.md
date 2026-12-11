@@ -2538,7 +2538,7 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
   - Spanish live title is “Política de privacidad de MyToolX | Datos y cookies”, while the safe branch has a different title.
   - French live title is “Politique de confidentialité | MyToolX Data Privacy, Cookies & Data Protection”, while the safe branch title is “Confidentialité MyToolX : données et cookies”.
 - The three Terms page titles match the safe branch. This indicates a privacy-page title metadata deployment mismatch, not a missing live route or missing core privacy body disclosure. The live pages still return content; no production edit was made.
-- The draft PR further refines the three privacy titles. After an approved merge/deployment, re-fetch these three live pages, verify their title tags, then inspect/request recrawling in Search Console if appropriate.
+- The draft PR further refines the Spanish and French privacy titles. The English title on the safe publishing branch also differs from the live title, but was not changed in this PR. The live title discrepancy could reflect deployment-source drift or caching; do not assume which without checking the publishing configuration. After an approved release, re-fetch all three live pages, verify their title tags, then inspect/request recrawling in Search Console if appropriate.
 - Added the three privacy URLs to the post-release section of \`INDEXING-PRIORITY-2026-12.md\`. Do not request indexing for draft-only metadata changes before they are live.
 
 
