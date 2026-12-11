@@ -2529,3 +2529,14 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 3. Continue native-level proofreading of the remaining localized page families; do not claim all 112 translated pages are certified from the 40-route sample.
 4. Review Search Console indexing statuses with the owner: indexed, discovered-not-indexed, crawled-not-indexed, blocked/noindex, duplicate/canonical selection and sitemap discovery.
 5. Keep all changes on this PR until the owner explicitly approves merge/deployment. No production or main-branch action is authorized.
+
+
+### Live privacy title deployment cross-check — 11 December 2026
+- Re-read all three live privacy pages and confirmed their body copy includes the key disclosures: LanguageTool processing, optional AI processing, community submissions, campaign entries, analytics, advertising and the campaign prize-delivery timing.
+- Compared live HTML title metadata with the safe publishing branch:
+  - English live title is still “Privacy Policy | MyToolX Data Privacy, Cookies & Data Protection”, while the safe branch title is “MyToolX Privacy Policy | Data, Cookies & Analytics”.
+  - Spanish live title is “Política de privacidad de MyToolX | Datos y cookies”, while the safe branch has a different title.
+  - French live title is “Politique de confidentialité | MyToolX Data Privacy, Cookies & Data Protection”, while the safe branch title is “Confidentialité MyToolX : données et cookies”.
+- The three Terms page titles match the safe branch. This indicates a privacy-page title metadata deployment mismatch, not a missing live route or missing core privacy body disclosure. The live pages still return content; no production edit was made.
+- The draft PR further refines the three privacy titles. After an approved merge/deployment, re-fetch these three live pages, verify their title tags, then inspect/request recrawling in Search Console if appropriate.
+- Added the three privacy URLs to the post-release section of \`INDEXING-PRIORITY-2026-12.md\`. Do not request indexing for draft-only metadata changes before they are live.
