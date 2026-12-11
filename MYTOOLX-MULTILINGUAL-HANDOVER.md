@@ -2592,3 +2592,26 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - The preceding full browser audit for code commit `872afe0363af15610066cd6012f4876d3194b02a` completed successfully: all workflow steps passed, including the browser regression/full-site audit. Run: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/48789139270.
 - Google Search Console indexing status remains owner-only: no Google account was accessed. The owner must inspect the remaining priority URLs in URL Inspection and provide the indexed/not-indexed outcomes if a status-based triage is needed. HTTP 200 and valid canonicals do not prove indexing.
 - Full paragraph-by-paragraph native-speaker proofreading of all 112 localized URLs remains unverified. The existing 112-page title/heading sweep and focused content samples are complete, along with the 20-page navigation-label audit and Spanish/French blog submission dropdown review. Do not claim full native-speaker certification.
+
+## Multilingual editorial continuation — 11 December 2026
+
+### Scope reviewed
+- Completed an additional editorial pass across all 56 Spanish and 56 French page families (112 localized URLs).
+- Reviewed page titles and descriptions, H1/H2/H3 headings, primary interface labels and actions, and representative main-content paragraphs and FAQs.
+- This is a broad editorial and consistency pass, not a sentence-by-sentence native-speaker certification of every paragraph. Do not describe the remaining body copy as fully certified.
+
+### Corrections committed on this branch
+- Spanish and French CV Maker: removed a repeated sentence in the skills guidance while preserving the original ATS caveat.
+- French privacy page: localized the remaining English analytics list label to “Statistiques :”.
+- French SIP calculator: corrected French spacing before colons in result descriptions.
+- French JSON Formatter page and JSON guide: replaced the awkward literal “Formateur JSON” wording with “Outil de formatage JSON”.
+- French text summarizer and its guide: replaced the uncommon “résumeur” wording with “outil de résumé” and corrected agreement in “la première et la dernière phrase”.
+- French SIP investing guide: corrected the sentence structure around “investissement programmé à coût moyen”.
+- No calculator formulas, tool behavior, IDs, handlers, APIs, styling, privacy disclosures or structured-data logic were intentionally changed in these copy edits.
+
+### Validation and release boundary
+- These edits are committed to `seo-audit-remediation-2026-12`, not the live publishing branch.
+- Full browser audit and GA4 localhost-exclusion regression have been triggered for the latest code revision; check the Actions results before release sign-off.
+- Search Console indexing remains an owner-side task. Inspect the listed Spanish/French priority URLs and record the actual Google Index status and exclusion reason; HTTP 200 is not proof of indexing.
+- The three live privacy title tags still differ from the updated draft titles until an approved deployment.
+- Keep PR #15 draft and unmerged. Do not merge or deploy without explicit owner approval.
