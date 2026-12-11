@@ -14,11 +14,11 @@ function langOf(pathname) {
 function fileOf(pathname) {
   if (pathname === '/') return 'index.html';
   if (pathname === '/es/' || pathname === '/fr/') return pathname.slice(1) + 'index.html';
-  return pathname.replace(/^\\//, '');
+  return pathname.replace(/^\//, '');
 }
 function relativeOf(pathname) {
   if (pathname === '/' || pathname === '/es/' || pathname === '/fr/') return 'index.html';
-  return pathname.replace(/^\\/(?:es|fr)\\//, '');
+  return pathname.replace(/^\/(?:es|fr)\//, '');
 }
 function typesOf(node) {
   const value = node && node['@type'];
@@ -31,10 +31,10 @@ function walk(node, visit) {
   Object.values(node).forEach(value => walk(value, visit));
 }
 function normalized(value) {
-  return String(value || '').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim().toLocaleLowerCase();
+  return String(value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().toLocaleLowerCase();
 }
 
-const urls = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(match => match[1].trim());
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].trim());
 for (const url of urls) {
   let parsed;
   try { parsed = new URL(url); } catch { errors.push('Invalid sitemap URL: ' + url); continue; }
@@ -45,7 +45,7 @@ for (const url of urls) {
   const fullPath = path.join(ROOT, file);
   if (!fs.existsSync(fullPath)) { errors.push('Missing sitemap file: ' + file); continue; }
   const source = fs.readFileSync(fullPath, 'utf8');
-  const blocks = [...source.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const blocks = [...source.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   const faqNodes = [];
   for (let i = 0; i < blocks.length; i++) {
     try {
@@ -95,12 +95,7 @@ for (const [relative, group] of triplets) {
   if (new Set(counts).size > 1) {
     errors.push(relative + ': FAQ question count differs across EN/ES/FR (' + counts.join('/') + ')');
   }
-  if (counts.some(Boolean)) parity.push({
-    page: relative,
-    en: counts[0],
-    es: counts[1],
-    fr: counts[2]
-  });
+  if (counts.some(Boolean)) parity.push({ page: relative, en: counts[0], es: counts[1], fr: counts[2] });
 }
 const schemaPages = [...records.values()].filter(record => record.questionCount > 0).length;
 console.log('MYTOOLX_FAQ_AUDIT ' + JSON.stringify({
