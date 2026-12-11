@@ -340,3 +340,68 @@ test('Spanish Math Sprint title stays within OpenSEO title-length guidance', asy
   expect([...title].length).toBeLessThanOrEqual(60);
   expect([...description].length).toBeLessThanOrEqual(160);
 });
+
+test('fee calculator keeps payment fees in USD and exposes currency only for contract calculations in all languages', async ({ page }) => {
+  for (const prefix of ['', '/es', '/fr']) {
+    await openLocalPage(page, prefix + '/fee-calculator.html');
+    const currency = page.locator('#feeCurr');
+    await expect(currency).toBeDisabled();
+    await expect(currency).toHaveValue('$');
+    await page.locator('#feeAmount').fill('100');
+    await expect(page.locator('#outTotalFee')).toHaveText('$3.20');
+    await page.locator('#tabContractBtn').click();
+    await expect(currency).toBeEnabled();
+    await page.locator('#tabFeeBtn').click();
+    await expect(currency).toBeDisabled();
+    await expect(currency).toHaveValue('$');
+  }
+});
+
+test('Loan EMI and SIP calculations produce non-zero results in all three languages', async ({ page }) => {
+  for (const prefix of ['', '/es', '/fr']) {
+    await openLocalPage(page, prefix + '/loan-emi.html');
+    await page.locator('#loanAmount').fill('100000');
+    await page.locator('#loanRate').fill('8');
+    await page.locator('#loanTenureType').selectOption('years');
+    await page.locator('#loanTenureVal').fill('5');
+    await expect(page.locator('#outEmi')).not.toHaveText(/0\.00/);
+    await expect(page.locator('#outInterest')).not.toHaveText(/0\.00/);
+
+    await openLocalPage(page, prefix + '/sip-calculator.html');
+    await page.locator('#sipMonthly').fill('5000');
+    await page.locator('#sipRate').fill('12');
+    await page.locator('#sipYears').fill('10');
+    await expect(page.locator('#outMaturity')).not.toHaveText(/0\.00/);
+    await expect(page.locator('#outInvested')).not.toHaveText(/0\.00/);
+  }
+});
+
+test('browser-only utilities process synthetic text, JSON, color and unit inputs', async ({ page }) => {
+  await openLocalPage(page, '/json-formatter.html');
+  await page.locator('#jsonInput').fill('{"name":"MyToolX","active":true}');
+  await expect(page.locator('#jsonOutput')).toContainText('"name": "MyToolX"');
+
+  await openLocalPage(page, '/password-generator.html');
+  await page.locator('button[onclick="generatePass()"]').click();
+  await expect.poll(() => page.locator('#passOutput').evaluate(el => el.textContent.trim().length)).toBe(16);
+
+  await openLocalPage(page, '/unit-converter.html');
+  await page.locator('#unitMode').selectOption('km_mi');
+  await page.locator('#unitInput').fill('100');
+  await expect(page.locator('#unitOutput')).toContainText('mi');
+  await expect(page.locator('#unitOutput')).not.toHaveText('0.00');
+
+  await openLocalPage(page, '/base64-tool.html');
+  await page.locator('#b64Mode').selectOption('encode');
+  await page.locator('#b64Input').fill('MyToolX');
+  await expect(page.locator('#b64Output')).toHaveText('TXlUb29sWA==');
+
+  await openLocalPage(page, '/text-suite.html');
+  await page.locator('#suiteInput').fill('Hello world. This is MyToolX.');
+  await expect(page.locator('#statWords')).toHaveText('5');
+
+  await openLocalPage(page, '/color-converter.html');
+  await page.locator('#colorInput').fill('#ff0000');
+  await expect(page.locator('#hexOut')).toHaveText('#FF0000');
+  await expect(page.locator('#rgbOut')).toHaveText('rgb(255, 0, 0)');
+});
