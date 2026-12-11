@@ -309,7 +309,7 @@ test('Spanish Word Scramble and Loan EMI social metadata is localized and preser
     },
     {
       path: '/es/loan-emi.html',
-      title: 'Calculadora gratuita de cuotas mensuales de préstamos | MyToolX',
+      title: 'Calculadora de cuotas de préstamos | MyToolX',
       description: 'Calcula cuotas mensuales, intereses y coste total de préstamos personales, de coche y vivienda.',
       socialTitle: 'Calculadora de cuotas de préstamos: pago mensual 🏦 | MyToolX',
       socialDescription: 'Calcula las cuotas mensuales, los intereses totales y el coste total de cualquier préstamo. Gratis y directamente en tu navegador.'
