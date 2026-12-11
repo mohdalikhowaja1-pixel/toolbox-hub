@@ -39,6 +39,12 @@ jobs:
           node scripts/validate-multilingual.js
           node scripts/audit-seo-metadata.js
 
+      - name: Verify live sitemap, HTTP status and indexability signals
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/audit-live-indexability.js
+
       - name: Run browser regression and full-site audit
         shell: bash
         run: |
