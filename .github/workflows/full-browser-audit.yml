@@ -39,6 +39,7 @@ jobs:
           node scripts/validate-multilingual.js
           node scripts/audit-seo-metadata.js
           node scripts/audit-faq-parity.js
+          node scripts/audit-internal-links.js
 
       - name: Verify live sitemap, HTTP status and indexability signals
         shell: bash
