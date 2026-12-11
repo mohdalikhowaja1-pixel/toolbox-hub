@@ -18,7 +18,7 @@ function fileOf(pathname) {
 }
 function relativeOf(pathname) {
   if (pathname === '/' || pathname === '/es/' || pathname === '/fr/') return 'index.html';
-  return pathname.replace(/^\/(?:es|fr)\//, '');
+  return pathname.replace(/^\/(?:es|fr)\//, '').replace(/^\//, '');
 }
 function typesOf(node) {
   const value = node && node['@type'];
