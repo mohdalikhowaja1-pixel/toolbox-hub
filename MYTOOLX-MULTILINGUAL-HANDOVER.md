@@ -2661,3 +2661,25 @@ If a regression is detected on `safe-maintenance-audit`:
 - Complete native-speaker proofreading before claiming all localized copy is linguistically certified.
 - Recheck the three live privacy title tags after any approved production release.
 - Preserve the rule: no merge to `main` or separate production release without explicit owner approval.
+
+
+## Post-merge review — 12 December 2026
+
+Reviewed PR #15's merged file inventory and the target branch after merge.
+
+### Repository review findings
+- PR #15 contains 61 changed paths: 51 HTML pages (3 English, 24 Spanish, 24 French), one sitemap, four audit scripts, two browser test files, one full-browser audit workflow and two documentation files.
+- No standalone application JavaScript or CSS files were changed in the PR file inventory. This reduces direct risk to shared app logic, styles and event handlers. HTML changes can still affect page markup or inline behavior, so this is not a guarantee of zero regressions.
+- The exact source revision passed full pre-merge browser validation: 21/21 Playwright tests; 168-page scan with zero page failures, uncaught runtime errors, local-resource failures, responsive overflows or detected WCAG 2.1 A/AA violations. 32 safe primary actions were recognized and tested; 136 pages had no generic safe-action match.
+- The full-browser workflow YAML is triggered by pull_request to safe-maintenance-audit or workflow_dispatch only. The GA4 regression workflow is likewise PR/manual-triggered. The multilingual validation workflow is manual-only. These workflows do not automatically rerun on a push/merge.
+- No push-triggered workflow runs were returned for merge commit `f4592ce3d8dafbf78a8af5785b59699f79397fec` or the subsequent documentation commits. This means no post-merge automated test run is evidenced by those workflow records.
+- Compared with the pre-merge backup branch, safe-maintenance-audit is 87 commits ahead, reflecting the merged PR and subsequent documentation commits. The backup branch remains the pre-merge rollback point.
+- Compared with `main`, safe-maintenance-audit remains 646 commits ahead and 0 behind; this is the existing branch divergence. Do not merge this branch wholesale into `main` without a separate, scoped release review.
+
+### Live-site verification limitation
+- Attempted to open the production homepage, key app routes and policy routes using the available web access; those direct requests returned inaccessible/internal-error responses. The runtime container also had no DNS/network access. Therefore the production site could not be independently fetched or browser-tested in this review.
+- GitHub Pages deployment configuration/status could not be retrieved through the available repository actions. The absence of push-triggered Actions runs does not prove that GitHub Pages did not automatically publish the branch.
+- Do not claim the live site is confirmed healthy or unchanged until the owner verifies it in a normal browser and checks the GitHub Pages deployment status.
+- Suggested owner smoke test: homepage, Spanish/French homepages, QR Generator in all three locales, CV Maker in all three locales, Fee Calculator, Loan EMI, SIP Calculator, language switcher, theme toggle, and all six Privacy/Terms pages. Confirm browser console has no uncaught errors and key inputs/actions still work.
+- If a regression is found, stop further changes and follow the rollback procedure above, using the preserved pre-merge backup branch and a reviewed revert commit.
+
