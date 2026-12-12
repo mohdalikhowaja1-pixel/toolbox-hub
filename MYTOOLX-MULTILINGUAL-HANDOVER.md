@@ -1,7 +1,7 @@
 # MyToolX Multilingual Expansion — Persistent Handover
 ## Current release checkpoint — 13 December 2026
 
-- Active release candidate: `giveaway-jsonld-duplicate-fix-2026-12`, HEAD `1316281fb3772c7fd0d0436e850e1eede3d9f532` (latest test selector correction).
+- Active release candidate: `giveaway-jsonld-duplicate-fix-2026-12`. Code/test correction commit: `1316281fb3772c7fd0d0436e850e1eede3d9f532`; handover refresh commit: `32cb41649af63a17090c7c1fbacdbe5e05d57b5d`.
 - Target publishing branch: `safe-maintenance-audit`, pre-release HEAD `fd82afbac771750eceaa9bfa81a5e7b7ac886077`.
 - Pre-release backup verified: `backup/safe-maintenance-audit-before-giveaway-release-2026-12-13`, pointing to that exact pre-release SHA.
 - PR #16: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/16. It contains the Giveaway JSON-LD correction in EN/ES/FR, duplicate AI Prompts feedback markup and script removal in EN/ES/FR, focused Playwright tests, and the structural audit handover.
