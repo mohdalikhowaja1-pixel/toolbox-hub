@@ -1,12 +1,12 @@
 # MyToolX Multilingual Expansion — Persistent Handover
 ## Current release checkpoint — 13 December 2026
 
-- Active release candidate: `giveaway-jsonld-duplicate-fix-2026-12`, HEAD `56ed455af8f1230ff822fcecd33bdc8012bfcc0f`.
+- Active release candidate: `giveaway-jsonld-duplicate-fix-2026-12`, HEAD `1316281fb3772c7fd0d0436e850e1eede3d9f532` (latest test selector correction).
 - Target publishing branch: `safe-maintenance-audit`, pre-release HEAD `fd82afbac771750eceaa9bfa81a5e7b7ac886077`.
 - Pre-release backup verified: `backup/safe-maintenance-audit-before-giveaway-release-2026-12-13`, pointing to that exact pre-release SHA.
 - PR #16: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/16. It contains the Giveaway JSON-LD correction in EN/ES/FR, duplicate AI Prompts feedback markup and script removal in EN/ES/FR, focused Playwright tests, and the structural audit handover.
 - Static validation: 174 HTML files reviewed; 258 JSON-LD blocks checked with duplicate-key detection; zero duplicate keys or malformed blocks after corrections. The three AI Prompts pages now each have one feedback form, one modal, and one copy of the feedback-modal functions.
-- The GA4 localhost-exclusion regression passed on PR #16. Multilingual inventory and live sitemap/indexability stages passed. The full 168-page browser audit and new focused feedback-flow tests are still running in workflow https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/49019514256.
+- The GA4 localhost-exclusion regression passed on PR #16. Multilingual inventory and live sitemap/indexability stages passed. The first full browser run completed: 22/23 tests passed; the 168-page audit passed with zero page/runtime/resource/overflow/accessibility failures. One new localized AI Prompts modal test used the English close-button aria-label for Spanish/French. The app's translated labels are correct; the test selector has been corrected to the shared `.mtx-modal-close` class. Rerun on the latest commit is pending. The previous full-run failure is recorded at https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/49019514256.
 - No merge or production publication has occurred yet. Merge only after the full browser workflow passes. After merge, verify the GitHub Pages build and live EN/ES/FR Giveaway and AI Prompts pages, plus Community.
 - Production `main` remains unchanged at `cf9651644ae5987dd85d5a9d628c2fbc4ede59cd`.
 - Rollback: use a normal revert of the PR #16 merge on `safe-maintenance-audit`; do not force-reset. The pre-release backup branch preserves the previous publishing source.
