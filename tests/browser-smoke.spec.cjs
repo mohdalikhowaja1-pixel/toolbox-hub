@@ -405,3 +405,63 @@ test('browser-only utilities process synthetic text, JSON, color and unit inputs
   await expect(page.locator('#hexOut')).toHaveText('#FF0000');
   await expect(page.locator('#rgbOut')).toHaveText('rgb(255, 0, 0)');
 });
+
+test('AI Prompts feedback modal remains single and interactive in all languages', async ({ page }) => {
+  const runtimeErrors = [];
+  page.on('pageerror', error => runtimeErrors.push(error.message));
+
+  for (const item of [
+    { path: '/blog-ai-prompts.html', button: /Leave Feedback/ },
+    { path: '/es/blog-ai-prompts.html', button: /Dejar comentarios/ },
+    { path: '/fr/blog-ai-prompts.html', button: /Donner votre avis/ }
+  ]) {
+    await openLocalPage(page, item.path);
+    await expect(page.locator('#feedbackModal')).toHaveCount(1);
+    await expect(page.locator('#communityForm')).toHaveCount(1);
+    await expect(page.locator('#commentText')).toHaveCount(1);
+    await expect(page.locator('#starRatingContainer .star-click')).toHaveCount(5);
+
+    await page.getByRole('button', { name: item.button }).click();
+    await expect(page.locator('#feedbackModal')).toBeVisible();
+    await expect(page.locator('#modalTitle')).toBeVisible();
+    await page.locator('#starRatingContainer .star-click').nth(2).click();
+    await expect(page.locator('#starRating')).toHaveValue('3');
+
+    await page.locator('#feedbackModal .mtx-modal-close').click();
+    await expect(page.locator('#feedbackModal')).toBeHidden();
+  }
+
+  expect(runtimeErrors, 'AI Prompts feedback modal runtime errors').toEqual([]);
+});
+
+test('Community review and suggestion modals work without submitting external data', async ({ page }) => {
+  const runtimeErrors = [];
+  page.on('pageerror', error => runtimeErrors.push(error.message));
+  await page.route('https://script.google.com/**', route => route.abort());
+
+  await openLocalPage(page, '/community.html');
+  await expect(page.locator('#feedbackModal')).toHaveCount(1);
+  await expect(page.locator('#communityForm')).toHaveCount(1);
+
+  await page.getByRole('button', { name: /Write a Review/ }).click();
+  await expect(page.locator('#feedbackModal')).toBeVisible();
+  await expect(page.locator('#formType')).toHaveValue('review');
+  await expect(page.locator('#ratingGroup')).toBeVisible();
+  await expect(page.locator('#suggestionCategoryGroup')).toBeHidden();
+  await page.locator('#starRatingContainer .star-click').nth(1).click();
+  await expect(page.locator('#starRating')).toHaveValue('2');
+
+  await page.locator('#feedbackModal .mtx-modal-close').click();
+  await expect(page.locator('#feedbackModal')).toBeHidden();
+
+  await page.getByRole('button', { name: /Suggest an Idea/ }).click();
+  await expect(page.locator('#feedbackModal')).toBeVisible();
+  await expect(page.locator('#formType')).toHaveValue('suggestion');
+  await expect(page.locator('#suggestionCategoryGroup')).toBeVisible();
+  await expect(page.locator('#titleGroup')).toBeVisible();
+  await expect(page.locator('#ratingGroup')).toBeHidden();
+
+  await page.locator('#feedbackModal .mtx-modal-close').click();
+  await expect(page.locator('#feedbackModal')).toBeHidden();
+  expect(runtimeErrors, 'Community modal runtime errors').toEqual([]);
+});
