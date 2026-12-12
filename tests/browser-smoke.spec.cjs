@@ -427,7 +427,7 @@ test('AI Prompts feedback modal remains single and interactive in all languages'
     await page.locator('#starRatingContainer .star-click').nth(2).click();
     await expect(page.locator('#starRating')).toHaveValue('3');
 
-    await page.locator('#feedbackModal button[aria-label="Close popup"]').click();
+    await page.locator('#feedbackModal .mtx-modal-close').click();
     await expect(page.locator('#feedbackModal')).toBeHidden();
   }
 
@@ -451,7 +451,7 @@ test('Community review and suggestion modals work without submitting external da
   await page.locator('#starRatingContainer .star-click').nth(1).click();
   await expect(page.locator('#starRating')).toHaveValue('2');
 
-  await page.locator('#feedbackModal button[aria-label="Close popup"]').click();
+  await page.locator('#feedbackModal .mtx-modal-close').click();
   await expect(page.locator('#feedbackModal')).toBeHidden();
 
   await page.getByRole('button', { name: /Suggest an Idea/ }).click();
@@ -461,7 +461,7 @@ test('Community review and suggestion modals work without submitting external da
   await expect(page.locator('#titleGroup')).toBeVisible();
   await expect(page.locator('#ratingGroup')).toBeHidden();
 
-  await page.locator('#feedbackModal button[aria-label="Close popup"]').click();
+  await page.locator('#feedbackModal .mtx-modal-close').click();
   await expect(page.locator('#feedbackModal')).toBeHidden();
   expect(runtimeErrors, 'Community modal runtime errors').toEqual([]);
 });
