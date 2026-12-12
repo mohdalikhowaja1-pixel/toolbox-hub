@@ -92,3 +92,10 @@ For each inspected URL, record:
 - Request indexing submitted (yes/no and date)
 
 Do not label a URL indexed merely because it returned HTTP 200 or was accepted into the indexing request queue.
+
+
+## Post-merge checkpoint — 12 December 2026
+
+PR #15 was merged into `safe-maintenance-audit` at commit `f4592ce3d8dafbf78a8af5785b59699f79397fec`. A pre-merge rollback branch is available at `backup/safe-maintenance-audit-before-pr15-2026-12-12`, pointing to `b03bb7190de0e5f9509d131fad4f146a4e9b5b35`.
+
+The 168-page automated checks and indexing shortlist above remain valid as pre-merge evidence. They do not establish Google indexing or prove a production deployment succeeded. Before requesting recrawling for updated metadata, first verify that the relevant changes are live on https://mytoolx.org. Check the GitHub Pages / publishing workflow status associated with merge commit `f4592ce3d8dafbf78a8af5785b59699f79397fec`. No Search Console account was accessed by the assistant.
