@@ -1,12 +1,24 @@
 # MyToolX Multilingual Expansion — Persistent Handover
-## Authoritative current checkpoint — 2026-11-30
+## Current release checkpoint — 13 December 2026
+
+- Active release candidate: `giveaway-jsonld-duplicate-fix-2026-12`, HEAD `56ed455af8f1230ff822fcecd33bdc8012bfcc0f`.
+- Target publishing branch: `safe-maintenance-audit`, pre-release HEAD `fd82afbac771750eceaa9bfa81a5e7b7ac886077`.
+- Pre-release backup verified: `backup/safe-maintenance-audit-before-giveaway-release-2026-12-13`, pointing to that exact pre-release SHA.
+- PR #16: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/16. It contains the Giveaway JSON-LD correction in EN/ES/FR, duplicate AI Prompts feedback markup and script removal in EN/ES/FR, focused Playwright tests, and the structural audit handover.
+- Static validation: 174 HTML files reviewed; 258 JSON-LD blocks checked with duplicate-key detection; zero duplicate keys or malformed blocks after corrections. The three AI Prompts pages now each have one feedback form, one modal, and one copy of the feedback-modal functions.
+- The GA4 localhost-exclusion regression passed on PR #16. Multilingual inventory and live sitemap/indexability stages passed. The full 168-page browser audit and new focused feedback-flow tests are still running in workflow https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/49019514256.
+- No merge or production publication has occurred yet. Merge only after the full browser workflow passes. After merge, verify the GitHub Pages build and live EN/ES/FR Giveaway and AI Prompts pages, plus Community.
+- Production `main` remains unchanged at `cf9651644ae5987dd85d5a9d628c2fbc4ede59cd`.
+- Rollback: use a normal revert of the PR #16 merge on `safe-maintenance-audit`; do not force-reset. The pre-release backup branch preserves the previous publishing source.
+
+## Historical checkpoint — 2026-11-30 (superseded by the current release checkpoint above)
 
 - Verified development branch head before this handover update: `30c2981680fcc008c41226397e2152669fc0a8e5` (GitHub branch API, 2026-11-30).
 - Latest comparison: `multilingual-expansion` is 1,862 commits ahead and 0 behind `safe-maintenance-audit`; GitHub returned 177 changed paths. This is a substantial release delta and must not be merged wholesale.
 - All four standalone JavaScript files pass syntax parsing. The complete repository validator has not been executed against the current full checkout. The workflow is manual-only and was not dispatched during this review. Read-only production checks confirmed the localized routes are not deployed. No merge, deployment, production publishing change, or `main` modification occurred.
 
 
-Last updated: 2026-11-30
+Last updated: 2026-12-13
 Repository: https://github.com/mohdalikhowaja1-pixel/toolbox-hub
 Active development branch: `multilingual-expansion`
 Live publishing branch: `safe-maintenance-audit`
@@ -15,7 +27,7 @@ Production domain: https://mytoolx.org
 ## Resume instructions for any new ChatGPT session
 
 1. Read this file first, then read `MULTILINGUAL-SEO-PLAN.md`.
-2. Work only on `multilingual-expansion` unless Ali explicitly authorizes another branch.
+2. Work only on the branch explicitly authorized for the current task. Current release candidate is `giveaway-jsonld-duplicate-fix-2026-12`; publishing target is `safe-maintenance-audit`.
 3. Never merge, deploy, change GitHub Pages source, or modify `main` without explicit approval.
 4. Before editing an existing file, fetch its latest content and blob SHA. Commit small, logical changes directly to the development branch.
 5. After each meaningful batch, update this file with completed work, exact commit SHA, tests performed, remaining work, and next action.
