@@ -2416,3 +2416,203 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 2. Report verified exceptions and duplicates with URLs, current values and character counts.
 3. Propose concise EN/ES/FR alternatives that preserve search intent and localization.
 4. Make no source edits, commits, merge or deployment until the owner reviews and approves the proposed corrections.
+
+
+## Full SEO, live indexability and browser audit — 11 December 2026
+
+### Exact source-control state
+- Working branch: `seo-audit-remediation-2026-12`.
+- Draft PR: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/15.
+- PR base: `safe-maintenance-audit`, base SHA `b03bb7190de0e5f9509d131fad4f146a4e9b5b35`.
+- At the time of the audit, head SHA: `1da32d3a9c6064f12aceac97f453d6dfc98cbd4d`.
+- Publishing branch `safe-maintenance-audit` was rechecked and remained at `b03bb7190de0e5f9509d131fad4f146a4e9b5b35`.
+- PR #15 is open and draft, not merged. No production deployment, main-branch change, publishing-source change, or Google account change was made.
+- PR contains QA-only additions: `scripts/audit-seo-metadata.js`, `scripts/audit-live-indexability.js`, and the workflow invocation in `.github/workflows/full-browser-audit.yml`. No user-facing page, style, app/game logic, privacy copy, analytics tag, sitemap or production setting was modified.
+
+### CI run completed successfully
+- Workflow run: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/48757882422.
+- Exact tested head: `1da32d3a9c6064f12aceac97f453d6dfc98cbd4d`.
+- Result: success. All 18 Playwright tests passed.
+- Static multilingual inventory: 168 pages, 56 EN + 56 ES + 56 FR.
+- SEO metadata audit: zero duplicate title groups, zero duplicate description groups, zero hard errors. Exactly one non-empty title and description per page; canonical, Open Graph URL, Twitter URL, HTML language and four hreflang destinations passed.
+- Editorial-only warnings: 25 items (16 titles above 60 characters; 9 descriptions above 160 characters). The audit's hard guardrails are 70 title characters and 170 description characters. These are editorial review thresholds, not Google ranking rules. Do not shorten automatically; preserve query intent and natural Spanish/French.
+- Live production audit: sitemap HTTP 200, 168 unique URLs, all 168 pages returned HTTP 200, robots.txt HTTP 200, zero live audit errors. Each page passed the tested canonical, HTML language, hreflang and noindex checks.
+- Full browser audit across all 168 sitemap pages: zero page failures, zero uncaught runtime errors, zero local resource failures, zero horizontal overflow at 320, 375, 768 and 1440 pixel widths, zero WCAG 2.1 A/AA violations in light/dark scans, and zero safe-action click failures.
+- Existing regression checks also passed for GA4 host gating, language switcher destinations, CV Maker preview/print controls, theme persistence, unwanted Spanish opening question marks, localized CV Maker schema text, QR action readiness, Spanish social metadata and typing-test timer behavior.
+- Interaction coverage limitation: the audit recognized and clicked a safe primary action on 16 pages. Its action-label matcher currently uses English verbs, so it did not recognize candidate actions on 152 pages, many of which are Spanish/French pages or static content. This is NOT a recorded click failure, but it means this run does not prove every translated tool's primary action works. Expand the matcher with Spanish/French labels and/or explicit per-tool selectors before claiming complete interaction coverage.
+
+### Structured data coverage boundary
+- Existing `scripts/validate-multilingual.js` validates several Schema.org types and general JSON-LD structure, but the current validator does not contain explicit `FAQPage`, `Question` or `acceptedAnswer` validation/parity checks.
+- FAQ structured-data parity across EN/ES/FR remains outstanding and must be audited separately. Do not claim FAQ parity passed.
+- Search Console sitemap submission, URL inspection and Google indexing status were not checked in this run because the owner does not authorize third-party access to Google accounts. Keep these as owner-side checks.
+
+### Do not repeat
+- Do not repeat the 168-page live HTTP/indexability check, the metadata uniqueness/canonical/hreflang inventory, or the full browser run for the exact tested source snapshot unless the source changes or a regression is reported.
+- Do not restart the privacy deployment verification, Chrome Web Store promotion verification or GA4 setup; their prior checkpoints remain above.
+- Keep GA4 internal traffic filter in Testing; do not activate or modify it without explicit owner instruction.
+
+### Remaining work, in priority order
+1. Improve the browser audit's Spanish/French action detection and add explicit safe interactions for tool pages; rerun only after this test change.
+2. Add explicit FAQPage/Question/acceptedAnswer structured-data checks and compare equivalent FAQ coverage across the three locales.
+3. Review the 25 editorial metadata candidates in context. Keep the existing copy if it better preserves intent; only change proven weak or overly long snippets.
+4. Complete native-level proofreading of the 112 translated pages and page-family copy, especially guides and tool interfaces. Automated tests do not certify linguistic quality.
+5. Continue semantic internal-link and keyword ownership/cannibalization review.
+6. Owner-side: inspect GSC sitemap processing, URL indexing and excluded-page reasons after confirming the intended live release. No GSC access was performed here.
+7. Do not merge or deploy PR #15 or change `safe-maintenance-audit` / `main` without explicit owner approval.
+
+### Resume point
+- Start by checking PR #15 and its latest Actions run, then continue from the remaining-work list above. Use the latest handover and exact branch state; do not repeat completed checks.
+
+
+## Indexing, metadata, FAQ, internal-link and multilingual continuation — 11 December 2026
+
+### Current source-control state
+- Working branch: \`seo-audit-remediation-2026-12\`.
+- Draft PR #15: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/15.
+- PR base: \`safe-maintenance-audit\` at \`b03bb7190de0e5f9509d131fad4f146a4e9b5b35\`.
+- Current branch head at this checkpoint: \`82a987132bd8520c0b669d6b37201484cbf0f9dc\`.
+- PR remains open/draft and unmerged. The publishing branch and production deployment remain unchanged.
+- No app calculation, generator, game, external API, event-handler, DOM-ID, privacy-policy or analytics behavior was intentionally modified. The localized copy and SEO metadata changes below are isolated on the PR branch.
+
+### SEO metadata review and corrections
+- Re-audited all 168 sitemap pages: 56 EN, 56 ES, 56 FR.
+- Corrected all 16 title candidates above the 60-character editorial guideline and all 9 description candidates above 160 characters. All revised titles are at or below 60 characters and all revised descriptions are at or below 160 characters.
+- The shorter character counts are editorial targets, not Google ranking requirements; wording was retained around the page's main search intent and language.
+- The audit then identified one duplicate French title shared by \`fr/wordstorm.html\` and \`fr/blog-wordstorm.html\`. Changed the article title to “Guide WordStorm : jeu de frappe en ligne | MyToolX” (50 characters).
+- Updated \`scripts/audit-seo-metadata.js\` so duplicate titles and descriptions are blocking errors rather than informational warnings.
+- On the 11 Dec test revision immediately before the French WordStorm duplicate correction, the audit reported zero editorial length warnings and one duplicate title group. That duplicate was corrected in commit \`22f0df54b11c24db753038dffc8292fab3178b75\`; the blocking-duplicate validator change is in \`b3889c6ad31468d4769104eef7b7059dd2956c96\`. A fresh full CI result for the latest branch head is still pending.
+
+### Sitemap freshness
+- Refreshed \`<lastmod>\` only for pages whose visible copy or SEO metadata was actually updated, using the corresponding source-change dates.
+- Current sitemap contains 168 unique URLs. Recent lastmod distribution: 28 URLs dated 2026-12-11, 4 dated 2026-12-10, 4 dated 2026-12-09 and 1 dated 2026-12-08.
+- Do not change all sitemap dates to the current date. Keep lastmod accurate to meaningful page changes.
+- These sitemap updates are on the draft PR branch and are not live until an approved merge/deployment.
+
+### FAQ structured-data parity
+- Added \`scripts/audit-faq-parity.js\` and wired it into the full QA workflow.
+- A completed full audit reported 168 sitemap pages, 56 language triplets, 69 pages containing FAQPage structured data, and 23 FAQ-enabled triplets.
+- All 23 FAQ-enabled page families have matching question counts across EN/ES/FR. All Question nodes had non-empty names and valid acceptedAnswer text. No duplicate FAQ question names or parity errors were found.
+- The 33 page families without FAQPage schema were not forced to add markup; FAQ schema should only be used where the corresponding FAQ content is genuinely visible and useful.
+
+### Internal linking audit
+- Added \`scripts/audit-internal-links.js\` and included it in the full QA workflow.
+- Completed audit result: 7,419 internal links across 168 sitemap pages; zero cross-language link errors, zero links without discernible text/accessibility labels, and zero orphan sitemap URLs.
+- Localized pages link to same-language destinations where a translated counterpart exists.
+
+### Browser interaction coverage
+- Expanded the safe-action matcher to recognize common English, Spanish and French action labels.
+- A completed 168-page browser audit reported zero page failures, zero uncaught runtime errors, zero local-resource failures, zero responsive overflow issues at 320/375/768/1440 widths, zero WCAG 2.1 A/AA violations and zero safe-action click failures.
+- Safe primary actions were recognized and tested on 32 pages: 11 EN, 9 ES and 12 FR. The remaining pages either have no safe primary action (e.g. articles/static pages) or use form-submit controls deliberately excluded from the generic click test. This does not certify every calculator form.
+- One browser smoke assertion failed because the Spanish Loan EMI title had intentionally been shortened. Updated the expected title in \`tests/browser-smoke.spec.cjs\` in commit \`148216d815a1be586a46987973c0eab8bd9bcc4c\`.
+- Added further controlled, synthetic-input interaction tests for fee calculation and USD locking, Loan EMI, SIP, JSON formatting, password generation, unit conversion, Base64, text counting and color conversion. Loan EMI, SIP and fee-calculator flows are tested in all three languages. These tests are in commit \`82a987132bd8520c0b669d6b37201484cbf0f9dc\`; a full CI result for that exact head is pending.
+- These tests use local synthetic values only and do not submit feedback, call third-party text/AI services or transmit user data.
+
+### Translation review and copy corrections
+- Reviewed live content on 40 Spanish/French page routes across homepages, QR, Grammar Checker, CV Maker, Fee Calculator, Loan EMI, SIP, image compression, JSON, password tools and key guides.
+- Corrected the visible English “Text & Word Counter” related-tool label on both localized Fee Calculator pages.
+- Improved Spanish/French homepage card wording for the CV Maker and freelance fee calculator, and refined the seasonal campaign heading.
+- Changed the Spanish CV Maker related-tool anchor from “online” to “en línea”.
+- These copy changes are committed on the draft branch; no application logic or styling was changed.
+- This is a focused review, not native-speaker certification of all 112 translated pages. Full linguistic proofreading of the remaining localized page families remains open.
+
+### Manual indexing preparation
+- Added \`INDEXING-PRIORITY-2026-12.md\` with 20 priority URLs (12 core English pages and 8 Spanish/French core pages), plus 7 supporting guides and a Search Console procedure.
+- Current live-site audit confirms all 168 sitemap URLs return HTTP 200 and pass the tested canonical, hreflang, language and noindex checks. This is not proof that Google has indexed them.
+- No Search Console or Bing account was accessed. The owner does not authorize third-party Google account access.
+- The owner must inspect URLs using Search Console's Google Index view and request indexing only when appropriate. Submit \`https://mytoolx.org/sitemap.xml\` in the Sitemaps report if it is not already submitted.
+- Do not use Google's Indexing API for ordinary MyToolX tool/calculator/blog URLs; its published eligibility is limited to JobPosting and livestream pages with the required structured data.
+- Bing manual URL Submission and IndexNow are separate from Google indexing; IndexNow has not been configured or submitted in this phase.
+
+### Resume point and remaining tasks
+1. Check the latest full-browser workflow run for branch head \`82a987132bd8520c0b669d6b37201484cbf0f9dc\` and resolve any failed synthetic interaction assertion.
+2. Confirm the SEO metadata audit reports zero duplicate groups and zero editorial length warnings after the French WordStorm title correction.
+3. Continue native-level proofreading of the remaining localized page families; do not claim all 112 translated pages are certified from the 40-route sample.
+4. Review Search Console indexing statuses with the owner: indexed, discovered-not-indexed, crawled-not-indexed, blocked/noindex, duplicate/canonical selection and sitemap discovery.
+5. Keep all changes on this PR until the owner explicitly approves merge/deployment. No production or main-branch action is authorized.
+
+
+### Live privacy title deployment cross-check — 11 December 2026
+- Re-read all three live privacy pages and confirmed their body copy includes the key disclosures: LanguageTool processing, optional AI processing, community submissions, campaign entries, analytics, advertising and the campaign prize-delivery timing.
+- Compared live HTML title metadata with the safe publishing branch:
+  - English live title is still “Privacy Policy | MyToolX Data Privacy, Cookies & Data Protection”, while the safe branch title is “MyToolX Privacy Policy | Data, Cookies & Analytics”.
+  - Spanish live title is “Política de privacidad de MyToolX | Datos y cookies”, while the safe branch has a different title.
+  - French live title is “Politique de confidentialité | MyToolX Data Privacy, Cookies & Data Protection”, while the safe branch title is “Confidentialité MyToolX : données et cookies”.
+- The three Terms page titles match the safe branch. This indicates a privacy-page title metadata deployment mismatch, not a missing live route or missing core privacy body disclosure. The live pages still return content; no production edit was made.
+- The draft PR further refines the Spanish and French privacy titles. The English title on the safe publishing branch also differs from the live title, but was not changed in this PR. The live title discrepancy could reflect deployment-source drift or caching; do not assume which without checking the publishing configuration. After an approved release, re-fetch all three live pages, verify their title tags, then inspect/request recrawling in Search Console if appropriate.
+- Added the three privacy URLs to the post-release section of \`INDEXING-PRIORITY-2026-12.md\`. Do not request indexing for draft-only metadata changes before they are live.
+
+
+### Complete localized title and heading sweep — 11 December 2026
+- Reviewed live title metadata and visible H1/H2/H3 headings for all 56 Spanish page families and all 56 French page families (112 localized URLs), including all 24 guide/article families and all core tool, campaign, policy, community and navigation pages.
+- No widespread English-only heading/title leakage was found. Technical names and product terms such as JSON, Base64, PDF, QR, AI, WPM, NLP, WordStorm and ChatGPT were retained where appropriate.
+- Confirmed that the Spanish headings continue to avoid the unwanted inverted opening question mark, per the owner's explicit preference. Do not reintroduce it as part of generic Spanish grammar normalization.
+- Clear copy defects corrected on the draft branch include the English “Text & Word Counter” label on Spanish/French Fee Calculator pages, awkward homepage CV Maker and freelance-fee card wording, Spanish CV Maker “en línea” wording, and unnatural Spanish/French blog-index phrasing for the space-themed typing game.
+- The French privacy title was localized on the draft branch. The live privacy title mismatch is separately recorded above.
+- This sweep covers titles and headings plus selected full-page text samples. It is not a paragraph-by-paragraph native-speaker certification of all 112 pages; that final linguistic pass remains open.
+
+### Latest sitemap lastmod inventory
+- Current draft sitemap still contains 168 unique URLs.
+- Accurate recent lastmod distribution after the privacy and blog-index copy corrections: 31 URLs dated 2026-12-11, 4 dated 2026-12-10, 3 dated 2026-12-09 and 1 dated 2026-12-08 (39 recently changed URLs total).
+- The remaining dates were not mass-refreshed; only meaningful page changes were reflected.
+
+
+### Full browser audit result — successful tested revision
+- Full workflow run: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/48779219620.
+- Tested commit: \`16ab7abad401f1e072abea55a8335713e3ac589d\`.
+- Result: 21/21 Playwright tests passed in 3.8 minutes.
+- The run included all 168-page browser scans, the new calculator and browser-only utility interaction tests, the FAQ parity audit, internal-link audit, metadata audit and live indexability check.
+- SEO metadata result on that tested revision: 168 pages, 56 per language, zero duplicate title groups, zero duplicate description groups, zero editorial length warnings, zero hard errors.
+- FAQ result: 69 pages with FAQPage markup, 23 FAQ-enabled triplets, all localized question counts matched.
+- Internal links: 7,419 checked, zero language-crossing errors, zero unlabeled links and zero orphan URLs.
+- Live indexability: 168/168 pages HTTP 200, sitemap 200, robots.txt 200, zero errors.
+- Full browser result: zero page failures, runtime errors, local resource failures, responsive overflows or accessibility violations. 32 safe primary actions were recognized and tested (11 EN, 9 ES, 12 FR), with zero click failures.
+- Follow-up workflow on commit \`cb2115d4f489a8e802f4f92d73d727fb08a19a95\` has also passed static validation and live indexability; its full browser step was still running at this checkpoint. Subsequent changes since the 21/21 tested revision are limited to French privacy title localization, localized blog-index copy, accurate sitemap lastmod updates and handover documentation; no application logic was changed.
+- Latest documentation checkpoint commit: \`0bb429812147d39cba249fee74fad2638933f0c4\`. The code/test snapshot with 21/21 passing remains \`16ab7abad401f1e072abea55a8335713e3ac589d\`.
+
+
+## Additional localized navigation copy audit — 11 December 2026
+
+- Rechecked the Spanish and French QR Generator, Grammar Checker, CV Maker, JSON Formatter, Password Generator, Unit Converter, Fee Calculator, Loan EMI, SIP Calculator and AI Bio Generator pages on the draft branch.
+- Found the English footer/popular-tools link label “Grammar Checker” repeated on the reviewed Spanish and French QR Generator, JSON Formatter, Password Generator, Unit Converter, SIP Calculator, Image Compressor, Base64 Tool, Color Converter and Text Summarizer pages. Localized the label to “Corrector gramatical” in Spanish and “Correcteur grammatical” in French on those twenty reviewed pages.
+- Also localized the Spanish/French Text & Word Counter navigation link on both Typing Test pages to “Contador de texto y palabras” and “Compteur de texte et de mots”.
+- Also localized all English “Free Tools” and “Games” category suffixes and remaining English game/tool option labels in the Spanish blog submission dropdown; localized the five game category suffixes and “Reaction Time Test” option in the French dropdown. Option values and submission behavior were preserved.
+- The edits are limited to link text; href destinations, layout, application logic, IDs, event handlers and external-service behavior were not changed.
+- Reviewed key headings, metadata and representative explanatory paragraphs on the same localized page families. The sampled financial calculator copy clearly states USD-only payment fees and that the selected currency applies only to contract income; SIP copy correctly frames returns as estimates rather than guarantees; AI Bio Generator copy clearly states that it uses editable templates and does not connect to a live AI model.
+- This is a focused sample, not a complete audit of all 112 localized pages. Continue searching other page families for English navigation leakage and complete paragraph-level proofreading in batches.
+- Current branch head after these eight label corrections: `0fb61a748e22d0ad6b9fa89065782d19bd9dc713`. The new full-browser and local-analytics workflow checks for this head must be confirmed before treating these edits as validated. PR #15 remains draft/open/unmerged; `safe-maintenance-audit` and `main` remain unchanged.
+
+
+### Privacy live verification and localized metadata follow-up — 11 December 2026
+- Fetched all six live policy routes successfully: English, Spanish and French Privacy and Terms pages. No fetch errors were returned; the pages have the expected language-specific canonical URLs and remain accessible.
+- Live Privacy page bodies include the material disclosures for local browser processing, LanguageTool and optional AI processing, community submissions, campaign entries, analytics/advertising, and digital-prize delivery and campaign-record cleanup. Terms pages accurately describe the optional campaign and digital product enquiry/payment model.
+- Reconfirmed a live-vs-draft Privacy metadata mismatch in all three locales. Live page titles do not yet match the current safe-branch title values. The Spanish and French live Privacy pages also exposed three English list labels and the English conjunction “or” in the advertising choices paragraph.
+- Corrected the Spanish and French draft Privacy copy labels to localized equivalents (“Publicidad”, “Preferencias del sitio”, “Tus opciones”, “o”; “Publicité”, “Préférences du site”, “Vos choix”, “ou”). Aligned French Open Graph and Twitter titles with the French page title, and aligned English Open Graph and Twitter titles with the English page title. These edits are confined to metadata and localized privacy list text; no analytics, form, page layout, or policy substance was changed.
+- The changes are on `seo-audit-remediation-2026-12` and are not live. No merge or deployment was performed. Recheck all six live pages after an owner-approved release; do not describe the live metadata discrepancy as fixed until that check passes.
+- Latest draft PR head after these edits: `bc1d3e20cbc462b96193e75b5db35c4d7d66bc8f`. GA4 localhost-exclusion regression for this head passed in run https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/48790144610. The full browser audit for this head is still running in https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/48790144595.
+- The preceding full browser audit for code commit `872afe0363af15610066cd6012f4876d3194b02a` completed successfully: all workflow steps passed, including the browser regression/full-site audit. Run: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/48789139270.
+- Google Search Console indexing status remains owner-only: no Google account was accessed. The owner must inspect the remaining priority URLs in URL Inspection and provide the indexed/not-indexed outcomes if a status-based triage is needed. HTTP 200 and valid canonicals do not prove indexing.
+- Full paragraph-by-paragraph native-speaker proofreading of all 112 localized URLs remains unverified. The existing 112-page title/heading sweep and focused content samples are complete, along with the 20-page navigation-label audit and Spanish/French blog submission dropdown review. Do not claim full native-speaker certification.
+
+## Multilingual editorial continuation — 11 December 2026
+
+### Scope reviewed
+- Completed an additional editorial pass across all 56 Spanish and 56 French page families (112 localized URLs).
+- Reviewed page titles and descriptions, H1/H2/H3 headings, primary interface labels and actions, and representative main-content paragraphs and FAQs.
+- This is a broad editorial and consistency pass, not a sentence-by-sentence native-speaker certification of every paragraph. Do not describe the remaining body copy as fully certified.
+
+### Corrections committed on this branch
+- Spanish and French CV Maker: removed a repeated sentence in the skills guidance while preserving the original ATS caveat.
+- French privacy page: localized the remaining English analytics list label to “Statistiques :”.
+- French SIP calculator: corrected French spacing before colons in result descriptions.
+- French JSON Formatter page and JSON guide: replaced the awkward literal “Formateur JSON” wording with “Outil de formatage JSON”.
+- French text summarizer and its guide: replaced the uncommon “résumeur” wording with “outil de résumé” and corrected agreement in “la première et la dernière phrase”.
+- French SIP investing guide: corrected the sentence structure around “investissement programmé à coût moyen”.
+- No calculator formulas, tool behavior, IDs, handlers, APIs, styling, privacy disclosures or structured-data logic were intentionally changed in these copy edits.
+
+### Validation and release boundary
+- These edits are committed to `seo-audit-remediation-2026-12`, not the live publishing branch.
+- Full browser audit and GA4 localhost-exclusion regression have been triggered for the latest code revision; check the Actions results before release sign-off.
+- Search Console indexing remains an owner-side task. Inspect the listed Spanish/French priority URLs and record the actual Google Index status and exclusion reason; HTTP 200 is not proof of indexing.
+- The three live privacy title tags still differ from the updated draft titles until an approved deployment.
+- Keep PR #15 draft and unmerged. Do not merge or deploy without explicit owner approval.
+- Additional French blog terminology cleanup: replaced remaining “résumeur” labels and phrases with natural “outil de résumé” wording in `fr/blog-text-summarizer.html`.

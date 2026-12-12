@@ -23,6 +23,7 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
   const pageFailures = [], runtimeErrors = [], localResourceFailures = [];
   const overflowFailures = [], accessibilityFailures = [], actionFailures = [], actionNotFound = [];
   let actionsTested = 0;
+  const actionsTestedByLanguage = { en: 0, es: 0, fr: 0 };
   expect(PATHS.length, 'published sitemap URL count').toBe(168);
   for (const path of PATHS) counts[languageOf(path)]++;
   expect(counts).toEqual({ en: 56, es: 56, fr: 56 });
@@ -134,11 +135,12 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
         if (value) { try { await select.selectOption(value, { timeout: 700 }); } catch {} }
       }
       const candidate = await page.locator('button, [role="button"]').evaluateAll(nodes => {
-        const include = /(calculate|convert|generate|compress|encode|decode|format|validate|summari[sz]e|analy[sz]e|check|start|play|test|create|add|search|estimate|scan|count|sort|shorten|reverse|uppercase|lowercase|resize|rotate|translate|rewrite|proofread|grammar|build|run|split|merge|extract)/i;
-        const exclude = /(delete|remove|reset|clear|send|submit|pay|purchase|checkout|claim|subscribe|save|download|print|email|share|logout|cancel)/i;
+        const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
+        const include = /\b(?:calculate|calcular|calculer|convert|convertir|generar|generer|generate|compress|comprimir|compresser|encode|codificar|encoder|decode|decodificar|decoder|format|formatear|formater|validate|validar|valider|summarize|resumir|resumer|analyze|analizar|analyser|check|comprobar|verifier|verificar|start|iniciar|demarrer|play|jugar|jouer|test|probar|tester|create|crear|creer|add|agregar|ajouter|search|buscar|rechercher|estimate|estimar|estimer|scan|escanear|scanner|count|contar|compter|sort|ordenar|trier|shorten|acortar|raccourcir|reverse|invertir|inverser|uppercase|mayusculas|majuscules|lowercase|minusculas|resize|redimensionar|redimensionner|rotate|rotar|pivoter|translate|traducir|traduire|rewrite|reescribir|reecrire|proofread|revisar|corriger|grammar|gramatica|grammaire|build|construire|run|ejecutar|lancer|split|dividir|diviser|merge|unir|fusionner|extract|extraer|extraire)\b/;
+        const exclude = /\b(?:delete|remove|eliminar|borrar|supprimer|reset|reiniciar|restablecer|reinitialiser|clear|limpiar|effacer|send|enviar|envoyer|submit|pay|pagar|payer|purchase|comprar|acheter|checkout|claim|reclamar|subscribe|suscribirse|sabonner|save|guardar|enregistrer|download|descargar|telecharger|print|imprimir|imprimer|email|correo|share|compartir|partager|logout|salir|deconnexion|cancel|cancelar|annuler|copy|copiar|copier)\b/;
         for (let i = 0; i < nodes.length; i++) {
           const node = nodes[i];
-          const label = [node.innerText, node.getAttribute('aria-label'), node.getAttribute('title')].filter(Boolean).join(' ').trim();
+          const label = normalize([node.innerText, node.getAttribute('aria-label'), node.getAttribute('title')].filter(Boolean).join(' ').trim());
           const isNativeButton = node.tagName.toLowerCase() === 'button';
           const isSubmit = isNativeButton && node.closest('form') && (node.getAttribute('type') || 'submit').toLowerCase() !== 'button';
           if (!isSubmit && !node.disabled && node.getClientRects().length && include.test(label) && !exclude.test(label)) return { index: i, label: label.slice(0, 80) };
@@ -150,6 +152,7 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
           await page.locator('button, [role="button"]').nth(candidate.index).click({ timeout: 2000, force: true });
           await page.waitForTimeout(120);
           actionsTested++;
+          actionsTestedByLanguage[lang]++;
         } catch (error) { actionFailures.push({ path, label: candidate.label, error: error.message }); }
       } else actionNotFound.push(path);
     } catch (error) { pageFailures.push({ path, issue: 'Browser audit exception', detail: error.message }); }
@@ -159,7 +162,7 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
     sitemapPages: PATHS.length, languageCounts: counts, pageFailures: pageFailures.length,
     runtimeErrors: runtimeErrors.length, localResourceFailures: localResourceFailures.length,
     responsiveOverflows: overflowFailures.length, accessibilityPagesWithViolations: accessibilityFailures.length,
-    safeActionsExecuted: actionsTested, pagesWithoutRecognizableSafeAction: actionNotFound.length,
+    safeActionsExecuted: actionsTested, safeActionsByLanguage: actionsTestedByLanguage, pagesWithoutRecognizableSafeAction: actionNotFound.length,
     safeActionClickFailures: actionFailures.length
   };
   console.log('MYTOOLX_FULL_AUDIT_SUMMARY ' + JSON.stringify(summary));
