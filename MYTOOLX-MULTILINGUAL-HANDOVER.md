@@ -2616,3 +2616,48 @@ Final checkpoint 2026-11-30: the audit report now also records the sitemap inven
 - The three live privacy title tags still differ from the updated draft titles until an approved deployment.
 - Keep PR #15 draft and unmerged. Do not merge or deploy without explicit owner approval.
 - Additional French blog terminology cleanup: replaced remaining “résumeur” labels and phrases with natural “outil de résumé” wording in `fr/blog-text-summarizer.html`.
+
+
+## Authoritative merge checkpoint — 12 December 2026
+
+PR #15 was explicitly approved by the repository owner and successfully merged into `safe-maintenance-audit`.
+
+- PR: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/15
+- Merge commit: `f4592ce3d8dafbf78a8af5785b59699f79397fec`
+- Source branch: `seo-audit-remediation-2026-12`
+- Source head merged: `a5e104e2abd2ad0b3243ca77ad0ecd7ee0ec20bc`
+- Target branch: `safe-maintenance-audit`
+- Pre-merge target SHA: `b03bb7190de0e5f9509d131fad4f146a4e9b5b35`
+- PR change summary: 84 commits, 61 files, 1,049 additions and 178 deletions.
+- Pre-merge rollback point: `backup/safe-maintenance-audit-before-pr15-2026-12-12`, created from the exact pre-merge target SHA above.
+- `main` was not the PR target and was not intentionally modified by this merge.
+- No manual production deployment command was run from this workflow. Because `safe-maintenance-audit` has previously been identified as the publishing branch, check GitHub Pages / deployment workflow status before assuming the live site was unaffected. Do not make further production changes without owner approval.
+
+### Validation carried into the merge
+
+For exact source head `a5e104e2abd2ad0b3243ca77ad0ecd7ee0ec20bc`:
+- Full browser workflow run `48793297398`: success; 21/21 Playwright tests passed.
+- GA4 localhost-exclusion regression run `48793297408`: success.
+- 168 sitemap URLs audited; zero page failures, uncaught runtime errors, local-resource failures, responsive overflows or detected WCAG 2.1 A/AA violations.
+- 32 primary actions were recognized and safely tested; 136 pages had no generic safe-action match. This is a coverage limitation, not a failure, and not proof every interaction has been individually tested.
+- Metadata: zero duplicate title groups, zero duplicate description groups, zero editorial-length warnings or hard errors.
+- Internal links: 7,419 checked; zero cross-language errors, unlabeled links or orphan sitemap URLs.
+- FAQ: 69 FAQPage pages; 23 FAQ-enabled EN/ES/FR triplets passed structural question-count parity. This does not certify translation semantics.
+- Live indexability checks: sitemap and robots.txt HTTP 200; all 168 URLs HTTP 200 with no detected canonical, hreflang, language or noindex errors. HTTP 200 does not prove Google indexing.
+
+### Rollback procedure
+
+If a regression is detected on `safe-maintenance-audit`:
+1. Stop further merges and do not promote or deploy the branch.
+2. Compare the current branch against backup branch `backup/safe-maintenance-audit-before-pr15-2026-12-12`.
+3. Prefer a reviewed revert commit for merge commit `f4592ce3d8dafbf78a8af5785b59699f79397fec` on `safe-maintenance-audit`, preserving history. Do not force-reset a shared branch.
+4. Re-run the browser, metadata, internal-link and live-indexability workflows after the revert.
+5. If the site is already published and affected, restore the previously deployed artifact/source through the approved publishing process. The backup branch preserves the pre-merge source state; it does not itself roll back a live deployment.
+
+### Remaining release and owner tasks
+
+- Check whether GitHub Pages or any push-triggered publishing workflow ran from this merge commit; verify the live domain separately before calling production safe.
+- Owner-side Google Search Console inspection and indexing requests remain outstanding; HTTP checks do not confirm Google indexing.
+- Complete native-speaker proofreading before claiming all localized copy is linguistically certified.
+- Recheck the three live privacy title tags after any approved production release.
+- Preserve the rule: no merge to `main` or separate production release without explicit owner approval.
