@@ -1,3 +1,32 @@
+## Authoritative release completion — 13 December 2026
+
+PR #16 has passed validation, merged to the publishing branch, and its GitHub Pages deployment completed successfully.
+
+- PR: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/16
+- Release candidate head: `ed7295e52211d179762e9cfbd4fef91de21e7846`
+- Merge commit and current `safe-maintenance-audit` HEAD: `65808f7d4afb1d90b28389698d3ab0d112975e04`
+- Pre-release backup: `backup/safe-maintenance-audit-before-giveaway-release-2026-12-13`
+- Backup SHA: `fd82afbac771750eceaa9bfa81a5e7b7ac886077`
+- Production `main` was not changed; its last verified SHA remains `cf9651644ae5987dd85d5a9d628c2fbc4ede59cd`.
+
+### Validation and deployment
+- Full browser workflow run 49020369569: success on the exact release candidate head. All 23 Playwright tests passed.
+- The 168-page sitemap audit covered 56 English, 56 Spanish and 56 French URLs. It reported zero page failures, runtime errors, local-resource failures, responsive overflows, accessibility pages with violations, or safe-action click failures. 32 safe primary actions were executed; 136 pages had no recognizable safe action and therefore were not individually action-clicked by that generic sweep.
+- Live indexability stage in the browser workflow: all 168 sitemap URLs returned HTTP 200, with zero reported errors. This stage ran before the merge and is not a post-deployment fetch.
+- GA4 localhost-exclusion regression workflow for the candidate passed.
+- GitHub Pages deployment run 49021124484: completed successfully; build, artifact upload, status reporting and deploy jobs all succeeded. Run: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/actions/runs/49021124484.
+- The publishing branch API confirms its HEAD is the merge commit above.
+- A separate post-deployment fetch of the seven affected production URLs could not be completed in this session: the web inspection route reported the domain inaccessible and the runtime container could not resolve external DNS. Therefore record Pages deployment as successful, but do not claim independent post-deployment browser/HTTP verification of those seven URLs.
+
+### Release changes
+- Removed duplicate `inLanguage` keys from Event JSON-LD on English, Spanish and French Giveaway pages.
+- Removed duplicated orphan feedback-form markup and redundant feedback-modal JavaScript from English, Spanish and French AI Prompts pages.
+- Added focused browser regression coverage for localized AI Prompts feedback modal behavior and Community review/suggestion modal behavior. Community tests did not submit external data.
+- Structural scan recorded 174 HTML files and 258 JSON-LD blocks checked, with zero malformed JSON-LD blocks or duplicate object keys after fixes.
+
+### Rollback
+If a production regression is found, stop further releases and create a reviewed revert of merge commit `65808f7d4afb1d90b28389698d3ab0d112975e04` on `safe-maintenance-audit`. Do not force-reset the shared branch. The pre-release backup branch preserves the exact previous publishing source at `fd82afbac771750eceaa9bfa81a5e7b7ac886077`; the backup itself does not automatically roll back the live site.
+
 # MyToolX Multilingual Expansion — Persistent Handover
 ## Current release checkpoint — 13 December 2026
 
