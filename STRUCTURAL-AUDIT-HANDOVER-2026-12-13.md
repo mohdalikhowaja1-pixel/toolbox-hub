@@ -126,7 +126,7 @@ Reviewed source content on the current audit branch for the homepage, Image Comp
 - Starting commit: `18e0ec33e858e87a98d65c5841bcb408c847b402`.
 - Created pre-edit backup branch: `backup/adsense-content-improvements-before-edits-2026-12-14`, pointing to the exact starting commit above.
 - No changes were made to production `main`, `safe-maintenance-audit`, or the live website. No merge or deployment was performed.
-- Source changes are limited to visible editorial HTML. No JavaScript, CSS, IDs, event handlers, app/game logic, API payloads, analytics configuration, privacy implementation, sitemap or robots.txt changes were made.
+- Source changes are limited to HTML content and matching existing page-title/social/schema text. No JavaScript, CSS, IDs, event handlers, app/game logic, API payloads, analytics configuration, privacy implementation, sitemap or robots.txt changes were made.
 
 ### Content review completed
 - Confirmed repository inventory: 174 HTML files; the sitemap contains the 168 primary language pages (56 English, 56 Spanish and 56 French). The remaining HTML files are additional utility/confirmation pages outside the 168-page sitemap inventory.
@@ -143,13 +143,17 @@ Reviewed source content on the current audit branch for the homepage, Image Comp
 5. `blog-love-calculator.html`: changed “The Science of Love Compatibility” to a title that accurately describes the page as name numerology and entertainment.
 6. `blog-math-sprint.html`: changed the headline to describe everyday mental-math practice without implying a proven cognitive benefit.
 7. `blog-wordstorm.html`: changed the headline to describe the actual game format and removed a guarantee-like claim about dramatic improvements in typing, focus and productivity.
-8. `blog-reaction-time.html`: removed unsupported precise claims about sleep-related performance changes and mobile latency, replaced “proven ways to improve” with test-consistency guidance, and clarified that the browser score is not a medical or safety assessment.
+8. `blog-reaction-time.html`: removed unsupported precise claims about sleep-related performance changes and mobile latency, replaced “proven ways to improve” with test-consistency guidance, corrected an uncovered score range, and clarified that the browser score is not a medical or safety assessment.
+9. `reaction-time-test.html`: removed misleading “Human Benchmark” wording, made score labels describe results in this test rather than elite/average human ability, corrected an overlapping score boundary, and aligned the on-page FAQ and FAQ structured-data answer with the test's limitations.
+10. `blog-word-scramble.html`: changed the headline to describe spelling and pattern practice rather than implying demonstrated memory gains, and replaced “proven tricks” language with practical tips.
+11. `blog-image-compression.html`: clarified that WebP supports both lossy and lossless modes rather than grouping all WebP compression under lossless.
+12. `text-summarizer.html`: clarified that the extractive summary reuses source sentences but may lose context or transitions, so users should review it against the original.
 
 ### Technical validation status
 - Existing repository validation scripts were inspected: multilingual inventory/schema validation, SEO metadata/canonical/hreflang checks, FAQ parity, internal-link checks and live indexability checks.
 - The repository includes a full-browser-audit GitHub Actions workflow that runs the static validation scripts, live indexability checks and Playwright browser audits when a pull request targets `safe-maintenance-audit`.
 - Those automated checks have not yet been reported as passing for this content branch. They must be triggered and their actual run results recorded before calling the branch fully validated. Do not infer a pass from the existence of the scripts or workflow.
-- No new structured-data or metadata changes were needed for the content edits. The previously documented PR #16 Giveaway JSON-LD correction remains a separate merged fix.
+- For the revised English article titles, the existing title, Open Graph/Twitter title and image-alt text, Article headline, and BreadcrumbList name values were synchronized where present. The schema types and object structure were not changed. The previously documented PR #16 Giveaway JSON-LD correction remains a separate merged fix.
 
 ### External items that cannot be completed from repository source alone
 - Google AdSense approval is not guaranteed by these edits. Google says approval readiness depends on unique, relevant content, clear navigation and a good user experience; the review decision remains with Google. Official guidance: https://support.google.com/adsense/answer/7299563
@@ -163,5 +167,15 @@ Reviewed source content on the current audit branch for the homepage, Image Comp
 - Backup: created and verified at the pre-edit starting commit.
 - Live site / production branch: unchanged.
 - Merge / deployment: not performed.
-- Automated full-site CI: pending actual pull-request run and result review.
+- Automated full-site CI: pull request #17 has triggered the full-browser-audit and GA4 localhost regression workflows. Results must be checked against the latest branch head before merge.
 - AdSense approval: pending Google review; no guarantee.
+
+
+### Final editorial checks added after initial review
+- The reaction-time article and interactive test page now avoid presenting arbitrary score bands as universal human-performance rankings. The test is described as a browser-based visual response-time activity; device/browser/input latency and repeatability are emphasized.
+- The reaction-time guide's table now covers scores above 275 ms without leaving a 276–300 ms gap.
+- The word-scramble guide no longer implies that a short game is proven to improve memory; its practical spelling/pattern-practice purpose is clearer.
+- The image-compression guide distinguishes lossless PNG from WebP, which supports both lossy and lossless modes.
+- The text-summarizer FAQ now explains the limitation of extractive summaries: selected sentences retain source wording but may lose context or transitions.
+- These additions bring the source-edit scope to 12 HTML pages plus this handover document. No Spanish or French source page was changed.
+- PR #17: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/17. It targets `safe-maintenance-audit` to trigger the repository's full-browser-audit and GA4 regression workflows. Do not merge until the actual workflow results for the latest head commit are successful and reviewed.
