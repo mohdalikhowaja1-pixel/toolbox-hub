@@ -52,3 +52,17 @@ Updated `tests/browser-smoke.spec.cjs` with two tests:
 - User authorized this release to the documented publishing branch after backup and validation.
 - Once the pull-request browser audit passes, merge to `safe-maintenance-audit`, verify the Pages deployment event/build, then check the live English, Spanish and French Giveaway pages and the three AI Prompts pages plus Community.
 - Record the merge SHA, workflow result, deployment result, live HTTP checks, and any rollback action here.
+
+
+## AdSense low-value content audit checkpoint — 14 December 2026
+
+- Google AdSense reviewed `mytoolx.org` and returned the site-level issue **Low-value content**. This is the specific reason supplied in the owner's AdSense account; the email itself did not identify individual URLs.
+- A separate audit-notes branch was created: `adsense-low-value-content-audit-2026-12`, based on publishing head `8eda1e0240af85775f17a3ab426156d39ac11f05`.
+- Recovery branch created before the notes update: `backup/safe-maintenance-audit-before-adsense-audit-2026-12-14`, at the same exact base commit.
+- Added `ADSENSE-READINESS-AUDIT-2026-12-14.md` with the first 50-page crawl evidence, source-level content spot-checks, confirmed wording inconsistencies, priority recommendations and remaining coverage.
+- Existing OpenSEO audit `3945d7f4-be79-43f1-8729-ce6a8466f457` crawled 50 of 168 sitemap URLs; 118 were not crawled due to the page limit. All 50 returned HTTP 200, were marked indexable and in the sitemap, and had one H1. No thin-content or duplicate-content issue was reported in that sample. Crawler word counts ranged from 501 to 1,857 (median 799); these counts are not an AdSense quality threshold and do not establish originality or usefulness.
+- Manual source spot-checks included the homepage, selected tool pages, EN/ES/FR QR Generator and CV Maker pages, blog listing and two articles, Premium, About, Terms and Contact.
+- Confirmed issues include a repeated introductory sentence on Image Compressor, limited supporting guidance on some tool pages, a homepage focused mainly on tool cards/promotions, inconsistent premium payment/delivery wording between homepage/Premium/Terms, and an overstrong ATS statement on About that conflicts with the caveats on CV Maker.
+- The audit is diagnostic, not a complete review of all 168 URLs or all 24 blog articles. Remaining page families, finance calculators, games, Community, Giveaway, policy pages and native-language editorial quality still require review.
+- **No application files were changed.** Only audit documentation was added on the isolated branch. No merge, production deployment, workflow dispatch, AdSense review request or publishing-source change occurred.
+- Next: continue the page-family content review, prepare an exact content-only correction proposal on the isolated branch, and preserve the existing design, functionality, IDs, handlers, API payloads and privacy behavior. Do not merge or deploy without explicit owner approval.
