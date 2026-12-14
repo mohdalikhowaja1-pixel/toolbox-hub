@@ -225,5 +225,7 @@ Reviewed source content on the current audit branch for the homepage, Image Comp
 - No JavaScript, CSS, app/game logic, IDs, event handlers, API payloads, analytics configuration, privacy implementation, sitemap or robots.txt files were changed.
 - The only structured-data change in this localization pass is revised FAQ answer text on the reaction-time test pages; JSON-LD object structure and schema types were not changed.
 - Privacy, Terms, Premium and Giveaway disclosures were checked for the already-documented service, campaign and refund wording; no new edits were needed in this pass.
-- The source edits remain on `adsense-es-fr-content-review-2026-12`. Backup branch `backup/adsense-before-es-fr-review-2026-12-14` preserves the pre-localization state at `07ddd8b568a5c953fd134baf7287aad0d1fd5738`.
-- The localized edits have not been merged or deployed. They must be incorporated into PR #17's development branch so the existing full-browser-audit workflow can validate the combined English, Spanish and French changes before merge.
+- The Spanish and French source edits have been incorporated into the same development branch as the English improvements: `adsense-content-improvements-2026-12`. The separate review branch `adsense-es-fr-content-review-2026-12` is retained for traceability.
+- Backup branch `backup/adsense-before-es-fr-review-2026-12-14` preserves the pre-localization state at `07ddd8b568a5c953fd134baf7287aad0d1fd5738`.
+- PR #17 now contains the combined English, Spanish and French editorial changes. No merge or deployment has been performed.
+- Two localized Math Sprint SEO titles initially exceeded the repository's 70-character title check. They were shortened, and the latest workflow run is validating the corrected commit.
