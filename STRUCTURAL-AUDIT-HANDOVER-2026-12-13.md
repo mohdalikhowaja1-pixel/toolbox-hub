@@ -179,3 +179,51 @@ Reviewed source content on the current audit branch for the homepage, Image Comp
 - The text-summarizer FAQ now explains the limitation of extractive summaries: selected sentences retain source wording but may lose context or transitions.
 - These additions bring the source-edit scope to 12 HTML pages plus this handover document. No Spanish or French source page was changed.
 - PR #17: https://github.com/mohdalikhowaja1-pixel/toolbox-hub/pull/17. It targets `safe-maintenance-audit` to trigger the repository's full-browser-audit and GA4 regression workflows. Do not merge until the actual workflow results for the latest head commit are successful and reviewed.
+
+
+---
+
+## Spanish and French content review — 14 December 2026
+
+### Scope
+- Reviewed the 56-page Spanish inventory and the 56-page French inventory from the repository tree, including tool pages, all 24 blog articles, About, Community, Premium, Privacy, Terms, Contact and Giveaway.
+- Checked page titles, main-content headings, visible explanatory content, tool limitations, claims, trust disclosures and the corresponding blog-index summaries.
+- Made targeted editorial changes to 13 Spanish HTML pages and 13 French HTML pages. The remaining pages were left unchanged where this pass did not identify a concrete accuracy or usefulness correction.
+- The Spanish and French wording remains in its respective language. The changes preserve the same underlying tool behavior and factual meaning as the English editorial improvements; they are not English text pasted into localized pages.
+
+### Spanish pages updated
+- `es/text-suite.html`: added practical use examples and clarified the whitespace-based word count, punctuation-based sentence detection and fixed 200-WPM reading-time estimate.
+- `es/image-compressor.html`: clarified quality and processing-time trade-offs, and disclosed that downloads are JPEG/JPG and do not preserve transparency.
+- `es/community.html`: made the empty state and moderation guidance more useful without fabricating reviews or activity.
+- `es/blog-sip-investing.html`: neutralized the SIP-versus-lump-sum framing, clarified market-path and loss risks, and added an educational-information disclaimer.
+- `es/blog-love-calculator.html`: removed scientific framing from the numerology article title.
+- `es/blog-math-sprint.html`: replaced implied cognitive benefits with a description of short mental-math practice.
+- `es/blog-wordstorm.html`: corrected the article headline and removed guaranteed productivity/typing-improvement language.
+- `es/blog-reaction-time.html` and `es/reaction-time-test.html`: removed unsupported precise latency and performance claims, clarified the limits of browser-based measurements, corrected score labels/ranges and updated the FAQ structured-data answer.
+- `es/blog-word-scramble.html`: reframed the guide around spelling and pattern practice rather than unsupported memory benefits.
+- `es/blog-image-compression.html`: clarified that PNG is lossless while WebP supports both lossy and lossless modes.
+- `es/text-summarizer.html`: explained that extractive summaries can lose context and transitions.
+- `es/blog.html`: aligned the affected article-card headings and summaries with the corrected article content.
+
+### French pages updated
+- `fr/text-suite.html`: added practical use examples and clarified the whitespace-based word count, punctuation-based sentence detection and fixed 200-WPM reading-time estimate.
+- `fr/image-compressor.html`: clarified quality and processing-time trade-offs, and disclosed that downloads are JPEG/JPG and do not preserve transparency.
+- `fr/community.html`: made the empty state and moderation guidance more useful without fabricating reviews or activity.
+- `fr/blog-sip-investing.html`: neutralized the SIP-versus-lump-sum framing, clarified market-path and loss risks, and added an educational-information disclaimer.
+- `fr/blog-love-calculator.html`: removed scientific framing from the numerology article title.
+- `fr/blog-math-sprint.html`: replaced implied cognitive benefits with a description of short mental-math practice.
+- `fr/blog-wordstorm.html`: corrected the article headline and removed guaranteed productivity/typing-improvement language.
+- `fr/blog-reaction-time.html` and `fr/reaction-time-test.html`: removed unsupported precise latency and performance claims, clarified the limits of browser-based measurements, corrected score labels/ranges and updated the FAQ structured-data answer.
+- `fr/blog-word-scramble.html`: reframed the guide around spelling and pattern practice rather than unsupported memory benefits.
+- `fr/blog-image-compression.html`: clarified that PNG is lossless while WebP supports both lossy and lossless modes.
+- `fr/text-summarizer.html`: explained that extractive summaries can lose context and transitions.
+- `fr/blog.html`: aligned the affected article-card headings and summaries with the corrected article content.
+
+### Localization and validation limits
+- All 56 pages in each language were included in the repository inventory and content review pass; 13 pages per language received concrete source edits.
+- This is an editorial review of the repository text, not a substitute for final native-speaker proofreading or live-browser testing by human reviewers.
+- No JavaScript, CSS, app/game logic, IDs, event handlers, API payloads, analytics configuration, privacy implementation, sitemap or robots.txt files were changed.
+- The only structured-data change in this localization pass is revised FAQ answer text on the reaction-time test pages; JSON-LD object structure and schema types were not changed.
+- Privacy, Terms, Premium and Giveaway disclosures were checked for the already-documented service, campaign and refund wording; no new edits were needed in this pass.
+- The source edits remain on `adsense-es-fr-content-review-2026-12`. Backup branch `backup/adsense-before-es-fr-review-2026-12-14` preserves the pre-localization state at `07ddd8b568a5c953fd134baf7287aad0d1fd5738`.
+- The localized edits have not been merged or deployed. They must be incorporated into PR #17's development branch so the existing full-browser-audit workflow can validate the combined English, Spanish and French changes before merge.
