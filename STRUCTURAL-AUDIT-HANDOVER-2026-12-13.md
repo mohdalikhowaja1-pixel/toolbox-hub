@@ -229,3 +229,41 @@ Reviewed source content on the current audit branch for the homepage, Image Comp
 - Backup branch `backup/adsense-before-es-fr-review-2026-12-14` preserves the pre-localization state at `07ddd8b568a5c953fd134baf7287aad0d1fd5738`.
 - PR #17 now contains the combined English, Spanish and French editorial changes. No merge or deployment has been performed.
 - Two localized Math Sprint SEO titles initially exceeded the repository's 70-character title check. They were shortened, and the latest workflow run is validating the corrected commit.
+
+
+---
+
+## Phase 4 — DeepSeek V4.1 full-site content and SEO improvement assignment (14 Dec 2026)
+
+### Assignment setup
+- Independent Phase 3 audit supplied by the owner: `.opencode/artifacts/adsense-quality-audit-phase3.md`.
+- Authoritative execution instructions: `.opencode/assignments/FULL-SITE-ADSENSE-CONTENT-SEO-IMPROVEMENT-PHASE4-2026-12.md`.
+- Working branch: `phase4-deepseek-content-seo-2026-12`.
+- Frozen pre-work backup: `backup/phase4-pre-deepseek-2026-12-14`.
+- Both branches were created from baseline commit `2ce0147fa1044755a230605b55f7c5c296494ada`, the exact open PR #17 head.
+- Assignment file commit: `fe14b593726a21478c6f37e826f50f0c08bbdcf3`.
+- PR #17 remains open and unmerged. No production branch, live asset or deployment was changed.
+
+### Scope authorized on the Phase 4 branch
+- Verify and resolve confirmed Phase 3 findings across all 168 EN/ES/FR pages.
+- Improve application explanations, guides, articles, factual accuracy and useful examples.
+- Correct Spanish/French localization and shared modal labels.
+- Investigate the reported referral link and establish its actual commercial relationship before changing or disclosing it.
+- Create language-specific keyword mapping, including investigating the owner's LKD/HKD terminology without inventing definitions or search metrics.
+- Build a relevant internal-link map across all 168 pages.
+- Align Privacy, Terms, About, Premium, Contact and campaign disclosures with actual site behavior and edited claims.
+- Run comprehensive SEO, localization, accessibility, application smoke and regression validation.
+
+### Protection rules
+- Work only on the Phase 4 branch. No merge, deployment or live-site changes.
+- Preserve PR #17 and all prior history.
+- Do not modify global header/footer, design/theme, app/game logic, IDs, event handlers, API payloads, privacy/payment implementation, analytics or build/hosting configuration.
+- Any issue requiring protected functionality changes must be documented separately for owner approval.
+- Use targeted rollback from verified checkpoints for regressions; no force-push or destructive branch reset.
+- DeepSeek V4.1 is the requested model. The execution report must state the actual model/version used.
+
+### Status
+- Branches and assignment file created.
+- No Phase 4 source-code or content edits have been made by this setup step.
+- OpenCode/DeepSeek execution, validation artifacts and completion report remain pending.
+- The previously referenced `MYTOOLX-PROJECT-ACTIVITY-LOG.md` was not found at repository root on this branch; do not assume it exists. Record Phase 4 progress in the designated artifacts and this handover unless the correct activity-log path is identified.
