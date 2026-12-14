@@ -52,3 +52,40 @@ Updated `tests/browser-smoke.spec.cjs` with two tests:
 - User authorized this release to the documented publishing branch after backup and validation.
 - Once the pull-request browser audit passes, merge to `safe-maintenance-audit`, verify the Pages deployment event/build, then check the live English, Spanish and French Giveaway pages and the three AI Prompts pages plus Community.
 - Record the merge SHA, workflow result, deployment result, live HTTP checks, and any rollback action here.
+
+
+## AdSense low-value-content review and Bing recommendations — 14 December 2026
+
+### AdSense decision
+- AdSense reviewed `https://mytoolx.org` and returned the specific issue **Low-value content**.
+- This is a content/value assessment, not a confirmed technical SEO or indexing error. Do not infer that adding metadata, schema, or more URLs will resolve it.
+- Google's guidance emphasizes unique, relevant content, clear navigation, sufficient useful information, and a complete site. No universal minimum word count is stated.
+- Priority is to audit the usefulness and originality of tool-page explanations, article depth, examples, instructions, limitations, FAQs, and the quality of Spanish/French localization. Avoid filler text, mass-generated articles, keyword stuffing, or indiscriminate rewrites.
+- Preserve the current design, navigation, tool behavior, privacy claims, and page-specific search intent. No content/code changes or deployment were made as part of this review.
+
+### Latest OpenSEO crawl evidence
+- Latest audit ID: `3945d7f4-be79-43f1-8729-ce6a8466f457`, completed 14 December 2026.
+- Crawl covered 50 of 168 discovered URLs; 118 were not crawled because of the account's 50-page audit limit. This is a sample, not a complete site-wide review.
+- The 50 crawled pages returned HTTP 200, were marked indexable and in the sitemap, and had one H1 each. The sampled pages had titles and meta descriptions.
+- Lowest reported word count in the sample was 501 words (Text Suite); sampled tool pages such as Image Compressor, Prompt Studio, AI Bio Generator and Grammar Checker were 553–581 words. This does **not** prove AdSense content quality; word count is only a diagnostic and cannot establish originality, completeness, or user value.
+- The only reported audit issue was the crawl-page-limit warning. No thin-content issue was reported in this 50-page sample. The remaining 118 URLs still need review.
+- OpenSEO credit balance reached 1 credit during attempted follow-up content crawls; the additional crawl requests were refused. Do not repeat paid crawl calls until credits are available.
+
+### Bing Webmaster Tools observations
+- User-reported Top Recommendations: set up IndexNow; insufficient inbound links from high-quality domains.
+- User-reported Search Performance for 14 September–13 December 2026: 10 impressions and 0 clicks. This is a very small sample and should not be over-interpreted.
+- Repository search for `IndexNow` returned no code matches, and the current `safe-maintenance-audit` repository tree showed no obvious IndexNow key file. This is a preliminary repository check, not proof that IndexNow is absent from live hosting or a CDN integration.
+- Before implementing, check Bing Webmaster Tools IndexNow status and any CDN crawler-hints configuration. If absent, implement the official protocol on a separate branch: generate a key, host its exact UTF-8 key file at the site root, and submit only newly added, updated, or deleted canonical URLs. Verify accepted submissions in Bing. IndexNow notifies crawlers; it does not guarantee crawling or indexing.
+- Backlink recommendation should be handled through relevant, earned links from reputable tool directories, software communities, product listings, and editorial resources. Avoid paid ranking links, link farms, bulk submissions, and manipulative exchanges.
+
+### Next priorities
+1. Complete a structured AdSense content-value review of the highest-value English tool pages and core homepage, recording page-specific gaps before editing.
+2. Review the 24 existing blog articles for originality, practical depth, accuracy, and meaningful links to their related tools; improve existing articles before creating new ones.
+3. Review Spanish and French equivalents for natural localization and complete, audience-appropriate information.
+4. Check About, Contact, Privacy, Terms, navigation, and real functionality descriptions for trust and consistency.
+5. Check IndexNow status in Bing and CDN settings before any implementation; if absent, prepare a separate-branch implementation with key-file and submission verification.
+6. Continue Google/Bing indexing checks separately. Do not treat IndexNow or backlink recommendations as substitutes for content quality or indexing diagnosis.
+
+### Change control and backup
+- Created backup branch `backup/safe-maintenance-audit-before-adsense-notes-2026-12-14` at the pre-note-update publishing head `8eda1e0240af85775f17a3ab426156d39ac11f05`.
+- This update changes documentation only. No HTML, CSS, JavaScript, app/game logic, sitemap, robots.txt, production `main`, or live deployment was changed.
