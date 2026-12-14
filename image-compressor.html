@@ -313,7 +313,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Compress Images Without Uploading Them</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    Online image compressors use different processing methods. Some send files to an external service, while others process images in the browser. This tool uses your browser’s built-in HTML5 Canvas to compress and resize images. It uses your browser's built-in HTML5 Canvas to compress and resize images entirely on your device. Your selected image is processed in your browser and is not uploaded by this tool. Website analytics may still process basic usage information; see our Privacy Policy for details.
+                    Online image compressors use different processing methods. Some send files to an external service, while others process images in the browser. This tool uses your browser’s built-in HTML5 Canvas to resize and encode the selected image on your device. The image file is not uploaded by this tool. Website analytics may still process basic usage information; see our Privacy Policy for details.
                 </p>
             </div>
 
@@ -331,6 +331,13 @@
                     <h3 class="font-bold text-sm mb-1" style="color: var(--text);">📐 Resize & Compress</h3>
                     <p class="text-xs muted">Control both dimensions and file size for the perfect upload.</p>
                 </div>
+            </div>
+
+            <div class="border-t pt-5" style="border-color: var(--card-border);">
+                <h2 class="text-lg font-bold">How to balance image dimensions, quality and file size</h2>
+                <p class="text-sm leading-relaxed mt-2 muted">Start with the dimensions the image needs in its final location. Enter a target width only when the original is larger than necessary; the tool calculates the height proportionally to keep the image shape. Leaving the width field empty keeps the original dimensions.</p>
+                <p class="text-sm leading-relaxed mt-3 muted">The quality slider controls the JPEG encoding quality. A lower setting often creates a smaller file, but it can also make edges, text and fine details look less clear. Compare the preview with the original before downloading, especially for screenshots, diagrams or images containing small text. A higher quality setting does not guarantee a smaller file, and an already optimized image may not shrink.</p>
+                <p class="text-sm leading-relaxed mt-3 muted">The tool accepts JPG, PNG and WebP files, then exports the result as JPG. JPEG does not preserve transparent backgrounds, so choose another workflow if transparency is essential. Keep an untouched original before compressing an image you may need to edit again.</p>
             </div>
 
             <p class="text-sm leading-relaxed muted">For more detail, read our <a href="blog-image-compression.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guide to compressing images while balancing file size and quality</a>.</p>
