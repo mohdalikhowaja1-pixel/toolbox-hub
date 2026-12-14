@@ -89,3 +89,29 @@ Updated `tests/browser-smoke.spec.cjs` with two tests:
 ### Change control and backup
 - Created backup branch `backup/safe-maintenance-audit-before-adsense-notes-2026-12-14` at the pre-note-update publishing head `8eda1e0240af85775f17a3ab426156d39ac11f05`.
 - This update changes documentation only. No HTML, CSS, JavaScript, app/game logic, sitemap, robots.txt, production `main`, or live deployment was changed.
+
+
+### Manual content review — representative English pages, 14 December 2026
+Reviewed source content on the current audit branch for the homepage, Image Compressor, Text Suite, Grammar Checker, CV Maker, Fee Calculator, QR Code Generator, Typing Test, WordStorm, About, Community, Blog index, Image Compression guide, and Grammar guide.
+
+**Positive findings**
+- Homepage explains the site's audience, broad tool categories, no-account positioning, and distinction between local processing and external services.
+- CV Maker has a substantial guide with practical examples, ATS caveats, step-by-step use, and resume-writing advice.
+- WordStorm explains gameplay, controls, worlds, scoring, multipliers, device behavior, and local score storage.
+- Fee Calculator includes explicit US/USD assumptions, sample Stripe/PayPal calculations, limitations, and FAQs.
+- Image Compression and Grammar guides include practical explanations, trade-offs, examples, privacy considerations, and contextual tool links.
+- About page gives founder/project context, maintenance approach, service disclosures, and contact/community routes.
+- QR Generator and Typing Test pages explain key behavior and privacy handling, with relevant FAQs.
+
+**Potential AdSense value gaps to validate and prioritize**
+1. Text Suite has a comparatively short explanatory layer in its visible content: the page is centered on the tool interface and feature bullets, with limited practical examples, use cases, and guidance beyond basic FAQ answers. Consider adding original examples (sample text before/after case conversion, word/character-count use cases, reading-time interpretation, and limitations) only if verified against the actual tool behavior.
+2. Image Compressor contains two nearly repeated sentences explaining HTML5 Canvas processing in the same paragraph. Remove the repetition in a future approved content edit and make the feature explanation more useful with a real before/after example, quality-vs-size trade-off, resize guidance, output-format limitation (currently JPG output), and transparent-background implications where relevant.
+3. Grammar Checker page explains the LanguageTool and optional AI service behavior, but the content should be checked for practical examples of detected issues, correction review, the 300-word limit, and language coverage. Keep all data-processing descriptions accurate.
+4. Community page currently displays “No Approved Submissions Yet.” This is truthful but offers little visible user-generated value while the board is empty. Improve the page's standalone usefulness with a clearly explained feedback process, moderation rules, examples of acceptable feedback, and links to the tools; do not fabricate reviews, ratings, or community activity.
+5. Blog index has descriptive article summaries, but the 24 individual articles still need a page-by-page originality, factual accuracy, usefulness, and localization review. Do not treat the index summaries as evidence that every article is sufficiently deep.
+6. Tool pages generally explain their purpose, key features, privacy behavior, and FAQs. Improve them selectively with tool-specific examples and guidance rather than applying a generic word-count target to all 168 language URLs.
+
+**Scope and confidence**
+- This is a representative source-level review of 14 English pages, not a full review of all 168 URLs, not native-language proofreading, and not a browser usability test.
+- The source review does not establish that Google will approve the site. AdSense evaluates overall value and quality; page word counts alone are not approval criteria.
+- No HTML or JavaScript changes were made from these observations. Record these as candidates for a separate, reviewed content-improvement branch.
