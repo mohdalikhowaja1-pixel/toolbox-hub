@@ -267,3 +267,43 @@ Reviewed source content on the current audit branch for the homepage, Image Comp
 - No Phase 4 source-code or content edits have been made by this setup step.
 - OpenCode/DeepSeek execution, validation artifacts and completion report remain pending.
 - The previously referenced `MYTOOLX-PROJECT-ACTIVITY-LOG.md` was not found at repository root on this branch; do not assume it exists. Record Phase 4 progress in the designated artifacts and this handover unless the correct activity-log path is identified.
+
+## Phase 4 — execution record (15 Dec 2026)
+
+### Model actually used
+- Provider/model identifier reported by the harness: `opencode/deepseek-v4.1-flash-free`.
+- This is the free tier labelled "DeepSeek V4.1 Flash". No independent verification of the upstream model build is possible from inside the session, so the identifier above is reported exactly as the harness exposes it, and nothing stronger is claimed.
+
+### Branch, baseline and commits
+- Branch: `phase4-deepseek-content-seo-2026-12`, tracking `origin/phase4-deepseek-content-seo-2026-12`.
+- Pre-work baseline on the branch: `3db5616` (assignment + setup handover only, no source edits).
+- Frozen rollback: `backup/phase4-pre-deepseek-2026-12-14` = `2ce0147` (unchanged, still the PR #17 head).
+- `2a2c0f1` — B1: accuracy and localization fixes on 21 pages.
+- `e2e11bb` — B2: unit-converter conversion-factor reference, EN/ES/FR.
+- `d35bc98` — B3: finance scope notes on 6 pages and Article `author` schema corrected to `Person` on 72 pages.
+- Nothing was merged, pushed or deployed. `git push` remains denied by the repository permission rules, so the branch is local-only unless the owner lifts that rule.
+
+### Deliverables produced
+- `.opencode/artifacts/phase4-page-by-page-audit.md` — 168 URLs, each with review status (Fixed / Fixed (schema) / Read / Automated).
+- `.opencode/artifacts/phase4-keyword-map.md` — phrases actually in use per page, plus a cluster proposal with no invented metrics.
+- `.opencode/artifacts/phase4-internal-link-map.md` — verified link graph and hub structure.
+- `.opencode/artifacts/phase4-policy-consistency-review.md` — policy checklist, including the open referral-link question.
+- `.opencode/artifacts/phase4-validation-report.md` — commands, results, coverage and limitations.
+- `.opencode/artifacts/phase4-change-log.md` — per-file change record and the list of changes deliberately not made.
+
+### Verified defects fixed
+Math Sprint scoring description; typing-speed 60 WPM promise; Word Scramble "effortless typing" claim; LinkedIn deterministic ranking claim; QR Wi-Fi claim; love-calculator numerology terminology; Spanish/French article and possessive errors; thin contact pages; missing unit-converter factors; missing finance scope notes; Article author mislabelled as an organization.
+
+### Phase 3 findings that did not reproduce
+- The "untranslated modal option labels" were English `value` attributes, not visible text; every visible label is translated on all 56 ES and 56 FR pages.
+- The "malformed option labels" finding has the same cause.
+- The Phase 3 word counts came from an extractor that deleted whole sections; measured properly, the minimum is 265 words and the median is 534.
+
+### Open item requiring the owner
+- `refer.micro1.ai/referral/jobs` sits in the header of 162 of 168 pages with `rel="sponsored noopener"` and no reader-facing disclosure anywhere on the site, including `privacy.html` and `terms.html`. The compensation arrangement is not recorded in the repository, so the link and its wording were left untouched. Three options are set out in `phase4-policy-consistency-review.md` (P1).
+
+### Known gaps
+- No browser or Playwright execution: `node_modules` is absent and installing it needs approval.
+- No native-speaker review of the edited Spanish and French sentences.
+- No Search Console, ranking or traffic data; none was invented.
+- The live indexability audit passed, but it describes the deployed site, not this branch.
