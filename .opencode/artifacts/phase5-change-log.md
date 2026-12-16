@@ -195,6 +195,22 @@ The second command destroys the branch's Phase 5 commits; the pre-edit snapshot 
 | After localisation fix L2 | `93f71b6` |
 | After artifacts and handover | `061c2be` |
 
+## Commit sequence at handover
+
+```
+061c2be  Phase 5 B9/B10: add eleven phase artifacts and the handover document
+2bcf67e  Phase 5 B9a: correct artifact commit references in the change log
+93f71b6  Phase 5 L2: restore missing image-compressor guidance in ES and FR
+4734c78  Phase 5 C3a: align entropy table decimals with the site's dot-decimal numeric convention
+2b82def  Phase 5 C4: document grammar checker data flow, word cap and fix list (EN/ES/FR)
+3d17843  Phase 5 C3: explain entropy, guarantees and limits of the password generator (EN/ES/FR)
+6631dff  Phase 5 C2: add ordering steps and purchasing FAQ to Premium page (EN/ES/FR)
+ead93c4  Phase 5 C1: document Bio Generator parsing rules, outputs and limits (EN/ES/FR)
+530bc2f  Phase 5 L1: neutralise ES register inconsistencies in blog pages
+```
+
+This section was added in the commit after `2bcf67e`; `git log --oneline -1` shows the branch tip at any time. Reverting the documentation commits (`061c2be`, `2bcf67e`, and the tip) removes only documentation.
+
 ## Commit hygiene notes
 
 - No force push, no rebase, no `reset --hard` on any existing commit.
