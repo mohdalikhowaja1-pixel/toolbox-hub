@@ -239,3 +239,40 @@ The approved production policy remains: publish only active website files; remov
 8. Present a final file-level report and rollback plan for owner approval. No merge, publishing-branch update or deployment without explicit approval.
 
 **Updated status:** Documentation updated on this notes branch only. Website source, `main`, `safe-maintenance-audit` and production were not modified.
+
+
+## 8. Premium, Giveaway and excluded-file source review — 16 December 2026
+
+A read-only inspection of the `safe-maintenance-audit` source snapshot confirmed the following source-level facts:
+
+### Premium and Giveaway
+
+- `premium.html`, `es/premium.html` and `fr/premium.html` are present in the 168-URL sitemap. The English Premium page has `index, follow`, a self-canonical URL and EN/ES/FR hreflang alternates. Its new Phase 5 sections add ordering instructions, email-based enquiry, written scope/price/payment agreement, digital delivery, and a purchasing FAQ. The Terms section 5 no-refund wording is the source for the page's statement; the page does not claim an online checkout exists.
+- `giveaway.html`, `es/giveaway.html` and `fr/giveaway.html` are present in the sitemap, have index-follow directives, self-canonicals and language alternates. The homepage links to Giveaway and Premium; Giveaway links to Premium. The internal-link analysis reports two inbound links per Giveaway language page (home banner and footer). These pages remain public and indexable by owner decision; do not remove them from navigation or sitemap.
+- The Phase 5 complete patch does not change Giveaway HTML, the sitemap, or the homepage navigation. It changes Premium content in all three languages. Therefore the public/indexable state is inherited from the source baseline, not newly implemented by the Phase 5 content patch.
+- Live website URLs could not be independently fetched in this review session. The statements above are source-branch findings, not live HTTP verification.
+
+### Six HTML files outside the 168 sitemap URLs
+
+The 174-file HTML inventory includes three index-file aliases (`index.html`, `es/index.html`, `fr/index.html`) that represent the three localized homepage URLs rather than additional sitemap pages. The six genuinely non-sitemap HTML files are:
+
+- `thank-budget.html`
+- `thank-you-ai.html`
+- `thank-you-contract.html`
+- `thank-you-cv.html`
+- `thank-you-excel.html`
+- `google029c471afb34e549.html` (Google site-verification file)
+
+All five thank-you pages declare `noindex, nofollow` and are omitted from the sitemap, but they remain directly addressable in the repository. Each includes a Google Drive delivery link; the budget, AI, contract, CV and Excel pages must therefore be treated as potentially active customer-delivery endpoints until their current order flow and Drive permissions are checked. Do not delete or redirect them solely because they are absent from the sitemap. The Google verification HTML file may support Search Console ownership verification; retain it unless an alternative verified method is confirmed.
+
+### Public ZIP assets
+
+The repository root contains legacy-looking ZIP assets, including Client Acquisition Prompts, Freelance Contract Kit, two Freelancer/Small Business Excel bundle variants, Monthly Household Budget Tracker and MyToolX Ultimate Resume Pack. Their presence in the source tree does not prove that they are linked, unused or safe to remove. Search all pages and confirm any payment, email and Drive delivery dependencies before excluding them from public production. Keep a private backup before any approved removal.
+
+### Premium content review flags
+
+- The new EN/ES/FR Premium wording correctly makes clear that there is no on-site checkout and that delivery is digital after written agreement. Confirm the real operating process still matches this before release.
+- The no-refund sentence matches the existing English Terms section 5 and includes the qualifier “to the extent permitted by applicable law”. It is not a substitute for jurisdiction-specific legal review.
+- Spanish Premium FAQ questions continue the site's recorded convention of omitting opening `¿`; do not silently reverse that prior site-wide decision in this release. Native proofreading remains open.
+
+**Updated review status:** Premium and Giveaway source discoverability checks are positive; live availability remains unverified. The five thank-you pages and Google verification file are not approved for deletion. No source or production files were changed by this review.
