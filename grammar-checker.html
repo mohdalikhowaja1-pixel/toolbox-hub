@@ -330,6 +330,25 @@
                 </div>
             </div>
 
+            <h2 class="text-xl font-bold">What Happens to Your Text When You Click Correct Text</h2>
+            <ol class="list-decimal pl-5 space-y-2 text-sm muted">
+                <li><strong style="color: var(--text);">The 300-word limit is checked first.</strong> Longer text is refused with a message rather than silently trimmed, so split long documents into sections.</li>
+                <li><strong style="color: var(--text);">A short offline dictionary runs first.</strong> Eleven common slips (u, r, ur, abt, pls, teh, definately, telll, namee, ti, workk) are replaced before anything leaves the browser.</li>
+                <li><strong style="color: var(--text);">LanguageTool receives the text by default.</strong> It returns suggestions that the tool applies automatically, and the request is abandoned after 10 seconds.</li>
+                <li><strong style="color: var(--text);">If you switch on the optional AI rewrite, the AI provider receives the text instead.</strong> LanguageTool is skipped for that check. If the AI call fails or exceeds 8 seconds, the tool falls back to LanguageTool and pauses the AI option for five minutes.</li>
+                <li><strong style="color: var(--text);">If LanguageTool cannot be reached at all,</strong> the dictionary result is returned and labelled "Offline dictionary fallback" in the change list.</li>
+            </ol>
+
+            <h2 class="text-xl font-bold">How to Read the Change List</h2>
+            <p class="text-sm leading-relaxed muted">
+                Each row shows the replaced text, the replacement and the rule message. The list stops at 50 entries even when more changes were applied, overlapping matches are skipped so one edit cannot overwrite another, and only the first suggestion for each flagged span is used. Treat the output as a corrected draft: a grammar engine cannot judge whether a sentence says what you actually mean.
+            </p>
+
+            <h2 class="text-xl font-bold">Choosing the Right Language</h2>
+            <p class="text-sm leading-relaxed muted">
+                Select the language when you know it. "Auto-detect" asks LanguageTool to infer it and prefers US English, German, European Portuguese and Catalan when the text is ambiguous. Checking Spanish or French text while English is selected is the most common cause of suggestions that make no sense in context.
+            </p>
+
             <p class="text-sm leading-relaxed muted">For more detail, read our <a href="blog-grammar-guide.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guide to grammar checking and proofreading</a>.</p>
             
             <div class="border-t pt-6" style="border-color: var(--card-border);">

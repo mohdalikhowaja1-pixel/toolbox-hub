@@ -350,6 +350,25 @@
                 </div>
             </div>
 
+            <h2 class="text-xl font-bold">Qué ocurre con tu texto al pulsar Corregir</h2>
+            <ol class="list-decimal pl-5 space-y-2 text-sm muted">
+                <li><strong style="color: var(--text);">Primero se comprueba el límite de 300 palabras.</strong> Un texto más largo se rechaza con un aviso en lugar de recortarse en silencio, así que divide los documentos largos en secciones.</li>
+                <li><strong style="color: var(--text);">Antes se aplica un pequeño diccionario local.</strong> Once errores frecuentes (u, r, ur, abt, pls, teh, definately, telll, namee, ti, workk) se sustituyen antes de que nada salga del navegador.</li>
+                <li><strong style="color: var(--text);">LanguageTool recibe el texto de forma predeterminada.</strong> Devuelve sugerencias que la herramienta aplica automáticamente, y la petición se abandona a los 10 segundos.</li>
+                <li><strong style="color: var(--text);">Si activas la reescritura opcional con IA, el proveedor de IA recibe el texto en su lugar.</strong> LanguageTool se omite en esa revisión. Si la llamada a la IA falla o supera los 8 segundos, la herramienta vuelve a LanguageTool y pausa la opción de IA durante cinco minutos.</li>
+                <li><strong style="color: var(--text);">Si no se puede contactar con LanguageTool,</strong> se devuelve el resultado del diccionario y la lista de cambios lo etiqueta como «Offline dictionary fallback».</li>
+            </ol>
+
+            <h2 class="text-xl font-bold">Cómo leer la lista de cambios</h2>
+            <p class="text-sm leading-relaxed muted">
+                Cada fila muestra el texto sustituido, la sustitución y el mensaje de la regla. La lista se detiene en 50 entradas aunque se hayan aplicado más cambios, las coincidencias solapadas se descartan para que una edición no sobrescriba otra y solo se usa la primera sugerencia de cada fragmento señalado. Trata el resultado como un borrador corregido: un motor gramatical no puede juzgar si una frase dice realmente lo que quieres decir.
+            </p>
+
+            <h2 class="text-xl font-bold">Elegir el idioma correcto</h2>
+            <p class="text-sm leading-relaxed muted">
+                Selecciona el idioma cuando lo conozcas. «Detectar idioma automáticamente» pide a LanguageTool que lo deduzca y prefiere inglés de EE. UU., alemán, portugués de Portugal y catalán cuando el texto es ambiguo. Revisar un texto en español o francés con el inglés seleccionado es la causa más habitual de sugerencias sin sentido en su contexto.
+            </p>
+
             <p class="text-sm leading-relaxed muted">Para obtener más información, consulta nuestra <a href="/es/blog-grammar-guide.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guía de corrección gramatical y revisión de textos</a>.</p>
             
             <div class="border-t pt-6" style="border-color: var(--card-border);">
