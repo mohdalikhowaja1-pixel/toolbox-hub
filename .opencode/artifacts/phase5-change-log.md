@@ -125,9 +125,11 @@ Word counts: ES 382 → 564, FR 375 → 552.
 git revert --no-edit 93f71b6
 ```
 
-## Batch B9 - Artifacts
+## Batch B9/B10 - `061c2be` - Artifacts and handover
 
 **Objective:** record the phase in reviewable documents.
+
+The eleven artifacts and `PHASE5-HANDOVER-2026-12.md` were committed together in `061c2be`. Splitting them into two commits would have added no review value: neither changes site behaviour, and both reference each other's file names.
 
 | File | Purpose |
 |---|---|
@@ -146,16 +148,10 @@ git revert --no-edit 93f71b6
 Artifacts are documentation only; they change no site behaviour.
 
 ```
-git revert --no-edit <B9 sha>
+git revert --no-edit 061c2be
 ```
 
-## Batch B10 - Handover
-
-`PHASE5-HANDOVER-2026-12.md` at the repository root plus this log's final state. Documentation only.
-
-```
-git revert --no-edit <B10 sha>
-```
+`PHASE5-HANDOVER-2026-12.md` at the repository root is part of the same commit. Reverting it leaves the site files untouched.
 
 ## Files changed, cumulative
 
@@ -197,8 +193,7 @@ The second command destroys the branch's Phase 5 commits; the pre-edit snapshot 
 | After Spanish register fixes | `530bc2f` |
 | After content batches C1-C4 | `2b82def` |
 | After localisation fix L2 | `93f71b6` |
-| After artifacts | B9 commit |
-| After handover | B10 commit |
+| After artifacts and handover | `061c2be` |
 
 ## Commit hygiene notes
 
