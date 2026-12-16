@@ -1,0 +1,920 @@
+diff --git a/.opencode/artifacts/phase5-change-log.md b/.opencode/artifacts/phase5-change-log.md
+index 41afe537298e92f659e0ba9bdb79c351a032088a..c42ca6b1320667d9e6ade53f595d45bc069dd9a0 100644
+--- a/.opencode/artifacts/phase5-change-log.md
++++ b/.opencode/artifacts/phase5-change-log.md
+@@ -217,3 +217,25 @@ This section was added in the commit after `2bcf67e`; `git log --oneline -1` sho
+ - No commit touches `main`, `safe-maintenance-audit`, `phase4-deepseek-content-seo-2026-12` or any backup ref.
+ - `git diff --check` reports CR artefacts only (374 added lines end with CR because the repository blobs store CRLF); 0 real whitespace defects.
+ - No credentials, tokens or personal data were added to any file.
++
++
++## Follow-up F1 — 16 Dec 2026 — Referral disclosure, privacy accuracy and content corrections
++
++**Workspace:** isolated extracted Phase 5 snapshot from `phase5-final-cf6981e.zip`. The uploaded archive did not contain a Git working tree, so this is a reviewable follow-up package and patch, not a remote Git commit.
++
++**Files changed:**
++
++- `about.html`, `es/about.html`, `fr/about.html` — removed the header referral CTA and unused referral DNS prefetch.
++- `terms.html`, `es/terms.html`, `fr/terms.html` — removed the header referral CTA and referral DNS prefetch; added a short Micro1 referral disclosure.
++- `privacy.html`, `es/privacy.html`, `fr/privacy.html` — removed the header referral CTA and referral DNS prefetch; added referral attribution disclosure; named Pollinations / `text.pollinations.ai` for optional AI processing; documented browser-local theme and game score/count keys.
++- `contact.html`, `es/contact.html`, `fr/contact.html` — removed the header referral CTA and referral DNS prefetch.
++- `grammar-checker.html`, `es/grammar-checker.html`, `fr/grammar-checker.html` — removed the inaccurate five-minute AI cooldown claim and dead cooldown state/configuration; actual fallback behavior remains unchanged.
++- `password-generator.html`, `es/password-generator.html`, `fr/password-generator.html` — clarified that the 88-character entropy table is a theoretical upper bound and that the generator’s mandatory character-group coverage makes the actual output set smaller.
++
++**Referral destination:** the existing Micro1 URL and referral identifier were not changed because no replacement URL was supplied. It remains on eligible site pages with `rel="sponsored noopener"`. The CTA is now present on 150 of the 168 sitemap pages; it is absent from the 12 About, Terms, Privacy and Contact pages in all three languages and was already absent from Community and Giveaway pages.
++
++**AdSense consent:** no CMP, Funding Choices message or cookie banner was found in the supplied repository snapshot. The AdSense dashboard cannot be inspected from this archive, so CMP activation is unverified and remains a release gate. No consent script was added.
++
++**Proofreading:** AI-assisted editorial proofreading was performed on the 12 Phase 5 priority files listed under D9. It is not described as native-human review. The user’s previous Spanish heading convention was not globally reversed.
++
++**No functional UI, tool, API, analytics, payment or layout changes were intentionally made.** No merge, push, production edit or deployment occurred.
+diff --git a/.opencode/artifacts/phase5-followup-2026-12-16.md b/.opencode/artifacts/phase5-followup-2026-12-16.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..fd747d1313d748341018d55944c7e40ec439db06
+--- /dev/null
++++ b/.opencode/artifacts/phase5-followup-2026-12-16.md
+@@ -0,0 +1,38 @@
++# MyToolX Phase 5 follow-up report — 16 December 2026
++
++## What was changed in the development copy
++
++1. Referral disclosure: the owner confirmed that the Micro1 relationship is a referral. The existing referral URL and referral identifier were retained because no replacement URL was provided. The header CTA was removed from About, Terms, Privacy and Contact pages in English, Spanish and French. A brief referral explanation was added to all six Terms and Privacy pages.
++2. Privacy accuracy: the three Privacy Policies now identify Pollinations and `text.pollinations.ai` as the optional AI grammar-processing endpoint. Spanish and French policies already named LanguageTool, so that wording was retained. The policies now explain the local browser storage keys `mtx-theme`, `mtx-reaction-best`, `mtx-wordscramble-best` and `mtx-wordscramble-count`.
++3. Grammar Checker accuracy: removed the five-minute AI cooldown promise and dead cooldown state from EN/ES/FR because the supplied code did not implement it. Fallback to LanguageTool remains as implemented. No new cooldown feature was introduced.
++4. Password Generator accuracy: clarified in EN/ES/FR that the 88-character calculation is a theoretical upper bound. The actual generated-output set is smaller because the generator guarantees at least one character from each enabled group.
++5. Proofreading: AI-assisted editorial proofreading was performed on the 12 priority pages listed in D9: ES/FR Premium, Grammar Checker, Image Compressor, AI Bio Generator and Password Generator, plus ES Blog and ES Love Calculator article. This is not represented as native-human proofreading.
++
++## Referral link coverage after the update
++
++The CTA remains on 150 of the 168 sitemap pages. It is absent from all 12 About, Terms, Privacy and Contact pages across the three languages, and it remains absent from the three Community and three Giveaway pages. The link retains `rel="sponsored noopener"`. No referral CTA or referral DNS-prefetch remains in those 12 pages.
++
++## D2 AdSense consent check
++
++The supplied source snapshot contains Google AdSense and GA4 tags but no CMP integration, Funding Choices message or cookie banner. The AdSense account dashboard is not included in the uploaded files and was not accessible through this source review. Therefore CMP activation is **not verified**. No CMP script or consent code was added. In AdSense, check **Privacy & messaging → European regulations**. Google requires a Google-certified CMP integrated with the IAB Transparency and Consent Framework when serving personalized ads to users in the EEA, UK and Switzerland. Confirm the dashboard configuration before release; do not assume that source tags prove CMP activation.
++
++## Validation performed
++
++- Multilingual validator: passed — 168 URLs, 56 per language, 56 identifier triplets, 258 JSON-LD blocks, 1,860 schema types, no short titles or descriptions.
++- SEO metadata audit: passed — no duplicate titles or descriptions; four existing long-title editorial warnings remain.
++- FAQ parity audit: passed — 168 sitemap pages, 23 localized FAQ triplets, zero errors.
++- Internal-link audit: passed — 7,430 internal links, zero cross-language errors, zero links without discernible text, zero orphan URLs.
++- Independent sitemap-page scan: 168 URLs present; zero missing files; zero duplicate HTML IDs; 258 JSON-LD blocks parsed; zero JSON-LD parse or duplicate-key errors.
++- Referral coverage scan: 150 CTA pages in the sitemap; zero referral references in the 12 About/Terms/Privacy/Contact pages and the six Community/Giveaway pages.
++
++## Not done / still required
++
++- AdSense dashboard CMP verification remains open.
++- Browser, responsive, keyboard, modal and console testing was not run. The owner has not approved adding Playwright dependencies.
++- Native Spanish and French human review is still recommended; this pass was AI-assisted.
++- The four long-title warnings remain unchanged pending Search Console performance evidence.
++- No live crawl, GSC indexing request or live Rich Results test was run for this follow-up.
++
++## Release and safety status
++
++This is a development-only update package. No GitHub branch was changed in this package-preparation step: the uploaded ZIP is a source snapshot without its `.git` history, and the Phase 5 commit SHAs were not resolvable in the connected repository. No merge, push, production edit or deployment occurred. Apply the patch to the matching Phase 5 source branch, review the diff, complete the remaining release gates, and request the owner's final approval before any production action.
+diff --git a/.opencode/artifacts/phase5-future-improvement-roadmap.md b/.opencode/artifacts/phase5-future-improvement-roadmap.md
+index ca4b32bdc87b0b037d2439c130efe2c8730858d7..7893e6e40d7e2be708b867579d5f9b270db88495 100644
+--- a/.opencode/artifacts/phase5-future-improvement-roadmap.md
++++ b/.opencode/artifacts/phase5-future-improvement-roadmap.md
+@@ -1,6 +1,6 @@
+ # Phase 5 - Future improvement roadmap
+ 
+-**Status:** Proposed (nothing in this document is implemented)
++**Status:** Mostly proposed; the Micro1 referral disclosure and page-level CTA removals in item 6.2 were implemented in the 16 December follow-up. Remaining roadmap items are not implemented.
+ **Branch context:** work completed on `phase5-multilingual-content-seo-2026-12` from `0f7eb1b`
+ **Constraint:** every item below needs owner approval before work starts. None of it is a Phase 5 deliverable.
+ 
+@@ -17,7 +17,7 @@ Items are sequenced by **dependency and evidence**, not by expected traffic. The
+ | # | Item | Why now | Depends on | Risk if skipped |
+ |---|---|---|---|---|
+ | 6.1 | **Search Console query export** for 28 and 90 days, joined to the 168-page map in `phase5-keyword-research-168-pages.md` | Every keyword row in that map is a *page-derived* term, not a searched term. This is the single missing dataset behind the whole phase | Owner grants read access or exports CSV manually | Cannibalization and intent conclusions stay structural guesses; title decisions stay arbitrary |
+-| 6.2 | **micro1 disclosure decision** (wording and placement) | The only undisclosed commercial element on the site: 162 pages, `rel="sponsored"`, no reader-facing text | Owner states the actual relationship | Highest compliance exposure in the policy review |
++| 6.2 | **Micro1 disclosure verification** | Referral relationship confirmed; disclosures added to all six Terms and Privacy pages; CTA removed from About, Terms, Privacy and Contact in EN/ES/FR | Owner reviews translated wording and confirms the actual referral benefit | Verify accuracy before release; CTA remains on 150 sitemap pages with `rel="sponsored noopener"` |
+ | 6.3 | **EEA/UK consent position for AdSense** | AdSense and GA4 run on 165 pages with no CMP in the repository | Owner confirms AdSense dashboard configuration | Standing compliance exposure; not visible from code |
+ | 6.4 | **Native proofreading of the 12 changed pages** | Spanish and French additions were written by a model and have not been read by a native speaker | Budget for a reviewer | Commercial wording (premium, delivery, refunds) could read awkwardly or ambiguously |
+ | 6.5 | **Browser test harness** (`package.json` + Playwright install) | `tests/browser-smoke.spec.cjs` and `tests/full-site-browser-audit.spec.cjs` exist but cannot run | Owner approves dependency install | No rendering, responsive, console or keyboard check is possible; the new password table is unverified visually |
+diff --git a/.opencode/artifacts/phase5-localization-review.md b/.opencode/artifacts/phase5-localization-review.md
+index 6ee52e4ea4f66eff31c36302c1ec5ffc957adb72..1dabd53d9043dcbc3ad18b8fb07c72360d4a10e0 100644
+--- a/.opencode/artifacts/phase5-localization-review.md
++++ b/.opencode/artifacts/phase5-localization-review.md
+@@ -105,8 +105,8 @@ Deliberate exceptions, kept identical across languages:
+ 
+ ## 8. What was not localised
+ 
+-- **The sponsored/affiliate link** to `refer.micro1.ai` is identical on 162 pages in all languages, with `rel="sponsored noopener"` and no reader-facing disclosure. Changing the anchor text, adding a disclosure or removing the link is an owner decision (see `phase5-owner-decisions.md`).
+-- **The privacy and terms text** was not rewritten. It was read to ensure the new premium and grammar-checker copy does not contradict it.
++- **Original Phase 5 finding (superseded by F1):** the sponsored referral link to `refer.micro1.ai` was present on 162 pages without a reader-facing disclosure. In the 16 December follow-up, the CTA was removed from About, Terms, Privacy and Contact pages across EN/ES/FR, and referral disclosures were added to all six Terms and Privacy pages. The CTA remains on 150 of 168 sitemap pages with `rel="sponsored noopener"`.
++- **The privacy and terms text** was not changed in the original Phase 5 batches. The 16 December follow-up subsequently added referral and data-flow disclosures in all three languages.
+ - **The giveaway page** content is campaign copy and was not touched.
+ 
+ ## 9. Needs native proofreading
+diff --git a/.opencode/artifacts/phase5-owner-decisions.md b/.opencode/artifacts/phase5-owner-decisions.md
+index 07236b8d4c40ac615808caaeead7ec60ba57d221..716108edf8c4462633ec4c876f1f61e1371475ce 100644
+--- a/.opencode/artifacts/phase5-owner-decisions.md
++++ b/.opencode/artifacts/phase5-owner-decisions.md
+@@ -1,42 +1,32 @@
+ # Phase 5 - Owner decisions required
+ 
+-**Status:** Awaiting owner approval
++**Status:** Updated 16 Dec 2026 — D1 confirmed; D2 account check requested; D9 proofreading approved
+ **Branch:** `phase5-multilingual-content-seo-2026-12`, tip `93f71b6` at the time of writing
+-**Nothing in this document has been actioned.** Each item is a decision only the project owner can take; Phase 5 stopped at the point where the facts stop and judgement begins.
++**This tracker now includes the owner decisions received on 16 Dec 2026 and the follow-up actions completed in the isolated development copy.** The live website has not been changed. Items that require account access, native human review, or further owner choices remain explicitly open.
+ 
+-**Priority order:** D1 and D2 are blocking for any future release. D3-D6 shape future content batches. D7-D11 are recorded so they are not rediscovered.
++**Priority order:** D2 is the only currently blocking release item. D1 has been implemented in the follow-up and needs owner review of the translated disclosure. D3-D6 shape future content batches. D7-D11 are recorded so they are not rediscovered.
+ 
+ ---
+ 
+-## D1 - Sponsored referral link with no reader-facing disclosure  (blocking)
++## D1 - Sponsored referral disclosure and CTA placement — addressed in follow-up
+ 
+-**What exists.** A header call-to-action labelled "💼 Remote Jobs →" links to `refer.micro1.ai/referral/jobs?referralCode=87002b6a-...&utm_source=referral`, with `target="_blank" rel="sponsored noopener"`, on **162 of 168 pages** in all three languages. It is absent from the three `community` pages and the three `giveaway` pages. No sentence on the page or in the privacy policy says the link is a referral or that MyToolX may benefit.
++**Original finding.** The header CTA links to Micro1 using a referral identifier and campaign parameters. The initial Phase 5 scan found it on 162 pages and noted that `rel="sponsored noopener"` is a search-engine signal, not a reader-facing disclosure.
+ 
+-**Why Phase 5 did not act.** The assignment forbids inventing a disclosure, removing the link, or altering it. The correct wording depends on the actual relationship (account credit, cash commission, or nothing), which only the owner knows. `rel="sponsored"` is a search-engine signal, not a reader disclosure.
++**Owner decision (16 Dec 2026):** the Micro1 relationship is a referral. The existing referral destination and identifier are retained on eligible pages. The header CTA and its referral DNS prefetch have been removed from About, Terms, Privacy and Contact pages in English, Spanish and French. A disclosure has been added to all six Terms and Privacy pages. The wording explains that MyToolX may receive a referral benefit and that Micro1 handles the registration and related services; it does not claim a cash commission or guarantee that the referral has no cost.
+ 
+-**Decision needed:** what the relationship is, and therefore what the disclosure says.
++**Current coverage:** the sitemap contains 168 pages. The CTA remains on 150 eligible pages and is absent from 18 pages: About, Terms, Privacy, Contact, Community and Giveaway in each language. Every remaining CTA retains `rel="sponsored noopener"`.
+ 
+-**Proposed wording (owner may edit; not applied):**
+-
+-- EN: "The Remote Jobs link in the header is a referral link. If you sign up through it, MyToolX may receive a referral benefit at no extra cost to you."
+-- ES: "El enlace Empleos remotos del encabezado es un enlace de referido. Si te registras a través de él, MyToolX puede recibir un beneficio de referido sin coste adicional para ti."
+-- FR: "Le lien Emplois à distance dans l'en-tête est un lien de parrainage. Si vous vous inscrivez via ce lien, MyToolX peut recevoir un avantage de parrainage, sans coût supplémentaire pour vous."
+-
+-**Placement options:** (a) new subsection in `privacy.html` section 1, translated in three languages - smallest diff; (b) one line in the shared footer - visible on every page but touches 162 files; (c) keep the link and add the sentence only on pages where the header appears, which is the same 162 files.
+-
+-**If the answer is "no benefit of any kind",** the link still deserves a note only if the URL carries a referral code, because the code itself implies tracking. That is a legal judgement, not an SEO one.
+-
+----
++**Release check:** review the six translated disclosures and confirm that the wording accurately describes the actual referral benefit and data attribution. This is not legal review.
+ 
+ ## D2 - AdSense / analytics consent for EEA and UK visitors  (blocking)
+ 
+ **What exists.** `adsbygoogle.js` (`ca-pub-3410254230554312`) and `gtag` (`G-W8KM3G3BYL`) on 165 pages. No consent management platform, no `fundingchoices` message, no cookie banner anywhere in the repository.
+ 
+-**Why it matters.** Google's EU user consent policy requires a Google-certified CMP for ads served to EEA/UK users. The repository cannot show whether the AdSense account is configured for non-personalised ads or has a CMP attached in the dashboard.
++**Why it matters.** Google requires a Google-certified CMP integrated with the IAB Transparency and Consent Framework when serving personalized ads to users in the EEA, UK and Switzerland. The repository cannot show whether the AdSense account is configured for non-personalised ads or has a CMP attached in the dashboard.
+ 
+ **Decision needed:** confirm whether a CMP is active in the AdSense dashboard. If not, either enable one there (no code change) or approve adding one to the site.
+ 
+-**Phase 5 action taken:** none. Adding a third-party script is a production change.
++**Owner decision (16 Dec 2026):** check the consent setup before release. A source-code audit of the supplied Phase 5 snapshot found no CMP integration, Funding Choices message, or cookie banner. This does not establish whether a Google-certified CMP is enabled in the AdSense account dashboard. The dashboard status remains unverified; no CMP script or consent code has been added. Check AdSense under **Privacy & messaging → European regulations**.
+ 
+ ---
+ 
+@@ -117,7 +107,7 @@ Phase 4 reviewed these and left them; Phase 5 did the same. Google rewrites long
+ 
+ The Spanish and French copy added in Phase 5 was written by the same model that produced this report. Structural parity is proven by `scripts/validate-multilingual.js`; naturalness is not proven and is not claimed.
+ 
+-**Decision needed:** commission a native review of the 12 changed pages, or accept the copy as-is with the limitation documented (as Phase 4 did).
++**Owner decision (16 Dec 2026):** proofreading approved. An editorial proofreading pass was performed on the 12 listed pages in the development snapshot. This is an AI-assisted language review, not a substitute for sign-off by native Spanish and French readers; native review remains recommended before release.
+ 
+ **Priority files:** `es/premium.html`, `fr/premium.html`, `es/grammar-checker.html`, `fr/grammar-checker.html`, `es/image-compressor.html`, `fr/image-compressor.html`, `es/ai-bio-generator.html`, `fr/ai-bio-generator.html`, `es/password-generator.html`, `fr/password-generator.html`, `es/blog.html`, `es/blog-love-calculator.html`.
+ 
+@@ -127,7 +117,7 @@ The Spanish and French copy added in Phase 5 was written by the same model that
+ 
+ `tests/browser-smoke.spec.cjs` and `tests/full-site-browser-audit.spec.cjs` exist, but the repository has no `package.json` and no `node_modules`, so neither can run. No responsive, console-error, keyboard or modal check was performed in Phase 5, and this report does not claim one.
+ 
+-**Decision needed:** approve adding a minimal `package.json` with Playwright (a dependency install and a new file in the repository), or accept static-only validation for this phase.
++**Status (16 Dec 2026):** no approval to add Playwright dependencies has been received. Browser, responsive, keyboard, modal and console testing therefore remain unrun; the follow-up is static validation only.
+ 
+ ---
+ 
+@@ -149,7 +139,7 @@ The Spanish and French copy added in Phase 5 was written by the same model that
+ 
+ | ID | Decision | Blocking? | Phase 5 recommendation |
+ |---|---|---|---|
+-| D1 | micro1 referral disclosure | **Yes** | Decide the relationship, then one three-language batch |
++| D1 | micro1 referral disclosure | No | Relationship confirmed; disclosure added and CTA removed from About, Terms, Privacy and Contact in EN/ES/FR |
+ | D2 | AdSense EEA/UK consent | **Yes** | Confirm dashboard CMP; add one only if absent |
+ | D3 | Spanish `¿` | No | Restore opening marks in one reviewed batch |
+ | D4 | Decimal separators | No | Pick one rule; dot matches calculator output |
+@@ -163,4 +153,14 @@ The Spanish and French copy added in Phase 5 was written by the same model that
+ 
+ ## What Phase 5 did with each decision
+ 
+-Nothing was edited on the basis of an owner decision that had not been made. Every item above is either a pre-existing condition that was measured for the first time, or a gap that Phase 5 could not close without knowing a fact only the owner has.
++No change was made where an owner decision was still outstanding. D1 and D7 were addressed after the owner confirmed the referral relationship; D2 remains open pending AdSense dashboard verification. Other listed items remain as recorded.
++
++
++## Follow-up status — 16 December 2026
++
++- **D1:** Referral relationship confirmed. CTA removed from `about.html`, `terms.html`, `privacy.html`, `contact.html` and their `/es/` and `/fr/` equivalents. Disclosure added to all six Terms and Privacy pages. Existing referral URL and identifier preserved on eligible pages.
++- **D2:** Source review found no CMP/Funding Choices/cookie-banner implementation in the supplied repository snapshot. AdSense account dashboard status is not accessible from this source audit and remains unverified. No consent code added.
++- **D7:** Privacy disclosures updated for Pollinations and local browser storage. LanguageTool was already named in ES/FR policies.
++- **D9:** 12 priority pages received an AI-assisted editorial proofreading pass. This is not represented as native-human review.
++- **D10:** Playwright dependency approval still pending; no browser tests or dependency changes.
++- **Release status:** no merge, push, production edit or deployment.
+diff --git a/.opencode/artifacts/phase5-policy-consistency-review.md b/.opencode/artifacts/phase5-policy-consistency-review.md
+index f6855dc63027b39777ccdae3dde5842ee62cbf54..e63a7586b6291d998e3a8132f3c8649de4a0bbb1 100644
+--- a/.opencode/artifacts/phase5-policy-consistency-review.md
++++ b/.opencode/artifacts/phase5-policy-consistency-review.md
+@@ -58,21 +58,17 @@ Everything except the last row is disclosed in at least one place a reader can f
+ 
+ ## 5. Unresolved policy issues (owner decisions)
+ 
+-### 5.1 Sponsored referral link without disclosure
++### 5.1 Sponsored referral link disclosure — addressed in the 16 December follow-up
+ 
+-- **What exists:** a header CTA labelled "💼 Remote Jobs →" linking to `refer.micro1.ai/referral/jobs?referralCode=...`, with `target="_blank" rel="sponsored noopener"`, on **162 of 168 pages** (absent on the three community pages and the three giveaway pages).
+-- **What is missing:** no sentence anywhere tells the reader that the link is a referral or that MyToolX may receive a benefit. `rel="sponsored"` tells search engines, not people.
+-- **Why Phase 5 did not change it:** the assignment forbids inventing a disclosure or altering/removing the link; the correct wording depends on the actual commercial relationship, which only the owner knows (referral credit, cash commission, or nothing).
+-- **Proposed wording, for owner approval only:**
+-  - EN: "The Remote Jobs link in the header is a referral link. If you sign up through it, MyToolX may receive a referral benefit at no extra cost to you."
+-  - ES: "El enlace Empleos remotos del encabezado es un enlace de referido. Si te registras a través de él, MyToolX puede recibir un beneficio de referido sin coste adicional para ti."
+-  - FR: "Le lien Emplois à distance dans l'en-tête est un lien de parrainage. Si vous vous inscrivez via ce lien, MyToolX peut recevoir un avantage de parrainage, sans coût supplémentaire pour vous."
+-- **Placement options:** the privacy policy (new section or an addition to section 1), or a single line in the footer, which would require editing the shared footer on 162 pages.
++- **Owner confirmation:** the Micro1 relationship is a referral.
++- **What changed:** a short disclosure was added to all six Terms and Privacy pages in EN/ES/FR. The referral header CTA and its DNS prefetch were removed from About, Terms, Privacy and Contact pages in all three languages.
++- **What remains:** the existing referral destination and identifier remain on eligible pages because no replacement URL was supplied. The sitemap audit finds the CTA on 150 of 168 pages; all remaining anchors retain `rel="sponsored noopener"`.
++- **Release check:** review the six translated disclosures for accuracy and ensure they reflect the actual referral benefit before publication. No legal review is implied.
+ 
+ ### 5.2 No cookie consent mechanism for AdSense
+ 
+ - **What exists:** AdSense (`adsbygoogle.js`) and GA4 on 165 pages; no consent management platform, no `fundingchoices` message, no cookie banner in the repository.
+-- **Why it matters:** Google's EU user consent policy requires a certified CMP for ads served to EEA/UK visitors. This is a compliance question, not an SEO one.
++- **Why it matters:** Google requires a Google-certified CMP integrated with the IAB Transparency and Consent Framework when serving personalized ads to users in the EEA, UK and Switzerland. This is a compliance question, not an SEO one.
+ - **Why Phase 5 did not change it:** adding a CMP is a third-party integration and a production change; both require explicit owner approval.
+ - **Recommendation:** confirm with the owner whether the AdSense account is configured to serve non-personalised ads in the EEA, or add a CMP through the AdSense dashboard (no code change needed in that case).
+ 
+@@ -82,17 +78,17 @@ Everything except the last row is disclosed in at least one place a reader can f
+ - The grammar checker's H1 says "AI Grammar & Spelling Checker" while the AI path is optional and off by default.
+ - The bio page now discloses the mechanism. Renaming a page or URL would break internal links, the sitemap and hreflang, so it is an owner decision.
+ 
+-### 5.4 Minor disclosures not present
++### 5.4 Minor disclosures — partly addressed in the 16 December follow-up
+ 
+ | Item | Detail | Risk |
+ |---|---|---|
+-| AI provider name | Privacy says "an AI service" without naming `text.pollinations.ai` | Low; naming providers is best practice, not a legal requirement in most jurisdictions |
+-| Local storage | `localStorage` keys `mtx-theme`, `mtx-reaction-best`, `mtx-wordscramble-best`, `mtx-wordscramble-count` store preferences and scores on the device | Low; no personal data leaves the browser, but the privacy policy does not mention local storage |
++| AI provider name | The three Privacy Policies now name Pollinations and `text.pollinations.ai` for the optional AI grammar feature | Addressed in F1; verify the service endpoint remains current |
++| Local storage | The three Privacy Policies now list `mtx-theme`, `mtx-reaction-best`, `mtx-wordscramble-best` and `mtx-wordscramble-count` | Addressed in F1; confirm the inventory if code storage keys change |
+ | Giveaway submission endpoint | Privacy says "an external form or upload service" without naming it | Low, and deliberately generic |
+ 
+-## 6. What Phase 5 did not do to the legal pages
++## 6. Legal-page changes in the 16 December follow-up
+ 
+-`privacy.html` and `terms.html` were read but **not edited**, in any language. Changing legal wording needs owner approval, and none of the inconsistencies above can be fixed by an agent guessing the commercial facts.
++The six Terms and Privacy pages now include a referral disclosure, and the referral CTA was removed from About, Terms, Privacy and Contact pages across EN/ES/FR. These edits rely on the owner-confirmed fact that the Micro1 relationship is a referral. They have not received legal review; the owner should verify that the wording accurately describes the actual benefit and data handling.
+ 
+ ## 7. Consistency across languages
+ 
+@@ -100,16 +96,16 @@ The three language versions of `privacy.html` and `terms.html` are structurally
+ 
+ ## 8. Residual risk
+ 
+-1. If the micro1 relationship involves money, an undisclosed sponsored link is the highest-risk item in this review.
++1. The Micro1 referral is now disclosed in the Terms and Privacy pages; confirm the wording and translated versions before release. The link remains marked `rel="sponsored noopener"` on eligible pages.
+ 2. AdSense without a CMP in the EEA is a standing compliance exposure until confirmed.
+ 3. Legal text is only as good as the facts behind it; the agent cannot verify whether the owner actually deletes giveaway records within 30 days, or whether payment instructions really are sent by email before payment.
+ 4. Policy claims in Spanish and French have the same status as the English text: structurally identical, not reviewed by a lawyer or native speaker.
+ 
+ ## 9. Recommendations for Phase 6
+ 
+-1. Owner to decide the micro1 disclosure wording and placement; then apply it on all three languages in one batch.
++1. Review the referral disclosure in the six Terms and Privacy pages and confirm that it accurately describes the actual Micro1 referral arrangement.
+ 2. Owner to confirm the AdSense/EEA consent position.
+-3. Add one sentence about local storage to the privacy policy if the owner wants completeness.
++3. Keep the local-storage and AI-provider disclosures aligned with the live code if those implementations change.
+ 4. If a page is renamed away from "AI", do it in one batch with 301 redirects, sitemap update and hreflang update - that is a release, not a maintenance edit.
+ 
+ ## 10. Limitations
+diff --git a/PHASE5-HANDOVER-2026-12.md b/PHASE5-HANDOVER-2026-12.md
+index ab5b51a600923e0885826cbac2448429d884d319..5419d211786dbb33766d47d0f23323c8ff4744de 100644
+--- a/PHASE5-HANDOVER-2026-12.md
++++ b/PHASE5-HANDOVER-2026-12.md
+@@ -128,22 +128,22 @@ The only structural additions are two `<section id>` anchors on the premium page
+ 
+ ## 11. Candidate path for the owner's review
+ 
+-1. Read this handover and `phase5-owner-decisions.md` (D1 and D2 are blocking).
++1. Read this handover and `phase5-owner-decisions.md` (D2 is blocking; D1 is implemented and awaits review of the translated disclosure).
+ 2. Review the diff of the 16 site files, starting with `premium.html` and `password-generator.html`, which carry the most commercial and security-sensitive wording.
+-3. Decide D1 (micro1 disclosure) and D2 (AdSense consent) before any release.
++3. D1 is implemented in this follow-up; verify the translated disclosure. D2 (AdSense consent) still requires dashboard confirmation before release.
+ 4. Approve or reject native proofreading (D9).
+ 5. If approved, open a release task that merges the branch into the publishing branch through the normal owner-approved process. Phase 5 itself does not merge.
+ 
+ ## 12. Roadmap
+ 
+-`phase5-future-improvement-roadmap.md` sequences Phase 6 as measurement and compliance work (Search Console export, micro1 disclosure, consent position, native review, browser harness) and Phase 7 as evidence-gated structural work (games hub, breadcrumbs, new topics). Nothing in the roadmap is implemented.
++`phase5-future-improvement-roadmap.md` sequences Phase 6 as measurement and compliance work (Search Console export, referral-disclosure verification, consent position, native review, browser harness) and Phase 7 as evidence-gated structural work (games hub, breadcrumbs, new topics). Nothing in the roadmap is implemented.
+ 
+ ## 13. Owner decisions
+ 
+-Eleven items, in `phase5-owner-decisions.md`. Two are blocking:
++Eleven items, in `phase5-owner-decisions.md`. D2 remains blocking; D1 was resolved in the 16 December follow-up:
+ 
+-- **D1** - the sponsored `refer.micro1.ai` link appears on 162 pages with `rel="sponsored noopener"` and no reader-facing disclosure. Proposed wording in three languages is included for approval; Phase 5 did not apply it because the assignment forbids inventing a disclosure.
+-- **D2** - AdSense and GA4 run on 165 pages with no consent mechanism in the repository. Whether a CMP is configured in the AdSense dashboard cannot be seen from code.
++- **D1** - resolved for this follow-up: the Micro1 relationship was confirmed, disclosure added to all six Terms and Privacy pages, and the CTA removed from About, Terms, Privacy and Contact pages in EN/ES/FR. It remains on eligible pages with `rel="sponsored noopener"`.
++- **D2** - AdSense and GA4 run on 165 pages with no consent mechanism in the repository. Whether a CMP is configured in the AdSense dashboard cannot be seen from code; this remains open.
+ 
+ The remaining nine cover the Spanish `¿`, decimal and percent conventions, the "AI" product naming, the undefined LKD/HKD metrics, privacy-policy gaps, four long titles, native proofreading, browser test dependencies and five structural items left unchanged.
+ 
+@@ -160,10 +160,23 @@ The remaining nine cover the Spanish `¿`, decimal and percent conventions, the
+ | `phase5-validation-report.md` | Commands, results, exclusions, incident log |
+ | `phase5-change-log.md` | Per-batch commits, files, revert commands |
+ | `phase5-future-improvement-roadmap.md` | Sequenced Phase 6/7 proposals |
+-| `phase5-owner-decisions.md` | 11 decisions, 2 blocking |
++| `phase5-owner-decisions.md` | 11 decisions, 1 blocking (D2) |
+ | `phase5-restore-and-rollback-guide.md` | Recovery commands and verification |
+ | `PHASE5-HANDOVER-2026-12.md` | This document |
+ 
+ ## 15. Status statement
+ 
+ Implemented. Static tests passed. Protected regions preserved. Nothing merged, deployed, pushed or verified live. The Spanish and French additions have not been read by a native speaker, and no browser or responsive check was performed. Owner approval is required before this branch goes anywhere near production.
++
++
++## 16 December follow-up — owner decisions and release gates
++
++The owner confirmed that the Micro1 relationship is a referral, requested an AdSense consent check, and approved proofreading of the 12 D9 priority files. A follow-up package has been prepared from the uploaded Phase 5 archive.
++
++The referral CTA is removed from the English, Spanish and French About, Terms, Privacy and Contact pages. A concise referral note is present in each Terms and Privacy page. The existing Micro1 referral URL remains unchanged on eligible pages because no replacement URL was provided. The three Privacy Policies now name Pollinations / `text.pollinations.ai`, retain the already-present LanguageTool naming in ES/FR, and document the local-storage keys used for theme and game progress.
++
++The follow-up also removes the inaccurate five-minute AI cooldown claim from the Grammar Checker copy in all three languages and clarifies the Password Generator entropy table as a theoretical upper bound.
++
++**Release gates still open:** the repository contains no CMP/Funding Choices/cookie-banner integration, and the AdSense dashboard could not be checked from the uploaded files; confirm a Google-certified CMP in the AdSense account before serving ads to EEA/UK visitors. Browser testing is still not run because approval to add Playwright dependencies has not been received. Native human review of Spanish and French copy is still recommended; the proofreading pass was AI-assisted only.
++
++**No merge, push, production modification or deployment has occurred.**
+diff --git a/about.html b/about.html
+index f731ec8ad5c995ed5f9131332c13ddf18bc6bb4d..7e6b067a09df5f2831b915149a2cba1a371be00b 100644
+--- a/about.html
++++ b/about.html
+@@ -41,7 +41,6 @@
+     <!-- DNS PREFETCH -->
+     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
+ 
+     <!-- OPEN GRAPH -->
+     <meta property="og:type" content="website">
+@@ -158,10 +157,6 @@
+                     <!-- Community Link -->
+                     <a href="community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+                         💬 Community
+-                    </a>                    
+-                    
+-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+-                        💼 Remote Jobs ↗
+                     </a>
+ 
+                     <a href="cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+diff --git a/contact.html b/contact.html
+index bf5bca332847803011ed70b097b571bc356fb2c1..664060934ebde6858fcb1c3b001e3382739b904f 100644
+--- a/contact.html
++++ b/contact.html
+@@ -34,7 +34,6 @@
+     <!-- DNS Prefetch -->
+     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
+ 
+     <!-- Open Graph -->
+     <meta property="og:type" content="website">
+@@ -152,10 +151,7 @@
+ <!-- Community Link -->
+ <a href="community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+     💬 Community
+-</a>                    
+-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+-                        💼 Remote Jobs ↗
+-                    </a>
++</a>
+ 
+                     <a href="cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+     📄 Live CV
+diff --git a/es/about.html b/es/about.html
+index a08d67b6ea7a2c6f6016f9cbd1c67769e2c4909d..5332b4e76f20301ac35bc251b90a7ba30d0921d0 100644
+--- a/es/about.html
++++ b/es/about.html
+@@ -41,7 +41,6 @@
+     <!-- DNS PREFETCH -->
+     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
+ 
+     <!-- OPEN GRAPH -->
+     <meta property="og:type" content="website">
+@@ -159,10 +158,6 @@
+                     <!-- Comunidad Link -->
+                     <a href="/es/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+                         💬 Comunidad
+-                    </a>                    
+-                    
+-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+-                        💼 Empleos remotos ↗
+                     </a>
+ 
+                     <a href="/es/cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+diff --git a/es/contact.html b/es/contact.html
+index 30833598310bf72fdd89b1f6be525dd4b90bdd21..0cc77319ecce078c6ec293b3e6f6a95d50464b45 100644
+--- a/es/contact.html
++++ b/es/contact.html
+@@ -34,7 +34,6 @@
+     <!-- DNS Prefetch -->
+     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
+ 
+     <!-- Open Graph -->
+     <meta property="og:type" content="website">
+@@ -153,10 +152,7 @@
+ <!-- Comunidad Link -->
+ <a href="/es/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+     💬 Comunidad
+-</a>                    
+-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+-                        💼 Empleos remotos ↗
+-                    </a>
++</a>
+ 
+                     <a href="/es/cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+     📄 Creador de CV
+diff --git a/es/grammar-checker.html b/es/grammar-checker.html
+index f2723e6ad821c4ee67c361e3992d44905277f49d..ed554f721ed8d3315922a4946c7ce0cfff13b1ac 100644
+--- a/es/grammar-checker.html
++++ b/es/grammar-checker.html
+@@ -355,7 +355,7 @@
+                 <li><strong style="color: var(--text);">Primero se comprueba el límite de 300 palabras.</strong> Un texto más largo se rechaza con un aviso en lugar de recortarse en silencio, así que divide los documentos largos en secciones.</li>
+                 <li><strong style="color: var(--text);">Antes se aplica un pequeño diccionario local.</strong> Once errores frecuentes (u, r, ur, abt, pls, teh, definately, telll, namee, ti, workk) se sustituyen antes de que nada salga del navegador.</li>
+                 <li><strong style="color: var(--text);">LanguageTool recibe el texto de forma predeterminada.</strong> Devuelve sugerencias que la herramienta aplica automáticamente, y la petición se abandona a los 10 segundos.</li>
+-                <li><strong style="color: var(--text);">Si activas la reescritura opcional con IA, el proveedor de IA recibe el texto en su lugar.</strong> LanguageTool se omite en esa revisión. Si la llamada a la IA falla o supera los 8 segundos, la herramienta vuelve a LanguageTool y pausa la opción de IA durante cinco minutos.</li>
++                <li><strong style="color: var(--text);">Si activas la reescritura opcional con IA, el proveedor de IA recibe el texto en su lugar.</strong> LanguageTool se omite en esa revisión. Si la llamada a la IA falla o supera los 8 segundos, la herramienta utiliza LanguageTool como alternativa para esa revisión.</li>
+                 <li><strong style="color: var(--text);">Si no se puede contactar con LanguageTool,</strong> se devuelve el resultado del diccionario y la lista de cambios lo etiqueta como «Offline dictionary fallback».</li>
+             </ol>
+ 
+@@ -686,12 +686,10 @@ MyToolX ofrece herramientas gratuitas basadas en el navegador para escritores, p
+             AI_URL: 'https://text.pollinations.ai/openai',
+             AI_MODEL: 'openai',
+             AI_TIMEOUT_MS: 8000,
+-            AI_COOLDOWN_MS: 300000,
+             PREFERRED_VARIANTS: 'en-US,de-DE,pt-PT,ca-ES'
+         };
+         var PLACEHOLDER = 'El texto corregido aparecerá aquí...';
+         
+-        var aiDownUntil = 0;
+         var currentEnglish = false;
+ 
+         // ELEMENTS
+@@ -832,7 +830,7 @@ MyToolX ofrece herramientas gratuitas basadas en el navegador para escritores, p
+             var chosen = langSelect.value;
+             var lang = chosen;
+             var wantAI = document.getElementById('aiToggle').checked;
+-            var aiAllowed = wantAI && Date.now() >= aiDownUntil;
++            var aiAllowed = wantAI;
+ 
+             hideStatus();
+             setLoading(true);
+diff --git a/es/password-generator.html b/es/password-generator.html
+index 49916b7577b3c4138fa845a43d448c8c653c1efc..10dd5182f1444599db154fc4bf838da8cfc6cb78 100644
+--- a/es/password-generator.html
++++ b/es/password-generator.html
+@@ -339,9 +339,9 @@
+                 </p>
+             </div>
+ 
+-            <h2 class="text-xl font-bold">Qué aportan realmente 16 caracteres aleatorios</h2>
++            <h2 class="text-xl font-bold">Espacio de búsqueda máximo teórico</h2>
+             <p class="text-sm leading-relaxed muted">
+-                Con los cuatro conjuntos activados, el generador elige entre un alfabeto de 88 caracteres (26 mayúsculas, 26 minúsculas, 10 dígitos y 26 símbolos). Un carácter uniformemente aleatorio de ese alfabeto aporta log2(88) ≈ 6.46 bits, así que la entropía total es aproximadamente la longitud multiplicada por 6.46. La tabla muestra el espacio de búsqueda resultante.
++                Con los cuatro conjuntos activados, el generador elige entre un alfabeto de 88 caracteres (26 mayúsculas, 26 minúsculas, 10 dígitos y 26 símbolos). Un carácter uniformemente aleatorio de ese alfabeto aporta log2(88) ≈ 6.46 bits, así que la entropía total es aproximadamente la longitud multiplicada por 6.46. La tabla muestra el espacio de búsqueda máximo teórico. Como el generador garantiza al menos un carácter de cada conjunto activado, el conjunto real de resultados posibles es menor que esta estimación basada en todo el alfabeto.
+             </p>
+             <div class="overflow-x-auto">
+                 <table class="w-full text-sm muted" style="border-color: var(--card-border);">
+@@ -361,7 +361,7 @@
+                     </tbody>
+                 </table>
+             </div>
+-            <p class="text-xs muted">La entropía es un límite superior: supone una cadena realmente aleatoria y un atacante que solo puede adivinar. Una contraseña reutilizada, un registrador de teclas o una página de phishing la saltan por completo, por eso la unicidad por cuenta importa tanto como la longitud.</p>
++            <p class="text-xs muted">Este es un límite superior teórico basado en la selección independiente de todo el alfabeto de 88 caracteres. El generador también garantiza al menos un carácter de cada conjunto activado, por lo que el conjunto real de resultados es menor. Una contraseña reutilizada, un programa que registra las pulsaciones o una página de phishing pueden eludir por completo la seguridad de la contraseña; utiliza una contraseña distinta para cada cuenta.</p>
+ 
+             <h2 class="text-xl font-bold">Qué garantiza el generador</h2>
+             <ul class="list-disc pl-5 space-y-2 text-sm muted">
+diff --git a/es/privacy.html b/es/privacy.html
+index 4623eb74ba44e03f92e871455f611e955a6ad3f3..05aa0db29a5098b7a3a78172db984d0dc1e4f411 100644
+--- a/es/privacy.html
++++ b/es/privacy.html
+@@ -31,7 +31,6 @@
+     <!-- DNS Prefetch -->
+     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
+ 
+     <!-- Open Graph -->
+     <meta property="og:type" content="website">
+@@ -181,9 +180,6 @@
+                     </button>
+                     <a href="/es/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+                         💬 Comunidad
+-                    </a>                    
+-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+-                        💼 Empleos remotos ↗
+                     </a>
+                     <a href="/es/cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+                         📄 Creador de CV
+@@ -212,7 +208,7 @@
+             <div class="border-t pt-6" style="border-color: var(--card-border);">
+                 <h2 class="text-lg font-bold mb-2" style="color: var(--text);">1. Procesamiento local en muchas herramientas</h2>
+                 <p class="text-sm sm:text-base leading-relaxed muted">
+-                    Muchas herramientas de MyToolX procesan directamente en tu navegador los archivos o textos que proporcionas, por lo que no es necesario subir esa información para dichas operaciones. Sin embargo, no todas las funciones son exclusivamente locales. Algunas envían el texto u otra información que introduces a un servicio externo para realizar la función solicitada. Por ejemplo, el corrector gramatical y ortográfico envía texto a LanguageTool y puede enviarlo a un servicio de IA cuando activas esa opción. Las publicaciones de la comunidad, las participaciones en campañas y las estadísticas o la publicidad del sitio también implican la transmisión de datos a los proveedores correspondientes. Consulta el aviso de cada herramienta antes de introducir información confidencial y no envíes contraseñas, documentos confidenciales u otros datos sensibles a un servicio externo si no estás de acuerdo con sus condiciones y prácticas de privacidad.
++                    Muchas herramientas de MyToolX procesan directamente en tu navegador los archivos o textos que proporcionas, por lo que no es necesario subir esa información para dichas operaciones. Sin embargo, no todas las funciones son exclusivamente locales. Algunas envían el texto u otra información que introduces a un servicio externo para realizar la función solicitada. Por ejemplo, el corrector gramatical y ortográfico envía texto a LanguageTool y puede enviarlo a Pollinations mediante el servicio text.pollinations.ai cuando activas la función opcional de IA. Las publicaciones de la comunidad, las participaciones en campañas y las estadísticas o la publicidad del sitio también implican la transmisión de datos a los proveedores correspondientes. Consulta el aviso de cada herramienta antes de introducir información confidencial y no envíes contraseñas, documentos confidenciales u otros datos sensibles a un servicio externo si no estás de acuerdo con sus condiciones y prácticas de privacidad.
+                 </p>
+                 
+             </div>
+@@ -257,7 +253,7 @@
+                     <li><strong>Google AdSense:</strong> Los proveedores externos, incluido Google, utilizan cookies para mostrar anuncios basados en tus visitas anteriores a nuestro sitio u otros sitios web. El uso de cookies publicitarias permite a Google y a sus socios mostrarte anuncios según tus visitas a nuestro sitio y a otros sitios de Internet.</li>
+                     <li><strong>Analytics:</strong> Google Analytics puede proporcionar informes sobre el uso del sitio, como páginas visitadas, información del navegador y del dispositivo e interacciones. Utilizamos estos informes para comprender el rendimiento y mejorar el sitio web. Los datos analíticos pueden incluir identificadores online y no deben describirse como completamente anónimos.</li>
+                     <li><strong>Publicidad:</strong> El sitio incluye código de Google AdSense. Si Google aprueba y activa la publicación de anuncios, Google y sus socios pueden utilizar cookies o tecnologías similares para mostrar, medir y, cuando esté permitido, personalizar anuncios.</li>
+-                    <li><strong>Preferencias del sitio:</strong> MyToolX puede guardar tu preferencia de tema claro u oscuro en el almacenamiento local del navegador para recordar tu elección de visualización. Esta preferencia se guarda en tu navegador y MyToolX no la utiliza como perfil publicitario.</li>
++                    <li><strong>Almacenamiento del navegador:</strong> MyToolX guarda tu preferencia de tema claro u oscuro con la clave <code>mtx-theme</code>. Los juegos Reaction Time Test y Word Scramble también pueden guardar tu mejor puntuación y el número de partidas con las claves <code>mtx-reaction-best</code>, <code>mtx-wordscramble-best</code> y <code>mtx-wordscramble-count</code>. Estos datos permanecen en el almacenamiento local de tu navegador y se utilizan para recordar tus preferencias de visualización y tu progreso; estas funciones no los envían a MyToolX.</li>
+                     <li><strong>Tus opciones:</strong> Puedes gestionar la publicidad personalizada o desactivarla visitando <a href="https://adssettings.google.com" target="_blank" rel="noopener" class="text-indigo-500 font-bold hover:underline">Configuración de anuncios de Google</a> o <a href="https://www.aboutads.info" target="_blank" rel="noopener" class="text-indigo-500 font-bold hover:underline">www.aboutads.info</a>.</li>
+                 </ul>
+             </div>
+@@ -286,6 +282,13 @@
+                 </p>
+             </div>
+ 
++            <div class="border-t pt-6" style="border-color: var(--card-border);">
++                <h2 class="text-lg font-bold mb-2" style="color: var(--text);">8. Enlaces de recomendación y atribución</h2>
++                <p class="text-sm sm:text-base leading-relaxed muted">
++                    El enlace Empleos remotos que aparece en el encabezado de MyToolX es un enlace de recomendación a Micro1. Contiene un identificador de recomendación y parámetros de campaña. Si accedes al enlace y te registras, Micro1 puede utilizar esos datos para atribuir el registro a MyToolX, y MyToolX puede recibir un beneficio por recomendación. Micro1 trata la información del registro y de la cuenta conforme a su propia política de privacidad y sus condiciones. Consulta la información de Micro1 antes de facilitar datos personales.
++                </p>
++            </div>
++
+         </div>
+ 
+         <!-- COMMUNITY FEEDBACK CARD -->
+diff --git a/es/terms.html b/es/terms.html
+index 29cc5af7f9a1289f9dad27ebc82d0e308e898c69..7c915804a298fb9b2b5a4ef1b103fec341c75a4c 100644
+--- a/es/terms.html
++++ b/es/terms.html
+@@ -38,7 +38,6 @@
+     <!-- DNS Prefetch -->
+     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
+ 
+     <!-- Open Graph -->
+     <meta property="og:type" content="website">
+@@ -182,9 +181,6 @@
+                     </button>
+                     <a href="/es/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+                         💬 Comunidad
+-                    </a>                    
+-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+-                        💼 Empleos remotos ↗
+                     </a>
+                     <a href="/es/cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+                         📄 Creador de CV
+@@ -280,6 +276,13 @@
+                 </p>
+             </div>
+ 
++            <div class="border-t pt-6" style="border-color: var(--card-border);">
++                <h2 class="text-lg font-bold mb-2" style="color: var(--text);">9. Enlaces de recomendación</h2>
++                <p class="text-sm sm:text-base leading-relaxed muted">
++                    El enlace Empleos remotos que aparece en el encabezado de MyToolX es un enlace de recomendación a Micro1. Si te registras a través de él, MyToolX puede recibir un beneficio por recomendación. El enlace contiene un identificador de recomendación y parámetros de campaña que Micro1 puede utilizar para atribuir el registro a MyToolX. Las ofertas de empleo, los requisitos de elegibilidad, las condiciones de la cuenta y los servicios son responsabilidad de Micro1 y se rigen por sus condiciones.
++                </p>
++            </div>
++
+         </div>
+ 
+         <!-- COMMUNITY FEEDBACK CARD -->
+diff --git a/fr/about.html b/fr/about.html
+index 08d3ae3ebce6298c22f406f28b310bfbc9b1b355..8174e0858926e46feaa95a5f58b541c37f4869c9 100644
+--- a/fr/about.html
++++ b/fr/about.html
+@@ -41,7 +41,6 @@
+     <!-- DNS PREFETCH -->
+     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
+ 
+     <!-- OPEN GRAPH -->
+     <meta property="og:type" content="website">
+@@ -159,10 +158,6 @@
+                     <!-- Communauté Link -->
+                     <a href="/fr/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+                         💬 Communauté
+-                    </a>                    
+-                    
+-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+-                        💼 Emplois à distance ↗
+                     </a>
+ 
+                     <a href="/fr/cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+diff --git a/fr/contact.html b/fr/contact.html
+index c682e46a14be0900ebe8d9588e8b6ee3b2610c5c..bd4bb7feab53adc8e519136e9d51953fee884a78 100644
+--- a/fr/contact.html
++++ b/fr/contact.html
+@@ -34,7 +34,6 @@
+     <!-- DNS Prefetch -->
+     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
+ 
+     <!-- Open Graph -->
+     <meta property="og:type" content="website">
+@@ -153,10 +152,7 @@
+ <!-- Communauté Link -->
+ <a href="/fr/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+     💬 Communauté
+-</a>                    
+-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+-                        💼 Emplois à distance ↗
+-                    </a>
++</a>
+ 
+                     <a href="/fr/cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+     📄 Créateur de CV
+diff --git a/fr/grammar-checker.html b/fr/grammar-checker.html
+index 5edc67e76a0646e73704112c447f5fbbe76a30ed..507ef536f8d6ce308f216a012bc924273d39129a 100644
+--- a/fr/grammar-checker.html
++++ b/fr/grammar-checker.html
+@@ -355,7 +355,7 @@
+                 <li><strong style="color: var(--text);">La limite de 300 mots est vérifiée en premier.</strong> Un texte plus long est refusé par un message au lieu d’être tronqué en silence : découpez donc les documents longs en sections.</li>
+                 <li><strong style="color: var(--text);">Un petit dictionnaire local s’applique d’abord.</strong> Onze fautes fréquentes (u, r, ur, abt, pls, teh, definately, telll, namee, ti, workk) sont remplacées avant que quoi que ce soit ne quitte le navigateur.</li>
+                 <li><strong style="color: var(--text);">LanguageTool reçoit le texte par défaut.</strong> Il renvoie des suggestions que l’outil applique automatiquement, et la requête est abandonnée au bout de 10 secondes.</li>
+-                <li><strong style="color: var(--text);">Si vous activez la réécriture facultative par IA, le fournisseur d’IA reçoit le texte à la place.</strong> LanguageTool est ignoré pour cette vérification. Si l’appel à l’IA échoue ou dépasse 8 secondes, l’outil revient à LanguageTool et suspend l’option IA pendant cinq minutes.</li>
++                <li><strong style="color: var(--text);">Si vous activez la réécriture facultative par IA, le fournisseur d’IA reçoit le texte à la place.</strong> LanguageTool est ignoré pour cette vérification. Si l’appel à l’IA échoue ou dépasse 8 secondes, l’outil utilise LanguageTool comme solution de remplacement pour cette vérification.</li>
+                 <li><strong style="color: var(--text);">Si LanguageTool est injoignable,</strong> le résultat du dictionnaire est renvoyé et signalé comme « Offline dictionary fallback » dans la liste des modifications.</li>
+             </ol>
+ 
+@@ -686,12 +686,10 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
+             AI_URL: 'https://text.pollinations.ai/openai',
+             AI_MODEL: 'openai',
+             AI_TIMEOUT_MS: 8000,
+-            AI_COOLDOWN_MS: 300000,
+             PREFERRED_VARIANTS: 'en-US,de-DE,pt-PT,ca-ES'
+         };
+         var PLACEHOLDER = 'Le texte corrigé apparaîtra ici...';
+         
+-        var aiDownUntil = 0;
+         var currentEnglish = false;
+ 
+         // ELEMENTS
+@@ -832,7 +830,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
+             var chosen = langSelect.value;
+             var lang = chosen;
+             var wantAI = document.getElementById('aiToggle').checked;
+-            var aiAllowed = wantAI && Date.now() >= aiDownUntil;
++            var aiAllowed = wantAI;
+ 
+             hideStatus();
+             setLoading(true);
+diff --git a/fr/password-generator.html b/fr/password-generator.html
+index 5acc10ec9e313cc6bc30e5948b2c892e99275b11..d176dd6d8add92aac6d5dc14cd95af1102073fd5 100644
+--- a/fr/password-generator.html
++++ b/fr/password-generator.html
+@@ -339,9 +339,9 @@
+                 </p>
+             </div>
+ 
+-            <h2 class="text-xl font-bold">Ce qu’apportent réellement 16 caractères aléatoires</h2>
++            <h2 class="text-xl font-bold">Espace de recherche maximal théorique</h2>
+             <p class="text-sm leading-relaxed muted">
+-                Avec les quatre jeux activés, le générateur puise dans un alphabet de 88 caractères (26 majuscules, 26 minuscules, 10 chiffres et 26 symboles). Un caractère uniformément aléatoire de cet alphabet apporte log2(88) ≈ 6.46 bits : l’entropie totale vaut donc environ la longueur multipliée par 6.46. Le tableau indique l’espace de recherche correspondant.
++                Avec les quatre jeux activés, le générateur puise dans un alphabet de 88 caractères (26 majuscules, 26 minuscules, 10 chiffres et 26 symboles). Un caractère uniformément aléatoire de cet alphabet apporte log2(88) ≈ 6.46 bits : l’entropie totale vaut donc environ la longueur multipliée par 6.46. Le tableau indique l’espace de recherche maximal théorique. Comme le générateur garantit au moins un caractère de chaque groupe activé, l’ensemble réel des résultats possibles est plus restreint que cette estimation fondée sur l’alphabet complet.
+             </p>
+             <div class="overflow-x-auto">
+                 <table class="w-full text-sm muted" style="border-color: var(--card-border);">
+@@ -361,7 +361,7 @@
+                     </tbody>
+                 </table>
+             </div>
+-            <p class="text-xs muted">L’entropie est une borne supérieure : elle suppose une chaîne réellement aléatoire et un attaquant qui ne peut que deviner. Un mot de passe réutilisé, un enregistreur de frappe ou une page d’hameçonnage la contournent entièrement, d’où l’importance de l’unicité par compte autant que de la longueur.</p>
++            <p class="text-xs muted">Il s’agit d’une borne supérieure théorique fondée sur une sélection indépendante dans l’alphabet complet de 88 caractères. Le générateur garantit également au moins un caractère de chaque groupe activé : l’ensemble réel des résultats est donc plus restreint. Un mot de passe réutilisé, un logiciel espion enregistrant les frappes ou une page d’hameçonnage peuvent contourner la robustesse du mot de passe ; utilisez un mot de passe unique pour chaque compte.</p>
+ 
+             <h2 class="text-xl font-bold">Ce que le générateur garantit</h2>
+             <ul class="list-disc pl-5 space-y-2 text-sm muted">
+diff --git a/fr/privacy.html b/fr/privacy.html
+index 990c691994f90d0ef6c01e7979ac4b764ceebcc8..235bd83af8d64828f9403cf9a6be3a44234bd983 100644
+--- a/fr/privacy.html
++++ b/fr/privacy.html
+@@ -37,7 +37,6 @@
+     <!-- DNS Prefetch -->
+     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
+ 
+     <!-- Open Graph -->
+     <meta property="og:type" content="website">
+@@ -181,9 +180,6 @@
+                     </button>
+                     <a href="/fr/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+                         💬 Communauté
+-                    </a>                    
+-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+-                        💼 Emplois à distance ↗
+                     </a>
+                     <a href="/fr/cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+                         📄 Créateur de CV
+@@ -212,7 +208,7 @@
+             <div class="border-t pt-6" style="border-color: var(--card-border);">
+                 <h2 class="text-lg font-bold mb-2" style="color: var(--text);">1. Traitement local pour de nombreux outils</h2>
+                 <p class="text-sm sm:text-base leading-relaxed muted">
+-                    De nombreux outils MyToolX traitent directement dans votre navigateur les fichiers ou textes que vous fournissez ; ces opérations ne nécessitent donc pas leur téléversement. Toutefois, toutes les fonctionnalités ne sont pas exclusivement exécutées côté client. Certaines transmettent le texte ou d’autres informations saisies à un service externe afin de fournir la fonction demandée. Par exemple, le correcteur grammatical et orthographique envoie le texte au service LanguageTool et peut le transmettre à un service d’IA lorsque cette option est activée. Les contributions communautaires, les participations aux campagnes, ainsi que les statistiques du site ou la publicité impliquent également la transmission de données aux fournisseurs concernés. Consultez l’avis de chaque outil avant de saisir des informations sensibles et n’envoyez pas de mots de passe, de documents confidentiels ou d’autres données sensibles à un service externe si vous n’acceptez pas ses conditions et pratiques de confidentialité.
++                    De nombreux outils MyToolX traitent directement dans votre navigateur les fichiers ou textes que vous fournissez ; ces opérations ne nécessitent donc pas leur téléversement. Toutefois, toutes les fonctionnalités ne sont pas exclusivement exécutées côté client. Certaines transmettent le texte ou d’autres informations saisies à un service externe afin de fournir la fonction demandée. Par exemple, le correcteur grammatical et orthographique envoie le texte au service LanguageTool et peut le transmettre à Pollinations via le service text.pollinations.ai lorsque vous activez la fonction d’IA facultative. Les contributions communautaires, les participations aux campagnes, ainsi que les statistiques du site ou la publicité impliquent également la transmission de données aux fournisseurs concernés. Consultez l’avis de chaque outil avant de saisir des informations sensibles et n’envoyez pas de mots de passe, de documents confidentiels ou d’autres données sensibles à un service externe si vous n’acceptez pas ses conditions et pratiques de confidentialité.
+                 </p>
+                 
+             </div>
+@@ -257,7 +253,7 @@
+                     <li><strong>Google AdSense:</strong> Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction de vos visites précédentes sur notre site ou d’autres sites. L’utilisation de cookies publicitaires permet à Google et à ses partenaires de vous proposer des annonces basées sur vos visites.</li>
+                     <li><strong>Statistiques :</strong> Google Analytics peut fournir des rapports sur l’utilisation du site, tels que les pages consultées, les informations sur le navigateur et l’appareil ainsi que les interactions. Nous utilisons ces rapports pour comprendre les performances et améliorer le site. Les données analytiques peuvent inclure des identifiants en ligne et ne doivent pas être décrites comme totalement anonymes.</li>
+                     <li><strong>Publicité :</strong> Le site inclut le code Google AdSense. Si Google approuve et active la diffusion des annonces, Google et ses partenaires peuvent utiliser des cookies ou technologies similaires pour diffuser, mesurer et, lorsque cela est autorisé, personnaliser les publicités.</li>
+-                    <li><strong>Préférences du site :</strong> MyToolX peut enregistrer votre préférence de thème clair ou sombre dans le stockage local de votre navigateur afin de mémoriser votre choix d’affichage. Cette préférence reste dans votre navigateur et MyToolX ne l’utilise pas comme profil publicitaire.</li>
++                    <li><strong>Stockage du navigateur :</strong> MyToolX enregistre votre préférence de thème clair ou sombre sous la clé <code>mtx-theme</code>. Les jeux Reaction Time Test et Word Scramble peuvent également enregistrer votre meilleur score et le nombre de parties sous les clés <code>mtx-reaction-best</code>, <code>mtx-wordscramble-best</code> et <code>mtx-wordscramble-count</code>. Ces valeurs restent dans le stockage local de votre navigateur et servent à mémoriser vos préférences d’affichage et votre progression ; ces fonctionnalités ne les transmettent pas à MyToolX.</li>
+                     <li><strong>Vos choix :</strong> Vous pouvez gérer ou désactiver la publicité personnalisée en consultant <a href="https://adssettings.google.com" target="_blank" rel="noopener" class="text-indigo-500 font-bold hover:underline">Paramètres des annonces Google</a> ou <a href="https://www.aboutads.info" target="_blank" rel="noopener" class="text-indigo-500 font-bold hover:underline">www.aboutads.info</a>.</li>
+                 </ul>
+             </div>
+@@ -286,6 +282,13 @@
+                 </p>
+             </div>
+ 
++            <div class="border-t pt-6" style="border-color: var(--card-border);">
++                <h2 class="text-lg font-bold mb-2" style="color: var(--text);">8. Liens de parrainage et attribution</h2>
++                <p class="text-sm sm:text-base leading-relaxed muted">
++                    Le lien Emplois à distance affiché dans l’en-tête de MyToolX est un lien de parrainage vers Micro1. Il contient un identifiant de parrainage et des paramètres de campagne. Si vous suivez ce lien et vous inscrivez, Micro1 peut utiliser ces éléments pour attribuer l’inscription à MyToolX, et MyToolX peut recevoir un avantage de parrainage. Micro1 traite les informations relatives à l’inscription et au compte conformément à sa propre politique de confidentialité et à ses conditions. Veuillez consulter les informations de Micro1 avant de communiquer des données personnelles.
++                </p>
++            </div>
++
+         </div>
+ 
+         <!-- COMMUNITY FEEDBACK CARD -->
+diff --git a/fr/terms.html b/fr/terms.html
+index 18546331a20036969e2a3f63c0bdf44fda72b09a..4452ac3147e32a5cab6d90c5a5019fe33c004e99 100644
+--- a/fr/terms.html
++++ b/fr/terms.html
+@@ -38,7 +38,6 @@
+     <!-- DNS Prefetch -->
+     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
+ 
+     <!-- Open Graph -->
+     <meta property="og:type" content="website">
+@@ -182,9 +181,6 @@
+                     </button>
+                     <a href="/fr/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+                         💬 Communauté
+-                    </a>                    
+-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+-                        💼 Emplois à distance ↗
+                     </a>
+                     <a href="/fr/cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+                         📄 Créateur de CV
+@@ -280,6 +276,13 @@
+                 </p>
+             </div>
+ 
++            <div class="border-t pt-6" style="border-color: var(--card-border);">
++                <h2 class="text-lg font-bold mb-2" style="color: var(--text);">9. Liens de parrainage</h2>
++                <p class="text-sm sm:text-base leading-relaxed muted">
++                    Le lien Emplois à distance affiché dans l’en-tête de MyToolX est un lien de parrainage vers Micro1. Si vous vous inscrivez par son intermédiaire, MyToolX peut recevoir un avantage de parrainage. Le lien contient un identifiant de parrainage et des paramètres de campagne que Micro1 peut utiliser pour attribuer l’inscription à MyToolX. Les offres d’emploi, les critères d’éligibilité, les conditions du compte et les services relèvent de Micro1 et sont soumis à ses conditions.
++                </p>
++            </div>
++
+         </div>
+ 
+         <!-- COMMUNITY FEEDBACK CARD -->
+diff --git a/grammar-checker.html b/grammar-checker.html
+index f189fe6989ba28f98d308336ced5f412f009df73..77e489f3f720d93941b435c8a35910f6c261425f 100644
+--- a/grammar-checker.html
++++ b/grammar-checker.html
+@@ -335,7 +335,7 @@
+                 <li><strong style="color: var(--text);">The 300-word limit is checked first.</strong> Longer text is refused with a message rather than silently trimmed, so split long documents into sections.</li>
+                 <li><strong style="color: var(--text);">A short offline dictionary runs first.</strong> Eleven common slips (u, r, ur, abt, pls, teh, definately, telll, namee, ti, workk) are replaced before anything leaves the browser.</li>
+                 <li><strong style="color: var(--text);">LanguageTool receives the text by default.</strong> It returns suggestions that the tool applies automatically, and the request is abandoned after 10 seconds.</li>
+-                <li><strong style="color: var(--text);">If you switch on the optional AI rewrite, the AI provider receives the text instead.</strong> LanguageTool is skipped for that check. If the AI call fails or exceeds 8 seconds, the tool falls back to LanguageTool and pauses the AI option for five minutes.</li>
++                <li><strong style="color: var(--text);">If you switch on the optional AI rewrite, the AI provider receives the text instead.</strong> LanguageTool is skipped for that check. If the AI call fails or exceeds 8 seconds, the tool falls back to LanguageTool for that check.</li>
+                 <li><strong style="color: var(--text);">If LanguageTool cannot be reached at all,</strong> the dictionary result is returned and labelled "Offline dictionary fallback" in the change list.</li>
+             </ol>
+ 
+@@ -666,7 +666,6 @@ MyToolX provides free browser-based tools for writers, freelancers and developer
+             AI_URL: 'https://text.pollinations.ai/openai',
+             AI_MODEL: 'openai',
+             AI_TIMEOUT_MS: 8000,
+-            AI_COOLDOWN_MS: 300000,
+             PREFERRED_VARIANTS: 'en-US,de-DE,pt-PT,ca-ES'
+         };
+         var PLACEHOLDER = 'Corrected text will appear here...';
+diff --git a/password-generator.html b/password-generator.html
+index 0e651df752e37e9e8f796de66da69ec8edabc302..ee9ef5957765087c6ddedf1227b71d769975c185 100644
+--- a/password-generator.html
++++ b/password-generator.html
+@@ -306,9 +306,9 @@
+                 </p>
+             </div>
+ 
+-            <h2 class="text-xl font-bold">What 16 Random Characters Actually Buy You</h2>
++            <h2 class="text-xl font-bold">Theoretical Maximum Search Space</h2>
+             <p class="text-sm leading-relaxed muted">
+-                With all four character sets enabled the generator draws from an 88-character alphabet (26 uppercase, 26 lowercase, 10 digits and 26 symbols). A uniformly random character from that alphabet carries log2(88) ≈ 6.46 bits, so total entropy is roughly the length multiplied by 6.46. The table shows the resulting search space.
++                With all four character sets enabled the generator draws from an 88-character alphabet (26 uppercase, 26 lowercase, 10 digits and 26 symbols). A uniformly random character from that alphabet carries log2(88) ≈ 6.46 bits, so total entropy is roughly the length multiplied by 6.46. The table shows the theoretical maximum search space. Because the generator guarantees at least one character from each enabled group, its actual set of possible outputs is a subset of this full-alphabet estimate.
+             </p>
+             <div class="overflow-x-auto">
+                 <table class="w-full text-sm muted" style="border-color: var(--card-border);">
+@@ -328,7 +328,7 @@
+                     </tbody>
+                 </table>
+             </div>
+-            <p class="text-xs muted">Entropy is an upper bound: it assumes a truly random string and an attacker who can only guess. A reused password, a keylogger or a phishing page bypasses it entirely, which is why uniqueness per account matters as much as length.</p>
++            <p class="text-xs muted">This is a theoretical upper bound based on independent selection from the full 88-character alphabet. The generator also guarantees at least one character from each enabled group, so its actual output set is smaller. A reused password, a keylogger or a phishing page can bypass password strength entirely; use a unique password for every account.</p>
+ 
+             <h2 class="text-xl font-bold">What the Generator Guarantees</h2>
+             <ul class="list-disc pl-5 space-y-2 text-sm muted">
+diff --git a/privacy.html b/privacy.html
+index c1f51d52a0c706535a8ad8c6f0f0e1781d7c641e..f057d4ddeaa2221faa283540eec4592207d1ea1e 100644
+--- a/privacy.html
++++ b/privacy.html
+@@ -32,7 +32,6 @@
+     <!-- DNS Prefetch -->
+     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
+ 
+     <!-- Open Graph -->
+     <meta property="og:type" content="website">
+@@ -181,9 +180,6 @@
+                     </button>
+                     <a href="community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+                         💬 Community
+-                    </a>                    
+-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+-                        💼 Remote Jobs ↗
+                     </a>
+                     <a href="cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+                         📄 Live CV
+@@ -212,7 +208,7 @@
+             <div class="border-t pt-6" style="border-color: var(--card-border);">
+                 <h2 class="text-lg font-bold mb-2" style="color: var(--text);">1. Local Processing for Many Tools</h2>
+                 <p class="text-sm sm:text-base leading-relaxed muted">
+-                    Many MyToolX utilities process the files or text you provide directly in your browser, so that information does not need to be uploaded for those operations. However, not every feature is exclusively client-side. Some features send the text or other information you submit to an external service to provide the requested function. For example, the Grammar & Spelling Checker sends text to the LanguageTool service and may send it to an AI service when its AI option is enabled. Community submissions, campaign entries, and website analytics or advertising also involve data being transmitted to the relevant service providers. Please check the notice on an individual tool before entering sensitive information, and do not submit passwords, confidential documents, or other sensitive data to an external service unless you are comfortable with its terms and privacy practices.
++                    Many MyToolX utilities process the files or text you provide directly in your browser, so that information does not need to be uploaded for those operations. However, not every feature is exclusively client-side. Some features send the text or other information you submit to an external service to provide the requested function. For example, the Grammar & Spelling Checker sends text to the LanguageTool service and may send it to Pollinations through the text.pollinations.ai service when you enable the optional AI feature. Community submissions, campaign entries, and website analytics or advertising also involve data being transmitted to the relevant service providers. Please check the notice on an individual tool before entering sensitive information, and do not submit passwords, confidential documents, or other sensitive data to an external service unless you are comfortable with its terms and privacy practices.
+                 </p>
+                 <p class="text-sm sm:text-base leading-relaxed muted mt-2">
+                     <strong>MyToolX QR Chrome Extension:</strong> The extension creates QR codes from text or a website URL and scans images that you select. These operations are performed locally in the extension. If you choose <em>Use current page</em>, Chrome temporarily allows the extension to read the active tab's URL after you invoke it; the extension does not read the page contents or browsing history. QR text, selected images, and decoded results are not sent to MyToolX or another server, and the extension does not store them. Decoded website links are opened only after you choose the open-link action. If you choose to share a code, its content is passed to your browser or device's native sharing interface, and you decide whether to continue and with whom to share it.
+@@ -259,7 +255,7 @@
+                     <li><strong>Google AdSense:</strong> Third-party vendors, including Google, use cookies to serve ads based on your prior visits to our website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and other sites on the Internet.</li>
+                     <li><strong>Analytics:</strong> Google Analytics may provide reports about website usage, such as pages visited, browser and device information, and interactions. We use these reports to understand site performance and improve the website. Analytics data may include online identifiers and should not be described as fully anonymous.</li>
+                     <li><strong>Advertising:</strong> Google AdSense code is included on the website. If Google approves and activates ad serving, Google and its partners may use cookies or similar technologies to deliver, measure, and, where permitted, personalize advertisements.</li>
+-                    <li><strong>Site preferences:</strong> MyToolX may save your light or dark theme preference in your browser's local storage so the site can remember your display choice. This preference is stored in your browser and is not used by MyToolX as an advertising profile.</li>
++                    <li><strong>Browser storage:</strong> MyToolX stores your light or dark theme preference under <code>mtx-theme</code>. The Reaction Time Test and Word Scramble games may also store your best score and play count under <code>mtx-reaction-best</code>, <code>mtx-wordscramble-best</code>, and <code>mtx-wordscramble-count</code>. These values remain in your browser’s local storage and are used to remember display preferences and game progress; they are not sent to MyToolX as part of these features.</li>
+                     <li><strong>Your Choices:</strong> You can manage or opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener" class="text-indigo-500 font-bold hover:underline">Google Ads Settings</a> or <a href="https://www.aboutads.info" target="_blank" rel="noopener" class="text-indigo-500 font-bold hover:underline">www.aboutads.info</a>.</li>
+                 </ul>
+             </div>
+@@ -288,6 +284,13 @@
+                 </p>
+             </div>
+ 
++            <div class="border-t pt-6" style="border-color: var(--card-border);">
++                <h2 class="text-lg font-bold mb-2" style="color: var(--text);">8. Referral Links and Attribution</h2>
++                <p class="text-sm sm:text-base leading-relaxed muted">
++                    The Remote Jobs link shown in the MyToolX header is a referral link to Micro1. It contains a referral identifier and campaign parameters. If you follow the link and register, Micro1 may use these details to attribute the registration to MyToolX, and MyToolX may receive a referral benefit. Micro1 handles the resulting registration and account information under its own privacy policy and terms. Please review Micro1’s information before submitting personal details.
++                </p>
++            </div>
++
+         </div>
+ 
+         <!-- COMMUNITY FEEDBACK CARD -->
+diff --git a/terms.html b/terms.html
+index a58170cb35a67193f6d7c18f33d62a8f927eeb23..f14e4d75682c1e16c1af962672dba787f5e47f45 100644
+--- a/terms.html
++++ b/terms.html
+@@ -39,7 +39,6 @@
+     <!-- DNS Prefetch -->
+     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
+ 
+     <!-- Open Graph -->
+     <meta property="og:type" content="website">
+@@ -182,9 +181,6 @@
+                     </button>
+                     <a href="community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+                         💬 Community
+-                    </a>                    
+-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+-                        💼 Remote Jobs ↗
+                     </a>
+                     <a href="cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+                         📄 Live CV
+@@ -280,6 +276,13 @@
+                 </p>
+             </div>
+ 
++            <div class="border-t pt-6" style="border-color: var(--card-border);">
++                <h2 class="text-lg font-bold mb-2" style="color: var(--text);">9. Referral Links</h2>
++                <p class="text-sm sm:text-base leading-relaxed muted">
++                    The Remote Jobs link shown in the MyToolX header is a referral link to Micro1. If you register through it, MyToolX may receive a referral benefit. The link contains a referral identifier and campaign parameters; Micro1 may use them to attribute a registration to MyToolX. Any job listings, eligibility requirements, account terms, and services are provided by Micro1 and are subject to its terms.
++                </p>
++            </div>
++
+         </div>
+ 
+         <!-- COMMUNITY FEEDBACK CARD -->
