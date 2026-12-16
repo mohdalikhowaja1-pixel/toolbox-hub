@@ -192,3 +192,50 @@ The following changes were prepared in the development follow-up package. They m
 - Record test results, changed files, known exclusions and rollback steps after every implementation batch.
 
 **Current note status:** Audit suggestions and Phase 5 follow-up implementation history consolidated. No website code changed by this documentation commit.
+
+
+## 7. Phase 5 recovery verification and handover correction — 16 December 2026
+
+A follow-up read-only GitHub check clarified the distinction between the recovered source package and the remotely uploaded artifact archive:
+
+- The complete recovered website source is documented as a **local-only** recovery branch, `phase5-recovery-2026-12-16`, at source commit `becd8f40933a2c9f9f3bee85cb9e5277870eb44b`. The source package contains 242 files, including 174 HTML pages (62 English, 56 Spanish, 56 French). It is not itself published as a GitHub source branch.
+- The remote branch `phase5-recovery-artifacts-2026-12-16` is a separate archive branch created from `main`. Its commit `72db3e983fd19ca6227e7335812898c72be4374e` adds four recovery artifacts only: the recovery report, complete patch, follow-up patch and ZIP. GitHub comparison confirms this branch is one commit ahead of `main`, with exactly those four added artifacts.
+- The uploaded report's statement that the source branch was local-only and no source push occurred is consistent with the remote comparison. Do not describe `phase5-recovery-artifacts-2026-12-16` as the live source-code branch.
+- The incomplete branch `phase5-complete-followup-2026-12-16` remains unsuitable as a release source: it contains only 101 files and omits multilingual and supporting directories.
+- The `safe-maintenance-audit` branch remains separate and was not changed by the artifact upload. No merge or deployment was performed.
+
+### Recovery package static results (reported in the recovery report, not independently rerun here)
+
+- 168 sitemap URLs, 56 per language; 174 HTML files total.
+- 258 JSON-LD blocks parsed, no reported parse errors; no duplicate HTML IDs across the 174 HTML files.
+- SEO audit: no duplicate titles/descriptions and no errors; four long-title editorial warnings remain.
+- FAQ parity: 23 localized FAQ triplets, no reported errors.
+- Internal-link audit: 7,430 links, no reported cross-language errors, empty link text or orphan URLs.
+- ZIP/source consistency: 242 files matched after newline normalization; both patches reportedly passed apply checks.
+
+These are recovery-report results, not browser or live-site verification. Browser/Playwright, responsive, keyboard/accessibility, console, live crawl, Search Console, Rich Results and AdSense consent-dashboard checks remain open.
+
+### Residual code-review finding
+
+The recovered English `grammar-checker.html` still reportedly contains unused `aiDownUntil` state and an `aiAllowed` calculation after the cooldown configuration was removed. Spanish and French versions reportedly do not contain this dead state. Keep this as a narrow, reviewable correction candidate; do not silently modify the source package before comparing it with the current safe-maintenance baseline and checking runtime behaviour.
+
+### Premium and Giveaway owner decision
+
+Premium and Giveaway are intended to remain public pages. Do **not** retire them or remove them from the sitemap as part of this release. Verify their public HTTP accessibility, navigation/internal links, canonical/hreflang metadata, sitemap inclusion and indexability in all intended languages. The earlier proposal to hide or privatize them is not the selected direction.
+
+### Production hygiene decision
+
+The approved production policy remains: publish only active website files; remove unused thank-you/promotional files from public production only after confirming they are no longer required for customer delivery; exclude legacy public ZIP archives from the production site; retain retired materials in a private backup. Do not delete or move customer-delivery assets until payment and delivery dependencies are verified.
+
+### Next controlled review sequence
+
+1. Extract and inspect the uploaded recovery ZIP; verify its file inventory and hashes against the recovery report.
+2. Compare the recovered 242-file tree against the current `safe-maintenance-audit` baseline, not merely against `main`.
+3. Review the 25 follow-up file changes, prioritizing Privacy/Terms disclosures, Grammar Checker, Password Generator, Premium and Giveaway.
+4. Resolve the English-only dead cooldown state only if confirmed safe and document the exact diff.
+5. Review the four long-title warnings and six excluded pages; confirm that the six excluded pages are intentionally excluded and do not represent lost required content.
+6. Verify Premium and Giveaway remain public and discoverable in the release candidate.
+7. Complete browser/accessibility/responsive/console and consent-dashboard checks before preparing a release candidate.
+8. Present a final file-level report and rollback plan for owner approval. No merge, publishing-branch update or deployment without explicit approval.
+
+**Updated status:** Documentation updated on this notes branch only. Website source, `main`, `safe-maintenance-audit` and production were not modified.
