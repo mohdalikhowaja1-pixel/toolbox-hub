@@ -28,6 +28,17 @@ Re-create the snapshot at any time:
 git archive --format=zip -o .opencode/backups/phase5-pre-edit-0f7eb1b.zip 0f7eb1b17b8f97a8c46138f4a0d168f8c68b9803
 ```
 
+### Handover exports
+
+Two convenience exports were produced at the end of the phase, under `.opencode/backups/` (untracked):
+
+| Export | How to regenerate |
+|---|---|
+| Phase commits as mail patches | `git format-patch 0f7eb1b..HEAD --stdout > .opencode/backups/phase5.patch` |
+| Final source tree | `git archive --format=zip -o .opencode/backups/phase5-final.zip HEAD` |
+
+Their sizes and SHA-256 values are reported to the owner in the Phase 5 completion report. They are exports, not the recovery point of record: the pre-edit snapshot above is.
+
 ---
 
 ## 2. Undo the whole phase (preferred: keep history)
@@ -176,11 +187,11 @@ Then confirm the protected refs:
 ```bash
 git rev-parse phase4-deepseek-content-seo-2026-12   # 0f7eb1b17b8f97a8c46138f4a0d168f8c68b9803
 git rev-parse origin/backup/phase4-pre-deepseek-2026-12-14  # 2ce0147fa1044755a230605b55f7c5c296494ada
-git rev-parse main
-git rev-parse safe-maintenance-audit
+git rev-parse origin/main          # cf96516 (no local `main` branch exists in this worktree)
+git rev-parse safe-maintenance-audit  # 6c6cea4
 ```
 
-The last two must be unchanged from their pre-phase values, which were recorded before any edit.
+Those four values are read-only observations made at the end of the phase. Phase 5 created only `phase5-multilingual-content-seo-2026-12`; it wrote no other ref, no remote ref and no tag.
 
 ---
 
