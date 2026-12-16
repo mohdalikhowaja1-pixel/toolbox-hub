@@ -14,10 +14,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Free AI Grammar Checker: Fix Typos Instantly 📝 | MyToolX</title>
-    <meta name="description" content="Free online grammar, spelling and punctuation checker. Fix typos and capitalization instantly in your browser. Supports 30+ languages. No sign-up.">
+    <title>Free Grammar & Spelling Checker Online | MyToolX</title>
+    <meta name="description" content="Check grammar, spelling and punctuation online. Review writing with LanguageTool and optional AI corrections, with support for multiple languages.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/grammar-checker.html">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/grammar-checker.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/grammar-checker.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/grammar-checker.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/grammar-checker.html">
 
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
@@ -30,10 +36,10 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/grammar-checker.html">
-    <meta property="og:title" content="Free AI Grammar Checker: Fix Typos Instantly 📝 | MyToolX">
-    <meta property="og:description" content="Fix typos, commas, and capitalization instantly in your browser. Supports 30+ languages.">
+    <meta property="og:title" content="Free Online Grammar Checker: Spelling and Punctuation | MyToolX">
+    <meta property="og:description" content="Check grammar, spelling and punctuation with LanguageTool, with optional AI-powered corrections. Supports 30+ languages.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
-    <meta property="og:image:alt" content="MyToolX Free AI Grammar Checker">
+    <meta property="og:image:alt" content="MyToolX Online Grammar Checker">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
@@ -42,10 +48,10 @@
     <!-- TWITTER / X CARD -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/grammar-checker.html">
-    <meta name="twitter:title" content="Free AI Grammar Checker: Fix Typos Instantly 📝 | MyToolX">
-    <meta name="twitter:description" content="Fix typos, commas, and capitalization instantly in your browser. Supports 30+ languages.">
+    <meta name="twitter:title" content="Free Online Grammar Checker: Spelling and Punctuation | MyToolX">
+    <meta name="twitter:description" content="Check grammar, spelling and punctuation with LanguageTool, with optional AI-powered corrections. Supports 30+ languages.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
-    <meta name="twitter:image:alt" content="MyToolX Free AI Grammar Checker">
+    <meta name="twitter:image:alt" content="MyToolX Online Grammar Checker">
 
     <!-- STYLESHEET -->
     <link rel="stylesheet" href="styles.css">
@@ -63,7 +69,7 @@
           "@type": "WebApplication",
           "name": "MyToolX Grammar & Spelling Checker",
           "url": "https://mytoolx.org/grammar-checker.html",
-          "description": "Fix typos, commas, and capitalization instantly in your browser. Supports 30+ languages.",
+          "description": "Check grammar, spelling and punctuation with LanguageTool, with optional AI-powered corrections. Supports 30+ languages.",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Any",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -199,8 +205,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -208,8 +213,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -232,7 +237,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
                     ← Back to All Tools
                 </a>
             </div>
@@ -242,7 +247,7 @@
     <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
 
         <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="/" class="hover:text-indigo-500">Home</a>
             <span>/</span>
             <span style="color: var(--text); font-weight: 700;">Grammar Checker</span>
         </nav>
@@ -299,7 +304,7 @@
 
             <!-- Fix list -->
             <div id="fixesWrap" class="hidden mt-4 pt-4 border-t" style="border-color: var(--card-border);">
-                <h3 class="text-sm font-bold mb-3" style="color: var(--text);">What was changed <span id="fixCount" class="ml-1 px-2 py-0.5 rounded-md text-xs" style="background: var(--chip-bg); color: var(--primary);"></span></h3>
+                <h2 class="text-sm font-bold mb-3" style="color: var(--text);">What was changed <span id="fixCount" class="ml-1 px-2 py-0.5 rounded-md text-xs" style="background: var(--chip-bg); color: var(--primary);"></span></h2>
                 <ul id="fixesList" class="space-y-2 max-h-64 overflow-auto pr-1"></ul>
             </div>
 
@@ -309,7 +314,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Free Online Grammar, Spelling & Punctuation Proofreading</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    Writing clear and error-free content is essential for professional communication, academic submissions, email correspondence, and online publishing. The MyToolX Grammar & Spelling Checker uses the open-source LanguageTool engine to detect spelling mistakes, grammar errors, missing commas, wrong capitalization and spacing problems in more than 30 languages, then applies the corrections for you in one click.
+                    Writing clear and error-free content is essential for professional communication, academic submissions, email correspondence, and online publishing. The MyToolX Grammar & Spelling Checker uses the open-source LanguageTool engine to detect spelling mistakes, grammar errors, missing commas, wrong capitalization and spacing problems in more than 30 languages, then applies the corrections for you in one click. After proofreading, use the <a href="text-suite.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">Text &amp; Word Suite</a> to check word and character counts.
                 </p>
             </div>
 
@@ -320,11 +325,32 @@
                     <p class="text-xs muted">Corrects misspellings, wrong word forms, informal shorthand such as "thx" and "abt", and repeated words.</p>
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                    <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🔒 Privacy-First Architecture</h3>
-                    <p class="text-xs muted">Your text is sent securely to check for errors, but we do not store it on any server. The "AI" toggle is off by default to protect your data.</p>
+                    <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🔒 Transparent Data Handling</h3>
+                    <p class="text-xs muted">MyToolX does not store your text. For online checking, it is sent securely to LanguageTool. The optional AI feature is off by default and sends text to the configured AI provider only when you enable it.</p>
                 </div>
             </div>
 
+            <h2 class="text-xl font-bold">What Happens to Your Text When You Click Correct Text</h2>
+            <ol class="list-decimal pl-5 space-y-2 text-sm muted">
+                <li><strong style="color: var(--text);">The 300-word limit is checked first.</strong> Longer text is refused with a message rather than silently trimmed, so split long documents into sections.</li>
+                <li><strong style="color: var(--text);">A short offline dictionary runs first.</strong> Eleven common slips (u, r, ur, abt, pls, teh, definately, telll, namee, ti, workk) are replaced before anything leaves the browser.</li>
+                <li><strong style="color: var(--text);">LanguageTool receives the text by default.</strong> It returns suggestions that the tool applies automatically, and the request is abandoned after 10 seconds.</li>
+                <li><strong style="color: var(--text);">If you switch on the optional AI rewrite, the AI provider receives the text instead.</strong> LanguageTool is skipped for that check. If the AI call fails or exceeds 8 seconds, the tool falls back to LanguageTool for that check.</li>
+                <li><strong style="color: var(--text);">If LanguageTool cannot be reached at all,</strong> the dictionary result is returned and labelled "Offline dictionary fallback" in the change list.</li>
+            </ol>
+
+            <h2 class="text-xl font-bold">How to Read the Change List</h2>
+            <p class="text-sm leading-relaxed muted">
+                Each row shows the replaced text, the replacement and the rule message. The list stops at 50 entries even when more changes were applied, overlapping matches are skipped so one edit cannot overwrite another, and only the first suggestion for each flagged span is used. Treat the output as a corrected draft: a grammar engine cannot judge whether a sentence says what you actually mean.
+            </p>
+
+            <h2 class="text-xl font-bold">Choosing the Right Language</h2>
+            <p class="text-sm leading-relaxed muted">
+                Select the language when you know it. "Auto-detect" asks LanguageTool to infer it and prefers US English, German, European Portuguese and Catalan when the text is ambiguous. Checking Spanish or French text while English is selected is the most common cause of suggestions that make no sense in context.
+            </p>
+
+            <p class="text-sm leading-relaxed muted">For more detail, read our <a href="blog-grammar-guide.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guide to grammar checking and proofreading</a>.</p>
+            
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h3 class="text-lg font-bold mb-3">Related Tools</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -384,12 +410,12 @@
                 
                 <!-- COLUMN 1: Logo & Description -->
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX provides free browser-based tools for writers, freelancers and developers. Most tools require no sign-up. This grammar checker sends submitted text to LanguageTool and, when enabled, the configured AI service for processing.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -470,7 +496,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -483,7 +509,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -494,7 +520,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             <!-- Bottom Copyright Bar -->
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools run locally in your browser. This grammar checker uses external services to process text submitted for checking.</p>
             </div>
         </div>
     </footer>
@@ -640,7 +666,6 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             AI_URL: 'https://text.pollinations.ai/openai',
             AI_MODEL: 'openai',
             AI_TIMEOUT_MS: 8000,
-            AI_COOLDOWN_MS: 300000,
             PREFERRED_VARIANTS: 'en-US,de-DE,pt-PT,ca-ES'
         };
         var PLACEHOLDER = 'Corrected text will appear here...';
@@ -756,7 +781,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         model: CONFIG.AI_MODEL,
                         temperature: 0.1,
                         messages: [
-                            { role: 'system', content: 'You are a professional proofreader. Correct all spelling, grammar, punctuation. Output ONLY the corrected text. Language: ' + langName },
+                            { role: 'system', content: 'You are a professional proofreader. Correct all spelling, grammar, and punctuation. Output ONLY the corrected text. ' + (langName === 'auto' ? 'Detect the input language and preserve it.' : 'Language: ' + langName) },
                             { role: 'user', content: text }
                         ]
                     }),
@@ -784,7 +809,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             }
 
             var chosen = langSelect.value;
-            var lang = chosen === 'auto' ? 'en-US' : chosen;
+            var lang = chosen;
             var wantAI = document.getElementById('aiToggle').checked;
             var aiAllowed = wantAI && Date.now() >= aiDownUntil;
 
@@ -1003,7 +1028,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -1062,16 +1087,26 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
     </script>
 
 <!-- Moved Google Analytics to the bottom to speed up page load -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

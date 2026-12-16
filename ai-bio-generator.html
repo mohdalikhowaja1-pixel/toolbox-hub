@@ -14,8 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Free AI Bio Generator: LinkedIn & Upwork ✨ | MyToolX</title>
-    <meta name="description" content="Free AI bio generator for LinkedIn, X, and Upwork. Turn your role and skills into professional, platform-sized bios with character counts.">
+    <title>Free Bio Template Generator for LinkedIn &amp; Upwork | MyToolX</title>
+    <meta name="description" content="Create a LinkedIn, Upwork or social media bio with this free bio template generator. Choose guided templates and edit the suggested text to fit your experience.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/ai-bio-generator.html">
 
@@ -40,10 +40,10 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/ai-bio-generator.html">
-    <meta property="og:title" content="Free AI Bio Generator: LinkedIn & Upwork ✨ | MyToolX">
+    <meta property="og:title" content="Free Bio Template Generator: LinkedIn &amp; Upwork ✨ | MyToolX">
     <meta property="og:description" content="Turn your role and skills into professional, platform-sized bios with character counts. Free, in your browser.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
-    <meta property="og:image:alt" content="MyToolX Free AI Bio Generator">
+    <meta property="og:image:alt" content="MyToolX Free Bio Template Generator">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
@@ -52,10 +52,10 @@
     <!-- TWITTER / X CARD -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/ai-bio-generator.html">
-    <meta name="twitter:title" content="Free AI Bio Generator: LinkedIn & Upwork ✨ | MyToolX">
+    <meta name="twitter:title" content="Free Bio Template Generator: LinkedIn &amp; Upwork ✨ | MyToolX">
     <meta name="twitter:description" content="Turn your role and skills into professional, platform-sized bios with character counts. Free, in your browser.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
-    <meta name="twitter:image:alt" content="MyToolX Free AI Bio Generator">
+    <meta name="twitter:image:alt" content="MyToolX Free Bio Template Generator">
 
     <!-- STYLESHEET -->
     <link rel="stylesheet" href="styles.css">
@@ -71,7 +71,7 @@
       "@graph": [
         {
           "@type": "WebApplication",
-          "name": "MyToolX AI Bio Generator",
+          "name": "MyToolX Bio Template Generator",
           "url": "https://mytoolx.org/ai-bio-generator.html",
           "description": "Generate professional bios for LinkedIn, X, Upwork, and Instagram instantly in your browser.",
           "applicationCategory": "UtilitiesApplication",
@@ -82,14 +82,16 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mytoolx.org/" },
-            { "@type": "ListItem", "position": 2, "name": "AI Bio Generator", "item": "https://mytoolx.org/ai-bio-generator.html" }
+            { "@type": "ListItem", "position": 2, "name": "Bio Template Generator", "item": "https://mytoolx.org/ai-bio-generator.html" }
           ]
         },
         {
           "@type": "FAQPage",
           "mainEntity": [
             { "@type": "Question", "name": "How does the Bio Generator work?", "acceptedAnswer": { "@type": "Answer", "text": "You type your role and skills. The tool builds multiple bio variations that fit the character limits of LinkedIn, X, Upwork, and Instagram." } },
-            { "@type": "Question", "name": "Is this tool free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is 100% free with no registration required." } }
+            { "@type": "Question", "name": "Is this tool free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is 100% free with no registration required." } },
+            { "@type": "Question", "name": "Why is my experience missing from the bio?", "acceptedAnswer": { "@type": "Answer", "text": "Experience is only recognised when you write a number followed by years or yrs, such as 5 years or 10+ yrs. A bare number is treated as a skill." } },
+            { "@type": "Question", "name": "Why does the generator use only some of my skills?", "acceptedAnswer": { "@type": "Answer", "text": "The first item becomes your role and the next five items become skills. Anything after the fifth skill is ignored, so list the most relevant skills first." } }
           ]
         }
       ]
@@ -201,8 +203,7 @@
         .star-click svg { width: 32px; height: 32px; fill: currentColor; }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -210,8 +211,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -234,7 +235,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
                     ← Back to All Tools
                 </a>
             </div>
@@ -244,19 +245,20 @@
     <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
 
         <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="/" class="hover:text-indigo-500">Home</a>
             <span>/</span>
-            <span style="color: var(--text); font-weight: 700;">AI Bio Generator</span>
+            <span style="color: var(--text); font-weight: 700;">Bio Template Generator</span>
         </nav>
 
         <div class="tool-panel surface rounded-3xl shadow-xl p-6 sm:p-8 mb-10 transition-shadow">
             
             <div class="flex items-center justify-between gap-3 flex-wrap mb-4 pb-4 border-b" style="border-color: var(--card-border);">
                 <h1 class="text-xl sm:text-2xl font-black flex items-center gap-2" style="color: var(--text);">
-                    ✨ Free AI Social & Freelance Bio Generator
+                    ✨ Free Social & Freelance Bio Template Generator
                 </h1>
                 <button onclick="clearBioGen()" class="btn-3d btn-chip px-3.5 py-2 text-xs font-bold">Clear</button>
             </div>
+            <p class="text-xs muted mt-2 mb-3" role="note">This generator builds editable bio drafts using predefined templates and your selected details. It does not connect to a live AI model.</p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                 <div>
@@ -293,7 +295,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Write a Bio That Gets You Hired</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    Your bio is your digital handshake. It should instantly communicate who you are, what you do, and how you can help. This tool analyses your skills and generates highly professional, platform-specific bios designed to attract clients and recruiters. No generic filler text—just optimized, ready-to-use copy.
+                    Your bio is your digital handshake. It should quickly communicate who you are, what you do, and how you can help. Enter your role and skills to build editable, platform-specific bio drafts for LinkedIn, Upwork, X and Instagram. Choose the wording that best reflects your experience and refine it before publishing.
                 </p>
             </div>
 
@@ -309,6 +311,31 @@
                 </div>
             </div>
 
+            <h2 class="text-xl font-bold">How to Fill the Form So the Output Is Usable</h2>
+            <p class="text-sm leading-relaxed muted">
+                The generator does not read the field like a person. It splits your text on commas, semicolons, pipes or line breaks, takes the first item as your role and the next five as skills. A number followed by "years" or "yrs" - for example "5 years" or "10+ yrs" - is read as your experience, and the role is converted to title case.
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-sm muted">
+                <li><strong style="color: var(--text);">Lead with the role.</strong> Write "Frontend Developer" first, not a list of tools, because the first item becomes the job title in every template.</li>
+                <li><strong style="color: var(--text);">Add up to five skills.</strong> Anything after the fifth skill is ignored, so put the skills you most want to be hired for first.</li>
+                <li><strong style="color: var(--text);">State experience explicitly.</strong> Write "5 years" or "10+ yrs"; a bare number is treated as a skill, not as experience.</li>
+            </ol>
+
+            <h2 class="text-xl font-bold">What Each Platform Output Contains</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm muted">
+                <li><strong style="color: var(--text);">LinkedIn:</strong> three headline options, each with a 220-character count, plus an About section with a bullet list of core competencies.</li>
+                <li><strong style="color: var(--text);">Upwork:</strong> an overview paragraph followed by an expertise bullet list.</li>
+                <li><strong style="color: var(--text);">X / Twitter:</strong> one bio with a live 160-character count.</li>
+                <li><strong style="color: var(--text);">Instagram:</strong> a three-line bio with a 150-character count.</li>
+            </ul>
+
+            <h2 class="text-xl font-bold">Limits Worth Knowing</h2>
+            <p class="text-sm leading-relaxed muted">
+                The wording comes from fixed templates, so the X and Instagram versions do not adapt their phrasing to your industry. The result is a draft: it cannot verify your years of experience, your results or your job titles, and it does not proofread itself. Edit every claim before publishing, and check the final text with the <a href="grammar-checker.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">Grammar Checker</a> before you paste it into a profile.
+            </p>
+
+            <p class="text-sm leading-relaxed muted">For more detail, read our <a href="blog-linkedin-bio.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guide to writing a professional LinkedIn and social media bio</a>.</p>
+            
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h3 class="text-lg font-bold mb-3">Related Tools</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -342,6 +369,14 @@
                     <h3 class="text-sm font-bold mb-1">Is this tool free?</h3>
                     <p class="text-xs sm:text-sm muted leading-relaxed">Yes, it is 100% free with no registration required.</p>
                 </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">Why is my experience missing from the bio?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Experience is only recognised when you write a number followed by "years" or "yrs", such as "5 years" or "10+ yrs". A bare number is treated as a skill, so the templates cannot use it as experience.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">Why does the generator use only some of my skills?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">The first item becomes your role and the next five items become skills. Anything after the fifth skill is ignored, so list the skills you most want to be hired for first.</p>
+                </div>
             </div>
         </section>
 
@@ -360,6 +395,9 @@
     </div>
 </section>
 
+<p class="text-sm leading-relaxed mt-2 muted">
+                    Use this free LinkedIn bio generator to create editable, platform-specific drafts for LinkedIn, Upwork, X and Instagram. Add your role and skills, then choose and refine the wording that best reflects your experience before publishing. Before publishing, check spelling and grammar with our <a href="grammar-checker.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">Grammar Checker</a>.
+                </p>
 </main>
 
          <footer class="mega-footer py-12 mt-auto">
@@ -368,12 +406,12 @@
                 
                 <!-- COLUMN 1: Logo & Description -->
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX is a free collection of browser-based tools for writers, freelancers and developers. No account is required for most tools. Many tools process your content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                     
                     <div class="social-links-row" aria-label="MyToolX social media links">
@@ -432,7 +470,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         
                         <!-- Row 8 -->
                         <a href="article-outline.html">Article Outline</a>
-                        <a href="ai-bio-generator.html">AI Bio Generator</a>
+                        <a href="ai-bio-generator.html">Bio Template Generator</a>
                         
                         <!-- Row 9 -->
                         <a href="love-calculator.html">Love Calculator</a>
@@ -455,7 +493,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -468,7 +506,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -479,7 +517,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             <!-- Bottom Copyright Bar -->
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -509,7 +547,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider muted mb-1">Rating for:</label>
                         <div class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-black flex items-center gap-2" style="background: var(--chip-bg); color: var(--primary);">
-                            ✨ AI Bio Generator
+                            ✨ Bio Template Generator
                         </div>
                         <input type="hidden" id="targetPageId" value="ai-bio-generator">
                     </div>
@@ -876,7 +914,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -935,16 +973,26 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
     </script>
 
 <!-- Moved Google Analytics to the bottom to speed up page load -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

@@ -14,10 +14,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Free JSON Formatter & Validator: Beautify Code ⚡ | MyToolX</title>
-    <meta name="description" content="Free online JSON Formatter, Validator & Minifier. Beautify, validate syntax, and compress JSON payloads instantly in your browser. 100% private, no sign-up.">
+    <title>Free JSON Formatter & Validator Online | MyToolX</title>
+    <meta name="description" content="Format and validate JSON online. Beautify messy JSON, check syntax and minify data with this free JSON formatter and validator.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/json-formatter.html">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/json-formatter.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/json-formatter.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/json-formatter.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/json-formatter.html">
 
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
@@ -31,7 +37,7 @@
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/json-formatter.html">
     <meta property="og:title" content="Free JSON Formatter & Validator: Beautify Code ⚡ | MyToolX">
-    <meta property="og:description" content="Beautify, validate, and compress JSON data instantly in your browser. Free and private.">
+    <meta property="og:description" content="Format, validate and minify JSON locally in your browser. Your JSON content is not uploaded by this tool.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
     <meta property="og:image:alt" content="MyToolX Free JSON Formatter">
     <meta property="og:image:width" content="1200">
@@ -43,7 +49,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/json-formatter.html">
     <meta name="twitter:title" content="Free JSON Formatter & Validator: Beautify Code ⚡ | MyToolX">
-    <meta name="twitter:description" content="Beautify, validate, and compress JSON data instantly in your browser. Free and private.">
+    <meta name="twitter:description" content="Format, validate and minify JSON locally in your browser. Your JSON content is not uploaded by this tool.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
     <meta name="twitter:image:alt" content="MyToolX Free JSON Formatter">
 
@@ -79,9 +85,9 @@
           "@type": "FAQPage",
           "mainEntity": [
             { "@type": "Question", "name": "Does this tool validate invalid JSON syntax?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. If your JSON contains syntax errors, the built-in parser catches the exception and highlights the error message to help you fix structural mistakes quickly." } },
-            { "@type": "Question", "name": "Is my JSON code uploaded to any external server?", "acceptedAnswer": { "@type": "Answer", "text": "No. All formatting, validation, and minification functions execute strictly inside your local web browser using client-side JavaScript. Nothing is transmitted or saved online." } },
-            { "@type": "Question", "name": "What is the benefit of minifying JSON?", "acceptedAnswer": { "@type": "Answer", "text": "Minification removes all formatting spaces, newlines, and tabs. This decreases payload byte size, resulting in faster network transmission speeds for web application APIs." } },
-            { "@type": "Question", "name": "Is there a maximum file size limit for formatting?", "acceptedAnswer": { "@type": "Answer", "text": "Since processing relies on your device's browser memory, it can handle large multi-megabyte JSON files without experiencing cloud server timeout limits." } },
+            { "@type": "Question", "name": "Is my JSON code uploaded to any external server?", "acceptedAnswer": { "@type": "Answer", "text": "Your JSON content is processed locally in your browser and is not uploaded by this tool. Basic site analytics may still process general usage information, as described in our Privacy Policy." } },
+            { "@type": "Question", "name": "What is the benefit of minifying JSON?", "acceptedAnswer": { "@type": "Answer", "text": "Minification removes formatting whitespace such as spaces, newlines and tabs, reducing the size of the JSON text. A smaller payload can reduce the amount of data transferred, although actual network performance also depends on transport compression, caching and connection conditions." } },
+            { "@type": "Question", "name": "Is there a maximum file size limit for formatting?", "acceptedAnswer": { "@type": "Answer", "text": "The practical limit depends on your browser memory and device capacity. Very large files may take longer to process and use substantial memory." } },
             { "@type": "Question", "name": "Can I use single quotes in standard JSON?", "acceptedAnswer": { "@type": "Answer", "text": "No. According to official JSON specs (RFC 8259), keys and string values must be enclosed in standard double quotes." } }
           ]
         }
@@ -198,8 +204,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -207,8 +212,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -231,7 +236,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
                     ← Back to All Tools
                 </a>
             </div>
@@ -241,7 +246,7 @@
     <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
 
         <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="/" class="hover:text-indigo-500">Home</a>
             <span>/</span>
             <span style="color: var(--text); font-weight: 700;">JSON Formatter</span>
         </nav>
@@ -276,7 +281,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Developer JSON Formatter, Syntax Validator &amp; Minifier</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    JavaScript Object Notation (JSON) is the universal lightweight data-interchange format across REST APIs, GraphQL responses, microservices, cloud backend configurations, and NoSQL databases. The MyToolX JSON Formatter &amp; Validator provides instant pretty-print indentation, real-time RFC 8259 syntax checking, and single-click minification for complex API payloads directly inside your browser—with zero server uploads or tracking.
+                    JavaScript Object Notation (JSON) is the universal lightweight data-interchange format across REST APIs, GraphQL responses, microservices, cloud backend configurations, and NoSQL databases. The MyToolX JSON Formatter &amp; Validator provides instant pretty-print indentation, real-time RFC 8259 syntax checking, and single-click minification for complex API payloads directly inside your browser. The JSON content you enter is processed locally and is not uploaded by this tool.
                 </p>
             </div>
 
@@ -336,11 +341,11 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Is my JSON code uploaded to any external server?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. All formatting, validation, and minification functions execute strictly inside your local web browser using client-side JavaScript. Nothing is transmitted or saved online.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Your JSON content is processed locally in your browser and is not uploaded by this tool. Basic site analytics may still process general usage information, as described in our Privacy Policy.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">What is the benefit of minifying JSON?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Minification removes all formatting spaces, newlines, and tabs. This decreases payload byte size, resulting in faster network transmission speeds for web application APIs.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Minification removes formatting whitespace such as spaces, newlines and tabs, reducing the size of the JSON text. A smaller payload can reduce the amount of data transferred, although actual network performance also depends on transport compression, caching and connection conditions.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Is there a maximum file size limit for formatting?</h3>
@@ -368,6 +373,7 @@
     </div>
 </section>
 
+<p>For practical examples of formatting, validating and minifying JSON, read our <a href="blog-json-tools.html">JSON tools guide</a>.</p>
 </main>
 
        <footer class="mega-footer py-12 mt-auto">
@@ -376,12 +382,12 @@
                 
                 <!-- COLUMN 1: Logo & Description -->
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX is a free collection of browser-based tools for writers, freelancers and developers. No account is required for most tools. Many tools process your content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -461,7 +467,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -474,7 +480,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -485,7 +491,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             <!-- Bottom Copyright Bar -->
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -789,7 +795,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -848,16 +854,26 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
     </script>
 
 <!-- Moved Google Analytics to the bottom to speed up page load -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

@@ -14,10 +14,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Free QR Code Generator: Custom & High-Res 📱 | MyToolX</title>
-    <meta name="description" content="Free online QR Code Generator. Create custom QR codes for URLs, text, Wi-Fi, and contact details with HD download. No sign-up required.">
+    <title>Free QR Code Generator for Links & Text | MyToolX</title>
+    <meta name="description" content="Create QR codes for website links and plain text. Preview and download high-resolution QR code images with this free online generator.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/qr-code-generator.html">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/qr-code-generator.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/qr-code-generator.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/qr-code-generator.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/qr-code-generator.html">
 
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
@@ -31,7 +37,7 @@
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/qr-code-generator.html">
     <meta property="og:title" content="Free QR Code Generator: Custom & High-Res 📱 | MyToolX">
-    <meta property="og:description" content="Create custom QR codes for URLs, text, and contact details with HD download. Free and private.">
+    <meta property="og:description" content="Create QR codes for website links and plain text. Preview and download high-resolution QR images instantly.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
     <meta property="og:image:alt" content="MyToolX Free QR Code Generator">
     <meta property="og:image:width" content="1200">
@@ -43,7 +49,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/qr-code-generator.html">
     <meta name="twitter:title" content="Free QR Code Generator: Custom & High-Res 📱 | MyToolX">
-    <meta name="twitter:description" content="Create custom QR codes for URLs, text, and contact details with HD download. Free and private.">
+    <meta name="twitter:description" content="Create QR codes for website links and plain text. Preview and download high-resolution QR images instantly.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
     <meta name="twitter:image:alt" content="MyToolX Free QR Code Generator">
 
@@ -56,7 +62,7 @@
     <link rel="dns-prefetch" href="//refer.micro1.ai">
 
     <!-- QR CODE LIBRARY (Must be loaded before tool usage) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer onerror="window.qrLibraryFailed=true"></script>
 
     <script type="application/ld+json">
     {
@@ -66,7 +72,7 @@
           "@type": "WebApplication",
           "name": "MyToolX Instant QR Code Generator",
           "url": "https://mytoolx.org/qr-code-generator.html",
-          "description": "Create custom QR codes for URLs, text, Wi-Fi, and contact details in your browser.",
+          "description": "Create downloadable QR codes for website links and plain text in your browser.",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Any",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -82,8 +88,8 @@
           "@type": "FAQPage",
           "mainEntity": [
             { "@type": "Question", "name": "How do I generate and download a QR Code?", "acceptedAnswer": { "@type": "Answer", "text": "Simply enter your text or website URL into the input box. The QR code generates live instantly. Click Download HD QR to save high quality PNG image." } },
-            { "@type": "Question", "name": "Are the generated QR codes permanent?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, all static QR codes created with this tool do not expire and can be scanned indefinitely." } },
-            { "@type": "Question", "name": "Is this QR code generator completely free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, 100% free with unlimited scans, no hidden fees, no registration, and no expiration date on any created codes." } }
+            { "@type": "Question", "name": "Are the generated QR codes permanent?", "acceptedAnswer": { "@type": "Answer", "text": "A static QR code has no built-in expiry date or scan limit. It remains useful while the linked destination is available and the printed or displayed code can still be scanned." } },
+            { "@type": "Question", "name": "Is this QR code generator completely free?", "acceptedAnswer": { "@type": "Answer", "text": "The generator is free to use and does not require registration. Static codes have no built-in scan cap or expiry date, but the linked destination must remain available and the code must stay readable." } }
           ]
         }
       ]
@@ -197,8 +203,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -212,12 +217,12 @@
                 <!-- LEFT SIDE: Logo & Desktop Back Button -->
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
                     <!-- Desktop Back Button (Hidden on Mobile) -->
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">
                         ← All Tools
                     </a>
                     
                     <!-- Logo -->
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -246,7 +251,7 @@
 
             <!-- BOTTOM ROW: Mobile Back Button (Only shows on Mobile) -->
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
                     ← Back to All Tools
                 </a>
             </div>
@@ -260,7 +265,7 @@
         </div>
 
         <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="/" class="hover:text-indigo-500">Home</a>
             <span>/</span>
             <span style="color: var(--text); font-weight: 700;">QR Code Generator</span>
         </nav>
@@ -269,7 +274,7 @@
             
             <div class="flex items-center justify-between gap-3 flex-wrap mb-4 pb-4 border-b" style="border-color: var(--card-border);">
                 <h1 class="text-xl sm:text-2xl font-black flex items-center gap-2" style="color: var(--text);">
-                    📱 Free QR Code Generator — High-Res &amp; 100% Private
+                    📱 Free Static QR Code Generator — High Resolution
                 </h1>
                 <button type="button" onclick="clearQR()" class="btn-3d btn-chip px-3.5 py-2 text-xs font-bold">Clear</button>
             </div>
@@ -285,18 +290,27 @@
                 </div>
 
                 <div class="flex flex-wrap justify-center gap-3 w-full max-w-sm">
-                    <button id="downloadBtn" type="button" onclick="downloadHDQR()" class="btn-3d btn-accent flex-1 px-5 py-2.5 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">⬇️ Download HD QR</button>
-                    <button id="shareBtn" type="button" onclick="shareQR()" class="btn-3d btn-primary flex-1 px-5 py-2.5 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">🔗 Share Link</button>
+                    <button id="downloadBtn" type="button" disabled onclick="downloadHDQR()" class="btn-3d btn-accent flex-1 px-5 py-2.5 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">⬇️ Download HD QR</button>
+                    <button id="shareBtn" type="button" disabled onclick="shareQR()" class="btn-3d btn-primary flex-1 px-5 py-2.5 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">📋 Copy Link or Text</button>
                 </div>
             </div>
 
         </div>
 
+        <section class="surface rounded-3xl shadow-md border p-5 sm:p-6 mb-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" style="border-color: var(--card-border);">
+            <div class="min-w-0">
+                <p class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color: var(--primary);">Chrome extension · Free</p>
+                <h2 class="text-lg sm:text-xl font-bold mb-2" style="color: var(--text);">Take QR tools with you in Chrome</h2>
+                <p class="text-sm muted leading-relaxed">Generate a QR code for the current page, create and customize codes, or scan QR images from your browser toolbar. Free, with local processing.</p>
+            </div>
+            <a href="https://chrome.google.com/webstore/detail/hbhdhomkknbobejohcacmlohkhcfhphj" target="_blank" rel="noopener noreferrer" class="btn-3d btn-primary inline-flex shrink-0 items-center justify-center px-5 py-3 rounded-xl text-sm font-bold" style="text-decoration: none !important; color: #FFFFFF !important;">Add to Chrome ↗</a>
+        </section>
+
         <article class="surface rounded-3xl shadow-md p-6 sm:p-8 mb-10 space-y-6">
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
-                <h2 class="text-xl font-bold">Fast &amp; Private QR Code Creation</h2>
+                <h2 class="text-xl font-bold">Fast QR Code Creation in Your Browser</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    Quick Response (QR) codes have become an essential link between the physical and digital worlds. From sharing website URLs, restaurant menus, Wi-Fi login credentials, and digital business cards (vCards) to payment links, QR codes provide instant, friction-free access for mobile users without manual typing.
+                    Quick Response (QR) codes have become an essential link between the physical and digital worlds. From sharing website URLs, restaurant menus, and plain text, QR codes provide instant, friction-free access for mobile users without manual typing.
                 </p>
             </div>
 
@@ -307,11 +321,13 @@
                     <p class="text-xs muted">Generates clean matrix codes optimized for quick camera focusing across Android and iOS smartphone devices.</p>
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                    <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🔒 100% Static &amp; Permanent</h3>
-                    <p class="text-xs muted">All generated QR codes store encoded data directly in the matrix image. They never expire and contain zero tracking redirects.</p>
+                    <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🔒 Static Codes with Direct Data</h3>
+                    <p class="text-xs muted">All generated QR codes store encoded data directly in the matrix image. A static code does not rely on a redirect service and the code itself does not expire. Any website or file linked by it must remain available.</p>
                 </div>
             </div>
 
+            <p class="text-sm leading-relaxed muted">For more detail, read our <a href="blog-qr-codes.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guide to creating and using static QR codes</a>.</p>
+            
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h3 class="text-lg font-bold mb-3">Related Tools</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -339,15 +355,15 @@
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Is this QR code generator completely free?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Yes, 100% free with unlimited scans, no hidden fees, no registration, and no expiration date on any created codes.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">The generator is free to use and does not require registration. Static codes have no built-in scan cap or expiry date, but the linked destination must remain available and the code must stay readable.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Do the generated QR codes ever expire?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. These are static QR codes where the destination data or URL is embedded directly inside the code matrix. As long as your destination link or text remains active, the QR code will work forever.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. These are static QR codes that store the destination directly. The code itself does not expire, but a linked website or file must remain available.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Are my target URLs or QR inputs saved on any server?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. The QR matrix rendering happens entirely client-side inside your browser via JavaScript. Nothing is sent to external servers or database logs.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">The QR code is generated in your browser, and the QR text or destination you enter is not uploaded by the generator. As with other pages on MyToolX, basic website analytics may still be processed by Google Analytics. See our Privacy Policy for details.</p>
                 </div>
             </div>
         </section>
@@ -375,12 +391,12 @@
                 
                 <!-- COLUMN 1: Logo & Description -->
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX offers free browser-based tools for writers, freelancers and developers. No account is required for most tools. QR content is processed in your browser, while site analytics and selected features may use external services.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -461,7 +477,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -474,7 +490,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -485,7 +501,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             <!-- Bottom Copyright Bar -->
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy.</p>
             </div>
         </div>
     </footer>
@@ -633,6 +649,8 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             if (!val) {
                 qrContainer.innerHTML = '<div class="qr-placeholder w-[220px] h-[220px] rounded-xl flex items-center justify-center text-sm font-semibold">Enter text to preview</div>';
                 qrObj = null;
+                downloadBtn.disabled = true;
+                shareBtn.disabled = true;
                 downloadBtn.style.opacity = '0.5';
                 shareBtn.style.opacity = '0.5';
                 return;
@@ -641,6 +659,15 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             downloadBtn.style.opacity = '1';
             shareBtn.style.opacity = '1';
 
+            if (typeof QRCode === 'undefined') {
+                qrContainer.textContent = 'QR code library could not be loaded. Please check your connection and reload this page.';
+                qrObj = null;
+                downloadBtn.disabled = true;
+                shareBtn.disabled = true;
+                return;
+            }
+            downloadBtn.disabled = false;
+            shareBtn.disabled = false;
             qrContainer.innerHTML = '';
             // Give the container a white background specifically for the QR code
             var qrWrapper = document.createElement('div');
@@ -664,6 +691,10 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             var val = qrInput.value.trim();
             if (!val) return;
 
+            if (typeof QRCode === 'undefined') {
+                showToast('QR code library is unavailable. Please reload the page.');
+                return;
+            }
             var tempDiv = document.createElement('div');
             new QRCode(tempDiv, {
                 text: val,
@@ -706,12 +737,16 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
         function shareQR() {
             var val = qrInput.value.trim();
             if (!val) return;
-            
-            navigator.clipboard.writeText(val).then(function() {
-                showToast("Link copied to clipboard!");
-            }).catch(function() {
-                showToast("Failed to copy link.");
-            });
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(val).then(function() {
+                    showToast("Link or text copied to clipboard!");
+                }).catch(function() {
+                    window.prompt('Copy this link or text:', val);
+                });
+            } else {
+                window.prompt('Copy this link or text:', val);
+            }
         }
         window.shareQR = shareQR;
 
@@ -721,7 +756,9 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
         }
         window.clearQR = clearQR;
 
-        renderQR();
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQR();
+        });
     })();
     </script>
 
@@ -828,7 +865,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -887,16 +924,26 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
     </script>
 
 <!-- Moved Google Analytics to the bottom to speed up page load -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

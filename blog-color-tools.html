@@ -16,6 +16,12 @@
     <meta name="description" content="Designers constantly switch between HEX, RGB, and CSS names. Learn how color space translation works and how to use our free color converter.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/blog-color-tools.html">
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-color-tools.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-color-tools.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-color-tools.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-color-tools.html">
+
 
     <!-- Favicon (inline SVG) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
@@ -185,8 +191,7 @@
 </style>
 
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -194,8 +199,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -218,7 +223,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
             </div>
         </div>
     </header>
@@ -226,7 +231,7 @@
     <main class="max-w-3xl mx-auto px-4 py-10 w-full flex-grow">
         
         <nav class="text-xs font-semibold mb-6 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a><span>/</span>
+            <a href="/" class="hover:text-indigo-500">Home</a><span>/</span>
             <a href="blog.html" class="hover:text-indigo-500">Blog</a><span>/</span>
             <span style="color: var(--text); font-weight: 700;">Color Tools</span>
         </nav>
@@ -236,7 +241,7 @@
             <h1 class="text-3xl sm:text-4xl font-black mb-4" style="color: var(--text);">🎨 Converting Web Colors</h1>
             
             <div class="flex items-center gap-2 text-xs font-bold muted mb-8 pb-6 border-b" style="border-color: var(--card-border);">
-                <span>By MyToolX Team</span>
+                <span>By Muhammad Ali Khowaja, founder of MyToolX</span>
                 <span>•</span>
                 <span>Updated: 2026</span>
                 <span>•</span>
@@ -244,7 +249,7 @@
             </div>
 
             <div class="article-content">
-                <p>If you work in UI/UX design or front end development, you know that color is everything. The exact shade of blue on a button can impact conversion rates, and the contrast of your text determines readability.</p>
+                <p>If you work in UI/UX design or front end development, you know that color is everything. Consistent color choices help maintain a visual identity, while sufficient text and background contrast supports readability.</p>
                 
                 <p>But dealing with web colors can be frustrating. A designer might hand you a HEX code, your CSS framework might require RGB, and your design software might use HSL. Translating between these formats manually is a waste of time and a recipe for errors.</p>
 
@@ -272,7 +277,7 @@
                 <p>Our <a href="color-converter.html">Color Converter</a> handles HEX to RGB, HEX to HSL, and everything in between. It also includes a dropdown of all 140+ standard CSS color names, so you can quickly find the code for "aliceblue" or "rebeccapurple".</p>
 
                 <h2>A quick UI/UX design tip</h2>
-                <p>When designing interfaces, always check the contrast ratio between your text color and your background color. Failing to do so makes your site inaccessible to visually impaired users and can hurt your SEO ranking. Use a contrast checker tool to ensure your text passes the WCAG accessibility standards.</p>
+                <p>When designing interfaces, always check the contrast ratio between your text color and your background color. Insufficient contrast can make an interface harder to read and use. Use a dedicated contrast checker to compare colors with the relevant WCAG contrast criteria; passing one check does not guarantee that an entire page is accessible.</p>
 
                 <p>Need to convert a brand color quickly? <a href="color-converter.html">Use the MyToolX Color Converter</a> and get back to designing.</p>
             </div>
@@ -314,12 +319,12 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
                 
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-                        MyToolX is a free suite of client side web tools for writers, freelancers and developers. No sign up, no tracking, no data leaves your browser.
+                        MyToolX is a free suite of client side web tools for writers, freelancers and developers. No account is required for most tools. Many tools process content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                 <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -376,7 +381,7 @@
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -389,7 +394,7 @@
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -399,7 +404,7 @@
 
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -570,44 +575,56 @@
         window.toggleTheme = toggleTheme;
     </script>
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
     <!-- Article JSON-LD Schema -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Converting Web Colors",
-      "description": "Designers constantly switch between HEX, RGB, and CSS names. Learn how color space translation works and how to use our free color converter.",
-      "author": {
-        "@type": "Organization",
-        "name": "MyToolX Team"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "MyToolX",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://mytoolx.org/og-image.png"
-        }
-      },
-      "datePublished": "2026-11-08",
-      "dateModified": "2026-11-08",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://mytoolx.org/blog-color-tools.html"
-      }
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Converting Web Colors",
+  "description": "Designers constantly switch between HEX, RGB, and CSS names. Learn how color space translation works and how to use our free color converter.",
+  "author": {
+    "@type": "Person",
+    "name": "Muhammad Ali Khowaja",
+    "url": "https://mytoolx.org/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MyToolX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mytoolx.org/og-image.png"
     }
-    </script>
+  },
+  "datePublished": "2026-11-08",
+  "dateModified": "2026-11-08",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mytoolx.org/blog-color-tools.html"
+  },
+  "url": "https://mytoolx.org/blog-color-tools.html",
+  "inLanguage": "en"
+}
+</script>
 <!-- ============================================================ -->
 <!-- FEEDBACK MODAL JS -->
 <!-- ============================================================ -->
@@ -713,8 +730,8 @@
             commentText: commentText,
             authorName: authorName,
             country: country,
-            recommendation: "Yes",
-            language: "en"
+            recommendation: "",
+            language: document.documentElement.lang || "en"
         };
 
         if (formType === "suggestion") {
@@ -770,6 +787,33 @@
             submitBtn.textContent = "🚀 Submit Feedback";
         }
     }
+</script>
+    <script src="/lang-switcher.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mytoolx.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://mytoolx.org/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "🎨 Converting Web Colors | MyToolX Guide",
+      "item": "https://mytoolx.org/blog-color-tools.html"
+    }
+  ]
+}
 </script>
 </body>
 </html>

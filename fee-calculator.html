@@ -14,10 +14,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Freelance Fee Calc: Stripe & PayPal Fees 💰 | MyToolX</title>
-    <meta name="description" content="Free fee calculator for Stripe & PayPal plus a freelance contract earnings planner. See fees, net payout, invoice amounts, and target rates instantly.">
+    <title>Freelance Fee &amp; Rate Calculator | MyToolX</title>
+    <meta name="description" content="Estimate US Stripe and PayPal fees in USD, calculate net payouts and invoice amounts, or plan your freelance hourly rate. Free online tool.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/fee-calculator.html">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/fee-calculator.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/fee-calculator.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/fee-calculator.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/fee-calculator.html">
 
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
@@ -31,10 +37,10 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/fee-calculator.html">
-    <meta property="og:title" content="Freelance Fee Calculator: Stripe & PayPal Rates 💰 | MyToolX">
-    <meta property="og:description" content="Calculate Stripe and PayPal fees, net payout, invoice amount, and freelance target rates. Free, in your browser.">
+    <meta property="og:title" content="Freelance Fee &amp; Rate Calculator | MyToolX">
+    <meta property="og:description" content="Estimate US Stripe and PayPal fees in USD, calculate net payouts and invoice amounts, or plan your freelance hourly rate. Free online tool.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
-    <meta property="og:image:alt" content="MyToolX Freelance Fee Calculator">
+    <meta property="og:image:alt" content="Freelance Fee &amp; Rate Calculator">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
@@ -43,10 +49,10 @@
     <!-- TWITTER / X CARD -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/fee-calculator.html">
-    <meta name="twitter:title" content="Freelance Fee Calculator: Stripe & PayPal Rates 💰 | MyToolX">
-    <meta name="twitter:description" content="Calculate Stripe and PayPal fees, net payout, invoice amount, and freelance target rates. Free, in your browser.">
+    <meta name="twitter:title" content="Freelance Fee &amp; Rate Calculator | MyToolX">
+    <meta name="twitter:description" content="Estimate US Stripe and PayPal fees in USD, calculate net payouts and invoice amounts, or plan your freelance hourly rate. Free online tool.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
-    <meta name="twitter:image:alt" content="MyToolX Freelance Fee Calculator">
+    <meta name="twitter:image:alt" content="Freelance Fee &amp; Rate Calculator">
 
     <!-- STYLESHEET -->
     <link rel="stylesheet" href="styles.css">
@@ -62,7 +68,7 @@
       "@graph": [
         {
           "@type": "WebApplication",
-          "name": "MyToolX Fee & Contract Earnings Calculator",
+          "name": "Freelance Fee & Rate Calculator",
           "url": "https://mytoolx.org/fee-calculator.html",
           "description": "Calculate Stripe and PayPal payment fees, net payout, invoice amount, and freelance contract earnings across hourly rates, monthly targets and annual salaries.",
           "applicationCategory": "FinanceApplication",
@@ -79,8 +85,10 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "What is the 'Ask / Invoice Amount'?", "acceptedAnswer": { "@type": "Answer", "text": "The reverse fee calculation showing the total amount you must invoice so that, after payment-gateway deductions, you receive your exact net payout. If you invoice X, you receive X minus the fee. This tool solves for the X that nets you your target." } },
-            { "@type": "Question", "name": "Does the currency selector apply to both calculators?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Change the currency once at the top of the tool panel. The payment fee and contract earnings outputs both update instantly." } }
+            { "@type": "Question", "name": "What is the 'Ask / Invoice Amount'?", "acceptedAnswer": { "@type": "Answer", "text": "It is the gross amount you need to charge so that, after the estimated payment fee, your net payout reaches your target." } },
+            { "@type": "Question", "name": "Which currency does the Payment Fee Calculator use?", "acceptedAnswer": { "@type": "Answer", "text": "The Payment Fee Calculator uses USD only and does not convert currencies. The currency selector applies only to the separate Contract Earnings calculator." } },
+            { "@type": "Question", "name": "Are these the exact fees for every Stripe or PayPal account?", "acceptedAnswer": { "@type": "Answer", "text": "No. These are standard US domestic estimates. Actual fees can vary by country, payment method, card type, account agreement, international payments and currency conversion. Check the provider’s current pricing for your account." } },
+            { "@type": "Question", "name": "Can I use these rates for payments outside the United States?", "acceptedAnswer": { "@type": "Answer", "text": "No. The calculator does not estimate non-US or cross-border rates. Use your local provider pricing and include any applicable international or currency-conversion fees." } }
           ]
         }
       ]
@@ -205,8 +213,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -215,8 +222,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -239,7 +246,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
             </div>
         </div>
     </header>
@@ -247,7 +254,7 @@
     <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
 
         <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="/" class="hover:text-indigo-500">Home</a>
             <span>/</span>
             <span style="color: var(--text); font-weight: 700;">Fee Calculators</span>
         </nav>
@@ -256,13 +263,13 @@
             
             <!-- ADDED H1 TITLE FOR SEO -->
             <h1 class="text-xl sm:text-2xl font-black flex items-center gap-2 mb-4" style="color: var(--text);">
-                💰 Freelance Fee & Contract Earnings Calculator
+                💰 Freelance Fee &amp; Rate Calculator
             </h1>
 
             <div class="flex items-center justify-between gap-3 flex-wrap mb-4 pb-4 border-b" style="border-color: var(--card-border);">
                 <div class="flex items-center gap-2">
-                    <label for="feeCurr" class="text-xs font-bold uppercase tracking-wider muted">Currency</label>
-                    <select id="feeCurr" onchange="onCurrencyChange()" class="input-field px-3 py-2 rounded-xl text-xs font-semibold" aria-label="Currency for both calculators">
+                    <label id="feeCurrLabel" for="feeCurr" class="text-xs font-bold uppercase tracking-wider muted">Payment Currency (fixed)</label>
+                    <select id="feeCurr" onchange="onCurrencyChange()" class="input-field px-3 py-2 rounded-xl text-xs font-semibold" aria-label="Payment Currency (fixed)" disabled>
                         <option value="$">USD ($)</option>
                         <option value="€">EUR (€)</option>
                         <option value="£">GBP (£)</option>
@@ -292,18 +299,20 @@
                     </button>
                 </div>
 
+                <p class="text-xs muted">Estimates use USD and standard US domestic pricing. Enter the transaction amount in US dollars.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="feeGateway" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Payment Gateway</label>
                         <select id="feeGateway" onchange="calcPaymentFee()" class="input-field w-full p-3.5 rounded-xl text-xs font-semibold">
                             <option value="stripe">Stripe</option>
-                            <option value="paypal">PayPal Commercial</option>
+                            <option value="paypal">PayPal payments (US domestic)</option>
                         </select>
-                        <p id="feeRateNote" class="text-xs mt-1 font-semibold muted" aria-live="polite">Rate: 2.9% + $0.30 (USD standard)</p>
+                        <p id="feeRateNote" class="text-xs mt-1 font-semibold muted" aria-live="polite">Rate: 2.9% + $0.30 (US domestic online cards)</p>
                     </div>
                     <div>
-                        <label for="feeAmount" id="feeAmountLabel" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Amount You Charge</label>
-                        <input type="number" id="feeAmount" oninput="calcPaymentFee()" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 100" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                        <label for="feeAmount" id="feeAmountLabel" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Amount You Charge (USD)</label>
+                        <input type="number" id="feeAmount" oninput="calcPaymentFee()" min="0" step="0.01" inputmode="decimal" placeholder="100 USD" class="input-field w-full p-3.5 rounded-xl text-xs font-medium">
+                        <p class="text-xs muted mt-1">Enter the transaction amount in USD. This payment fee calculator does not convert currencies.</p>
                     </div>
                 </div>
 
@@ -329,7 +338,7 @@
                     <button id="subTab2" onclick="switchSubTab(2)" role="tab" aria-selected="false" aria-controls="subContent2" class="btn-3d btn-chip px-4 py-2 text-xs font-bold">Target Hourly Rate</button>
                     <button id="subTab3" onclick="switchSubTab(3)" role="tab" aria-selected="false" aria-controls="subContent3" class="btn-3d btn-chip px-4 py-2 text-xs font-bold">Target Annual Salary</button>
                 </div>
-                <p class="text-xs muted -mt-2">Uses the currency selected at the top of this panel. Change it once — both calculators update.</p>
+                <p class="text-xs muted -mt-2">The selected currency applies only to contract earnings. Payment fee estimates are calculated in USD.</p>
 
                 <div id="subContent1" role="tabpanel" aria-labelledby="subTab1" class="space-y-6">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -408,20 +417,17 @@
 
         <article class="surface rounded-3xl shadow-md p-6 sm:p-8 mb-10 space-y-6">
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
-                <h2 class="text-xl font-bold">💳 How to Calculate Stripe and PayPal Fees (and Set Your Freelance Rate)</h2>
-                <p class="text-sm leading-relaxed mt-2 muted">
-                    Every payment you receive through Stripe or PayPal loses a slice to processing fees. For a $100 invoice, Stripe keeps about $3.20 and PayPal keeps about $3.98 small per transaction, but 3–4% of everything you earn over a year. This calculator shows exactly what each gateway takes, what lands in your account, and the invoice amount you need to send so your net payout matches your target. A second tab reverse-calculates the hourly rate that produces a desired monthly or annual income.
-                </p>
+                <h2 class="text-xl font-bold">💳 How to Calculate Stripe and PayPal Fees in the US</h2>
+                <p class="text-sm leading-relaxed mt-2 muted">Estimate standard US domestic payment processing costs before you invoice. For a $100 domestic online card payment, Stripe’s standard fee is $3.20 (2.9% + $0.30). For a $100 domestic PayPal payment, the standard PayPal fee is $3.98 (3.49% + $0.49). This calculator estimates the fee, net payout and invoice amount in USD. The separate Contract Earnings calculator helps you plan an hourly rate or income target.</p>
+                <p class="text-sm leading-relaxed mt-3 muted">For a practical explanation of payment deductions and freelance pricing, read our <a href="blog-freelance-finance.html" class="font-semibold underline" style="color: var(--primary);">freelance fees and pricing guide</a>.</p>
             </div>
 
             <div class="space-y-4">
                 <h3 class="text-lg font-bold">How the Payment Fee Calculator works</h3>
-                <p class="text-sm muted leading-relaxed">
-                    The calculator applies the standard US pricing for both gateways: <strong>Stripe at 2.9% + $0.30</strong> per successful charge and <strong>PayPal Commercial at 3.49% + $0.49</strong>. It supports two directions:
-                </p>
+                <p class="text-sm muted leading-relaxed">The calculator uses standard US domestic pricing assumptions: <strong>Stripe online domestic cards: 2.9% + $0.30</strong> per successful transaction, and <strong>PayPal domestic PayPal payments: 3.49% + $0.49</strong>. These are USD estimates, not universal rates for every country, payment method or account. Check current rates on the official <a href="https://stripe.com/pricing" target="_blank" rel="noopener">Stripe pricing page</a> and <a href="https://www.paypal.com/business/paypal-business-fees" target="_blank" rel="noopener">PayPal business fees page</a>.</p>
                 <ul class="space-y-2 text-sm muted">
-                    <li class="flex items-start gap-2"><span class="brand font-bold">1.</span><span><strong>I charge X</strong> - enter the gross amount you invoice. The tool shows the fee and the net amount you receive.</span></li>
-                    <li class="flex items-start gap-2"><span class="brand font-bold">2.</span><span><strong>I want to receive X</strong> - enter your target net payout. The tool solves the gross invoice required so that, after fees, exactly X lands in your account.</span></li>
+                    <li class="flex items-start gap-2"><span class="brand font-bold">1.</span><span>Enter the gross amount in USD to estimate the processing fee and net payout.</span></li>
+                    <li class="flex items-start gap-2"><span class="brand font-bold">2.</span><span>Enter your target net amount in USD to calculate the gross amount to invoice.</span></li>
                 </ul>
             </div>
 
@@ -452,11 +458,19 @@
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">What is the 'Ask / Invoice Amount'?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">The reverse fee calculation showing the total amount you must invoice so that, after payment-gateway deductions, you receive your exact net payout. If you invoice X, you receive X−fee. This tool solves for the X that nets you your target.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">It is the gross amount you need to charge so that, after the estimated payment fee, your net payout reaches your target.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
-                    <h3 class="text-sm font-bold mb-1">Does the currency selector apply to both calculators?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Yes. Change the currency once at the top of the tool panel the payment fee and contract earnings outputs both update instantly.</p>
+                    <h3 class="text-sm font-bold mb-1">Which currency does the Payment Fee Calculator use?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">The Payment Fee Calculator uses USD only and does not convert currencies. The currency selector applies only to the separate Contract Earnings calculator.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">Are these the exact fees for every Stripe or PayPal account?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. These are standard US domestic estimates. Actual fees can vary by country, payment method, card type, account agreement, international payments and currency conversion. Check the provider’s current pricing for your account.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">Can I use these rates for payments outside the United States?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. The calculator does not estimate non-US or cross-border rates. Use your local provider pricing and include any applicable international or currency-conversion fees.</p>
                 </div>
             </div>
         </section>
@@ -484,12 +498,12 @@
                 
                 <!-- COLUMN 1: Logo & Description -->
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX is a free collection of browser-based tools for writers, freelancers and developers. No account is required for most tools. Many tools process your content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -531,7 +545,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         
                         <!-- Row 4 -->
                         <a href="sip-calculator.html">SIP Calculator</a>
-                        <a href="fee-calculator.html">Fee Calculator</a>
+                        <a href="fee-calculator.html">Freelance Fee &amp; Rate Calculator</a>
                         
                         <!-- Row 5 -->
                         <a href="json-formatter.html">JSON Formatter</a>
@@ -570,7 +584,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -583,7 +597,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -594,7 +608,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             <!-- Bottom Copyright Bar -->
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -624,7 +638,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider muted mb-1">Rating for:</label>
                         <div class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-black flex items-center gap-2" style="background: var(--chip-bg); color: var(--primary);">
-                            💰 Fee Calculator
+                            💰 Freelance Fee &amp; Rate Calculator
                         </div>
                         <input type="hidden" id="targetPageId" value="fee-calculator">
                     </div>
@@ -732,8 +746,8 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
         window.toggleTheme = toggleTheme;
 
         var GATEWAYS = {
-            stripe: { rate: 0.029,  fixed: 0.30, label: 'Rate: 2.9% + $0.30 (USD standard)' },
-            paypal: { rate: 0.0349, fixed: 0.49, label: 'Rate: 3.49% + $0.49 (USD standard)' }
+            stripe: { rate: 0.029, fixed: 0.30, label: 'Rate: 2.9% + $0.30 (US domestic online cards)' },
+            paypal: { rate: 0.0349, fixed: 0.49, label: 'Rate: 3.49% + $0.49 (US domestic PayPal payments)' }
         };
 
         function money(n) {
@@ -741,7 +755,8 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             return parseFloat(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
         function num(id) {
-            var v = parseFloat(document.getElementById(id).value);
+            var raw = document.getElementById(id).value.trim();
+            var v = raw === '' ? NaN : Number(raw);
             return (isFinite(v) && v > 0) ? v : 0;
         }
         function fmt(sym, n) { return sym + money(n); }
@@ -765,11 +780,16 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
         var feeMode = 'net';
         var lastValues = { fee: null, receive: null, invoice: null, w: null, m: null, y: null, h2: null, a2: null, h3: null, m3: null };
 
-        function getCurrency() { return document.getElementById('feeCurr').value || '$'; }
+        var contractCurrency = '$';
+
+        function getCurrency() { return contractCurrency || '$'; }
 
         function onCurrencyChange() {
-            lastValues = { fee: null, receive: null, invoice: null, w: null, m: null, y: null, h2: null, a2: null, h3: null, m3: null };
-            calcPaymentFee(); calcContract1(); calcContract2(); calcContract3();
+            var selector = document.getElementById('feeCurr');
+            if (!selector.disabled) contractCurrency = selector.value || '$';
+            lastValues.w = null; lastValues.m = null; lastValues.y = null;
+            lastValues.h2 = null; lastValues.a2 = null; lastValues.h3 = null; lastValues.m3 = null;
+            calcContract1(); calcContract2(); calcContract3();
         }
         window.onCurrencyChange = onCurrencyChange;
 
@@ -781,11 +801,11 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             if (mode === 'net') {
                 netBtn.style.background = 'var(--card)'; netBtn.style.color = 'var(--text)'; netBtn.style.boxShadow = '0 1px 2px rgba(0,0,0,0.05)'; netBtn.setAttribute('aria-pressed', 'true');
                 grossBtn.style.background = 'transparent'; grossBtn.style.color = 'var(--text-muted)'; grossBtn.style.boxShadow = 'none'; grossBtn.setAttribute('aria-pressed', 'false');
-                lbl.textContent = 'Amount You Charge';
+                lbl.textContent = 'Amount You Charge (USD)';
             } else {
                 grossBtn.style.background = 'var(--card)'; grossBtn.style.color = 'var(--text)'; grossBtn.style.boxShadow = '0 1px 2px rgba(0,0,0,0.05)'; grossBtn.setAttribute('aria-pressed', 'true');
                 netBtn.style.background = 'transparent'; netBtn.style.color = 'var(--text-muted)'; netBtn.style.boxShadow = 'none'; netBtn.setAttribute('aria-pressed', 'false');
-                lbl.textContent = 'Amount You Want to Receive';
+                lbl.textContent = 'Amount You Want to Receive (USD)';
             }
             calcPaymentFee();
         }
@@ -794,11 +814,22 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
         function switchMainTab(tab) {
             var feeBtn = document.getElementById('tabFeeBtn'), contractBtn = document.getElementById('tabContractBtn');
             var contentFee = document.getElementById('contentFee'), contentContract = document.getElementById('contentContract');
+            var currencySelect = document.getElementById('feeCurr');
+            var currencyLabel = document.getElementById('feeCurrLabel');
             if (tab === 'fee') {
+                if (!currencySelect.disabled) contractCurrency = currencySelect.value || '$';
+                currencySelect.value = '$';
+                currencySelect.disabled = true;
+                currencySelect.setAttribute('aria-label', 'Payment Currency (fixed)');
+                currencyLabel.textContent = 'Payment Currency (fixed)';
                 feeBtn.className = "btn-3d btn-accent px-4 py-2 text-xs font-bold flex items-center gap-1.5"; feeBtn.setAttribute('aria-selected', 'true');
                 contractBtn.className = "btn-3d btn-chip px-4 py-2 text-xs font-bold flex items-center gap-1.5"; contractBtn.setAttribute('aria-selected', 'false');
                 contentFee.classList.remove('hidden'); contentContract.classList.add('hidden');
             } else {
+                currencySelect.disabled = false;
+                currencySelect.value = contractCurrency || '$';
+                currencySelect.setAttribute('aria-label', 'Contract Currency');
+                currencyLabel.textContent = 'Contract Currency';
                 contractBtn.className = "btn-3d btn-accent px-4 py-2 text-xs font-bold flex items-center gap-1.5"; contractBtn.setAttribute('aria-selected', 'true');
                 feeBtn.className = "btn-3d btn-chip px-4 py-2 text-xs font-bold flex items-center gap-1.5"; feeBtn.setAttribute('aria-selected', 'false');
                 contentContract.classList.remove('hidden'); contentFee.classList.add('hidden');
@@ -819,7 +850,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
 
         function calcPaymentFee() {
             var gw = document.getElementById('feeGateway').value;
-            var sym = getCurrency();
+            var sym = '$';
             var amt = num('feeAmount');
             var cfg = GATEWAYS[gw] || GATEWAYS.stripe;
 
@@ -830,7 +861,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             else if (feeMode === 'net') {
                 fee = amt * cfg.rate + cfg.fixed;
                 youReceive = amt - fee;
-                invoice = (amt + cfg.fixed) / (1 - cfg.rate);
+                invoice = amt;
             } else {
                 youReceive = amt;
                 invoice = (amt + cfg.fixed) / (1 - cfg.rate);
@@ -999,7 +1030,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -1058,16 +1089,26 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
     </script>
 
 <!-- Moved Google Analytics to the bottom to speed up page load -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

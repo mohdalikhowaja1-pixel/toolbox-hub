@@ -14,10 +14,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Free Love Compatibility Calculator: Match ❤️ | MyToolX</title>
-    <meta name="description" content="Calculate your love compatibility score using our free name numerology calculator. Discover your relationship strengths, flaws, and compatibility insights instantly.">
+    <title>Love Compatibility Calculator by Names | MyToolX</title>
+    <meta name="description" content="Try this fun love compatibility calculator to generate a playful match score from two names. For entertainment only, not a relationship assessment.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/love-calculator.html">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/love-calculator.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/love-calculator.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/love-calculator.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/love-calculator.html">
 
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
@@ -70,7 +76,7 @@
           "featureList": [
             "Numerology name matching",
             "Instant compatibility score",
-            "100% client-side processing"
+            "Local name processing"
           ]
         },
         {
@@ -96,7 +102,7 @@
               "name": "Is my personal data or name saved on your server?", 
               "acceptedAnswer": { 
                 "@type": "Answer", 
-                "text": "Absolutely not. This entire tool runs locally in your web browser. We never see, store, or transmit the names you enter. Your privacy is completely protected." 
+                "text": "The calculator processes the names locally in your browser and does not send them to MyToolX. Basic site analytics may still process general usage information, as explained in our Privacy Policy." 
               } 
             },
             { 
@@ -112,7 +118,7 @@
               "name": "Does spelling matter when entering our names?", 
               "acceptedAnswer": { 
                 "@type": "Answer", 
-                "text": "Yes, the math is based on the exact letters you type. Try entering your official full names for the most accurate numerology reading, but feel free to play around with nicknames too!" 
+                "text": "The result follows the calculator’s name-to-number method, so different names can produce different playful scores. Numerology is for entertainment and does not measure real relationship compatibility." 
               } 
             }
           ]
@@ -127,12 +133,14 @@
             --primary: #4F46E5; --primary-hover: #4338CA; --accent: #10B981; --accent-hover: #059669;
             --input-bg: #F8FAFC; --input-border: #E2E8F0; --chip-bg: #F1F5F9; --chip-text: #334155;
             --footer-bg: #FFFFFF; --footer-border: #E2E8F0; --footer-heading: #0F172A; --footer-link: #475569;
+            --person-one-label: #BE123C; --person-two-label: #4338CA;
         }
         html[data-theme="dark"] {
             --bg: #0B1220; --card: #111827; --card-border: #1F2937; --text: #F1F5F9; --text-muted: #94A3B8;
             --primary: #6366F1; --primary-hover: #818CF8; --accent: #34D399; --accent-hover: #6EE7B7;
             --input-bg: #0F172A; --input-border: #1F2937; --chip-bg: #1F2937; --chip-text: #CBD5E1;
             --footer-bg: #0B1220; --footer-border: #1F2937; --footer-heading: #F1F5F9; --footer-link: #94A3B8;
+            --person-one-label: #FDA4AF; --person-two-label: #A5B4FC;
         }
         html, body { overflow-x: clip; max-width: 100vw; scroll-behavior: smooth; }
         body { background-color: var(--bg); color: var(--text); transition: background-color 0.25s ease, color 0.25s ease; }
@@ -236,8 +244,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -249,8 +256,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -273,7 +280,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
             </div>
         </div>
     </header>
@@ -282,7 +289,7 @@
     <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow relative">
         
         <nav class="text-xs font-semibold mb-6 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="/" class="hover:text-indigo-500">Home</a>
             <span>/</span>
             <span style="color: var(--text); font-weight: 700;">Love Calculator</span>
         </nav>
@@ -303,7 +310,7 @@
                     
                     <!-- Person 1 -->
                     <div class="p-5 rounded-2xl space-y-4" style="background: var(--chip-bg);">
-                        <div class="flex items-center gap-2 font-bold text-rose-500">
+                        <div class="flex items-center gap-2 font-bold text-rose-500" style="color:var(--person-one-label);">
                             <span>First Person</span>
                         </div>
                         <div>
@@ -314,7 +321,7 @@
 
                     <!-- Person 2 -->
                     <div class="p-5 rounded-2xl space-y-4" style="background: var(--chip-bg);">
-                        <div class="flex items-center gap-2 font-bold text-indigo-500">
+                        <div class="flex items-center gap-2 font-bold text-indigo-500" style="color:var(--person-two-label);">
                             <span>Second Person</span>
                         </div>
                         <div>
@@ -397,11 +404,11 @@
         <article class="surface rounded-3xl shadow-md p-6 sm:p-10 mb-10 space-y-6">
             <h2 class="text-xl sm:text-2xl font-bold border-b pb-3" style="color: var(--text); border-color: var(--card-border);">Understanding Love Compatibility & Numerology</h2>
             <p class="text-sm muted leading-relaxed">
-                Throughout history, humans have sought ways to understand the subtle energetic dynamics between romantic partners. From ancient Chaldean numerology to modern psychometrics, analyzing name vibrations provides fascinating insights into interpersonal chemistry.
+                This calculator uses a playful numerology tradition to turn two names into an entertainment score. It does not measure real compatibility, personality, psychology or relationship quality.
             </p>
             <h3 class="text-lg font-bold mt-4" style="color: var(--text);">How Name Vibrations Work</h3>
             <p class="text-sm muted leading-relaxed">
-                In Pythagorean numerology, every letter corresponds to a unique numerical frequency. When two names are brought together in a relationship, their numerical values create either constructive or frictional energy. Our calculator processes these letter vibrations deterministically to evaluate natural harmony.
+                In Pythagorean numerology, each letter is assigned a number according to a traditional chart. This is a symbolic belief system, not a scientific measurement. The calculator applies a fixed rule to those letter values to produce a playful score, not a prediction about a relationship.
             </p>
 
             <!-- NEW FAQ SECTION -->
@@ -414,7 +421,7 @@
                 </details>
                 <details class="faq-item">
                     <summary>Is my personal data or name saved on your server?</summary>
-                    <div class="faq-answer">Absolutely not. This entire tool runs locally in your web browser. We never see, store, or transmit the names you enter. Your privacy is completely protected.</div>
+                    <div class="faq-answer">The calculator processes the names locally in your browser and does not send them to MyToolX. Basic site analytics may still process general usage information, as explained in our Privacy Policy.</div>
                 </details>
                 <details class="faq-item">
                     <summary>Can a low score mean my relationship is doomed?</summary>
@@ -422,7 +429,7 @@
                 </details>
                 <details class="faq-item">
                     <summary>Does spelling matter when entering our names?</summary>
-                    <div class="faq-answer">Yes, the math is based on the exact letters you type. Try entering your official full names for the most accurate numerology reading, but feel free to play around with nicknames too!</div>
+                    <div class="faq-answer">The result follows the calculator’s name-to-number method, so different names can produce different playful scores. Numerology is for entertainment and does not measure real relationship compatibility.</div>
                 </details>
             </div>
         </article>
@@ -442,6 +449,7 @@
     </div>
 </section>
 
+<p>Learn how name-based compatibility scores work and why they are for entertainment only in our <a href="blog-love-calculator.html">love calculator guide</a>.</p>
 </main>
 
      <footer class="mega-footer py-12 mt-auto">
@@ -450,12 +458,12 @@
                 
                 <!-- COLUMN 1: Logo & Description -->
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX is a free collection of browser-based tools for writers, freelancers and developers. No account is required for most tools. Many tools process your content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -536,7 +544,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -549,7 +557,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -560,7 +568,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             <!-- Bottom Copyright Bar -->
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -1039,7 +1047,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -1098,16 +1106,26 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
     </script>
 
 <!-- Moved Google Analytics to the bottom to speed up page load -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

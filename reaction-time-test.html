@@ -14,8 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <!-- PRIMARY SEO -->
-    <title>Reaction Time Test: Measure Your Speed Free 🎯 | MyToolX</title>
-    <meta name="description" content="Test your reaction time in milliseconds. Play the free reaction speed test, measure your reflexes, and challenge friends. No sign up required.">
+    <title>Free Online Reaction Time Test | MyToolX</title>
+    <meta name="description" content="Measure your reaction speed in milliseconds with this free online reflex test. Try to respond quickly, track your results and challenge your friends.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/reaction-time-test.html">
 
@@ -25,6 +25,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/reaction-time-test.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/reaction-time-test.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/reaction-time-test.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/reaction-time-test.html">
 
     <!-- FAVICON -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
@@ -37,7 +43,7 @@
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/reaction-time-test.html">
     <meta property="og:title" content="Reaction Time Test: Measure Your Speed Free | MyToolX">
-    <meta property="og:description" content="How fast are your reflexes? Take the free reaction time test in milliseconds and see where you rank against the average human.">
+    <meta property="og:description" content="Try this free visual reaction-time test, record your result in milliseconds and compare repeat attempts using the same device and setup.">
     <meta property="og:image" content="https://mytoolx.org/og-image-v2.png">
     <meta property="og:image:alt" content="Reaction Time Test by MyToolX">
     <meta property="og:image:width" content="1200">
@@ -71,8 +77,7 @@
           "applicationCategory": "GameApplication",
           "operatingSystem": "Any",
           "description": "A free reaction time test. Measure how fast your brain responds to a visual signal. No sign up. Runs entirely in your browser.",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "342" }
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
         {
           "@type": "HowTo",
@@ -89,10 +94,10 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            {"@type": "Question", "name": "What is the average human reaction time?", "acceptedAnswer": {"@type": "Answer", "text": "The average visual reaction time for humans is about 250 milliseconds."}},
+            {"@type": "Question", "name": "What is the average human reaction time?", "acceptedAnswer": {"@type": "Answer", "text": "Simple visual reaction tests often produce results around 250 milliseconds, but there is no single result that applies to everyone. Results also depend on the display, input device, browser and testing conditions."}},
             {"@type": "Question", "name": "Is clicking too early bad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If you click before the screen turns green, the test resets. You must wait for the green signal."}},
-            {"@type": "Question", "name": "Does this test work on mobile phones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is designed to work perfectly on touch screens. You can tap instead of click. Mobile scores might be slightly slower due to screen touch latency."}},
-            {"@type": "Question", "name": "What is a good reaction time score?", "acceptedAnswer": {"@type": "Answer", "text": "Anything under 200 milliseconds is excellent. Between 200 and 250 is above average. Over 300 milliseconds means you might be tired or distracted."}},
+            {"@type": "Question", "name": "Does this test work on mobile phones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The test supports touch screens, so you can tap instead of clicking. Touch latency and device performance can affect mobile results."}},
+            {"@type": "Question", "name": "What is a good reaction time score?", "acceptedAnswer": {"@type": "Answer", "text": "There is no universal cutoff for a good score. Around 250 milliseconds can be used as a rough reference for a simple visual test, but results vary with the test method, display, browser, input device and testing conditions."}},
             {"@type": "Question", "name": "Is my data saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. The test runs entirely in your browser. Your scores are not sent to any server."}}
           ]
         },
@@ -121,7 +126,7 @@
             --game-text: #FFFFFF;
             --reaction-red: #EF4444;
             --reaction-green: #10B981;
-            --reaction-blue: #3B82F6;
+            --reaction-blue: #1D4ED8;
         }
         html[data-theme="dark"] {
             --bg: #0B1220; --card: #111827; --card-border: #1F2937; --text: #F1F5F9; --text-muted: #94A3B8;
@@ -135,7 +140,7 @@
             --game-text: #FFFFFF;
             --reaction-red: #DC2626;
             --reaction-green: #059669;
-            --reaction-blue: #2563EB;
+            --reaction-blue: #1E40AF;
         }
         html, body { overflow-x: clip; max-width: 100vw; scroll-behavior: smooth; }
         body { background-color: var(--bg); color: var(--text); transition: background-color 0.25s ease, color 0.25s ease; }
@@ -266,7 +271,7 @@
             color: rgba(255, 255, 255, 0.85);
             max-width: 320px;
             line-height: 1.5;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            text-shadow: none;
         }
 
         .reaction-score {
@@ -467,8 +472,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
  <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -477,8 +481,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="top-all-tools btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1 whitespace-nowrap">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="top-all-tools btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1 whitespace-nowrap">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -504,7 +508,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
             </div>
         </div>
     </header>
@@ -513,7 +517,7 @@
 
         <!-- Breadcrumb -->
         <nav aria-label="Breadcrumb" class="max-w-2xl mx-auto mb-3 text-xs muted">
-            <a href="index.html" class="hover:underline">Home</a>
+            <a href="/" class="hover:underline">Home</a>
             <span class="mx-1.5">/</span>
             <span style="color: var(--text); font-weight: 600;">Reaction Time Test</span>
         </nav>
@@ -558,7 +562,7 @@
                 <div id="stateStart">
                     <div class="reaction-title">Reaction Time Test</div>
                     <div class="reaction-sub mb-6">Click the box to start. When the screen turns green, click as fast as you can.</div>
-                    <button type="button" class="btn-3d btn-primary" id="startBtn" style="padding: 14px 32px; font-size: 16px; border-radius: 12px; background: #fff; color: #3B82F6; pointer-events: none;">
+                    <button type="button" class="btn-3d btn-primary" id="startBtn" style="padding: 14px 32px; font-size: 16px; border-radius: 12px; background: #fff; color: #1D4ED8; pointer-events: none;">
                         Click anywhere to start
                     </button>
                 </div>
@@ -610,11 +614,11 @@
         <div class="content-section">
 
             <h2>What Is the Reaction Time Test?</h2>
-            <p>The reaction time test measures how fast your brain can process a visual signal and tell your hand to move. It is often called the Human Benchmark. When the screen turns from red to green, you click or tap as fast as you can. The time it takes for you to react is recorded in milliseconds.</p>
-            <p>It is completely free, requires no sign up, and runs entirely in your browser. Your data never leaves your device.</p>
+            <p>The reaction time test measures how fast your brain can process a visual signal and tell your hand to move. This is a simple browser-based visual reaction-time activity. When the screen turns from red to green, you click or tap as fast as you can. The time it takes for you to react is recorded in milliseconds.</p>
+            <p>It is free, requires no sign-up and runs in your browser. Reaction-time results are processed locally and are not uploaded by this test. Basic website analytics may still process usage information; see our Privacy Policy.</p>
 
             <h3>What is a Good Reaction Time Score?</h3>
-            <p>The average human visual reaction time is around 250 milliseconds. Here is how you can rank your score:</p>
+            <p>A result around 250 milliseconds is a useful rough reference for a simple visual reaction test, not a universal benchmark. Results vary with the test method, display, input device, age and alertness. Here is how you can interpret your score:</p>
             <table style="width:100%; border-collapse:collapse; margin: 12px 0 18px; font-size: 0.875rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border);">
                 <thead>
                     <tr>
@@ -623,10 +627,10 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><td style="padding: 10px 14px; color: var(--text-muted); border-bottom: 1px solid var(--card-border);">Under 200 ms</td><td style="padding: 10px 14px; color: var(--text-muted); border-bottom: 1px solid var(--card-border);">Elite Pro Gamer level</td></tr>
-                    <tr><td style="padding: 10px 14px; color: var(--text-muted); border-bottom: 1px solid var(--card-border);">200 to 250 ms</td><td style="padding: 10px 14px; color: var(--text-muted); border-bottom: 1px solid var(--card-border);">Above Average speed</td></tr>
-                    <tr><td style="padding: 10px 14px; color: var(--text-muted); border-bottom: 1px solid var(--card-border);">250 to 300 ms</td><td style="padding: 10px 14px; color: var(--text-muted); border-bottom: 1px solid var(--card-border);">Average human reflex</td></tr>
-                    <tr><td style="padding: 10px 14px; color: var(--text-muted);">Over 300 ms</td><td style="padding: 10px 14px; color: var(--text-muted);">Room to improve focus</td></tr>
+                    <tr><td style="padding: 10px 14px; color: var(--text-muted); border-bottom: 1px solid var(--card-border);">Under 200 ms</td><td style="padding: 10px 14px; color: var(--text-muted); border-bottom: 1px solid var(--card-border);">Very fast result in this test</td></tr>
+                    <tr><td style="padding: 10px 14px; color: var(--text-muted); border-bottom: 1px solid var(--card-border);">200 to 249 ms</td><td style="padding: 10px 14px; color: var(--text-muted); border-bottom: 1px solid var(--card-border);">Faster result in this test</td></tr>
+                    <tr><td style="padding: 10px 14px; color: var(--text-muted); border-bottom: 1px solid var(--card-border);">250 to 300 ms</td><td style="padding: 10px 14px; color: var(--text-muted); border-bottom: 1px solid var(--card-border);">Around the rough reference point for this test</td></tr>
+                    <tr><td style="padding: 10px 14px; color: var(--text-muted);">Over 300 ms</td><td style="padding: 10px 14px; color: var(--text-muted);">Slower result in this test; compare using the same setup and retest</td></tr>
                 </tbody>
             </table>
 
@@ -635,7 +639,7 @@
                 <li><strong>Click to start.</strong> The box will turn red to prepare your focus.</li>
                 <li><strong>Wait patiently.</strong> Do not click while the box is red or you will trigger a quick penalty warning.</li>
                 <li><strong>React to green.</strong> The moment the box turns green, tap or click your screen as fast as humanly possible.</li>
-                <li><strong>Read your score.</strong> Your exact reaction time appears instantly in milliseconds.</li>
+                <li><strong>Read your score.</strong> Your recorded response time appears in milliseconds. Display, browser and input-device latency can affect the result.</li>
                 <li><strong>Repeat the test.</strong> Reflexes vary, so try it multiple times to calculate your true average score.</li>
             </ol>
 
@@ -643,7 +647,7 @@
 
             <details class="faq-item">
                 <summary>What is the average human reaction time?</summary>
-                <div class="faq-answer">The average visual reaction time for humans is about 250 milliseconds. This means it takes a quarter of a second for your brain to process what you see and command your hand to move.</div>
+                <div class="faq-answer">Simple visual reaction tests often produce results around 250 milliseconds, but there is no single result that applies to everyone. The measured time also depends on the display, input device, browser and testing conditions.</div>
             </details>
             <details class="faq-item">
                 <summary>Why does the screen turn red first?</summary>
@@ -655,7 +659,7 @@
             </details>
             <details class="faq-item">
                 <summary>How can I improve my reaction speed?</summary>
-                <div class="faq-answer">Proper sleep, hydration, and mental focus are the biggest factors. Regular practice with this browser tool also trains your neurological pathway over time.</div>
+                <div class="faq-answer">This browser test is not a proven training programme. For more consistent comparisons, use the same device, browser and input method, take several attempts, and avoid comparing results collected under very different conditions.</div>
             </details>
             <details class="faq-item">
                 <summary>Is my personal data saved?</summary>
@@ -736,6 +740,7 @@
     </div>
 </section>
 
+<p>For more context on reaction time and ways to interpret your results, read our <a href="blog-reaction-time.html">reaction time guide</a>.</p>
 </main>
 <br>
     <!-- FOOTER -->
@@ -744,12 +749,12 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
 
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-4 pr-4">
-                        MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign up, no tracking, no data leaves your browser.
+                        MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No account is required for most tools. Many tools process content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -804,7 +809,7 @@
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -817,7 +822,7 @@
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -827,7 +832,7 @@
 
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -967,7 +972,8 @@
             startTime: 0,
             timeoutId: null,
             best: 0,
-            attempts: 0
+            attempts: 0,
+            lastResult: null
         };
 
         var el = {
@@ -1100,6 +1106,7 @@
                 state.isPlaying = false;
                 state.isReady = false;
                 state.attempts++;
+                state.lastResult = reactionTime;
                 
                 if (state.best === 0 || reactionTime < state.best) {
                     state.best = reactionTime;
@@ -1125,15 +1132,20 @@
         }
 
         function shareScore() {
-            var text = "I scored " + state.best + " ms on the Reaction Time Test at MyToolX. Can you beat me?\nhttps://mytoolx.org/reaction-time-test.html?challenge=" + state.best;
-            var url = 'https://mytoolx.org/reaction-time-test.html?challenge=' + state.best;
+            if (!Number.isFinite(state.lastResult) || state.lastResult <= 0) return;
+            var score = state.lastResult;
+            var text = "I scored " + score + " ms on the Reaction Time Test at MyToolX. Can you beat me?\\nhttps://mytoolx.org/reaction-time-test.html?challenge=" + score;
+            var url = 'https://mytoolx.org/reaction-time-test.html?challenge=' + score;
 
             if (navigator.share) {
                 navigator.share({
                     title: 'Reaction Time Test by MyToolX',
                     text: text,
                     url: url
-                }).catch(function() { copyFallback(text); });
+                }).catch(function(error) {
+                    if (error && error.name === 'AbortError') return;
+                    copyFallback(text);
+                });
             } else {
                 copyFallback(text);
             }
@@ -1279,7 +1291,7 @@
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -1338,16 +1350,26 @@
     </script>
 
     <!-- Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

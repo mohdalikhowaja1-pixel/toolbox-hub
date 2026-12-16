@@ -14,10 +14,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <!-- PRIMARY SEO -->
-    <title>Beat the Clock: 30-Second Mental Math Sprint 🧠⚡ | MyToolX</title>
-    <meta name="description" content="Master percentages and quick sums in the Mental Math Sprint. Four options, three timers, and five tiers. Free, private, and in your browser.">
+    <title>Free Mental Math Practice Game Online | MyToolX</title>
+    <meta name="description" content="Practice mental maths with timed addition and percentage challenges. Choose a 30, 60 or 90-second round and track your score in this free browser game.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/math-sprint.html">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/math-sprint.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/math-sprint.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/math-sprint.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/math-sprint.html">
 
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
@@ -34,6 +40,7 @@
     <meta property="og:description" content="Think fast. Beat the clock. Master percentages, discounts and quick sums. Four options, three timer speeds, five tiers. Clear 80% accuracy and celebrate.">
 
         <meta property="og:image" content="https://mytoolx.org/og-math-sprint.png">
+    <meta property="og:image:alt" content="MyToolX 30-second mental math sprint game">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
@@ -45,6 +52,7 @@
     <meta name="twitter:title" content="Beat the Clock: 30-Second Mental Math Sprint 🧠⚡ | MyToolX">
     <meta name="twitter:description" content="Think fast. Beat the clock. Master percentages, discounts and quick sums. Four options, three timer speeds, five tiers.">
     <meta name="twitter:image" content="https://mytoolx.org/og-math-sprint.png">
+    <meta name="twitter:image:alt" content="MyToolX 30-second mental math sprint game">
 
     <!-- STYLESHEET -->
     <link rel="stylesheet" href="styles.css">
@@ -63,7 +71,7 @@
           "@type": "WebApplication",
           "name": "MyToolX Mental Math Sprint",
           "url": "https://mytoolx.org/math-sprint.html",
-          "description": "A fast, privacy-first mental math game with adaptive difficulty, a professional 3-2-1 countdown, and four-option answers. Covers percentages, addition, financial math, reverse percentages, multi-step discounts, bill splitting, commission and tax. Three timer speeds: 30, 60, 90 seconds.",
+          "description": "A browser-based mental math game with adjustable difficulty, a 3-2-1 countdown and four-option answers. Covers percentages, addition, financial math, reverse percentages, multi-step discounts, bill splitting, commission and tax. Three timer speeds: 30, 60, 90 seconds.",
           "applicationCategory": "GameApplication",
           "operatingSystem": "Any",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -81,7 +89,7 @@
             { "@type": "Question", "name": "How long is a round of the Mental Math Sprint?", "acceptedAnswer": { "@type": "Answer", "text": "You choose 30, 60 or 90 seconds before the round starts. A short 3-2-1 countdown lets you get ready, then the clock starts on the first question and every correct answer adds points to your score." } },
             { "@type": "Question", "name": "Does the game get harder as I improve?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Five difficulty tiers unlock as your score and accuracy rise. Tier 4 and 5 add reverse percentages, multi-step discounts, bill splitting, commission and tax. Your best accuracy is saved, so a strong player starts at a higher tier next visit." } },
             { "@type": "Question", "name": "How are the four options generated?", "acceptedAnswer": { "@type": "Answer", "text": "Each question has one correct answer and three plausible wrong answers built from common mistakes such as swapping the percentage for the base, forgetting the second discount, or mixing up the total with the per-person amount." } },
-            { "@type": "Question", "name": "Does the game save my high score?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your best score, best streak and best accuracy are saved locally in your browser with localStorage. They stay on your device and are never sent to a server." } },
+            { "@type": "Question", "name": "Does the game save my high score?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your best score, best streak and best accuracy are saved locally in your browser with localStorage and are not uploaded by the game. Basic website analytics may still process usage information; see our Privacy Policy." } },
             { "@type": "Question", "name": "Are the questions random or fixed?", "acceptedAnswer": { "@type": "Answer", "text": "Every question is generated fresh. The game tracks your last 25 questions and never repeats one within that window, so a session always feels new." } }
           ]
         }
@@ -586,8 +594,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -596,8 +603,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -621,7 +628,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
             </div>
         </div>
     </header>
@@ -629,7 +636,7 @@
     <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
 
         <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="/" class="hover:text-indigo-500">Home</a>
             <span>/</span>
             <span style="color: var(--text); font-weight: 700;">Math Sprint</span>
         </nav>
@@ -801,7 +808,7 @@
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                     <h3 class="font-bold text-sm mb-1" style="color: var(--text);">📊 Saved on your device</h3>
-                    <p class="text-xs muted">Best score, best streak and best accuracy live in localStorage. Clearing your browser data will clear them, because nothing is ever sent to a server.</p>
+                    <p class="text-xs muted">Best score, best streak and best accuracy are stored in localStorage on your device and are not uploaded by the game. Basic website analytics may still process usage information; see our Privacy Policy.</p>
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                     <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🎉 80% club</h3>
@@ -832,7 +839,7 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Does the game save my high score?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Yes. Your best score, best streak and best accuracy are saved locally in your browser with localStorage. They stay on your device and are never sent to a server.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Yes. Your best score, best streak and best accuracy are saved locally in your browser with localStorage. They stay on your device and are not uploaded by the game. Basic website analytics may still process usage information; see our Privacy Policy.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Is there a leaderboard?</h3>
@@ -856,6 +863,7 @@
     </div>
 </section>
 
+<p>For a closer look at the game and practical mental-math tips, read our <a href="blog-math-sprint.html">Math Sprint guide</a>.</p>
 </main>
 
     <!-- ============ FOOTER ============ -->
@@ -863,12 +871,12 @@
         <div class="max-w-7xl mx-auto px-4">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX is a free collection of browser-based tools for writers, freelancers and developers. No account is required for most tools. Many tools process your content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -921,7 +929,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -934,7 +942,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -942,7 +950,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             </div>
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -2171,7 +2179,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -2230,16 +2238,26 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
     </script>
 
     <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

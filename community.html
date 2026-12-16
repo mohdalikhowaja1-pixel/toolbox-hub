@@ -17,9 +17,6 @@
     <title>MyToolX Community — Reviews, Ratings &amp; Feature Ideas</title>
     <meta name="description" content="Read reviews and ratings of MyToolX free online tools, typing games and productivity tools. Share feedback and feature ideas today.">
     <link rel="canonical" href="https://mytoolx.org/community.html">
-    <link rel="alternate" hreflang="en" href="https://mytoolx.org/community.html">
-    
-
     <!-- OPEN GRAPH & TWITTER -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MyToolX">
@@ -36,6 +33,7 @@
     <meta name="twitter:image" content="https://mytoolx.org/og-image-v2.png">
     <meta name="twitter:image:alt" content="MyToolX Community Hub">
 
+    <!-- HREFLANG -->
     <!-- FAVICON & PWA -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
     <link rel="manifest" href="manifest.json">
@@ -145,8 +143,6 @@
     </style>
 
     <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
 
     <!-- STRUCTURED DATA -->
     <script type="application/ld+json">
@@ -157,7 +153,7 @@
           "@type": "WebPage",
           "name": "MyToolX Community Hub",
           "url": "https://mytoolx.org/community.html",
-          "description": "Verified visitor reviews, ratings and feature ideas for MyToolX free browser tools and games.",
+          "description": "Community reviews, ratings and feature ideas for MyToolX free online tools and games.",
           "isPartOf": { "@type": "WebSite", "name": "MyToolX", "url": "https://mytoolx.org/" },
           "inLanguage": "en"
         },
@@ -172,13 +168,20 @@
           "@type": "FAQPage",
           "mainEntity": [
             { "@type": "Question", "name": "Do I need an account to leave a review?", "acceptedAnswer": { "@type": "Answer", "text": "No. You can submit a rating, review or feature idea in under 30 seconds with zero registration or personal details." } },
-            { "@type": "Question", "name": "When will my review appear on this page?", "acceptedAnswer": { "@type": "Answer", "text": "All submissions enter a moderation queue first. Once verified by our team, your review is published automatically and updates the community statistics." } },
-            { "@type": "Question", "name": "Does using normal MyToolX tools upload my files?", "acceptedAnswer": { "@type": "Answer", "text": "Never. Your images, PDFs, resumes and text stay 100% on your device. Only the feedback you voluntarily submit through this form is sent to our moderation board." } }
+            { "@type": "Question", "name": "When will my review appear on this page?", "acceptedAnswer": { "@type": "Answer", "text": "I review submissions before publication. Approved reviews appear after moderation, and community statistics update as approved feedback is published." } },
+            { "@type": "Question", "name": "Does using normal MyToolX tools upload my files?", "acceptedAnswer": { "@type": "Answer", "text": "Many tools process files and text locally in your browser, but some features send the content needed to external providers. Check each tool's privacy notice before using it. Only feedback you voluntarily submit through this form is sent to our moderation board." } }
           ]
         }
       ]
     }
     </script>
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/community.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/community.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/community.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/community.html">
+
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -188,8 +191,8 @@
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -208,7 +211,7 @@
             </div>
             
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
                     ← Back to All Tools
                 </a>
             </div>
@@ -226,7 +229,7 @@
                 Welcome to the MyToolX Community
             </h1>
             <p class="text-sm sm:text-base md:text-lg muted font-medium mb-6 leading-relaxed">
-                Share your experience, rate our privacy-first browser tools and games, and suggest new utilities to make MyToolX better together.
+                Share your experience, rate MyToolX online tools and games, and suggest new utilities for future development.
             </p>
             <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3">
                 <button onclick="openFeedbackModal('review')" class="btn-3d btn-primary px-5 sm:px-6 py-3 rounded-2xl text-xs sm:text-sm font-black">
@@ -310,7 +313,7 @@
         <section id="reviewsSection" aria-labelledby="reviews-heading">
             <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-6">
                 <h2 id="reviews-heading" class="text-lg sm:text-2xl font-black shrink-0" style="color: var(--text);">
-                    Verified Community Feedback
+                    Community Feedback
                 </h2>
                 
                 <!-- Search & Sort Bar -->
@@ -319,7 +322,7 @@
                         <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                         <input type="text" id="searchInput" placeholder="Search reviews..." class="input-field w-full pl-9 pr-3 py-2 rounded-xl text-sm font-semibold">
                     </div>
-                    <select onchange="sortReviews(this.value)" class="input-field w-full sm:w-auto px-3 py-2 rounded-xl text-sm font-semibold cursor-pointer">
+                    <select aria-label="Sort community reviews" onchange="sortReviews(this.value)" class="input-field w-full sm:w-auto px-3 py-2 rounded-xl text-sm font-semibold cursor-pointer">
                         <option value="newest">Sort: Newest</option>
                         <option value="oldest">Sort: Oldest</option>
                         <option value="highest">Sort: Highest Rated</option>
@@ -345,7 +348,8 @@
             <div id="emptyState" class="hidden surface rounded-3xl p-8 sm:p-10 text-center max-w-lg mx-auto mb-10 shadow-sm">
                 <div class="text-4xl mb-3">📭</div>
                 <h3 class="text-base font-extrabold mb-1" style="color: var(--text);">No Approved Submissions Yet</h3>
-                <p class="text-xs sm:text-sm muted mb-4">Be the first visitor to share your experience or suggest a new feature for MyToolX!</p>
+                <p class="text-xs sm:text-sm muted mb-3">There are no approved public submissions to display yet. New reviews and ideas are shown here only after moderation, so this area will remain empty until a submission is approved.</p>
+                <p class="text-xs sm:text-sm muted mb-4">If you have tried a tool, useful feedback can mention what you were trying to do, which feature you used, what worked as expected and what could be clearer. For a problem report, describe the steps that led to it and the result you expected. Do not include passwords, private files, email addresses or other sensitive information.</p>
                 <button onclick="openFeedbackModal('review')" class="btn-3d btn-primary px-5 py-2.5 rounded-xl text-xs font-bold">
                     ✍️ Share Your Feedback
                 </button>
@@ -373,17 +377,24 @@
             <article class="surface rounded-3xl p-6 sm:p-8">
                 <h2 class="text-lg font-black mb-3" style="color: var(--text);">🤝 How the MyToolX Community Works</h2>
                 <p class="text-xs sm:text-sm muted leading-relaxed mb-3">
-                    MyToolX is built around a privacy-first philosophy: all 23+ browser utilities, from our <strong>Live CV Maker</strong> and <strong>Image Compressor</strong> to <strong>AI Prompt Studio</strong> and <strong>WordStorm</strong>, process your files locally inside your browser with zero account sign-ups.
+                    MyToolX offers browser-based tools with no account required for standard use. Many tools process files locally in your browser; some features send selected text or data to external services for processing. Check each tool’s privacy notice before submitting sensitive information.
                 </p>
                 <p class="text-xs sm:text-sm muted leading-relaxed mb-4">
-                    This Community Hub gives writers, freelancers, students and developers a central place to rate tools, report edge cases and vote on new utilities to build next. Every review is checked by a human moderator before going live, so the board stays helpful and spam-free.
+                    This Community Hub gives writers, freelancers, students and developers a central place to rate tools, report edge cases and vote on new utilities to build next. I review submissions before publication to help keep the board relevant and reduce spam. Submissions that contain personal information, unrelated promotion or spam may be declined.
                 </p>
                 <h3 class="text-sm font-extrabold mb-2" style="color: var(--text);">📜 Community Guidelines</h3>
                 <ul class="space-y-1.5 text-xs sm:text-sm muted list-disc pl-5 leading-relaxed">
                     <li>Share honest, constructive experiences based on real usage.</li>
                     <li>Never include personal emails, phone numbers or sensitive data.</li>
-                    <li>Promotional links and automated spam are automatically rejected.</li>
+                    <li>Promotional links and spam may be removed during moderation.</li>
                 </ul>
+                <h3 class="text-sm font-extrabold mt-4 mb-2" style="color: var(--text);">What makes feedback useful?</h3>
+                <ol class="space-y-1.5 text-xs sm:text-sm muted list-decimal pl-5 leading-relaxed">
+                    <li>Name the tool or game you used and the task you were trying to complete.</li>
+                    <li>Describe a specific result, confusing step or reproducible issue rather than posting only a general rating.</li>
+                    <li>For an idea, explain who it would help and what problem it would solve.</li>
+                </ol>
+                <p class="text-xs sm:text-sm muted leading-relaxed mt-3">Submissions are reviewed before publication. Approval is not automatic, and the board does not display private contact details.</p>
             </article>
 
             <article class="surface rounded-3xl p-6 sm:p-8">
@@ -401,14 +412,14 @@
                             <span>When will my review appear on this page?</span>
                             <span class="chev" aria-hidden="true">▾</span>
                         </summary>
-                        <p class="text-xs muted mt-2 leading-relaxed">All submissions enter a moderation queue first. Once verified by our team, your review is published automatically and updates the community statistics.</p>
+                        <p class="text-xs muted mt-2 leading-relaxed">I review submissions before publication. Approved reviews appear after moderation, and community statistics update as approved feedback is published.</p>
                     </details>
                     <details class="p-3.5 rounded-2xl" style="background: var(--chip-bg);">
                         <summary class="font-bold text-xs sm:text-sm cursor-pointer flex items-center justify-between gap-2" style="color: var(--text);">
                             <span>Does using normal MyToolX tools upload my files?</span>
                             <span class="chev" aria-hidden="true">▾</span>
                         </summary>
-                        <p class="text-xs muted mt-2 leading-relaxed">Never. Your images, PDFs, resumes and text stay 100% on your device. Only the feedback you voluntarily submit through this form is sent to our moderation board.</p>
+                        <p class="text-xs muted mt-2 leading-relaxed">Many tools process files and text locally in your browser, but some features send the content needed to external providers. Check each tool's privacy notice before using it. Only feedback you voluntarily submit through this form is sent to our moderation board.</p>
                     </details>
                 </div>
             </article>
@@ -546,12 +557,12 @@
         <div class="max-w-7xl mx-auto px-4">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-3">
+                    <a href="/" class="flex items-center gap-2 mb-3">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-lg">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-xs sm:text-sm leading-relaxed pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX provides free browser-based tools for writers, freelancers and developers. Most tools require no sign-up. Some features use external services, and analytics or advertising technologies may be loaded.
                     </p><br>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -570,7 +581,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 <div class="lg:col-span-4">
                     <h3>Explore</h3>
                     <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
-                        <a href="index.html">All Free Tools</a>
+                        <a href="/">All Free Tools</a>
                         <a href="community.html">Community Hub</a>
                         <a href="premium.html">⭐ Premium Store</a>
                         <a href="blog.html">Blog &amp; Guides</a>
@@ -588,7 +599,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             </div>
             <div class="border-t mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools run locally in your browser. Some features use external services for processing.</p>
             </div>
         </div>
     </footer>
@@ -621,15 +632,25 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
     </script>
 
     <!-- Google Analytics + AdSense -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

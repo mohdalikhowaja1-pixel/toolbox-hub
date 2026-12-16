@@ -14,10 +14,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Free Loan EMI Calculator: Monthly Installment 🏦 | MyToolX</title>
-    <meta name="description" content="Free online Loan EMI Calculator. Calculate monthly installments, total interest, and total loan outflow for home mortgages, auto, and personal loans.">
+    <title>Free Loan EMI & Monthly Payment Calculator | MyToolX</title>
+    <meta name="description" content="Calculate monthly loan payments, total interest and repayment cost. Estimate EMI for personal, car and home loans with this free calculator.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/loan-emi.html">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/loan-emi.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/loan-emi.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/loan-emi.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/loan-emi.html">
 
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>">
@@ -31,7 +37,7 @@
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/loan-emi.html">
     <meta property="og:title" content="Free Loan EMI Calculator: Monthly Installment 🏦 | MyToolX">
-    <meta property="og:description" content="Calculate monthly installments, total interest, and overall outflow for any loan. Free, in your browser.">
+    <meta property="og:description" content="Estimate monthly installments and total interest for a fixed-rate amortizing loan. Free EMI calculator in your browser.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
     <meta property="og:image:alt" content="MyToolX Free Loan EMI Calculator">
     <meta property="og:image:width" content="1200">
@@ -43,7 +49,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/loan-emi.html">
     <meta name="twitter:title" content="Free Loan EMI Calculator: Monthly Installment 🏦 | MyToolX">
-    <meta name="twitter:description" content="Calculate monthly installments, total interest, and overall outflow for any loan. Free, in your browser.">
+    <meta name="twitter:description" content="Estimate monthly installments and total interest for a fixed-rate amortizing loan. Free EMI calculator in your browser.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
     <meta name="twitter:image:alt" content="MyToolX Free Loan EMI Calculator">
 
@@ -79,7 +85,7 @@
           "@type": "FAQPage",
           "mainEntity": [
             { "@type": "Question", "name": "How is Loan EMI calculated?", "acceptedAnswer": { "@type": "Answer", "text": "EMI is calculated using the standard formula: E = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is principal, r is monthly interest rate, and n is duration in months." } },
-            { "@type": "Question", "name": "Does loan tenure type affect EMI calculations?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, selecting Years automatically converts the duration to months (Years × 12) for precise monthly compounding." } },
+            { "@type": "Question", "name": "Does loan tenure type affect EMI calculations?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Selecting Years converts the duration to months (Years × 12) for the calculator’s monthly amortization formula. Lender calculations may differ based on the contract and fees." } },
             { "@type": "Question", "name": "What happens if my interest rate is 0%?", "acceptedAnswer": { "@type": "Answer", "text": "If the interest rate is 0%, the calculator gracefully falls back to a flat division of the principal by the total number of months." } }
           ]
         }
@@ -209,8 +215,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -224,12 +229,12 @@
                 <!-- LEFT SIDE: Logo & Desktop Back Button -->
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
                     <!-- Desktop Back Button (Hidden on Mobile) -->
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">
                         ← All Tools
                     </a>
                     
                     <!-- Logo -->
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -258,7 +263,7 @@
 
             <!-- BOTTOM ROW: Mobile Back Button (Only shows on Mobile) -->
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
                     ← Back to All Tools
                 </a>
             </div>
@@ -269,7 +274,7 @@
     <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
 
         <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="/" class="hover:text-indigo-500">Home</a>
             <span>/</span>
             <span style="color: var(--text); font-weight: 700;">Loan EMI Calc</span>
         </nav>
@@ -350,11 +355,11 @@
             <div class="space-y-4">
                 <h3 class="text-lg font-bold">How the Loan EMI Formula Works</h3>
                 <p class="text-sm muted leading-relaxed">
-                    Equated Monthly Installment (EMI) is the fixed amount you pay a lender every month until your loan principal and interest are repaid. It uses the standard amortization formula:
+                    For a fixed-rate amortizing loan, an Equated Monthly Installment (EMI) is the scheduled monthly payment toward the principal and interest. This calculator uses the standard amortization formula:
                     <br><br>
                     <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs text-slate-800">EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)</code>
                     <br><br>
-                    Where: <strong>P</strong> is the loan principal amount, <strong>r</strong> is the monthly interest rate (annual rate divided by 12 and 100), and <strong>n</strong> is the total tenure in months.
+                    Where: <strong>P</strong> is the loan principal amount, <strong>r</strong> is the monthly interest rate (annual percentage rate ÷ 12 ÷ 100), and <strong>n</strong> is the total tenure in months.
                 </p>
             </div>
             
@@ -364,6 +369,10 @@
                     Even a small shift in annual interest rate or repayment tenure can significantly change your total interest burden over time. Comparing different rate and duration scenarios helps you balance a comfortable monthly installment against total borrowing cost before committing.
                 </p>
             </div>
+
+            <p class="text-sm leading-relaxed muted">For more detail, read our <a href="blog-loan-emi.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guide to understanding loan EMIs, interest and repayment costs</a>.</p>
+            
+            <p class="text-xs leading-relaxed muted mt-3"><strong style="color: var(--text);">What the estimate includes:</strong> one fixed interest rate held for the whole term, applied with the standard amortisation formula. Processing fees, insurance, prepayment charges and rate changes are outside the calculation, so the result is an estimate of the monthly instalment rather than a loan offer.</p>
 
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h3 class="text-lg font-bold mb-3">Related Tools</h3>
@@ -397,7 +406,7 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Does loan tenure type affect EMI calculations?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Yes, selecting Years automatically converts the duration to months (Years × 12) for precise monthly compounding.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Yes. Selecting Years converts the duration to months (Years × 12) for the calculator’s monthly amortization formula. Lender calculations may differ based on the contract and fees.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">What happens if my interest rate is 0%?</h3>
@@ -429,12 +438,12 @@
                 
                 <!-- COLUMN 1: Logo, Description & Social Icons -->
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-4 pr-4">
-                        MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+                        MyToolX is a free collection of browser-based tools for writers, freelancers and developers. No account is required for most tools. Many tools process your content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -515,7 +524,7 @@
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -528,7 +537,7 @@
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -539,7 +548,7 @@
             <!-- Bottom Copyright Bar -->
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -681,7 +690,8 @@
             return parseFloat(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
         function num(id) {
-            var v = parseFloat(document.getElementById(id).value);
+            var raw = document.getElementById(id).value.trim();
+            var v = raw === '' ? NaN : Number(raw);
             return (isFinite(v) && v > 0) ? v : 0;
         }
         function fmt(sym, n) { return sym + money(n); }
@@ -862,7 +872,7 @@
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -921,16 +931,26 @@
     </script>
 
 <!-- Moved Google Analytics to the bottom to speed up page load -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

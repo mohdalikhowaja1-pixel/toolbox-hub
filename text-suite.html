@@ -14,10 +14,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Free Word Counter & Case Converter ✍️ | MyToolX</title>
-    <meta name="description" content="Free online Text and Word Suite. Count words, characters, sentences, and estimate reading time. Convert text to UPPERCASE, lowercase, or Title Case instantly.">
+    <title>Free Word Counter & Character Counter | MyToolX</title>
+    <meta name="description" content="Count words, characters and sentences online, and estimate reading time. Convert text to uppercase, lowercase or title case with this free text tool.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/text-suite.html">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/text-suite.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/text-suite.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/text-suite.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/text-suite.html">
 
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
@@ -78,7 +84,7 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "Does this tool save or store my text on a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. All word counting and case conversions take place 100% locally inside your browser to ensure complete privacy." } },
+            { "@type": "Question", "name": "Does this tool save or store my text on a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Word counting and case conversion run locally in your browser, and this tool does not upload the text you enter. Basic website analytics may still process usage information; see our Privacy Policy." } },
             { "@type": "Question", "name": "How is the estimated reading time calculated?", "acceptedAnswer": { "@type": "Answer", "text": "Reading time is calculated based on the standard average reading speed of 200 words per minute." } }
           ]
         }
@@ -202,8 +208,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -211,8 +216,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -235,7 +240,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
                     ← Back to All Tools
                 </a>
             </div>
@@ -245,7 +250,7 @@
     <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
 
         <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="/" class="hover:text-indigo-500">Home</a>
             <span>/</span>
             <span style="color: var(--text); font-weight: 700;">Text &amp; Word Suite</span>
         </nav>
@@ -328,6 +333,22 @@
                 </ul>
             </div>
 
+            <div class="border-t pt-5" style="border-color: var(--card-border);">
+                <h2 class="text-lg font-bold">When to use each text tool</h2>
+                <p class="text-sm leading-relaxed mt-2 muted">Use the word counter when a task has a length requirement, such as a short profile, an assignment or a product description. The character count includes spaces and punctuation, which is useful when checking a field or post with a character limit. Sentence counts are estimated from common sentence-ending punctuation, so abbreviations and unusual formatting can affect the result.</p>
+                <p class="text-sm leading-relaxed mt-3 muted">For example, paste a draft of a client update to check its approximate word and character totals before sending it. If a platform allows 280 characters, use the character figure rather than the word count to check the limit. The reading-time figure is only an estimate based on 200 words per minute; actual reading speed varies by reader and subject.</p>
+                <h3 class="text-sm font-bold mt-4">A quick case-conversion example</h3>
+                <ul class="list-disc list-inside text-xs sm:text-sm muted mt-2 space-y-1">
+                    <li><strong>Original:</strong> project update for monday</li>
+                    <li><strong>UPPERCASE:</strong> PROJECT UPDATE FOR MONDAY</li>
+                    <li><strong>lowercase:</strong> project update for monday</li>
+                    <li><strong>Title Case:</strong> Project Update For Monday</li>
+                </ul>
+                <p class="text-sm leading-relaxed mt-3 muted">The Title Case option applies simple word-start capitalization. It does not apply an editorial style guide that keeps short articles or prepositions lowercase. Review headings and names before publishing, and keep the original text if exact capitalization matters.</p>
+            </div>
+
+            <p class="text-sm leading-relaxed muted">For more detail, read our <a href="blog-text-suite.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guide to using word and character counts effectively</a>.</p>
+            
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h3 class="text-lg font-bold mb-3">Related Tools</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -343,7 +364,7 @@
                     </a>
                     <a href="ai-bio-generator.html" class="related-card block rounded-2xl p-4">
                         <div class="text-2xl mb-1">✨</div>
-                        <div class="font-bold text-sm" style="color: var(--text);">AI Bio Generator</div>
+                        <div class="font-bold text-sm" style="color: var(--text);">Bio Template Generator</div>
                         <div class="text-xs muted">LinkedIn &amp; Social Bios</div>
                     </a>
                 </div>
@@ -355,7 +376,7 @@
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Does this tool save or store my text on a server?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. All word counting and case conversions take place 100% locally inside your browser to ensure complete privacy.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. Word counting and case conversion run locally in your browser, and this tool does not upload the text you enter. Basic website analytics may still process usage information; see our Privacy Policy.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">How is the estimated reading time calculated?</h3>
@@ -387,12 +408,12 @@
                 
                 <!-- COLUMN 1: Logo & Description -->
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX is a free collection of browser-based tools for writers, freelancers and developers. No account is required for most tools. Many tools process your content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -450,7 +471,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         
                         <!-- Row 8 -->
                         <a href="article-outline.html">Article Outline</a>
-                        <a href="ai-bio-generator.html">AI Bio Generator</a>
+                        <a href="ai-bio-generator.html">Bio Template Generator</a>
                         
                         <!-- Row 9 -->
                         <a href="love-calculator.html">Love Calculator</a>
@@ -458,7 +479,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
  
                         
                         <!-- Row 10 (Extra space filled) -->
-                         <a href="text-summarizer.html">AI Summarizer</a>
+                         <a href="text-summarizer.html">Text Summarizer</a>
                         <a href="color-converter.html">Color Converter</a>
 			<a href="math-sprint.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Math Sprint Game</a>
                         <a href="wordstorm.html" class="footer-game-link"><span aria-hidden="true">⭐</span> WordStorm Game</a>
@@ -473,7 +494,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -486,7 +507,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -497,7 +518,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             <!-- Bottom Copyright Bar -->
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -829,7 +850,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -888,16 +909,26 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
     </script>
 
 <!-- Moved Google Analytics to the bottom to speed up page load -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

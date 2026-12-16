@@ -12,10 +12,16 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Free AI Text Summarizer 📰 | MyToolX</title>
-    <meta name="description" content="Instantly summarize long articles, essays, or documents. 100% private, runs entirely in your browser. No API keys, no servers, no data leaves your device.">
+    <title>Free Text Summarizer & Article Summarizer | MyToolX</title>
+    <meta name="description" content="Summarize long text and articles into shorter notes with this free online text summarizer. It uses local extractive text analysis, not a generative AI model.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/text-summarizer.html">
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/text-summarizer.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/text-summarizer.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/text-summarizer.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/text-summarizer.html">
+
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
 
@@ -30,10 +36,18 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/text-summarizer.html">
-    <meta property="og:title" content="Free AI Text Summarizer: 24/7 Instant 📰 | MyToolX">
-    <meta property="og:description" content="Instantly summarize long text. 100% private, runs entirely in your browser.">
+        <meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Text Summarizer: Browser-Based Extractive Tool 📰 | MyToolX">
+    <meta property="og:description" content="Summarize long text with local extractive sentence analysis. Runs in your browser without a generative AI service.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
     <meta property="og:image:alt" content="MyToolX Text Summarizer">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://mytoolx.org/text-summarizer.html">
+    <meta name="twitter:title" content="Free Text Summarizer & Article Summarizer | MyToolX">
+    <meta name="twitter:description" content="Summarize long text with local extractive sentence analysis. Runs in your browser without a generative AI service.">
+    <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
+    <meta name="twitter:image:alt" content="MyToolX Text Summarizer">
 
     <link rel="stylesheet" href="styles.css">
 
@@ -43,10 +57,11 @@
       "@type": "WebApplication",
       "name": "MyToolX Text Summarizer",
       "url": "https://mytoolx.org/text-summarizer.html",
+      "inLanguage": "en",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Summarize long text instantly in your browser without API keys."
+      "description": "Summarize long text in the browser using local extractive sentence analysis, without a generative AI model or API key."
     }
     </script>
 
@@ -154,8 +169,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -163,8 +177,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -187,7 +201,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
                     ← Back to All Tools
                 </a>
             </div>
@@ -197,7 +211,7 @@
     <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
 
         <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="/" class="hover:text-indigo-500">Home</a>
             <span>/</span>
             <span style="color: var(--text); font-weight: 700;">Text Summarizer</span>
         </nav>
@@ -208,12 +222,13 @@
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full">
                     <div>
                         <h1 class="text-xl sm:text-2xl font-black flex items-center gap-2" style="color: var(--text);">
-                            📰 Free AI Text Summarizer - Turn Long Documents into 1-Minute Reads
+                            📰 Free Text Summarizer - Turn Long Documents into 1-Minute Reads
                         </h1>
-                        <p class="text-xs sm:text-sm muted mt-1 font-medium">100% Private. No sign-up required. Save hours of reading time.</p>
+                        <p class="text-xs sm:text-sm muted mt-1 font-medium">Local text processing. No sign-up required. Save reading time.</p>
                     </div>
                     <button type="button" onclick="clearSummary()" class="btn-3d btn-chip px-3.5 py-2 text-xs font-bold self-start sm:self-center">Clear</button>
                 </div>
+            <p class="text-xs muted mt-2 mb-3" role="note">This summarizer uses local extractive analysis to select important paragraphs or sentences. It does not use a generative AI model.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
@@ -248,10 +263,10 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Read Less, Learn More: The Power of Instant Summarization</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    In today's fast-paced digital world, we are drowning in information. Whether you are a student researching a 50-page paper, a professional trying to catch up on industry news, or a writer reviewing a lengthy draft, time is your most valuable asset. Our <strong>AI Text Summarizer</strong> is designed to give you back that time.
+                    In today's fast-paced digital world, we are drowning in information. Whether you are a student researching a 50-page paper, a professional trying to catch up on industry news, or a writer reviewing a lengthy draft, time is your most valuable asset. Our <strong>text summarizer</strong> is designed to give you back that time.
                 </p>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    Unlike other online tools that force you to upload your private documents to a cloud server, MyToolX runs entirely in your browser. This means you can summarize sensitive contracts, personal essays, or confidential work emails with total peace of mind. <strong>Your data never leaves your device.</strong>
+                    Unlike tools that upload documents to cloud servers, this summarizer processes the text locally in your browser and does not upload it to MyToolX or an AI provider. Basic website analytics may still process usage information; see our Privacy Policy. Avoid entering highly sensitive information on shared or compromised devices.
                 </p>
             </div>
 
@@ -262,8 +277,8 @@
                 </p>
                 <ul class="list-disc pl-5 text-sm muted space-y-2">
                     <li><strong>Sentence Scoring:</strong> The tool reads every sentence and assigns it a score based on the frequency of key terms (ignoring common words like "the" and "and").</li>
-                    <li><strong>Signal Boosting:</strong> Sentences that contain transition words (like "Therefore," "Conclusion," "However") or critical warnings are given a higher priority to ensure the core message is preserved.</li>
-                    <li><strong>Context Locking:</strong> To prevent the summary from feeling like disconnected bullet points, the algorithm always anchors the summary with the first and last sentences of your text, ensuring the original introduction and conclusion are maintained.</li>
+                    <li><strong>Signal Boosting:</strong> Sentences containing selected transition words or warning terms may receive additional weight. This can influence which sentences appear, so review whether the summary preserves the main point and its qualifications.</li>
+                    <li><strong>Context Locking:</strong> The algorithm may use sentences near the beginning and end of the text to provide context. This does not guarantee that the original introduction, conclusion or every important point will be preserved.</li>
                 </ul>
             </div>
 
@@ -272,7 +287,7 @@
                 
                 <div class="faq-item">
                     <p class="faq-q">Is my text uploaded to a server?</p>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. We built this tool with a privacy-first architecture. All text processing happens locally inside your browser using JavaScript. Your text is never transmitted to MyToolX or any third-party AI provider.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. We built this tool with a privacy-first architecture. All text processing happens locally inside your browser using JavaScript. The summarizer does not transmit your text to MyToolX or any third-party AI provider. Basic website analytics may still process general usage information; see our Privacy Policy.</p>
                 </div>
 
                 <div class="faq-item">
@@ -282,7 +297,7 @@
 
                 <div class="faq-item">
                     <p class="faq-q">Will the summary sound like a robot?</p>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Because this tool extracts the most important sentences from your original text, the summary will sound exactly like the original author. It does not "rewrite" the text like a paid AI chatbot might. It pulls the best sentences to give you a quick overview.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">The tool selects sentences from your input, so the wording comes from the original text rather than being rewritten by a generative model. However, selected sentences may not read smoothly when removed from their surrounding context. Review the summary against the source and edit it before sharing or relying on it.</p>
                 </div>
 
                 <div class="faq-item">
@@ -306,18 +321,19 @@
     </div>
 </section>
 
+<p>For a closer look at extractive summarization and how to get useful summaries, read our <a href="blog-text-summarizer.html">text summarizer guide</a>.</p>
 </main>
 
     <footer class="mega-footer py-12 mt-auto">
         <div class="max-w-7xl mx-auto px-4">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX is a free collection of browser-based tools for writers, freelancers and developers. No account is required for most tools. Many tools process your content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -352,11 +368,11 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <a href="unit-converter.html">Unit Converter</a>
                         <a href="password-generator.html">Password Gen</a>
                         <a href="article-outline.html">Article Outline</a>
-                        <a href="ai-bio-generator.html">AI Bio Generator</a>
+                        <a href="ai-bio-generator.html">Bio Template Generator</a>
                         <a href="love-calculator.html">Love Calculator</a>
                          <a href="cv-maker.html">Resume Builder</a> 
  
-                         <a href="text-summarizer.html">AI Summarizer</a>
+                         <a href="text-summarizer.html">Text Summarizer</a>
                         <a href="color-converter.html">Color Converter</a>
 			<a href="math-sprint.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Math Sprint Game</a>
                         <a href="wordstorm.html" class="footer-game-link"><span aria-hidden="true">⭐</span> WordStorm Game</a>
@@ -370,7 +386,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -384,7 +400,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
                                 <!-- SITEMAP ADDED HERE -->
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -392,7 +408,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             </div>
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -530,11 +546,17 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             out.style.color = 'var(--text)';
             out.textContent = "Analyzing text...";
 
-            // 1. Split into paragraphs (blocks) by double line breaks
+            // 1. Prefer paragraph blocks; for a single paragraph, summarize by sentence.
             var paragraphs = text.split(/\n\s*\n/).map(function(p) { return p.trim(); }).filter(Boolean);
-            
+
             if (paragraphs.length < 2) {
-                out.textContent = "Please separate your text into paragraphs to use this feature.";
+                paragraphs = (text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [])
+                    .map(function(sentence) { return sentence.trim(); })
+                    .filter(Boolean);
+            }
+
+            if (paragraphs.length < 2) {
+                out.textContent = "Please enter at least two sentences or separate your text into paragraphs.";
                 return;
             }
 
@@ -718,7 +740,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -776,15 +798,36 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
         }
     </script>
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"MyToolX","item":"https://mytoolx.org/"},
+    {"@type":"ListItem","position":2,"name":"Text Summarizer","item":"https://mytoolx.org/text-summarizer.html"}
+  ]
+}
+</script>
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

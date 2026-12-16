@@ -14,10 +14,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Free Base64 Encoder & Decoder: URL Safe 🔤 | MyToolX</title>
-    <meta name="description" content="Free online Base64 Encoder & Decoder. Convert plain text to Base64 or decode instantly. Supports Unicode, emojis, and URL-safe Base64. No sign-up.">
+    <title>Base64 Encoder & Decoder Online | MyToolX</title>
+    <meta name="description" content="Encode text to Base64 or decode Base64 strings online for free. Supports Unicode, emojis and URL-safe Base64 conversion without an account.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/base64-tool.html">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/base64-tool.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/base64-tool.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/base64-tool.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/base64-tool.html">
 
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
@@ -64,7 +70,7 @@
           "@type": "WebApplication",
           "name": "MyToolX Base64 Encoder & Decoder",
           "url": "https://mytoolx.org/base64-tool.html",
-          "description": "Convert plain text to Base64 and decode Base64 strings safely in your browser.",
+          "description": "Convert plain text to Base64 and decode Base64 strings in your browser.",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Any",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -79,7 +85,7 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "What is Base64 encoding?", "acceptedAnswer": { "@type": "Answer", "text": "Base64 is a binary-to-text encoding scheme used to transmit media or data safely over text-based protocols like HTTP and HTML." } },
+            { "@type": "Question", "name": "What is Base64 encoding?", "acceptedAnswer": { "@type": "Answer", "text": "Base64 is a binary-to-text encoding scheme that represents binary data as ASCII characters for use in text-based formats and protocols that support the encoding. Base64 is not encryption; transport security depends on the protocol, such as HTTPS." } },
             { "@type": "Question", "name": "Is Base64 secure?", "acceptedAnswer": { "@type": "Answer", "text": "No, Base64 is not encryption and provides zero security. It is simply a way to represent binary data using ASCII characters." } },
             { "@type": "Question", "name": "What is URL-safe Base64?", "acceptedAnswer": { "@type": "Answer", "text": "Standard Base64 uses '+' and '/', which can break URLs. URL-safe Base64 replaces these with '-' and '_'." } }
           ]
@@ -205,8 +211,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -214,8 +219,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -238,7 +243,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
                     ← Back to All Tools
                 </a>
             </div>
@@ -248,7 +253,7 @@
     <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
 
         <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="/" class="hover:text-indigo-500">Home</a>
             <span>/</span>
             <span style="color: var(--text); font-weight: 700;">Base64 Tool</span>
         </nav>
@@ -262,10 +267,17 @@
                 <button onclick="clearBase64()" class="btn-3d btn-chip px-3.5 py-2 text-xs font-bold">Clear</button>
             </div>
 
-            <div class="flex items-center gap-4 mb-4">
+            <div class="flex items-center gap-4 flex-wrap mb-4">
+                <div class="flex items-center gap-2">
+                    <label for="b64Mode" class="text-xs font-bold" style="color: var(--text);">Mode</label>
+                    <select id="b64Mode" class="input-field px-3 py-2 rounded-xl text-xs font-semibold">
+                        <option value="encode" selected>Encode</option>
+                        <option value="decode">Decode</option>
+                    </select>
+                </div>
                 <label class="flex items-center gap-2 text-xs font-bold cursor-pointer" style="color: var(--text);">
-                    <input type="checkbox" id="urlSafeToggle" onchange="updateBase64()" class="w-4 h-4 accent-indigo-500">
-                    URL-safe encoding (replaces +/ with -_)
+                    <input type="checkbox" id="urlSafeToggle" class="w-4 h-4 accent-indigo-500">
+                    URL-safe encoding
                 </label>
             </div>
 
@@ -285,7 +297,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Client-Side Base64 Conversion & Data Encoding</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    Base64 is a fundamental binary-to-text encoding scheme designed to convert binary data into an ASCII string format. It is widely used across web development, database management, and network communication protocols to transmit complex media objects, raw files, or special text strings safely over text-based transport channels like HTTP, HTML, and MIME email without data corruption.
+                    Base64 is a fundamental binary-to-text encoding scheme designed to represent binary data as an ASCII string. It is used in web development, data formats and MIME email when binary content needs to be represented in a text-compatible form. Base64 does not encrypt data or provide transport security; those protections depend on the surrounding protocol and implementation.
                 </p>
             </div>
 
@@ -300,7 +312,7 @@
                     <p class="text-xs muted">Translates obfuscated Base64 strings back into original human-readable plain text format.</p>
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                    <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🔒 100% Client-Side Privacy</h3>
+                    <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🔒 Local Base64 Processing</h3>
                     <p class="text-xs muted">Processes all conversion algorithms locally inside your browser memory using native Javascript.</p>
                 </div>
             </div>
@@ -310,7 +322,7 @@
                 <ul class="list-disc pl-5 text-sm muted space-y-2">
                     <li><strong>Inline Data URIs in Web Development:</strong> Embed small PNG/SVG images, custom fonts, or inline CSS styles directly inside HTML files to reduce external HTTP server requests.</li>
                     <li><strong>Email Attachments (MIME Standard):</strong> Encodes binary email attachments so they pass through legacy text-only SMTP mail servers without character stripping.</li>
-                    <li><strong>Web API Payload Safety:</strong> Transmits binary tokens, API keys, or raw configurations inside JSON and XML payloads safely across web protocols.</li>
+                    <li><strong>Web API Payload Compatibility:</strong> Represents binary data or configuration values as text within JSON and XML payloads for protocols that expect text.</li>
                 </ul>
             </div>
 
@@ -349,7 +361,7 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Are my text inputs saved on your server?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">No. All Base64 encoding and decoding calculations run 100% locally in your web browser using native client-side JavaScript. Your plain text or Base64 code is never uploaded to any backend server.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">No. Base64 encoding and decoding are processed locally in your browser, and this tool does not upload your text or Base64 code. Basic site analytics may still process general usage information, as described in our Privacy Policy.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Why does Base64 increase data size?</h3>
@@ -377,6 +389,7 @@
     </div>
 </section>
 
+<p>For examples and common use cases, read our <a href="blog-base64.html">Base64 encoding and decoding guide</a>.</p>
 </main>
 
         <footer class="mega-footer py-12 mt-auto">
@@ -385,12 +398,12 @@
                 
                 <!-- COLUMN 1: Logo & Description -->
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX is a free collection of browser-based tools for writers, freelancers and developers. No account is required for most tools. Many tools process your content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -447,7 +460,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         
                         <!-- Row 8 -->
                         <a href="article-outline.html">Article Outline</a>
-                        <a href="ai-bio-generator.html">AI Bio Generator</a>
+                        <a href="ai-bio-generator.html">Bio Template Generator</a>
                         
                         <!-- Row 9 -->
                         <a href="love-calculator.html">Love Calculator</a>
@@ -470,7 +483,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -483,7 +496,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -494,7 +507,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             <!-- Bottom Copyright Bar -->
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -640,51 +653,43 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             var raw = inputEl.value;
             if (!raw) {
                 outEl.textContent = 'Result will appear here...';
+                outEl.style.color = '';
                 return;
             }
 
-            var isUrlSafe = urlSafeEl.checked;
-            
-            // Detect if input looks like Base64 (to decide whether to encode or decode)
-            // Base64 strings only contain A-Z, a-z, 0-9, +, /, =, -, _
-            var isB64 = /^[A-Za-z0-9+/=\-_]+$/.test(raw.replace(/\s/g, ''));
-            
-            if (isB64 && raw.length % 4 === 0) {
-                // Attempt Decode
-                try {
-                    // Normalize URL-safe back to standard for atob
-                    var normalized = raw.replace(/-/g, '+').replace(/_/g, '/');
-                    var bin = atob(normalized);
-                    var bytes = Uint8Array.from(bin, function(c) { return c.charCodeAt(0); });
-                    outEl.textContent = new TextDecoder().decode(bytes);
-                    outEl.style.color = '#34D399'; // emerald-400
-                } catch (e) {
-                    outEl.textContent = "Invalid Base64 String!";
-                    outEl.style.color = '#F87171'; // red-400
-                }
-            } else {
-                // Attempt Encode
-                try {
+            try {
+                if (document.getElementById('b64Mode').value === 'decode') {
+                    var normalized = raw.replace(/\s/g, '').replace(/-/g, '+').replace(/_/g, '/');
+                    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(normalized) || normalized.length % 4 === 1) {
+                        throw new Error('Enter a valid Base64 string.');
+                    }
+                    normalized = normalized.replace(/=+$/, '');
+                    normalized += '='.repeat((4 - normalized.length % 4) % 4);
+                    var binary = atob(normalized);
+                    var bytes = Uint8Array.from(binary, function(char) { return char.charCodeAt(0); });
+                    outEl.textContent = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+                } else {
                     var bytes = new TextEncoder().encode(raw);
-                    var binStr = '';
-                    bytes.forEach(function(b) { binStr += String.fromCharCode(b); });
-                    var result = btoa(binStr);
-                    
-                    if (isUrlSafe) {
+                    var binary = '';
+                    bytes.forEach(function(byte) { binary += String.fromCharCode(byte); });
+                    var result = btoa(binary);
+                    if (urlSafeEl.checked) {
                         result = result.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
                     }
-                    
                     outEl.textContent = result;
-                    outEl.style.color = '#E2E8F0'; // slate-200
-                } catch (e) {
-                    outEl.textContent = "Encoding Error: " + e.message;
-                    outEl.style.color = '#F87171';
                 }
+                outEl.style.color = '#34D399';
+            } catch (error) {
+                outEl.textContent = error.message === 'Enter a valid Base64 string.' || error.name === 'InvalidCharacterError' || error.name === 'TypeError'
+                    ? 'Invalid Base64 input. Check the characters and padding, then try again.'
+                    : (error.message || 'Unable to convert this input.');
+                outEl.style.color = '#F87171';
             }
         }
         window.updateBase64 = updateBase64;
 
         inputEl.addEventListener('input', updateBase64);
+        document.getElementById('b64Mode').addEventListener('change', updateBase64);
         urlSafeEl.addEventListener('change', updateBase64);
 
         function copyOutputText() {
@@ -813,7 +818,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -872,16 +877,26 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
     </script>
 
 <!-- Moved Google Analytics to the bottom to speed up page load -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

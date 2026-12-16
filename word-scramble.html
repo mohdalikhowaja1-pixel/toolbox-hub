@@ -14,8 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <!-- PRIMARY SEO -->
-    <title>Free 60 Second Word Scramble Game 🔤 | MyToolX</title>
-    <meta name="description" content="Play Word Scramble free. You get 60 seconds to solve as many scrambled words as you can. Beat your best score and challenge friends.">
+    <title>Free Online Word Scramble Game | MyToolX</title>
+    <meta name="description" content="Play a free word scramble game and solve mixed-up words against the clock. Test your vocabulary, beat your score and challenge yourself.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/word-scramble.html">
 
@@ -25,6 +25,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/word-scramble.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/word-scramble.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/word-scramble.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/word-scramble.html">
 
     <!-- FAVICON -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
@@ -71,8 +77,7 @@
           "applicationCategory": "GameApplication",
           "operatingSystem": "Any",
           "description": "A free word scramble puzzle. You get 60 seconds to solve as many scrambled words as you can. No sign up. Runs entirely in your browser.",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "127" }
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
         {
           "@type": "HowTo",
@@ -91,7 +96,7 @@
           "mainEntity": [
             {"@type": "Question", "name": "Is Word Scramble free to play?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is completely free. There is no sign up, no download and no paywall."}},
             {"@type": "Question", "name": "Does it work on mobile phones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is built for phones first, and it also works on tablets and desktop. You can tap the letters on a touch screen or type them on a keyboard."}},
-            {"@type": "Question", "name": "Is my score saved?", "acceptedAnswer": {"@type": "Answer", "text": "Your personal best is stored in your browser only. It never leaves your device and is never sent to any server."}},
+            {"@type": "Question", "name": "Is my score saved?", "acceptedAnswer": {"@type": "Answer", "text": "Your personal best is stored in your browser's local storage and is not uploaded by the game. Basic website analytics may still process usage information; see our Privacy Policy."}},
             {"@type": "Question", "name": "How many words are in the game?", "acceptedAnswer": {"@type": "Answer", "text": "There are more than 800 words across every word length. Each round is shuffled so you rarely see the same order twice."}},
             {"@type": "Question", "name": "Can I play more than once a day?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no daily limit. You can play as many rounds as you like, whenever you like."}}
           ]
@@ -739,8 +744,7 @@
         .star-click svg { width: 32px; height: 32px; fill: currentColor; }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -749,8 +753,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -774,7 +778,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
             </div>
         </div>
     </header>
@@ -782,7 +786,7 @@
 
         <!-- Breadcrumb -->
         <nav aria-label="Breadcrumb" class="max-w-2xl mx-auto mb-3 text-xs muted">
-            <a href="index.html" class="hover:underline">Home</a>
+            <a href="/" class="hover:underline">Home</a>
             <span class="mx-1.5">/</span>
             <span style="color: var(--text); font-weight: 600;">Word Scramble</span>
         </nav>
@@ -979,7 +983,7 @@
 
             <h2>What Is Word Scramble?</h2>
             <p>Word Scramble is a quick word puzzle. You get a set of letters that spell a real word, but the letters are shown in a mixed up order. Your job is to put them back into the right order before the timer hits zero.</p>
-            <p>Every word you solve moves you to the next one. As your streak climbs, the words get longer and a little less common, so the game keeps pace with you. There is no account, no download, and no ad breaking up the game. You open the page, you press start, and you play.</p>
+            <p>Every word you solve moves you to the next one. As your streak climbs, the words get longer and a little less common, so the game keeps pace with you. There is no account or download required. Open the page, press Start, and play.</p>
 
             <h3>How the Words Get Harder</h3>
             <p>The game quietly adjusts as you play. Early on you get short, everyday words. After a few solves, longer words start to appear. This keeps the loop fresh without ever feeling unfair.</p>
@@ -1027,7 +1031,7 @@
             </details>
             <details class="faq-item">
                 <summary>Is my score saved?</summary>
-                <div class="faq-answer">Your personal best is saved in your browser only. It stays on your device, and it is never sent to any server.</div>
+                <div class="faq-answer">Your personal best is saved in your browser's local storage and is not uploaded by the game. Basic website analytics may still process usage information; see our Privacy Policy.</div>
             </details>
             <details class="faq-item">
                 <summary>How many words are in the game?</summary>
@@ -1055,6 +1059,7 @@
     </div>
 </section>
 
+<p>For vocabulary practice tips and more word puzzle ideas, read our <a href="blog-word-scramble.html">Word Scramble guide</a>.</p>
 </main>
 
     <!-- FOOTER -->
@@ -1063,12 +1068,12 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
 
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-                        MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign up, no tracking, no data leaves your browser.
+                        MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No account is required for most tools. Many tools process content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                
  <div class="social-links-row" aria-label="MyToolX social media links">
@@ -1124,7 +1129,7 @@
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -1137,7 +1142,7 @@
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -1147,7 +1152,7 @@
 
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -2016,7 +2021,7 @@
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -2075,16 +2080,26 @@
     </script>
 
     <!-- Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

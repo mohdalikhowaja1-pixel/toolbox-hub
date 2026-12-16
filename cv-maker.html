@@ -14,8 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Free ATS Resume Builder — No Sign-Up 📄 | MyToolX</title>
-    <meta name="description" content="Build a professional ATS-friendly resume instantly. 100% free, no sign-up, your data never leaves your browser. Download as PDF. 📄">
+    <title>Free Online Resume Builder | MyToolX</title>
+    <meta name="description" content="Build a resume in your browser, add experience, preview the layout and save a PDF. Check the file and formatting requirements listed in each job posting.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/cv-maker.html">
 
@@ -39,10 +39,10 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/cv-maker.html">
-    <meta property="og:title" content="Free ATS Resume Builder — No Sign-Up 📄 | MyToolX">
-    <meta property="og:description" content="Build a professional ATS-friendly resume instantly. 100% free, no sign-up, and your personal data never leaves your browser.">
+    <meta property="og:title" content="Free Online Resume Builder | MyToolX">
+    <meta property="og:description" content="Build a resume in your browser, add experience, preview the layout and save a PDF. Check the file and formatting requirements listed in each job posting.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
-    <meta property="og:image:alt" content="MyToolX Free ATS Resume Builder">
+    <meta property="og:image:alt" content="MyToolX Free Online Resume Builder">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
@@ -51,10 +51,10 @@
     <!-- TWITTER / X CARD -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/cv-maker.html">
-    <meta name="twitter:title" content="Free ATS Resume Builder — No Sign-Up 📄 | MyToolX">
-    <meta name="twitter:description" content="Build a professional ATS-friendly resume instantly. 100% free, no sign-up, and your personal data never leaves your browser.">
+    <meta name="twitter:title" content="Free Online Resume Builder | MyToolX">
+    <meta name="twitter:description" content="Build a resume in your browser, add experience, preview the layout and save a PDF. Check the file and formatting requirements listed in each job posting.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
-    <meta name="twitter:image:alt" content="MyToolX Free ATS Resume Builder">
+    <meta name="twitter:image:alt" content="MyToolX Free Online Resume Builder">
 
     <!-- STYLESHEET -->
     <link rel="stylesheet" href="styles.css">
@@ -77,14 +77,14 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Free, privacy-first resume builder that generates professional PDF CVs entirely in your browser. No sign-up, no tracking, no data uploads.",
+      "description": "Free browser-based resume builder with PDF export. Resume fields are processed locally by this tool; website analytics and other services are described in the Privacy Policy.",
       "featureList": [
         "Live A4 PDF preview",
         "Modern two-column resume layout",
         "Built-in quick proofreading for grammar and spelling",
         "100% client-side processing",
         "No sign-up required",
-        "ATS-conscious formatting"
+        "Two-column layout; ATS parsing may vary by platform"
       ]
     }
     </script>
@@ -101,17 +101,17 @@
         {
           "@type": "Question",
           "name": "Does the resume builder upload my data to a server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The entire CV builder runs client-side in your browser using JavaScript. Your personal data never leaves your device." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The resume fields you enter in the CV builder are processed in your browser and are not sent to MyToolX by this tool. Website analytics and other separate services may process general usage data or information you submit to them. See our Privacy Policy for details." }
         },
         {
           "@type": "Question",
           "name": "Can I download my resume as a PDF?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Click the 'Save PDF' button to open your browser's print dialog, where you can save your resume as a high-resolution PDF ready for ATS and recruiters." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Click 🖨️ Save PDF to open your browser’s print dialog and save a PDF copy. Check the employer’s application instructions to confirm that PDF is an accepted format." }
         },
         {
           "@type": "Question",
           "name": "Is the resume ATS-friendly?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The layout is designed with ATS best practices in mind: clean semantic text, no images, icons, or tables in the content area. Because ATS platforms differ, we recommend testing your finished PDF with your target employer's system or a free ATS checker before applying." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The builder uses a two-column layout with text-based resume fields. ATS products handle layouts differently, and some may have difficulty with columns. Review the exported PDF and follow the employer’s instructions. MyToolX cannot guarantee successful parsing by every ATS." }
         },
         {
           "@type": "Question",
@@ -366,8 +366,7 @@
     </style>
     
     <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -375,8 +374,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -392,7 +391,7 @@
                         💬 Community
                     </a>                    
                     
-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold cv-a11y-emerald text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
                         💼 Remote Jobs ↗
                     </a>
 
@@ -402,7 +401,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">← Back to All Tools</a>
             </div>
         </div>
     </header>
@@ -410,7 +409,7 @@
     <main class="max-w-7xl mx-auto px-4 py-8 w-full flex-grow">
 
         <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a><span>/</span><a href="blog-cv-guide.html" class="hover:text-indigo-500">Guides</a><span>/</span><span style="color: var(--text); font-weight: 700;">Resume Builder</span>
+            <a href="/" class="hover:text-indigo-500">Home</a><span>/</span><a href="blog-cv-guide.html" class="hover:text-indigo-500">Guides</a><span>/</span><span style="color: var(--text); font-weight: 700;">Resume Builder</span>
         </nav>
 
         <div class="tool-panel surface rounded-3xl shadow-xl p-4 sm:p-6 lg:p-8 mb-10 transition-shadow">
@@ -418,15 +417,15 @@
             <div class="flex items-center justify-between gap-3 flex-wrap mb-6 pb-4 border-b" style="border-color: var(--card-border);">
                 <div>
                     <h1 class="text-xl sm:text-2xl font-black flex items-center gap-2" style="color: var(--text);">
-                        📄 Free ATS Resume Builder — 100% Private
+                        📄 Free Resume Builder — CV Details Stay in Your Browser
                     </h1>
-                    <p class="text-xs muted mt-1">No sign-up · ATS-friendly PDF</p>
+                    <p class="text-xs muted mt-1">No sign-up · PDF export · ATS compatibility varies</p>
                 </div>
                 <div class="flex gap-2 items-center flex-wrap">
                     <a href="#cvPreviewCol" class="cv-jump btn-3d btn-chip px-3 py-2 text-xs font-bold">Preview ↓</a>
-                    <button type="button" onclick="clearForm()" class="btn-3d btn-chip px-3 py-2 text-xs font-bold text-red-500 border-red-200">Clear</button>
+                    <button type="button" onclick="clearForm()" class="btn-3d btn-chip px-3 py-2 text-xs font-bold text-red-700 border-red-200">Clear</button>
                     <button type="button" onclick="printCV()" class="btn-3d btn-chip px-3 py-2 text-xs font-bold" aria-label="Print resume">Print</button>
-                    <button type="button" onclick="printCV()" class="btn-3d btn-primary px-4 py-2 text-xs font-bold flex items-center gap-2" aria-label="Save resume as PDF">🖨️ Save PDF</button>
+                    <button type="button" onclick="printCV()" class="btn-3d btn-primary px-4 py-2 text-xs font-bold flex items-center gap-2" aria-label="Save PDF, save resume as PDF">🖨️ Save PDF</button>
                 </div>
             </div>
 
@@ -439,7 +438,7 @@
                 <!-- LEFT: FORM -->
                 <div class="cv-editor space-y-6 min-w-0">
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">1. Personal Details</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">1. Personal Details</h2>
                         <div class="space-y-3">
                             <input type="text" id="inpName" oninput="updateCV()" aria-label="Full name" placeholder="Full Name" class="input-field w-full p-3 rounded-xl text-sm font-bold" autocomplete="name">
                             <input type="text" id="inpTitle" oninput="updateCV()" aria-label="Professional title" placeholder="Professional Title (e.g. Senior Accountant)" class="input-field w-full p-3 rounded-xl text-sm" autocomplete="organization-title">
@@ -453,15 +452,15 @@
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">2. Summary</h3>
-                            <button type="button" data-fix-for="inpSummary" onclick="fixWithAI('inpSummary', this)" class="text-[10px] font-bold text-indigo-500 hover:text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md border border-indigo-100 flex items-center gap-1">✨ Quick Proofread</button>
+                            <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">2. Summary</h2>
+                            <button type="button" data-fix-for="inpSummary" onclick="fixWithAI('inpSummary', this)" class="text-[10px] font-bold cv-a11y-proofread bg-indigo-50 px-2 py-1 rounded-md border border-indigo-100 flex items-center gap-1">✨ Quick Proofread</button>
                         </div>
                         <textarea id="inpSummary" oninput="updateCV()" rows="3" aria-label="Professional summary" placeholder="Brief overview of your experience..." class="input-field w-full p-3 rounded-xl text-sm" autocomplete="off"></textarea>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">3. Experience</h3>
+                            <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">3. Experience</h2>
                             <button type="button" aria-label="Add experience entry" onclick="addExperience()" class="btn-3d btn-chip px-2 py-1 text-[10px] font-bold">+ Add</button>
                         </div>
                         <div id="experienceContainer" class="space-y-4"></div>
@@ -469,29 +468,29 @@
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                         <div class="flex justify-between items-center mb-3">
-                            <h3 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">4. Education</h3>
+                            <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--primary);">4. Education</h2>
                             <button type="button" aria-label="Add education entry" onclick="addEducation()" class="btn-3d btn-chip px-2 py-1 text-[10px] font-bold">+ Add</button>
                         </div>
                         <div id="educationContainer" class="space-y-4"></div>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">5. Skills</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">5. Skills</h2>
                         <textarea id="inpSkills" oninput="updateCV()" rows="2" aria-label="Skills, separated by commas" placeholder="e.g. Project Management, Data Analysis, Python" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">6. Certifications</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">6. Certifications</h2>
                         <textarea id="inpCerts" oninput="updateCV()" rows="2" aria-label="Certifications, separated by commas or new lines" placeholder="e.g. PMP Certification (2022)" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">7. Languages</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">7. Languages</h2>
                         <input type="text" id="inpLangs" oninput="updateCV()" aria-label="Languages, separated by commas" placeholder="e.g. English (Native), Spanish (Fluent)" class="input-field w-full p-3 rounded-xl text-sm">
                     </div>
 
                     <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
-                        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">8. References</h3>
+                        <h2 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--primary);">8. References</h2>
                         <textarea id="inpRefs" oninput="updateCV()" rows="2" aria-label="References" placeholder="e.g. Available upon request" class="input-field w-full p-3 rounded-xl text-sm"></textarea>
                     </div>
                 </div>
@@ -536,20 +535,20 @@
             </header>
 
             <p>
-                Your resume is often the first impression a recruiter gets of you and in a market where a single job posting can receive 250+ applications, the quality of your CV determines whether you land the interview or get silently filtered out by an Applicant Tracking System (ATS). The <strong>MyToolX Resume Builder</strong> is a free, browser-based <strong>CV maker</strong> that lets you create a polished, recruiter-ready resume in minutes - no sign-up, no subscription, and no data ever uploaded to a server.
+                <p>A clear, well-organized resume helps employers understand your experience, skills and achievements. Some employers use Applicant Tracking Systems (ATS) to collect applications and extract resume details, but their features and screening workflows vary. The <strong>MyToolX Resume Builder</strong> is a free, browser-based <strong>CV maker</strong> that lets you enter your information, preview a two-column layout and save a PDF without creating an account. The resume fields are processed in your browser by this tool.</p>
             </p>
 
             <p>
-                Whether you're a fresh graduate writing your first <strong>entry-level resume</strong>, a mid-career professional updating your <strong>LinkedIn CV</strong>, or a freelancer pitching for international clients, this tool gives you a modern two-column layout, live PDF preview, and one-click AI-powered grammar correction - all inside your browser.
+                <p>Whether you are a recent graduate, an experienced professional updating your CV, or a freelancer preparing a client profile, this tool provides a two-column layout, a live PDF preview and a browser-based quick proofreading feature for common typing and formatting issues.</p>
             </p>
 
             <h2>Why Use MyToolX Resume Builder?</h2>
             <ul>
-                <li><strong>100% free, no hidden paywalls.</strong> Unlike Canva, Zety, or Resume.io, MyToolX never asks for a credit card, and there are no premium templates locked behind a paywall.</li>
-                <li><strong>Complete privacy.</strong> Every keystroke stays in your browser's memory. Your name, address, phone number, and work history are <em>never</em> transmitted to any server perfect for privacy-conscious job seekers.</li>
-                <li><strong>Live A4 PDF preview.</strong> See exactly how your resume will print in real time, with page-break protection so your experience blocks never split awkwardly.</li>
+                <li><strong>Free to use.</strong> The MyToolX Resume Builder does not require payment details or an account to create and save a resume.</li>
+                <li><strong>Local CV data processing.</strong> Your name, contact details and work history are processed in your browser and are not uploaded by the CV builder. Basic website analytics may still process general usage information; see our Privacy Policy.</li>
+                <li><strong>Live A4 PDF preview.</strong> Review how your resume is arranged before saving. Check the final print preview to make sure sections and page breaks look right.</li>
                 <li><strong>Built-in quick proofreading.</strong> A one-click "Quick Proofread" button cleans up common typos, repeated words, punctuation spacing, and capitalization in your summary and bullet points entirely offline in your browser.</li>
-                <li><strong>ATS-conscious formatting.</strong> The clean two-column layout uses semantic text, no images, no text boxes, and no tables in the content area designed with parsers like Workday, Greenhouse, Taleo, Lever, and iCIMS in mind. Always test your final PDF with your target system.</li>
+                <li><strong>Clear, text-based content.</strong> The builder uses a two-column layout with text-based resume fields. ATS products handle layouts differently, and some may have difficulty with columns. Greenhouse, for example, lists columned layouts among possible parsing issues. Review the exported PDF and follow the employer’s instructions; this tool cannot guarantee successful parsing by every ATS.</li>
                 <li><strong>No sign-up required.</strong> Just fill in the form and click Save PDF. That's it.</li>
             </ul>
 
@@ -559,21 +558,21 @@
                 <li><strong>Write a punchy summary.</strong> Use 2–3 sentences to highlight your years of experience, core expertise, and biggest achievement. Click <em>✨ Quick Proofread</em> to polish your grammar instantly.</li>
                 <li><strong>Add your work experience.</strong> For each role, include the job title, company name, dates, and 2–4 achievement-focused bullet points (not responsibilities).</li>
                 <li><strong>List your education.</strong> Include your degree, university/school name, and graduation year. Recent graduates can list education before experience.</li>
-                <li><strong>Add skills, certifications, and languages.</strong> Keep skills relevant to the job a hiring manager scanning your CV should see the keywords from the job description within 3 seconds.</li>
+                <li><strong>Add skills, certifications, and languages.</strong> Keep skills relevant to the role and make important qualifications easy for an employer to identify.</li>
                 <li><strong>Preview and refine.</strong> Your live preview updates in real time. Check that no section overflows the page and that all dates are consistent.</li>
-                <li><strong>Download as PDF.</strong> Click <em>🖨️ Save PDF</em>, then choose "Save as PDF" in the print dialog. You'll get a high-resolution, ATS-parseable file ready to submit.</li>
+                <li><strong>Save a PDF copy.</strong> Click <em>🖨️ Save PDF</em> and choose "Save as PDF" in your browser’s print dialog. Before applying, check whether the employer accepts PDF or requests another format such as DOCX.</li>
             </ol>
 
             <h2>How to Make Your Resume ATS-Friendly</h2>
             <p>
-                Applicant Tracking Systems are the first readers of every CV. If your resume isn't ATS-friendly, it may be rejected before a human ever sees it. Follow these rules:
+                <p>Many employers use Applicant Tracking Systems (ATS) to organize applications and extract information from resumes. These systems differ, and a parsing problem does not necessarily mean an application is automatically rejected. Use the guidance below, then follow the employer’s own application instructions:</p>
             </p>
             <ul>
-                <li><strong>Use a clean, single-flow layout.</strong> Our builder's two-column design keeps the main content in a single text flow, which most modern ATS parsers handle well.</li>
-                <li><strong>Avoid graphics, icons, and photos.</strong> ATS software cannot read images keep your resume image-free.</li>
-                <li><strong>Use standard section headings.</strong> "Experience," "Education," and "Skills" are recognized universally. Avoid creative names like "My Journey" or "Career Story."</li>
+                <li><strong>Be aware of columns.</strong> This builder uses a two-column design. Some ATS parsers may read columned layouts in an unexpected order. If an employer requests a simple single-column resume, use a format that meets that requirement.</li>
+                <li><strong>Keep important details as text.</strong> Do not place contact details or essential experience only inside images, icons or decorative graphics. Some parsers may not extract that information reliably.</li>
+                <li><strong>Use familiar section headings.</strong> Labels such as "Experience," "Education" and "Skills" make the document easier for people to scan and may help resume parsers identify sections.</li>
                 <li><strong>Mirror the job description.</strong> Use the exact keywords from the job posting where they genuinely apply to you.</li>
-                <li><strong>Save as PDF (not DOCX).</strong> PDF preserves your formatting and is now the preferred format for 80%+ of ATS platforms.</li>
+                <li><strong>Choose the requested file type.</strong> PDF and Word documents are accepted by many application systems, but requirements vary. Follow the format specified in the job posting or application form. If no format is specified, use a clean, text-based PDF or DOCX.</li>
             </ul>
 
             <h2>Resume Writing Tips That Get You Interviews</h2>
@@ -591,17 +590,17 @@
 
             <h3>3. Tailor your resume to every job</h3>
             <p>
-                Recruiters can tell when a resume is generic. Spend 5 minutes reordering your bullet points and skills for each application, and you'll roughly double your response rate.
+                <p>A tailored resume makes it easier for an employer to see how your experience relates to the role. Put the most relevant achievements and skills first, and use wording from the job description only when it accurately describes your background. This can improve relevance, but it cannot guarantee an interview.</p>
             </p>
 
             <h3>4. Keep it to one or two pages</h3>
             <p>
-                Unless you have 10+ years of experience, one page is ideal. If you must go to two pages, ensure the second page is at least 50% full.
+                Choose a length that presents your relevant experience clearly. A concise one-page resume can work well, while a longer resume may be appropriate when you have substantial relevant experience. Avoid adding filler just to reach a page target.
             </p>
 
             <h3>5. Proofread before sending</h3>
             <p>
-                A single typo can cost you the interview. Use the built-in <em>Quick Proofread</em> button, or paste your final text into our <a href="text-suite.html">Word Counter</a> to check length and readability, and double-check that every date, job title, and company name matches your LinkedIn profile.
+                <p>Typos and inconsistent details can distract from your experience. Use the built-in <em>Quick Proofread</em> button to check common writing issues, then review names, dates, job titles and company details yourself before submitting your CV.</p>
             </p>
 
             <h2>Frequently Asked Questions</h2>
@@ -613,17 +612,17 @@
 
             <div class="faq-item">
                 <p class="faq-q">Does the resume builder upload my data to a server?</p>
-                <p>No. The entire CV builder runs client-side in your browser using JavaScript. Your personal data never leaves your device, there is no backend, no database, and no tracking of your resume content.</p>
+                <p>The resume fields you enter in the CV builder are processed in your browser and are not sent to MyToolX by this tool. Website analytics and other separate services may process general usage data or information you submit to them. See our Privacy Policy for details.</p>
             </div>
 
             <div class="faq-item">
                 <p class="faq-q">Can I download my resume as a PDF?</p>
-                <p>Yes. Click the <em>🖨️ Save PDF</em> button to open your browser's print dialog, where you can save your resume as a high-resolution PDF ready for ATS and recruiters.</p>
+                <p>Yes. Click <em>🖨️ Save PDF</em> to open your browser’s print dialog and save a PDF copy. Check the employer’s application instructions to confirm that PDF is an accepted format.</p>
             </div>
 
             <div class="faq-item">
     <p class="faq-q">Is the resume ATS-friendly?</p>
-    <p>The layout is designed with ATS best practices in mind: clean semantic text, no images, icons, or tables in the content area. That said, ATS platforms differ (Workday, Greenhouse, Taleo, Lever, iCIMS all parse differently), so we recommend testing your finished PDF with your target employer's system or a free ATS checker before you apply.</p>
+    <p>The builder uses a two-column layout with text-based resume fields. ATS products handle layouts differently, and some may have difficulty with columns. Review the exported PDF and follow the employer’s instructions. MyToolX cannot guarantee successful parsing by every ATS.</p>
 </div>
 
             <div class="faq-item">
@@ -633,9 +632,9 @@
 
             <h2>Related Tools & Guides</h2>
             <ul>
-                <li><a href="blog-cv-guide.html">Full CV Writing Guide</a> — in-depth advice on structure, keywords, and formatting.</li>
-                <li><a href="text-suite.html">Word Counter</a> — check resume length and readability.</li>
-                <li><a href="index.html">All MyToolX Tools</a> — explore the full free toolkit.</li>
+                <li><a href="blog-cv-guide.html">ATS resume writing guide</a> — in-depth advice on structure, keywords, and formatting.</li>
+                <li><a href="text-suite.html">online word and character counter</a> — check resume length and readability.</li>
+                <li><a href="/">All MyToolX Tools</a> — explore the full free toolkit.</li>
             </ul>
         </article>
 
@@ -662,12 +661,12 @@
                 
                 <!-- COLUMN 1: Logo & Description -->
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX is a free collection of browser-based tools for writers, freelancers and developers. No account is required for most tools. Many tools process your content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -693,7 +692,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         
                         <!-- THE PREMIUM BUTTON (Replaces Image Compressor) -->
                         <div class="flex items-start mt-0.5"> 
-                            <a href="premium.html" class="link-premium-gold" aria-label="Visit the Premium Store">
+                            <a href="premium.html" class="link-premium-gold">
                                 <span class="star-icon">⭐</span> Premium
                             </a>
                         </div>
@@ -724,7 +723,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         
                         <!-- Row 8 -->
                         <a href="article-outline.html">Article Outline</a>
-                        <a href="ai-bio-generator.html">AI Bio Generator</a>
+                        <a href="ai-bio-generator.html">Bio Template Generator</a>
                         
                         <!-- Row 9 -->
                         <a href="love-calculator.html">Love Calculator</a>
@@ -747,7 +746,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -760,7 +759,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -771,7 +770,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             <!-- Bottom Copyright Bar -->
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -949,14 +948,14 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             div.style.background = 'var(--input-bg)';
             div.id = id;
             div.innerHTML = `
-                <button type="button" onclick="removeBlock('${id}')" aria-label="Remove this experience entry" class="absolute top-2 right-2 text-red-500 font-bold text-xs hover:underline">Remove</button>
+                <button type="button" onclick="removeBlock('${id}')" aria-label="Remove this experience entry" class="absolute top-2 right-2 cv-a11y-danger font-bold text-xs hover:underline">Remove</button>
                 <div class="space-y-2 mt-2">
                     <input type="text" class="exp-title input-field w-full p-2 rounded-lg text-xs font-bold" placeholder="Job Title" aria-label="Job title" value="${escapeHTML(data.title)}" oninput="updateCV()" autocomplete="organization-title">
                     <input type="text" class="exp-company input-field w-full p-2 rounded-lg text-xs" placeholder="Company Name" aria-label="Company name" value="${escapeHTML(data.company)}" oninput="updateCV()" autocomplete="organization">
                     <input type="text" class="exp-dates input-field w-full p-2 rounded-lg text-xs" placeholder="Dates (e.g. Jan 2020 - Present)" aria-label="Employment dates" value="${escapeHTML(data.dates)}" oninput="updateCV()">
                     <div class="relative">
                         <textarea class="exp-desc input-field w-full p-2 rounded-lg text-xs" rows="2" placeholder="Describe your achievements (one per line)..." aria-label="Job achievements, one per line" oninput="updateCV()">${escapeHTML(data.desc)}</textarea>
-                        <button type="button" onclick="fixWithAI(null, this)" class="absolute bottom-2 right-2 text-[9px] font-bold text-indigo-500 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-100">✨ Quick Proofread</button>
+                        <button type="button" onclick="fixWithAI(null, this)" class="absolute bottom-2 right-2 text-[9px] font-bold cv-a11y-proofread bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-100">✨ Quick Proofread</button>
                     </div>
                 </div>
             `;
@@ -976,7 +975,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             div.style.background = 'var(--input-bg)';
             div.id = id;
             div.innerHTML = `
-                <button type="button" onclick="removeBlock('${id}')" aria-label="Remove this education entry" class="absolute top-2 right-2 text-red-500 font-bold text-xs hover:underline">Remove</button>
+                <button type="button" onclick="removeBlock('${id}')" aria-label="Remove this education entry" class="absolute top-2 right-2 cv-a11y-danger font-bold text-xs hover:underline">Remove</button>
                 <div class="space-y-2 mt-2">
                     <input type="text" class="edu-degree input-field w-full p-2 rounded-lg text-xs font-bold" placeholder="Degree (e.g. B.Sc Computer Science)" aria-label="Degree" value="${escapeHTML(data.degree)}" oninput="updateCV()">
                     <input type="text" class="edu-school input-field w-full p-2 rounded-lg text-xs" placeholder="University / School" aria-label="University or school" value="${escapeHTML(data.school)}" oninput="updateCV()">
@@ -1586,8 +1585,8 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
-                language: "en"
+                recommendation: "",
+                language: document.documentElement.lang || "en"
             };
 
             if (formType === "suggestion") {
@@ -1646,16 +1645,26 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
     </script>
 
     <!-- ANALYTICS & ADSENSE -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>

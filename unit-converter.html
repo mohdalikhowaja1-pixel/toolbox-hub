@@ -14,10 +14,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- PRIMARY SEO -->
-    <title>Free Unit Converter: Distance, Weight, Temp ⚖️ | MyToolX</title>
-    <meta name="description" content="Free online Multi-Unit Converter. Convert distance, weight, temperature, length, and mass units instantly. High precision, no sign-up required.">
+    <title>Free Online Unit & Measurement Converter | MyToolX</title>
+    <meta name="description" content="Convert common units of length, distance, weight, mass and temperature with this free online measurement converter. Get quick, accurate conversions.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/unit-converter.html">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/unit-converter.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/unit-converter.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/unit-converter.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/unit-converter.html">
 
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
@@ -80,7 +86,7 @@
           "mainEntity": [
             { "@type": "Question", "name": "What unit conversions are supported?", "acceptedAnswer": { "@type": "Answer", "text": "Supports Length & Distance (km, miles, meters, feet, inches, cm), Weight & Mass (kg, lbs), and Temperature (Celsius, Fahrenheit)." } },
             { "@type": "Question", "name": "Are conversions calculated live without clicking a submit button?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. As soon as you type any numeric value or change the unit selection mode, the converted output calculates instantly in real time." } },
-            { "@type": "Question", "name": "Is this tool free and private?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, 100% free with no registration required. All mathematical calculations run locally inside your browser, meaning no input data is ever sent to external servers." } }
+            { "@type": "Question", "name": "Is this tool free and private?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is free and requires no registration. Conversions run locally in your browser, and this tool does not upload the values you enter. Basic website analytics may still process usage information; see our Privacy Policy." } }
           ]
         }
       ]
@@ -197,8 +203,7 @@
         }
     </style>
 <!-- GLOBAL LANGUAGE SWITCHER -->
-    <link rel="stylesheet" href="lang-switcher.css">
-    <script src="lang-switcher.js" defer></script>
+    <link rel="stylesheet" href="/lang-switcher.css">
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
@@ -206,8 +211,8 @@
         <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                    <a href="index.html" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
-                    <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
+                    <a href="/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">← All Tools</a>
+                    <a href="/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="MyToolX home">
                         <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
                         <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
                     </a>
@@ -230,7 +235,7 @@
                 </div>
             </div>
             <div class="mt-2 sm:hidden">
-                <a href="index.html" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
+                <a href="/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
                     ← Back to All Tools
                 </a>
             </div>
@@ -240,7 +245,7 @@
     <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
 
         <nav class="text-xs font-semibold mb-4 flex items-center gap-1 muted" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-indigo-500">Home</a>
+            <a href="/" class="hover:text-indigo-500">Home</a>
             <span>/</span>
             <span style="color: var(--text); font-weight: 700;">Multi-Unit Converter</span>
         </nav>
@@ -317,6 +322,22 @@
                 </div>
             </div>
 
+            <p class="text-sm leading-relaxed muted">For more detail, read our <a href="blog-unit-conversion.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">related guide</a>.</p>
+
+            <h2 class="text-xl font-bold mt-6">Exact Factors Used by This Converter</h2>
+            <p class="text-sm leading-relaxed muted mb-4">Each direction applies one fixed factor, so you can check any result by hand. The output is shown with two to four decimal places.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Kilometers → miles:</strong> × 0.621371</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Miles → kilometers:</strong> ÷ 0.621371</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Meters → feet:</strong> × 3.28084</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Feet → meters:</strong> ÷ 3.28084</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Inches → centimeters:</strong> × 2.54</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Centimeters → inches:</strong> ÷ 2.54</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Kilograms → pounds:</strong> × 2.20462</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Pounds → kilograms:</strong> ÷ 2.20462</div>
+            </div>
+            <p class="text-sm leading-relaxed muted mt-4">Temperature works differently: it uses the standard formulas °F = °C × 9/5 + 32 and °C = (°F − 32) × 5/9 instead of a single factor. Only the ten directions in the menu are supported, so anything outside that list needs a different converter rather than a rounded guess.</p>
+            
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h3 class="text-lg font-bold mb-3">Related Tools</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -352,7 +373,7 @@
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Is this tool free and private?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">Yes, 100% free with no registration required. All mathematical calculations run locally inside your browser, meaning no input data is ever sent to external servers.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Yes, it is free and requires no registration. Conversions run locally in your browser, and this tool does not upload the values you enter. Basic website analytics may still process usage information; see our Privacy Policy.</p>
                 </div>
             </div>
         </section>
@@ -380,12 +401,12 @@
                 
                 <!-- COLUMN 1: Logo & Description -->
                 <div class="lg:col-span-5">
-                    <a href="index.html" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
+                    <a href="/" class="flex items-center gap-2 mb-4 group" aria-label="MyToolX home">
                         <div class="logo-mark">M<span class="x">X</span></div>
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX is a free suite of client-side web tools for writers, freelancers and developers. No sign-up, no tracking, no data leaves your browser.
+MyToolX is a free collection of browser-based tools for writers, freelancers and developers. No account is required for most tools. Many tools process your content locally, while selected features and site analytics use external services. See our Privacy Policy for details.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -467,7 +488,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                         <div>
                             <h3>Company</h3>
                             <ul class="space-y-3 text-sm">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="about.html">About Us</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
@@ -480,7 +501,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                                 <li><a href="blog.html">Blog &amp; Guides</a></li>
                                 <li><a href="privacy.html">Privacy Policy</a></li>
                                 <li><a href="terms.html">Terms of Service</a></li>
-                                <li><a href="index.html">Sitemap</a></li>
+                                <li><a href="/">Sitemap</a></li>
                             </ul>
                         </div>
                     </div>
@@ -491,7 +512,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
             <!-- Bottom Copyright Bar -->
             <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
                 <p>&copy; 2026 MyToolX. All rights reserved.</p>
-                <p>All tools run 100% client-side in your browser.</p>
+                <p>Many tools process your content in your browser; selected features use external services. See our Privacy Policy for details.</p>
             </div>
         </div>
     </footer>
@@ -637,9 +658,10 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
 
         function convertUnits() {
             var mode = modeEl.value;
-            var val = parseFloat(inputEl.value);
-            
-            if (isNaN(val)) {
+            var rawValue = inputEl.value.trim();
+            var val = Number(rawValue);
+
+            if (!rawValue || !Number.isFinite(val)) {
                 outEl.textContent = '0.00';
                 return;
             }
@@ -788,7 +810,7 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
                 commentText: commentText,
                 authorName: authorName,
                 country: country,
-                recommendation: "Yes",
+                recommendation: "",
                 language: document.documentElement.lang
             };
 
@@ -847,16 +869,26 @@ MyToolX is a free suite of client-side web tools for writers, freelancers and de
     </script>
 
 <!-- Moved Google Analytics to the bottom to speed up page load -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL"></script>
+    
     <script>
-      window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-W8KM3G3BYL');
-      });
-    </script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
 
+    <script src="/lang-switcher.js" defer></script>
 </body>
 </html>
