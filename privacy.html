@@ -32,7 +32,6 @@
     <!-- DNS Prefetch -->
     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -182,9 +181,6 @@
                     <a href="community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
                         💬 Community
                     </a>                    
-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
-                        💼 Remote Jobs ↗
-                    </a>
                     <a href="cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
                         📄 Live CV
                     </a>
@@ -212,7 +208,7 @@
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h2 class="text-lg font-bold mb-2" style="color: var(--text);">1. Local Processing for Many Tools</h2>
                 <p class="text-sm sm:text-base leading-relaxed muted">
-                    Many MyToolX utilities process the files or text you provide directly in your browser, so that information does not need to be uploaded for those operations. However, not every feature is exclusively client-side. Some features send the text or other information you submit to an external service to provide the requested function. For example, the Grammar & Spelling Checker sends text to the LanguageTool service and may send it to an AI service when its AI option is enabled. Community submissions, campaign entries, and website analytics or advertising also involve data being transmitted to the relevant service providers. Please check the notice on an individual tool before entering sensitive information, and do not submit passwords, confidential documents, or other sensitive data to an external service unless you are comfortable with its terms and privacy practices.
+                    Many MyToolX utilities process the files or text you provide directly in your browser, so that information does not need to be uploaded for those operations. However, not every feature is exclusively local or client-side. Some features send the text or other information you submit to an external service to provide the requested function. For example, the Grammar &amp; Spelling Checker sends the text you submit to LanguageTool (api.languagetool.org) for online checking. If you choose to enable its optional AI rewrite, the text is sent to Pollinations AI (text.pollinations.ai) for that check instead; the AI option is off by default, and if the AI request fails or times out, the checker falls back to LanguageTool. Community submissions, campaign entries, contact form messages, website analytics, and advertising also involve data being transmitted to the relevant service providers described in this policy. Please check the notice on an individual tool before entering sensitive information, and do not submit passwords, confidential documents, or other sensitive data to an external service unless you are comfortable with its terms and privacy practices.
                 </p>
                 <p class="text-sm sm:text-base leading-relaxed muted mt-2">
                     <strong>MyToolX QR Chrome Extension:</strong> The extension creates QR codes from text or a website URL and scans images that you select. These operations are performed locally in the extension. If you choose <em>Use current page</em>, Chrome temporarily allows the extension to read the active tab's URL after you invoke it; the extension does not read the page contents or browsing history. QR text, selected images, and decoded results are not sent to MyToolX or another server, and the extension does not store them. Decoded website links are opened only after you choose the open-link action. If you choose to share a code, its content is passed to your browser or device's native sharing interface, and you decide whether to continue and with whom to share it.
@@ -236,7 +232,7 @@
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h2 class="text-lg font-bold mb-2" style="color: var(--text);">3. Seasonal Giveaways and Temporary Campaigns</h2>
                 <p class="text-sm sm:text-base leading-relaxed muted mb-2">
-                    Seasonal campaigns and giveaways are optional. If you enter, the entry form may request details such as your name, email address, country, social sharing link, and a screenshot or other proof required to verify your entry. Information submitted through an external form or upload service is transmitted to that provider and may be stored in the associated account or workspace for campaign administration. 
+                    Seasonal campaigns and giveaways are optional. If you enter, the entry form may request details such as your name or nickname, email address, country, prize category, participation category, game details or notes, an optional social sharing link, and a screenshot or other proof required to verify your entry. When you submit the form, the information you enter, your consent choices, and the selected screenshot (including its file name, MIME type, size, and base64-encoded content) are sent to a Google Apps Script endpoint used by MyToolX for campaign administration. The campaign page states that submitted screenshots are stored in a restricted, admin-only Google Drive folder. Information may be stored in the associated account or workspace for campaign administration.
                 </p>
                 <p class="text-sm sm:text-base leading-relaxed muted mb-2">
                     <strong>How we handle campaign records:</strong> We do not sell giveaway entry information. We use it to administer the campaign, verify entries, contact winners, and deliver prizes. Digital prizes are sent to verified winners by email within 30 days after the campaign closes. After all prizes have been delivered, we manually delete giveaway-specific records, such as entry details, submitted screenshots, and sharing links, within 30 days. These time limits apply only when a campaign is run. This campaign cleanup is separate from routine website operations and records covered by the other sections of this policy.
@@ -253,13 +249,13 @@
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h2 class="text-lg font-bold mb-2" style="color: var(--text);">5. Cookies, Google AdSense, and Analytics</h2>
                 <p class="text-sm sm:text-base leading-relaxed muted mb-2">
-                    MyToolX has Google Analytics configured to understand website usage and includes Google AdSense code for potential advertising. When these services are active, Google and its advertising or measurement partners may use cookies, device identifiers, and similar technologies to process information such as browser and device details, pages viewed, approximate location, and interactions. If advertising is enabled, ads may be personalized depending on your settings, location, and applicable law. These third-party services process information under their own privacy terms; therefore, it would not be accurate to say that no information is collected when you visit the website.
+                    Google Analytics 4 is configured on MyToolX using measurement ID G-W8KM3G3BYL to understand website usage, and the site includes Google AdSense code using publisher ID ca-pub-3410254230554312 for potential advertising. When these services are active, Google and its advertising or measurement partners may use cookies, device identifiers, and similar technologies to process information such as browser and device details, pages viewed, approximate location, and interactions. If advertising is enabled, ads may be personalized depending on your settings, location, and applicable law. These third-party services process information under their own privacy terms; therefore, it would not be accurate to say that no information is collected when you visit the website.
                 </p>
                 <ul class="text-sm sm:text-base leading-relaxed muted list-disc pl-5 space-y-2 mb-2">
-                    <li><strong>Google AdSense:</strong> Third-party vendors, including Google, use cookies to serve ads based on your prior visits to our website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and other sites on the Internet.</li>
-                    <li><strong>Analytics:</strong> Google Analytics may provide reports about website usage, such as pages visited, browser and device information, and interactions. We use these reports to understand site performance and improve the website. Analytics data may include online identifiers and should not be described as fully anonymous.</li>
+                    <li><strong>Google AdSense (publisher ID ca-pub-3410254230554312):</strong> Third-party vendors, including Google, use cookies to serve ads based on your prior visits to our website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and other sites on the Internet.</li>
+                    <li><strong>Analytics (Google Analytics 4, measurement ID G-W8KM3G3BYL):</strong> Google Analytics may provide reports about website usage, such as pages visited, browser and device information, and interactions. We use these reports to understand site performance and improve the website. Analytics data may include online identifiers and should not be described as fully anonymous.</li>
                     <li><strong>Advertising:</strong> Google AdSense code is included on the website. If Google approves and activates ad serving, Google and its partners may use cookies or similar technologies to deliver, measure, and, where permitted, personalize advertisements.</li>
-                    <li><strong>Site preferences:</strong> MyToolX may save your light or dark theme preference in your browser's local storage so the site can remember your display choice. This preference is stored in your browser and is not used by MyToolX as an advertising profile.</li>
+                    <li><strong>Browser storage:</strong> MyToolX uses your browser's local storage to remember your light or dark theme preference (<code>mtx-theme</code>) and, when you use the browser games, to keep best scores, streaks, play counts, and related game preferences locally. The storage keys used by the site are <code>mtx-theme</code>, <code>mtx-reaction-best</code>, <code>mtx-wordscramble-best</code>, <code>mtx-wordscramble-count</code>, <code>mtx-wordstorm-best-score</code>, <code>mtx-wordstorm-best-mult</code>, <code>mtx-wordstorm-best-world</code>, <code>mtx-mathsprint-best-score</code>, <code>mtx-mathsprint-best-streak</code>, <code>mtx-mathsprint-best-accuracy</code>, and <code>mtx-mathsprint-duration</code>. These values remain in your browser and are not used by MyToolX as an advertising profile.</li>
                     <li><strong>Your Choices:</strong> You can manage or opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener" class="text-indigo-500 font-bold hover:underline">Google Ads Settings</a> or <a href="https://www.aboutads.info" target="_blank" rel="noopener" class="text-indigo-500 font-bold hover:underline">www.aboutads.info</a>.</li>
                 </ul>
             </div>
@@ -285,6 +281,13 @@
                 <h2 class="text-lg font-bold mb-2" style="color: var(--text);">7. Contact Us</h2>
                 <p class="text-sm sm:text-base leading-relaxed muted">
                     If you contact MyToolX through the <a href="contact.html" class="text-indigo-500 font-bold hover:underline">Contact Form</a>, the name, email address, subject, and message you submit are transmitted to Web3Forms to deliver your inquiry. Community feedback and reviews are submitted through a separate Google Apps Script endpoint. These service providers process the information needed to deliver the respective feature under their own terms and privacy practices. If you have questions about this Privacy Policy or how your information is handled, please contact us through the form.
+                </p>
+            </div>
+
+            <div class="border-t pt-6" style="border-color: var(--card-border);">
+                <h2 class="text-lg font-bold mb-2" style="color: var(--text);">8. Third-Party Referral Links (Micro1 Remote Jobs)</h2>
+                <p class="text-sm sm:text-base leading-relaxed muted">
+                    MyToolX may display a sponsored or referral link to Micro1's Remote Jobs service in site navigation. Micro1 is an independent third-party referral partner and is not owned or operated by MyToolX. The referral link includes referral and campaign parameters that identify MyToolX as the referrer. If you choose to follow the link, Micro1 may receive referral attribution information and information about your visit under its own privacy policy, and MyToolX may receive a referral benefit or commission subject to Micro1's referral terms. MyToolX does not operate, control, or guarantee Micro1's job listings, accounts, hiring decisions, or services. Any information you provide to Micro1, and any application or employment relationship, is between you and Micro1 or the relevant employer and is governed by Micro1's own terms and privacy policy. The referral link on MyToolX is a standard outbound link; this website does not embed Micro1 job listings or process Micro1 job applications.
                 </p>
             </div>
 
@@ -338,11 +341,6 @@ MyToolX is a free collection of browser-based tools for writers, freelancers, de
                     <h3>Popular Tools</h3>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <a href="typing-test.html">Typing Speed Test</a>
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="premium.html" class="link-premium-gold" aria-label="Visit the Premium Store">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
                         <a href="prompt-studio.html">AI Prompt Studio</a>
                         <a href="image-compressor.html">Image Compressor</a>
                         <a href="text-suite.html">Text &amp; Word Suite</a>

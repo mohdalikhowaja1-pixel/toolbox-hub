@@ -84,7 +84,7 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "Is my text stored or uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "MyToolX does not store your text. For the online check, the text is transmitted securely to the LanguageTool API and, if you explicitly enable the AI option, to a free AI model provider for processing. If you need complete privacy, avoid pasting sensitive content." } }
+            { "@type": "Question", "name": "Is my text stored or uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "MyToolX does not store your text. For the online check, the text is transmitted securely to the LanguageTool API and, if you explicitly enable the AI option, to Pollinations AI (text.pollinations.ai) for processing. If you need complete privacy, avoid pasting sensitive content." } }
           ]
         }
       ]
@@ -326,7 +326,7 @@
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                     <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🔒 Transparent Data Handling</h3>
-                    <p class="text-xs muted">MyToolX does not store your text. For online checking, it is sent securely to LanguageTool. The optional AI feature is off by default and sends text to the configured AI provider only when you enable it.</p>
+                    <p class="text-xs muted">MyToolX does not store your text. For online checking, it is sent securely to LanguageTool. The optional AI feature is off by default and sends text to Pollinations AI (text.pollinations.ai) only when you enable it.</p>
                 </div>
             </div>
 
@@ -335,7 +335,7 @@
                 <li><strong style="color: var(--text);">The 300-word limit is checked first.</strong> Longer text is refused with a message rather than silently trimmed, so split long documents into sections.</li>
                 <li><strong style="color: var(--text);">A short offline dictionary runs first.</strong> Eleven common slips (u, r, ur, abt, pls, teh, definately, telll, namee, ti, workk) are replaced before anything leaves the browser.</li>
                 <li><strong style="color: var(--text);">LanguageTool receives the text by default.</strong> It returns suggestions that the tool applies automatically, and the request is abandoned after 10 seconds.</li>
-                <li><strong style="color: var(--text);">If you switch on the optional AI rewrite, the AI provider receives the text instead.</strong> LanguageTool is skipped for that check. If the AI call fails or exceeds 8 seconds, the tool falls back to LanguageTool and pauses the AI option for five minutes.</li>
+                <li><strong style="color: var(--text);">If you switch on the optional AI rewrite, the AI provider receives the text instead.</strong> LanguageTool is skipped for that check. If the AI call fails or exceeds 8 seconds, the tool falls back to LanguageTool.</li>
                 <li><strong style="color: var(--text);">If LanguageTool cannot be reached at all,</strong> the dictionary result is returned and labelled "Offline dictionary fallback" in the change list.</li>
             </ol>
 
@@ -378,7 +378,7 @@
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Is my text stored or uploaded anywhere?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">MyToolX does not store your text. For the online check, the text is transmitted securely to the LanguageTool API and, if you explicitly enable the AI option, to a free AI model provider for processing. If you need complete privacy, avoid pasting sensitive content.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">MyToolX does not store your text. For the online check, the text is transmitted securely to the LanguageTool API and, if you explicitly enable the AI option, to Pollinations AI (text.pollinations.ai) for processing. If you need complete privacy, avoid pasting sensitive content.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Is there a word limit for checking?</h3>
@@ -415,7 +415,7 @@
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX provides free browser-based tools for writers, freelancers and developers. Most tools require no sign-up. This grammar checker sends submitted text to LanguageTool and, when enabled, the configured AI service for processing.
+MyToolX provides free browser-based tools for writers, freelancers and developers. Most tools require no sign-up. This grammar checker sends submitted text to LanguageTool and, when the optional AI option is enabled, to Pollinations AI (text.pollinations.ai) for processing.
                     </p>
                     <div class="social-links-row" aria-label="MyToolX social media links">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX on Facebook" title="Facebook" class="social-btn fb-btn">
@@ -440,12 +440,6 @@ MyToolX provides free browser-based tools for writers, freelancers and developer
                         <!-- Row 1 -->
                         <a href="typing-test.html">Typing Speed Test</a>
                         
-                        <!-- THE PREMIUM BUTTON (Replaces Image Compressor) -->
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="premium.html" class="link-premium-gold" aria-label="Visit the Premium Store">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
 
                         <!-- Row 2 -->
                         <a href="prompt-studio.html">AI Prompt Studio</a>
@@ -662,17 +656,13 @@ MyToolX provides free browser-based tools for writers, freelancers and developer
             API_URL: 'https://api.languagetool.org/v2/check',
             MAX_WORDS: 300,
             TIMEOUT_MS: 10000,
-            AI_ENABLED: true,
             AI_URL: 'https://text.pollinations.ai/openai',
             AI_MODEL: 'openai',
             AI_TIMEOUT_MS: 8000,
-            AI_COOLDOWN_MS: 300000,
             PREFERRED_VARIANTS: 'en-US,de-DE,pt-PT,ca-ES'
         };
         var PLACEHOLDER = 'Corrected text will appear here...';
         
-        var aiDownUntil = 0;
-        var currentEnglish = false;
 
         // ELEMENTS
         var inputElem = document.getElementById('grammarInput');
@@ -812,7 +802,6 @@ MyToolX provides free browser-based tools for writers, freelancers and developer
             var chosen = langSelect.value;
             var lang = chosen;
             var wantAI = document.getElementById('aiToggle').checked;
-            var aiAllowed = wantAI && Date.now() >= aiDownUntil;
 
             hideStatus();
             setLoading(true);
@@ -822,7 +811,7 @@ MyToolX provides free browser-based tools for writers, freelancers and developer
                 var fixes = [];
 
                 // 1. AI Model (if toggled)
-                if (aiAllowed) {
+                if (wantAI) {
                     try {
                         working = await aiCorrect(original, lang);
                         fixes.push({ before: original, after: working, message: 'AI total rewrite' });

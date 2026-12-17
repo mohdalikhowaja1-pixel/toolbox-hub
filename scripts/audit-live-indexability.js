@@ -46,8 +46,8 @@ if (sitemapResponse.status !== 200) {
 }
 const liveSitemap = await sitemapResponse.text();
 const liveUrls = [...liveSitemap.matchAll(/<loc>(https:\/\/mytoolx\.org[^<]*)<\/loc>/g)].map(m => m[1].trim());
-if (liveUrls.length !== 168 || new Set(liveUrls).size !== 168) {
-  errors.push('Live sitemap must contain 168 unique URLs; found ' + liveUrls.length);
+if (liveUrls.length !== 159 || new Set(liveUrls).size !== 159) {
+  errors.push('Live sitemap must contain 159 unique URLs; found ' + liveUrls.length);
 }
 let robotsStatus = 'not checked';
 try {

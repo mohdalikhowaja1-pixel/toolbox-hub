@@ -31,7 +31,6 @@
     <!-- DNS Prefetch -->
     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -182,9 +181,6 @@
                     <a href="/es/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
                         💬 Comunidad
                     </a>                    
-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
-                        💼 Empleos remotos ↗
-                    </a>
                     <a href="/es/cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
                         📄 Creador de CV
                     </a>
@@ -212,7 +208,7 @@
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h2 class="text-lg font-bold mb-2" style="color: var(--text);">1. Procesamiento local en muchas herramientas</h2>
                 <p class="text-sm sm:text-base leading-relaxed muted">
-                    Muchas herramientas de MyToolX procesan directamente en tu navegador los archivos o textos que proporcionas, por lo que no es necesario subir esa información para dichas operaciones. Sin embargo, no todas las funciones son exclusivamente locales. Algunas envían el texto u otra información que introduces a un servicio externo para realizar la función solicitada. Por ejemplo, el corrector gramatical y ortográfico envía texto a LanguageTool y puede enviarlo a un servicio de IA cuando activas esa opción. Las publicaciones de la comunidad, las participaciones en campañas y las estadísticas o la publicidad del sitio también implican la transmisión de datos a los proveedores correspondientes. Consulta el aviso de cada herramienta antes de introducir información confidencial y no envíes contraseñas, documentos confidenciales u otros datos sensibles a un servicio externo si no estás de acuerdo con sus condiciones y prácticas de privacidad.
+                    Muchas herramientas de MyToolX procesan directamente en tu navegador los archivos o textos que proporcionas, por lo que no es necesario subir esa información para dichas operaciones. Sin embargo, no todas las funciones son exclusivamente locales ni se ejecutan solo en el cliente. Algunas envían el texto u otra información que introduces a un servicio externo para realizar la función solicitada. Por ejemplo, el corrector gramatical y ortográfico envía el texto que introduces a LanguageTool (api.languagetool.org) para la revisión en línea. Si activas su reescritura opcional con IA, el texto se envía a Pollinations AI (text.pollinations.ai) para esa revisión; la opción de IA está desactivada de forma predeterminada y, si la petición a la IA falla o agota el tiempo de espera, el corrector vuelve a LanguageTool. Las publicaciones de la comunidad, las participaciones en campañas, los mensajes del formulario de contacto, las estadísticas del sitio y la publicidad también implican la transmisión de datos a los proveedores correspondientes descritos en esta política. Consulta el aviso de cada herramienta antes de introducir información confidencial y no envíes contraseñas, documentos confidenciales u otros datos sensibles a un servicio externo si no estás de acuerdo con sus condiciones y prácticas de privacidad.
                 </p>
                 
             </div>
@@ -234,7 +230,7 @@
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h2 class="text-lg font-bold mb-2" style="color: var(--text);">3. Sorteos de temporada y campañas temporales</h2>
                 <p class="text-sm sm:text-base leading-relaxed muted mb-2">
-                    Las campañas y los sorteos de temporada son voluntarios. Si participas, el formulario puede solicitar datos como tu nombre, correo electrónico, país, enlace compartido en redes sociales y una captura de pantalla u otra prueba necesaria para verificar tu participación. La información enviada mediante un formulario o servicio externo se transmite a ese proveedor y puede almacenarse en la cuenta o espacio de trabajo asociado para administrar la campaña. 
+                    Las campañas y los sorteos de temporada son voluntarios. Si participas, el formulario puede solicitar datos como tu nombre o apodo, correo electrónico, país, categoría del premio, categoría de participación, detalles del juego o comentarios, un enlace opcional compartido en redes sociales y una captura de pantalla u otra prueba necesaria para verificar tu participación. Al enviar el formulario, la información que introduces, tus decisiones de consentimiento y la captura seleccionada (incluidos su nombre de archivo, tipo MIME, tamaño y contenido codificado en base64) se envían a un endpoint de Google Apps Script utilizado por MyToolX para administrar la campaña. La página de la campaña indica que las capturas enviadas se almacenan en una carpeta restringida de Google Drive a la que solo tiene acceso el administrador. La información puede almacenarse en la cuenta o espacio de trabajo asociado para administrar la campaña.
                 </p>
                 <p class="text-sm sm:text-base leading-relaxed muted mb-2">
                     <strong>Cómo gestionamos los datos de las campañas:</strong> No vendemos la información de participación en sorteos. La utilizamos para administrar la campaña, verificar las participaciones, contactar con los ganadores y entregar los premios. Enviamos los premios digitales por correo electrónico a los ganadores verificados en un plazo de 30 días desde el cierre de la campaña. Una vez entregados todos los premios, eliminamos manualmente los registros específicos del sorteo, como los datos de participación, las capturas enviadas y los enlaces compartidos, en un plazo de 30 días. Estos plazos solo se aplican cuando se organiza una campaña. Esta limpieza es independiente de las operaciones habituales del sitio y de los registros descritos en otras secciones de esta política.
@@ -251,13 +247,13 @@
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h2 class="text-lg font-bold mb-2" style="color: var(--text);">5. Cookies, Google AdSense y estadísticas</h2>
                 <p class="text-sm sm:text-base leading-relaxed muted mb-2">
-                    MyToolX tiene configurado Google Analytics para comprender el uso del sitio e incluye código de Google AdSense para la posible publicación de anuncios. Cuando estos servicios están activos, Google y sus socios publicitarios o de medición pueden utilizar cookies, identificadores del dispositivo y tecnologías similares para procesar información como el navegador y el dispositivo, las páginas visitadas, la ubicación aproximada y las interacciones. Si se activa la publicidad, los anuncios pueden personalizarse según tu configuración, ubicación y la legislación aplicable. Estos servicios externos procesan la información conforme a sus propias políticas de privacidad; por tanto, no sería correcto afirmar que no se recopila ninguna información cuando visitas el sitio.
+                    MyToolX tiene configurado Google Analytics 4 con el ID de medición G-W8KM3G3BYL para comprender el uso del sitio e incluye código de Google AdSense con el ID de editor ca-pub-3410254230554312 para la posible publicación de anuncios. Cuando estos servicios están activos, Google y sus socios publicitarios o de medición pueden utilizar cookies, identificadores del dispositivo y tecnologías similares para procesar información como el navegador y el dispositivo, las páginas visitadas, la ubicación aproximada y las interacciones. Si se activa la publicidad, los anuncios pueden personalizarse según tu configuración, ubicación y la legislación aplicable. Estos servicios externos procesan la información conforme a sus propias políticas de privacidad; por tanto, no sería correcto afirmar que no se recopila ninguna información cuando visitas el sitio.
                 </p>
                 <ul class="text-sm sm:text-base leading-relaxed muted list-disc pl-5 space-y-2 mb-2">
-                    <li><strong>Google AdSense:</strong> Los proveedores externos, incluido Google, utilizan cookies para mostrar anuncios basados en tus visitas anteriores a nuestro sitio u otros sitios web. El uso de cookies publicitarias permite a Google y a sus socios mostrarte anuncios según tus visitas a nuestro sitio y a otros sitios de Internet.</li>
-                    <li><strong>Analytics:</strong> Google Analytics puede proporcionar informes sobre el uso del sitio, como páginas visitadas, información del navegador y del dispositivo e interacciones. Utilizamos estos informes para comprender el rendimiento y mejorar el sitio web. Los datos analíticos pueden incluir identificadores online y no deben describirse como completamente anónimos.</li>
+                    <li><strong>Google AdSense (ID de editor ca-pub-3410254230554312):</strong> Los proveedores externos, incluido Google, utilizan cookies para mostrar anuncios basados en tus visitas anteriores a nuestro sitio u otros sitios web. El uso de cookies publicitarias permite a Google y a sus socios mostrarte anuncios según tus visitas a nuestro sitio y a otros sitios de Internet.</li>
+                    <li><strong>Analytics (Google Analytics 4, ID de medición G-W8KM3G3BYL):</strong> Google Analytics puede proporcionar informes sobre el uso del sitio, como páginas visitadas, información del navegador y del dispositivo e interacciones. Utilizamos estos informes para comprender el rendimiento y mejorar el sitio web. Los datos analíticos pueden incluir identificadores online y no deben describirse como completamente anónimos.</li>
                     <li><strong>Publicidad:</strong> El sitio incluye código de Google AdSense. Si Google aprueba y activa la publicación de anuncios, Google y sus socios pueden utilizar cookies o tecnologías similares para mostrar, medir y, cuando esté permitido, personalizar anuncios.</li>
-                    <li><strong>Preferencias del sitio:</strong> MyToolX puede guardar tu preferencia de tema claro u oscuro en el almacenamiento local del navegador para recordar tu elección de visualización. Esta preferencia se guarda en tu navegador y MyToolX no la utiliza como perfil publicitario.</li>
+                    <li><strong>Almacenamiento del navegador:</strong> MyToolX utiliza el almacenamiento local de tu navegador para recordar tu preferencia de tema claro u oscuro (<code>mtx-theme</code>) y, cuando usas los juegos del navegador, para guardar localmente los mejores resultados, rachas, número de partidas y preferencias relacionadas. Las claves de almacenamiento utilizadas por el sitio son <code>mtx-theme</code>, <code>mtx-reaction-best</code>, <code>mtx-wordscramble-best</code>, <code>mtx-wordscramble-count</code>, <code>mtx-wordstorm-best-score</code>, <code>mtx-wordstorm-best-mult</code>, <code>mtx-wordstorm-best-world</code>, <code>mtx-mathsprint-best-score</code>, <code>mtx-mathsprint-best-streak</code>, <code>mtx-mathsprint-best-accuracy</code> y <code>mtx-mathsprint-duration</code>. Estos valores permanecen en tu navegador y no se envían a MyToolX como perfil publicitario.</li>
                     <li><strong>Tus opciones:</strong> Puedes gestionar la publicidad personalizada o desactivarla visitando <a href="https://adssettings.google.com" target="_blank" rel="noopener" class="text-indigo-500 font-bold hover:underline">Configuración de anuncios de Google</a> o <a href="https://www.aboutads.info" target="_blank" rel="noopener" class="text-indigo-500 font-bold hover:underline">www.aboutads.info</a>.</li>
                 </ul>
             </div>
@@ -285,6 +281,13 @@
                     Si contactas con MyToolX mediante el <a href="/es/contact.html" class="text-indigo-500 font-bold hover:underline">formulario de contacto</a>, el nombre, correo electrónico, asunto y mensaje que envíes se transmiten a Web3Forms para recibir tu consulta. Los comentarios y reseñas de la comunidad se envían mediante un endpoint independiente de Google Apps Script. Estos proveedores procesan la información necesaria para ofrecer cada función conforme a sus propias condiciones y prácticas de privacidad. Si tienes preguntas sobre esta política o el tratamiento de tus datos, contáctanos mediante el formulario.
                 </p>
             </div>
+
+<div class="border-t pt-6" style="border-color: var(--card-border);">
+    <h2 class="text-lg font-bold mb-2" style="color: var(--text);">8. Enlaces de recomendación de terceros (Micro1 Remote Jobs)</h2>
+    <p class="text-sm sm:text-base leading-relaxed muted">
+        MyToolX puede mostrar en la navegación del sitio un enlace patrocinado o de recomendación al servicio Remote Jobs de Micro1. Micro1 es un socio de recomendación independiente de terceros y no es propiedad de MyToolX ni está operado por MyToolX. El enlace de recomendación incluye parámetros de recomendación y de campaña que identifican a MyToolX como referente. Si decides seguir el enlace, Micro1 puede recibir información de atribución de la recomendación e información sobre tu visita conforme a su propia política de privacidad, y MyToolX puede recibir un beneficio o comisión por recomendación supeditado a los términos del programa de referidos de Micro1. MyToolX no opera, controla ni garantiza las ofertas de empleo, cuentas, decisiones de contratación ni servicios de Micro1. Cualquier información que proporciones a Micro1 y cualquier solicitud o relación laboral se establece entre tú y Micro1 o el empleador correspondiente, y se rige por los términos y la política de privacidad propios de Micro1. El enlace de recomendación de MyToolX es un enlace saliente estándar; este sitio web no integra las ofertas de empleo de Micro1 ni tramita solicitudes de empleo de Micro1.
+    </p>
+</div>
 
         </div>
 
@@ -336,11 +339,6 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                     <h3>Herramientas populares</h3>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <a href="/es/typing-test.html">Prueba de velocidad de escritura</a>
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="/es/premium.html" class="link-premium-gold" aria-label="Visitar la tienda prémium">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
                         <a href="/es/prompt-studio.html">Estudio de prompts de IA</a>
                         <a href="/es/image-compressor.html">Compresor de imágenes</a>
                         <a href="/es/text-suite.html">Herramientas de texto y palabras</a>
