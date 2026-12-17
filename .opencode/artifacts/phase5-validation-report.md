@@ -101,3 +101,24 @@ The recovery path was exercised at the start of the phase (restoring the two cor
 ## 9. Limitations
 
 Static audits catch structural mistakes, not editorial ones. A page can pass every check in this report and still be unclear, awkwardly translated or factually wrong in a sentence no script reads. The four content batches were written against source code, which reduces the factual risk, but no human has read them on a rendered page.
+
+## 10. 2026-12-17 owner-approved implementation validation
+
+- **Branch:** `phase5-multilingual-content-seo-2026-12`
+- **Baseline:** `cf6981eb7cfd171dfb85d640e90588106c43d937`
+- **Implementation commit:** `3259d99d2666ebff4e432e2db82ec6028cb790ba`
+- **Status:** Static tests passed; awaiting owner approval. No browser, live or deployment checks were performed.
+
+| Check | Command | Result |
+|---|---|---|
+| Sitemap XML well-formedness | `python -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')"` | `sitemap.xml` well-formed |
+| Multilingual static validation | `node scripts/validate-multilingual.js` | PASSED: 159 URLs (53/53/53), 24 blog articles, 53 identifier triplets, 240 JSON-LD blocks in sitemap pages, 1,761 schema types, 0 short titles/descriptions |
+| SEO metadata audit | `node scripts/audit-seo-metadata.js` | PASSED: 159 pages, 53/53/53, 0 duplicate title/description groups, 0 errors, 4 unchanged long-title editorial warnings |
+| Internal link audit | `node scripts/audit-internal-links.js` | PASSED: 159 sitemap pages, 6,842 links, 0 cross-language errors, 0 textless links, 0 orphan URLs, 0 warnings |
+| FAQ parity audit | `node scripts/audit-faq-parity.js` | PASSED: 159 sitemap pages, 53 triplets, 69 pages with FAQ schema, 23 localized FAQ triplets, 0 errors |
+| Custom implementation verifier | `node .opencode/tmp/verify-phase5.cjs` | `ok: true`, errors `[]`: exclusions/noindex, legal disclosures, grammar cleanup, password script/table equality, blog ItemList 23, 666 inline scripts parsed, UTF-8 clean, no new duplicate IDs/meta, analytics tag page sets unchanged (GA4 170 / AdSense 165) |
+| XML/JSON-LD/HTML structure verifier | `python .opencode/tmp/verify-phase5.py` | `ok: true`, errors `[]`: 159 unique sitemap URLs, 159/159 sitemap-page hreflang match, 258 valid JSON-LD blocks / 0 duplicate keys, 0 duplicate HTML IDs across 174 pages, 0 new tag imbalances, 0 lxml parse errors |
+
+Before-edit baseline for comparison: the same repository scripts passed at 168 sitemap URLs (56/56/56); `scripts/validate-multilingual.js`, `scripts/audit-seo-metadata.js`, `scripts/audit-live-indexability.js`, `tests/full-site-browser-audit.spec.cjs` and the workflow step label were updated to 159/53. `scripts/audit-live-indexability.js` was **not run** because it targets production. `tests/browser-smoke.spec.cjs` was not changed (56 files per language remain on disk).
+
+**Not performed / exclusions:** browser and Playwright smoke/full-site audits (no `package.json`/`node_modules`; dependency installation requires owner approval), rendered layout/responsive/keyboard/console/app-interaction checks, native Spanish/French human proofreading, AdSense dashboard/CMP verification (source contains GA4/AdSense tags but no CMP framework or `adsbygoogle.push`), external verification of Google Drive/Thank You delivery dependencies, W3C HTML validator, Google Rich Results Test, Lighthouse/axe, live crawl, Search Console access and any production/deployment verification.

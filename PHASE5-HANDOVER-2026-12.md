@@ -1,6 +1,7 @@
 # Phase 5 handover - Multilingual content and SEO
 
 **Date:** 2026-12-16
+**Updated:** 2026-12-17
 **Phase:** 5 (multilingual keyword research, intent review, content quality, localisation, on-page SEO, internal linking, policy consistency, validation, documentation)
 **Status:** Implemented, tests passed on static checks, **awaiting owner approval**. Nothing merged, nothing deployed, nothing verified live.
 **Branch:** `phase5-multilingual-content-seo-2026-12`
@@ -167,3 +168,66 @@ The remaining nine cover the Spanish `¿`, decimal and percent conventions, the 
 ## 15. Status statement
 
 Implemented. Static tests passed. Protected regions preserved. Nothing merged, deployed, pushed or verified live. The Spanish and French additions have not been read by a native speaker, and no browser or responsive check was performed. Owner approval is required before this branch goes anywhere near production.
+
+## 16. 2026-12-17 owner-approved implementation batch
+
+**Status:** Implemented locally; static tests passed; **awaiting owner approval**. Nothing pushed, merged, deployed or verified live.
+**Branch:** `phase5-multilingual-content-seo-2026-12`
+**Baseline before batch:** `cf6981eb7cfd171dfb85d640e90588106c43d937`
+**Implementation commit:** `3259d99d2666ebff4e432e2db82ec6028cb790ba` (179 tracked files)
+**Documentation commit:** the local commit immediately following `3259d99d` on this branch (this section, change log and validation report update).
+**Worktree:** `.opencode/worktrees/phase5`
+
+### 16.1 What changed
+
+- **Sitemap / indexing:** `sitemap.xml` reduced from 168 to **159 URLs (53 EN / 53 ES / 53 FR)** by removing the 9 hidden URLs (`premium`, `giveaway`, `blog-premium-bundles` in EN/ES/FR). Those 9 preserved files now carry `noindex, follow` (changed from `index, follow`). The 5 Thank You pages remain `noindex, nofollow` and absent from the sitemap. `robots.txt` remains allow-all with the sitemap line; no redirects were invented; hidden pages remain accessible directly but non-indexable. Canonical/hreflang alternates validated on all 159 sitemap pages; `lastmod` values remain valid (2026-11-08 to 2026-12-11).
+- **Public promo/internal link cleanup:** removed the shared footer Premium link wrapper from 170 HTML files; removed the festive giveaway ribbon/countdown JS and Premium Store teaser from the 3 home pages; removed the seasonal campaign section from the 3 About pages; removed the Premium questions FAQ item from the 3 Contact pages; removed the Premium quick link from the 3 Community pages; removed the Premium guide card from the 3 Blog index pages and adjusted their JSON-LD ItemList from 24 to 23 items (positions 1-23); removed the Premium read-next card from the 3 Love Calculator blog pages. Hidden/Thank You files and assets were preserved except for robots-meta changes on hidden pages and the shared footer removal; hidden pages' own content and scripts are intact. Home CSS definitions and feedback-modal Premium `<optgroup>` metadata were preserved because they are not navigation links.
+- **Referral, privacy and terms (EN/ES/FR):** removed the Micro1 `dns-prefetch` and header Remote Jobs CTA from About, Contact, Privacy and Terms in all three languages (12 files) per the approved follow-up package; referral CTA remains on 144 of 159 sitemap pages (15 sitemap pages without it: those 12 plus 3 Community pages). All six Privacy/Terms pages now disclose that Micro1 is an independent third-party referral partner, not owned or operated by MyToolX, with referral/campaign parameters, possible referral benefit/commission, and Micro1's own terms/privacy for listings, applications and employment. Privacy section 1 names LanguageTool and optional Pollinations AI (`text.pollinations.ai`) with fallback; section 3 names the Google Apps Script campaign endpoint and restricted admin-only Google Drive screenshot storage with submitted fields/base64; section 5 names GA4 `G-W8KM3G3BYL`, AdSense `ca-pub-3410254230554312` and all 11 implemented localStorage keys; section 8 of Privacy and section 9 of Terms contain the referral disclosure. No unsupported merchant/payment/refund commitments were invented.
+- **Grammar Checker:** removed the visible five-minute AI cooldown wording and dead code (`AI_ENABLED`, `AI_COOLDOWN_MS`, `aiDownUntil`, `currentEnglish`, `aiAllowed`) in EN/ES/FR; working AI -> LanguageTool fallback, 300-word cap, local dictionary, LanguageTool default request, optional Pollinations request and timeouts remain. Named Pollinations AI (`text.pollinations.ai`) in the visible privacy card, visible FAQ, matching FAQPage JSON-LD answer and footer description; translated leftover English status/display strings in ES/FR.
+- **Password Generator:** clarified in EN/ES/FR that the 88-character table is a theoretical maximum search space and that guaranteed-group output has slightly lower actual possible outputs/entropy. Table numbers and generator scripts are identical to baseline.
+- **Structured data/technical:** JSON-LD parsed cleanly across all 174 HTML files (258 blocks, 168 pages, 0 duplicate keys); duplicate HTML IDs 0; duplicate metadata/canonical 0; sitemap/page hreflang sets match; 4 pre-existing long-title editorial warnings unchanged. 666 inline scripts parsed without syntax errors on changed pages.
+- **Validators/tests:** updated hardcoded sitemap expectations to 159/53 in `scripts/validate-multilingual.js`, `scripts/audit-seo-metadata.js`, `scripts/audit-live-indexability.js`, `tests/full-site-browser-audit.spec.cjs` and the step label in `.github/workflows/free-playwright-browser-qa.yml`. Kept `tests/browser-smoke.spec.cjs` Spanish file inventory at 56 because all 56 files per language remain on disk (53 public + 3 hidden).
+
+A complete per-file manifest with every modified path and reason is in `.opencode/artifacts/phase5-change-log.md` under "2026-12-17 - Owner-approved implementation batch". Prior sections of this handover and prior decisions remain unchanged as history; D1 (Micro1 referral disclosure) is implemented by this batch, while D2 (AdSense dashboard CMP verification) remains open.
+
+### 16.2 Validation performed
+
+| Check | Result |
+|---|---|
+| `node scripts/validate-multilingual.js` | PASSED: 159 URLs (53/53/53), 24 blog articles, 53 identifier triplets, 240 JSON-LD blocks in sitemap pages, 1,761 schema types |
+| `node scripts/audit-seo-metadata.js` | PASSED: 159 pages, 0 errors, 0 duplicate titles/descriptions, 4 existing editorial warnings |
+| `node scripts/audit-internal-links.js` | PASSED: 159 sitemap pages, 6,842 links, 0 cross-language errors, 0 textless links, 0 orphan URLs, 0 warnings |
+| `node scripts/audit-faq-parity.js` | PASSED: 159 sitemap pages, 53 triplets, 69 FAQ-schema pages, 0 errors |
+| Python XML parse | `sitemap.xml` well-formed |
+| `.opencode/tmp/verify-phase5.cjs` | `ok: true`: sitemap 159 unique/53 each, hidden/Thank You exclusions, 0 public hidden-page links, 0 footer premium links, legal tokens/sections, grammar dead-code removal, password scripts/tables unchanged, blog ItemList 23, 666 inline scripts parsed, UTF-8 clean, 0 new duplicate IDs/meta, GA4 170 / AdSense 165 tag page sets unchanged |
+| `.opencode/tmp/verify-phase5.py` | `ok: true`: XML/alternates parity, 258 valid JSON-LD blocks with 0 duplicate keys, tag balance 0 new imbalances on 173 changed HTML, 0 duplicate IDs across 174 HTML, lxml parse 0 errors |
+
+### 16.3 Not tested / remaining risks
+
+- **Browser/Playwright smoke tests not run:** repository has no `package.json` or `node_modules`; installing dependencies requires owner approval. No rendered layout/responsive, keyboard/accessibility, console-error, modal interaction or full-site browser audit was executed; workflow changes were not executed.
+- **AdSense readiness:** source verification only — GA4 `G-W8KM3G3BYL` on 170 HTML pages and AdSense `ca-pub-3410254230554312` on 165 pages; no `adsbygoogle.push` or CMP/consent framework found in source. Account approval, ad serving and dashboard CMP activation (including EEA/UK/Swiss requirements) are not verified and remain owner-side checks. No CMP or ad integration was added.
+- **Thank You dependencies:** Google Drive delivery links and possible checkout/tool references cannot be verified externally from source; files were preserved with `noindex, nofollow`, kept out of the sitemap and unlinked from indexable pages. No Thank You page was deleted or redirected.
+- **Native-language review:** ES/FR wording is AI-assisted proofreading only; no native human review performed.
+- **Live checks:** no production testing, live crawl, Search Console, Rich Results, W3C validator, Lighthouse/axe or deployment verification was performed; `audit-live-indexability.js` was updated to expect 159 but not run.
+- Four pre-existing long-title editorial warnings remain unchanged pending Search Console evidence.
+
+### 16.4 Backup and rollback
+
+Pre-edit backup directory (created before edits; not overwritten):
+
+```text
+recovery/phase5-owner-approved-implementation-2026-12-16/
+  originals/ (223 files)
+  manifest.json, manifest.sha256
+  original-commit.txt (cf6981e...)
+  pre-existing-status.txt, pre-existing-uncommitted.patch
+  pre-edit-originals.zip (15,705,582 bytes; SHA-256 A9BA5B45E345095B9A2B20D50C64383E492A5693DD645D700279A1D3A1621362)
+```
+
+Post-edit artifacts added under the same directory without overwriting pre-edit files: `post-edit-changes.patch`, `modified-files-sha256.txt`, `post-edit-status.txt`, `rollback-instructions.md`.
+
+Rollback:
+- Revert the implementation and documentation commits with `git revert --no-edit 3259d99d2666ebff4e432e2db82ec6028cb790ba <docs-commit>` once the docs commit SHA is known; or restore all tracked files to baseline `cf6981eb7cfd171dfb85d640e90588106c43d937`.
+- Per-file restore commands and the complete modified-file checksum list are in `rollback-instructions.md` and `modified-files-sha256.txt`; HTML/scripts/sitemap/test/workflow originals are also in `originals/`, while `.opencode/artifacts/` documentation originals are recoverable from baseline git (`.opencode` was excluded from `originals/`).
+
+No merge, push, deployment, DNS, hosting, analytics, Search Console, credential or production action occurred. Owner approval is required before merging or deploying this branch.

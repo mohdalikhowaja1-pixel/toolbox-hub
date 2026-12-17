@@ -217,3 +217,427 @@ This section was added in the commit after `2bcf67e`; `git log --oneline -1` sho
 - No commit touches `main`, `safe-maintenance-audit`, `phase4-deepseek-content-seo-2026-12` or any backup ref.
 - `git diff --check` reports CR artefacts only (374 added lines end with CR because the repository blobs store CRLF); 0 real whitespace defects.
 - No credentials, tokens or personal data were added to any file.
+
+---
+
+# 2026-12-17 - Owner-approved implementation batch
+
+**Status:** Implemented locally; static tests passed; awaiting owner approval. Nothing pushed, merged, deployed or verified live.
+**Branch:** `phase5-multilingual-content-seo-2026-12`
+**Baseline:** `cf6981eb7cfd171dfb85d640e90588106c43d937`
+**Implementation commit:** `3259d99d2666ebff4e432e2db82ec6028cb790ba` (179 tracked files: 173 HTML, `sitemap.xml`, 3 validation scripts, 1 browser-audit test, 1 workflow file)
+**Documentation commit:** the local commit immediately following `3259d99d` on this branch adds this change log section, `PHASE5-HANDOVER-2026-12.md` section 16 and `phase5-validation-report.md` section 10.
+**Pre-edit backup:** `recovery/phase5-owner-approved-implementation-2026-12-16/` (223 originals, verified manifest and SHA-256, pre-existing status/patch, `pre-edit-originals.zip`; do not overwrite)
+
+## Objective and scope
+
+Owner-approved Phase 5 final implementation and SEO cleanup, limited to the existing Phase 5 worktree and branch:
+
+- hide preserved Premium, Giveaway and hidden premium-guide pages from organic search without deleting them or inventing redirects;
+- keep Thank You pages out of the sitemap and `noindex, nofollow` while preserving them because Drive delivery dependencies could not be verified externally;
+- remove unnecessary public promotional/internal links to hidden pages while preserving preserved pages' own content and application logic;
+- complete EN/ES/FR privacy/terms disclosures for referrals, external services, campaign submissions, analytics/advertising IDs and browser storage;
+- align the grammar checker's visible claims and dead code with its actual JavaScript, and clarify the password generator's entropy wording;
+- update only sitemap-count expectations in existing validators/tests and related documentation.
+
+No production files, hosting configuration, DNS, analytics settings, Search Console settings, secrets, `robots.txt`, `ads.txt`, CSS, JS modules, assets, extension files, `main`, `safe-maintenance-audit` or other branches were changed.
+
+## Every modified file and reason
+
+### Hidden preserved pages - 9 files
+
+Removed from `sitemap.xml`; `meta robots` changed from `index, follow` to `noindex, follow`; shared footer Premium link removed. All original page content, assets, internal navigation and logic preserved; pages remain reachable by direct URL and are not blocked in `robots.txt`.
+
+```text
+blog-premium-bundles.html
+es/blog-premium-bundles.html
+es/giveaway.html
+es/premium.html
+fr/blog-premium-bundles.html
+fr/giveaway.html
+fr/premium.html
+giveaway.html
+premium.html
+```
+
+### Thank You pages - 5 files
+
+Kept their existing `noindex, nofollow`; verified absent from the sitemap; shared footer Premium link removed. Files preserved in full because Google Drive delivery links and possible checkout/tool dependencies cannot be verified from source alone. No redirects invented.
+
+```text
+thank-budget.html
+thank-you-ai.html
+thank-you-contract.html
+thank-you-cv.html
+thank-you-excel.html
+```
+
+### Home pages - 3 files
+
+Removed the festive giveaway ribbon banner, its countdown JavaScript and the Premium Store teaser section; removed the shared footer Premium link. Preserved the existing home-page CSS declarations and feedback-modal Premium `<optgroup>`/`<option>` metadata because they are not navigation links. Remaining page scripts parsed successfully.
+
+```text
+es/index.html
+fr/index.html
+index.html
+```
+
+### About pages - 3 files
+
+Removed the Seasonal Campaigns section that linked to `giveaway.html`; removed the Micro1 `dns-prefetch` line and header Remote Jobs CTA anchor (per the approved follow-up package); removed the shared footer Premium link.
+
+```text
+about.html
+es/about.html
+fr/about.html
+```
+
+### Contact pages - 3 files
+
+Removed the Premium questions list item that linked to the Premium page; removed the Micro1 `dns-prefetch` line and header Remote Jobs CTA anchor; removed the shared footer Premium link.
+
+```text
+contact.html
+es/contact.html
+fr/contact.html
+```
+
+### Privacy pages - 3 files
+
+Removed the Micro1 `dns-prefetch` line and header Remote Jobs CTA anchor; removed the shared footer Premium link. Updated section 1 to name LanguageTool and optional Pollinations AI (`text.pollinations.ai`) with fallback wording; section 3 to name the Google Apps Script campaign endpoint, the restricted admin-only Google Drive screenshot storage and submitted fields/base64 content; section 5 to name GA4 `G-W8KM3G3BYL` and AdSense `ca-pub-3410254230554312` and all 11 implemented `localStorage` keys; added section 8 as the Micro1 independent third-party referral disclosure. Fixed list markup so AdSense, Analytics and browser-storage entries are explicit `<li>` items.
+
+```text
+es/privacy.html
+fr/privacy.html
+privacy.html
+```
+
+### Terms pages - 3 files
+
+Removed the Micro1 `dns-prefetch` line and header Remote Jobs CTA anchor; removed the shared footer Premium link; added section 9 as the Micro1 independent third-party referral disclosure. Existing sections 1-8 (including payment, delivery, refund, IP and QR-extension terms) preserved.
+
+```text
+es/terms.html
+fr/terms.html
+terms.html
+```
+
+### Community pages - 3 files
+
+Removed the Premium quick link. These 3 pages did not contain the shared footer Premium widget in the baseline; their other content and logic are unchanged.
+
+```text
+community.html
+es/community.html
+fr/community.html
+```
+
+### Blog index pages - 3 files
+
+Removed the Premium guide card that linked to `blog-premium-bundles.html`; removed the shared footer Premium link; reduced JSON-LD `ItemList` from 24 to 23 entries, removed the hidden guide entry and renumbered positions to 1-23.
+
+```text
+blog.html
+es/blog.html
+fr/blog.html
+```
+
+### Love-calculator blog pages - 3 files
+
+Removed the Premium read-next card only, plus the shared footer Premium link.
+
+```text
+blog-love-calculator.html
+es/blog-love-calculator.html
+fr/blog-love-calculator.html
+```
+
+### Grammar Checker pages - 3 files
+
+Removed the visible five-minute AI cooldown promise and the dead cooldown state (`AI_ENABLED`, `AI_COOLDOWN_MS`, `aiDownUntil`, `currentEnglish`, `aiAllowed`) in all three languages; the working AI -> LanguageTool fallback remains as implemented. Named Pollinations AI (`text.pollinations.ai`) in the visible privacy card, visible FAQ, matching FAQPage JSON-LD answer and footer description. Translated leftover English status/display strings in ES/FR. Removed the shared footer Premium link.
+
+```text
+es/grammar-checker.html
+fr/grammar-checker.html
+grammar-checker.html
+```
+
+### Password Generator pages - 3 files
+
+Updated only the entropy heading, explanatory paragraph and footnote to label the 88-character independent-selection calculation as a theoretical maximum and state that guaranteed-group output has lower actual entropy. Table values and inline generator algorithm are identical to baseline. Removed the shared footer Premium link.
+
+```text
+es/password-generator.html
+fr/password-generator.html
+password-generator.html
+```
+
+### Shared footer Premium link only - 129 files
+
+Removed only the `<div class="flex items-start mt-0.5">...</div>` Premium footer link wrapper (and adjacent Premium comments where present from the footer markup). No page content, IDs, handlers, scripts, metadata or other navigation changed. These files were modified through the same exact-match UTF-8 script as the 170 footer-bearing HTML files; the 3 community pages lacked this widget and are listed above.
+
+```text
+ai-bio-generator.html
+article-outline.html
+base64-tool.html
+blog-ai-prompts.html
+blog-base64.html
+blog-color-tools.html
+blog-content-outline.html
+blog-cv-guide.html
+blog-freelance-finance.html
+blog-grammar-guide.html
+blog-image-compression.html
+blog-json-tools.html
+blog-linkedin-bio.html
+blog-loan-emi.html
+blog-math-sprint.html
+blog-password-security.html
+blog-qr-codes.html
+blog-reaction-time.html
+blog-sip-investing.html
+blog-text-suite.html
+blog-text-summarizer.html
+blog-typing-speed.html
+blog-unit-conversion.html
+blog-word-scramble.html
+blog-wordstorm.html
+color-converter.html
+cv-maker.html
+es/ai-bio-generator.html
+es/article-outline.html
+es/base64-tool.html
+es/blog-ai-prompts.html
+es/blog-base64.html
+es/blog-color-tools.html
+es/blog-content-outline.html
+es/blog-cv-guide.html
+es/blog-freelance-finance.html
+es/blog-grammar-guide.html
+es/blog-image-compression.html
+es/blog-json-tools.html
+es/blog-linkedin-bio.html
+es/blog-loan-emi.html
+es/blog-math-sprint.html
+es/blog-password-security.html
+es/blog-qr-codes.html
+es/blog-reaction-time.html
+es/blog-sip-investing.html
+es/blog-text-suite.html
+es/blog-text-summarizer.html
+es/blog-typing-speed.html
+es/blog-unit-conversion.html
+es/blog-word-scramble.html
+es/blog-wordstorm.html
+es/color-converter.html
+es/cv-maker.html
+es/fee-calculator.html
+es/image-compressor.html
+es/json-formatter.html
+es/loan-emi.html
+es/love-calculator.html
+es/math-sprint.html
+es/prompt-studio.html
+es/qr-code-generator.html
+es/reaction-time-test.html
+es/sip-calculator.html
+es/text-suite.html
+es/text-summarizer.html
+es/typing-test.html
+es/unit-converter.html
+es/word-scramble.html
+es/wordstorm.html
+fee-calculator.html
+fr/ai-bio-generator.html
+fr/article-outline.html
+fr/base64-tool.html
+fr/blog-ai-prompts.html
+fr/blog-base64.html
+fr/blog-color-tools.html
+fr/blog-content-outline.html
+fr/blog-cv-guide.html
+fr/blog-freelance-finance.html
+fr/blog-grammar-guide.html
+fr/blog-image-compression.html
+fr/blog-json-tools.html
+fr/blog-linkedin-bio.html
+fr/blog-loan-emi.html
+fr/blog-math-sprint.html
+fr/blog-password-security.html
+fr/blog-qr-codes.html
+fr/blog-reaction-time.html
+fr/blog-sip-investing.html
+fr/blog-text-suite.html
+fr/blog-text-summarizer.html
+fr/blog-typing-speed.html
+fr/blog-unit-conversion.html
+fr/blog-word-scramble.html
+fr/blog-wordstorm.html
+fr/color-converter.html
+fr/cv-maker.html
+fr/fee-calculator.html
+fr/image-compressor.html
+fr/json-formatter.html
+fr/loan-emi.html
+fr/love-calculator.html
+fr/math-sprint.html
+fr/prompt-studio.html
+fr/qr-code-generator.html
+fr/reaction-time-test.html
+fr/sip-calculator.html
+fr/text-suite.html
+fr/text-summarizer.html
+fr/typing-test.html
+fr/unit-converter.html
+fr/word-scramble.html
+fr/wordstorm.html
+image-compressor.html
+json-formatter.html
+loan-emi.html
+love-calculator.html
+math-sprint.html
+prompt-studio.html
+qr-code-generator.html
+reaction-time-test.html
+sip-calculator.html
+text-suite.html
+text-summarizer.html
+typing-test.html
+unit-converter.html
+word-scramble.html
+wordstorm.html
+```
+
+### Non-HTML implementation files - 6 files
+
+| File | Change and reason |
+|---|---|
+| `sitemap.xml` | Removed the 9 hidden `<url>` blocks (Premium, Giveaway, `blog-premium-bundles` in EN/ES/FR) -> 159 URLs (53 EN / 53 ES / 53 FR), all unique; `lastmod` values remain valid (2026-11-08 to 2026-12-11); namespaces, `xhtml:link` alternates, `changefreq` and `priority` preserved. |
+| `scripts/validate-multilingual.js` | Updated expected sitemap counts from 168/56 to 159/53 and matching messages/comments. Expected-page inventory is derived from the sitemap head list, so removing 9 URLs correctly narrows inventory to 53 triplets; blog-article count remains 24 files on disk. |
+| `scripts/audit-seo-metadata.js` | Updated expected page counts from 168/56 to 159/53. |
+| `scripts/audit-live-indexability.js` | Updated live sitemap expected count from 168 to 159. NOT run: it targets production and nothing was deployed. |
+| `tests/full-site-browser-audit.spec.cjs` | Updated test title and sitemap expectations from 168/56 to 159/53. NOT run: no Playwright dependencies in repository. |
+| `.github/workflows/free-playwright-browser-qa.yml` | Updated static-validation step label from "Run 168-page..." to "Run 159-page..."; no other workflow behavior changed. |
+
+`tests/browser-smoke.spec.cjs` was **not** changed: its Spanish HTML inventory assertion (`56`) counts files on disk, and all Spanish files remain present (53 indexable + 3 hidden preserved pages = 56). `robots.txt`, `ads.txt`, `google029c471afb34e549.html`, CSS, JS modules, assets and extension files are unchanged.
+
+### Documentation files updated in the following commit - 3 files
+
+| File | Change |
+|---|---|
+| `PHASE5-HANDOVER-2026-12.md` | Added dated update note and section 16 with implementation scope, tests, backup, rollback, limitations and AdSense status; prior sections preserved. |
+| `.opencode/artifacts/phase5-change-log.md` | Appended this 2026-12-17 batch record, full per-file manifest, validation results, backup and rollback details; prior batches preserved. |
+| `.opencode/artifacts/phase5-validation-report.md` | Appended section 10 with the post-implementation static validation results and explicit untested items; prior report preserved. |
+
+## SEO, sitemap and exclusion results
+
+| Item | Before | After |
+|---|---:|---:|
+| XML sitemap URLs | 168 (56 EN / 56 ES / 56 FR) | **159 (53 EN / 53 ES / 53 FR)** |
+| Sitemap page entries with canonical matching loc | 168/168 | 159/159 |
+| Hidden pages removed from sitemap | 0/9 | 9/9 removed |
+| Hidden pages robots | `index, follow` | `noindex, follow` (9 pages, files preserved) |
+| Thank You pages robots | `noindex, nofollow` | unchanged `noindex, nofollow` (5 pages, files preserved, absent from sitemap) |
+| Public indexable-page links to hidden pages | Present (footer, home cards/banner, about/contact/community/blog/love) | **0** |
+| `robots.txt` | allow-all + sitemap line | unchanged (`User-agent: *`, `Allow: /`, sitemap line; no Disallow for noindex pages) |
+| JSON-LD blocks (all 174 HTML) | 258 valid | 258 valid, 0 duplicate keys, 168 pages with JSON-LD |
+| Duplicate HTML IDs across all 174 HTML | 0 | 0 |
+| Duplicate sitemap-page titles/descriptions | 0 groups | 0 groups |
+| Canonical/hreflang | 168/168 consistent | 159/159 sitemap/page hreflang sets match (en/es/fr/x-default) |
+| Internal links (sitemap pages) | 7,430 (168 pages, baseline record) | 6,842 across 159 sitemap pages; 0 broken/cross-language/orphan/textless |
+| FAQ parity | 56 triplets | 53 triplets, 0 errors |
+
+Excluded URLs (removed from sitemap, preserved on disk, `noindex, follow`):
+
+```text
+https://mytoolx.org/premium.html
+https://mytoolx.org/es/premium.html
+https://mytoolx.org/fr/premium.html
+https://mytoolx.org/giveaway.html
+https://mytoolx.org/es/giveaway.html
+https://mytoolx.org/fr/giveaway.html
+https://mytoolx.org/blog-premium-bundles.html
+https://mytoolx.org/es/blog-premium-bundles.html
+https://mytoolx.org/fr/blog-premium-bundles.html
+```
+
+Thank You pages (preserved, `noindex, nofollow`, not in sitemap):
+`thank-budget.html`, `thank-you-ai.html`, `thank-you-contract.html`, `thank-you-cv.html`, `thank-you-excel.html`.
+
+The 9 hidden pages were not redirected: no redirect rules were invented, and `robots.txt` remains allow-all so the preserved pages can still be reached directly while carrying `noindex, follow`.
+
+## Referral, privacy and terms changes
+
+- **Micro1 relationship:** all six Privacy/Terms pages state that Micro1 is an independent third-party referral partner, not a MyToolX-owned or operated employment service; that the outbound link includes referral/campaign parameters; that MyToolX may receive a referral benefit or commission subject to Micro1 terms; and that listings, applications, accounts, hiring and employment relationships are between the visitor and Micro1/relevant employer under Micro1's own terms/privacy policy.
+- **Referral link footprint:** removed from the 12 About/Contact/Privacy/Terms pages (EN/ES/FR) including DNS-prefetch; remains on 144 of 159 sitemap pages (the 15 sitemap pages without it are the 12 rebranded legal/about/contact pages and 3 Community pages). Preserved hidden/Thank You pages retain their existing markup except shared footer removal as recorded above.
+- **Privacy section 1:** explicitly states many tools are local but not all; Grammar & Spelling Checker sends text to LanguageTool (`api.languagetool.org`); optional AI rewrite sends to Pollinations AI (`text.pollinations.ai`) and falls back to LanguageTool on failure/timeout; community, campaign, contact, analytics and advertising transmissions are disclosed.
+- **Privacy section 3:** names the Google Apps Script campaign endpoint and restricted admin-only Google Drive screenshot storage, the submitted field types and base64 screenshot content, retention wording and manual cleanup already present.
+- **Privacy section 5:** names GA4 measurement ID `G-W8KM3G3BYL`, AdSense publisher ID `ca-pub-3410254230554312`, contextual advertising activation wording, and all 11 implemented localStorage keys: `mtx-theme`, `mtx-reaction-best`, `mtx-wordscramble-best`, `mtx-wordscramble-count`, `mtx-wordstorm-best-score`, `mtx-wordstorm-best-mult`, `mtx-wordstorm-best-world`, `mtx-mathsprint-best-score`, `mtx-mathsprint-best-streak`, `mtx-mathsprint-best-accuracy`, `mtx-mathsprint-duration`.
+- **No invented commitments:** existing refund/payment/delivery/merchant wording and privacy rights wording were preserved; no new merchant, payment, refund or consent framework was added.
+
+## Grammar Checker and Password Generator verification notes
+
+- Grammar inline JavaScript parses in all 3 languages (4 inline scripts per page; full-site changed-page parse across 666 inline scripts passed). No cooldown wording or dead cooldown variables remain. 300-word cap, 11-term local dictionary, LanguageTool default request, optional Pollinations request, 10s/8s timeouts, AI-to-LanguageTool fallback and dictionary fallback remain in code.
+- Pollinations AI (`text.pollinations.ai`) appears in 4 places per grammar page (JSON-LD FAQ, visible privacy card, visible FAQ, footer description), matching the surrounding visible copy and schema answer where present.
+- Password generator scripts and entropy table rows are byte-identical to baseline for all three languages; only the three explanatory text blocks changed.
+
+## Documentation, tests and artifacts
+
+- Added no new site files or assets. `google029c471afb34e549.html` verification file remains unchanged and is not listed in the changed manifest.
+- Custom verification scripts were run from `.opencode/tmp/` (untracked scratch, not committed): `verify-phase5.cjs`, `verify-phase5.py`, `make-docs-data.cjs`, edit and docs-assembly scripts.
+- Documentation updates were made in the following local commit on this branch; no docs or scratch files were included in the implementation commit.
+
+## Validation results (post-implementation)
+
+| Command | Result |
+|---|---|
+| `node scripts/validate-multilingual.js` | PASSED: 159 URLs (53/53/53), 24 blog articles per language, 53 identifier triplets, 240 JSON-LD blocks in sitemap pages, 1,761 schema types, 0 short titles, 0 short descriptions |
+| `node scripts/audit-seo-metadata.js` | MYTOOLX_SEO_METADATA_AUDIT_PASSED: 159 pages, 53/53/53, 0 duplicate title groups, 0 duplicate description groups, 0 errors; 4 pre-existing long-title editorial warnings unchanged (`blog-love-calculator`, `blog-math-sprint`, `blog-wordstorm`, `fr/blog-word-scramble`) |
+| `node scripts/audit-internal-links.js` | MYTOOLX_INTERNAL_LINK_AUDIT_PASSED: 159 sitemap pages, 6,842 internal links, 0 cross-language errors, 0 textless links, 0 orphan URLs, 0 warnings |
+| `node scripts/audit-faq-parity.js` | MYTOOLX_FAQ_AUDIT_PASSED: 159 sitemap pages, 53 triplets, 69 pages with FAQ schema, 23 localized FAQ triplets, 0 errors |
+| `python -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')"` | sitemap.xml well-formed (run after edits and again via Python verification script) |
+| `node .opencode/tmp/verify-phase5.cjs` | `ok: true`, errors `[]`: 159 sitemap URLs unique/53 each, 9 excluded hidden + 5 thank pages excluded, hidden robots `noindex, follow`, Thank You `noindex, nofollow`, 0 public hidden-page references, 0 `link-premium-gold` remaining, Micro1 removal exactly 12 pages (167 -> 155), legal tokens/sections EN/ES/FR present, grammar dead code/wording absent, password scripts/tables unchanged, blog ItemList 23 positions 1-23, 666 inline scripts parsed, 0 invalid UTF-8, 0 mojibake, 0 duplicate IDs/new metadata duplicates, 159/53 constants present in validators, analytics tag page sets unchanged (GA4 170 pages, AdSense 165 pages) |
+| `python .opencode/tmp/verify-phase5.py` | `ok: true`, errors `[]`: XML sitemap 159 `<url>`/unique locs, 0 missing lastmod, 0 hreflang alternate defects, every sitemap `xhtml:link` set matches page `<link rel=alternate>` set; all 174 HTML JSON-LD blocks valid with 0 duplicate keys (258 blocks, 168 pages, 23 types); tag counts balanced across 173 changed HTML with 0 new imbalances; 0 duplicate HTML IDs across 174 pages; lxml parse 0 errors |
+| `git diff --stat` / `git status` | 179 tracked files in implementation commit; only untracked `.opencode/`, `recovery/` scratch/backups remain outside commits |
+
+## Remaining issues and checks not performed
+
+1. **Browser/Playwright smoke tests not run.** Repository has no `package.json`/`node_modules`; installing dependencies requires owner approval. Not verified: rendered layout/responsive behavior, keyboard/accessibility, console errors, actual click interactions for changed pages, full browser audit spec (expectations updated to 159/53 but not executed), workflow not executed.
+2. **Native human Spanish/French proofreading not performed.** New ES/FR legal, grammar and password wording is AI-assisted; a native review remains recommended.
+3. **AdSense readiness from source only.** Verified: GA4 script/config `G-W8KM3G3BYL` on 170 HTML pages and AdSense script `ca-pub-3410254230554312` on 165 pages; no `adsbygoogle.push` or CMP/consent framework found in source. Account approval, ad serving, CMP activation in the AdSense dashboard (including Google-certified CMP for EEA/UK/Swiss traffic) are **not verified** and remain owner-side checks. No third-party consent or ad integration was added.
+4. **Thank You delivery dependencies not externally verified.** Google Drive/delivery links were not reachable/verifiable from source alone, so pages were preserved and excluded from indexing rather than deleted. Source scan found no public links from indexable pages to them.
+5. **Live checks not run.** No production testing, live crawl, Search Console data, Rich Results Test, W3C validator, Lighthouse/axe or deployment verification was performed; `scripts/audit-live-indexability.js` was updated but deliberately not executed against production.
+6. **Editorial warnings:** the four pre-existing title-length warnings remain intentionally unchanged pending Search Console evidence.
+
+## Backup, recovery and rollback
+
+Pre-edit backup directory (created before edits; verified at creation, not overwritten):
+
+```text
+recovery/phase5-owner-approved-implementation-2026-12-16/
+  originals/                          223 original files mirroring worktree paths
+  manifest.json                       per-file bytes + SHA-256 + copyMatches
+  manifest.sha256                     checksums for originals
+  original-commit.txt                 cf6981eb7cfd171dfb85d640e90588106c43d937
+  pre-existing-status.txt             pre-edit git status
+  pre-existing-uncommitted.patch      empty (no tracked pre-existing diff)
+  pre-edit-originals.zip              15,705,582 bytes, SHA-256 A9BA5B45E345095B9A2B20D50C64383E492A5693DD645D700279A1D3A1621362
+```
+
+Post-edit artifacts added under the same directory after implementation (new files; pre-edit archive untouched):
+
+```text
+recovery/phase5-owner-approved-implementation-2026-12-16/
+  post-edit-changes.patch             binary Git patch of implementation + documentation commits versus cf6981e
+  modified-files-sha256.txt           SHA-256 of every modified tracked file after implementation
+  post-edit-status.txt                git branch/commit/status snapshot after implementation commit
+  rollback-instructions.md            exact whole-batch and per-file rollback commands
+```
+
+Rollback summary (full commands in `rollback-instructions.md`):
+
+- Whole implementation commit: `git revert --no-edit 3259d99d2666ebff4e432e2db82ec6028cb790ba` (and revert the documentation commit if fully restoring branch tip).
+- Whole tree to baseline without rewriting history: `git checkout cf6981eb7cfd171dfb85d640e90588106c43d937 -- .` from this worktree (only after owner approval) or restore from `pre-edit-originals.zip`.
+- Per-file restore from backup: copy `originals/<path>` over `<path>` for the 173 modified HTML, `sitemap.xml`, scripts, test and workflow files; restore `.opencode/artifacts/` docs from baseline commit because `.opencode` was excluded from `originals/` per the backup manifest.
+- Reverse apply: `git apply -R --binary --check recovery/phase5-owner-approved-implementation-2026-12-16/post-edit-changes.patch` then apply without `--check`.
+- Never overwrite `recovery/phase5-owner-approved-implementation-2026-12-16/` or its pre-edit archive.
