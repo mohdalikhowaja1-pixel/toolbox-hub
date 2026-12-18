@@ -205,3 +205,16 @@ The feedback cleanup was extended after a full review of the user-facing page fa
 - Detailed file/commit inventory and validation limitations are recorded in `.opencode/artifacts/feedback-cleanup-and-studio-showcase-followup.md`.
 - No PR, merge, deployment, indexing request or production change was made. Full static/browser validation and native ES/FR proofreading remain outstanding.
 
+
+
+## 12. Independent review follow-up - 2026-12-18
+
+- Reviewed the remote review-branch source against baseline commit `b735885b085e59c8cd1525f76d2fded6fdd5c61e`; the branch was already 194 commits ahead before this follow-up, with a broad inherited history. This is a source review, not a full repository checkout or executable test run.
+- Inspected representative homepage, application, blog, Contact, About, Community, Premium, Privacy and Terms files across EN/ES/FR. In the sampled feedback forms, form IDs, submission handler, API endpoint and payload structure were present; sampled non-target script blocks were unchanged. No duplicate IDs were found in the three Premium pages.
+- Confirmed JSON-LD parses as JSON in the three Premium pages, six Privacy/Terms pages and the three new supporting article pages. Confirmed sitemap contains 162 URLs (54 per language).
+- Corrected the Spanish Privacy Policy JSON-LD description to remove the discontinued campaign reference and describe current community, cookies, analytics and advertising processing.
+- Improved the Spanish Premium custom-enquiry heading to “Solicita una solución adaptada a tus necesidades” and the French heading to “Parlons de votre solution sur mesure”. These edits changed only the specified copy/metadata strings; feedback code was not changed.
+- Re-fetched all three edited files after the commits. JSON-LD remains parseable; sampled feedback form and handler remain present.
+- Still not completed: full static validator suite against the latest branch, browser/Playwright tests, responsive testing, accessibility/keyboard audit, console/network checks, live HTTP/indexability checks and full native-language proofreading of all localized pages.
+- Owner approval is still required for the legal/commercial decisions listed in section 6 above, including licence scope, IP ownership, commercial-use rights, delivery/support and refund/cancellation wording, plus confirmation that actual email/Web3Forms processing matches the Privacy Policy. Do not infer these business decisions.
+- No merge, deployment, PR creation, production-branch change or indexing request was made.
