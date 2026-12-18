@@ -218,3 +218,13 @@ The feedback cleanup was extended after a full review of the user-facing page fa
 - Still not completed: full static validator suite against the latest branch, browser/Playwright tests, responsive testing, accessibility/keyboard audit, console/network checks, live HTTP/indexability checks and full native-language proofreading of all localized pages.
 - Owner approval is still required for the legal/commercial decisions listed in section 6 above, including licence scope, IP ownership, commercial-use rights, delivery/support and refund/cancellation wording, plus confirmation that actual email/Web3Forms processing matches the Privacy Policy. Do not infer these business decisions.
 - No merge, deployment, PR creation, production-branch change or indexing request was made.
+
+
+## 13. Web3Forms retention disclosure clarification - 2026-12-18
+
+- Updated `privacy.html`, `es/privacy.html` and `fr/privacy.html` to distinguish MyToolX's own email/project-record retention from Web3Forms' separate form-submission retention.
+- Added a direct link to Web3Forms' published Privacy Policy and explained that its policy states form submission data may be retained for up to three years, unless a shorter retention period is configured or data is deleted earlier. The actual retention setting for the MyToolX form account was not accessible or independently verified; the wording explicitly says the actual period depends on the account's configured settings.
+- Clarified that email copies delivered to the MyToolX inbox may remain there until separately deleted. No claim was made about a specific mailbox provider's retention configuration.
+- Terms of Service sections 1, 3, 4 and 5 continue to reflect the five approved principles: free tools remain free; custom work is individually scoped and agreed in writing; delivery/revisions/support are set in writing; cancellation/refund conditions are agreed before payment subject to non-waivable rights; and pre-existing MyToolX materials remain MyToolX property with a personal-use default for custom deliverables unless agreed otherwise.
+- Source reference for the Web3Forms disclosure: https://web3forms.com/privacy (published policy last updated 13 July 2026; states form submission retention up to three years, subject to configured retention/deletion).
+- No browser tests, live checks, Search Console requests, PR, merge or deployment were performed as part of this clarification. The branch remains a review branch and the updated pages are not live verified.
