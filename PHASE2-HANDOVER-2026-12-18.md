@@ -313,3 +313,8 @@ The first pull-request audit reported that the live sitemap has 168 URLs while t
 - The separate GA4 localhost regression workflow passed.
 
 The exact live-site check must be run again after deployment to confirm the live sitemap has changed to 162 URLs and the three retired Giveaway URLs no longer serve campaign pages.
+
+
+## 17. Structured-data release validation enhancement - 2026-12-18
+
+The static multilingual validator now detects duplicate property names inside JSON-LD objects before parsing, in addition to checking JSON-LD syntax, Schema.org context, typed schema nodes, canonical URLs and language alignment. The post-deployment live audit has also been extended to fetch every sitemap page and validate live JSON-LD syntax, Schema.org context, typed nodes and duplicate property keys. This live check remains a manual post-deployment gate; it must be run after the release is live.
