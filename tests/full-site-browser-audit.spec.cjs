@@ -17,16 +17,16 @@ function localizedPath(path, language) {
   return relative === '/' ? '/' + language + '/' : '/' + language + relative;
 }
 
-test('complete sitemap browser audit: all 159 pages, responsive layouts, accessibility and safe interactions', async ({ browser }) => {
+test('complete sitemap browser audit: all 162 pages, responsive layouts, accessibility and safe interactions', async ({ browser }) => {
   test.setTimeout(35 * 60 * 1000);
   const counts = { en: 0, es: 0, fr: 0 };
   const pageFailures = [], runtimeErrors = [], localResourceFailures = [];
   const overflowFailures = [], accessibilityFailures = [], actionFailures = [], actionNotFound = [];
   let actionsTested = 0;
   const actionsTestedByLanguage = { en: 0, es: 0, fr: 0 };
-  expect(PATHS.length, 'published sitemap URL count').toBe(159);
+  expect(PATHS.length, 'published sitemap URL count').toBe(162);
   for (const path of PATHS) counts[languageOf(path)]++;
-  expect(counts).toEqual({ en: 53, es: 53, fr: 53 });
+  expect(counts).toEqual({ en: 54, es: 54, fr: 54 });
 
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
