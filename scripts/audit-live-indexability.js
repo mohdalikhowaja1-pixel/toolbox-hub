@@ -121,7 +121,7 @@ async function worker() {
       if (!/text\/html/i.test(type)) errors.push(url + ': unexpected content-type ' + type);
       if (response.url && response.url !== url) errors.push(url + ': redirected to ' + response.url);
       const html = await response.text();
-      const jsonLdBlocks = [...html.matchAll(/<script\\b[^>]*type=["\\x27]application\\/ld\\+json["\\x27][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+      const jsonLdBlocks = [...html.matchAll(/<script\b[^>]*type=["\x27]application\/ld\+json["\x27][^>]*>([\s\S]*?)<\/script>/gi)];
       if (!jsonLdBlocks.length) errors.push(url + ': missing live JSON-LD structured data');
       jsonLdBlocks.forEach((block, blockIndex) => {
         const duplicateKeys = duplicateJsonKeys(block[1]);
@@ -134,7 +134,7 @@ async function worker() {
           liveJsonLdBlocks++;
           const context = document && document['@context'];
           const contexts = Array.isArray(context) ? context : [context];
-          if (!contexts.some(value => typeof value === 'string' && /schema\\.org\\/?$/i.test(value))) {
+          if (!contexts.some(value => typeof value === 'string' && /schema\.org\/?$/i.test(value))) {
             errors.push(url + ': JSON-LD block ' + blockIndex + ' missing Schema.org @context');
           }
           let typedNodes = 0;
