@@ -186,3 +186,8 @@ The first automated PR run confirmed:
 The workflow now runs the live HTTP/sitemap/indexability audit only when manually dispatched after deployment. Pull-request checks can therefore proceed with local browser QA first. Post-deployment verification remains mandatory.
 
 During manual localization review, the Spanish Privacy Policy was found to lack its Premium enquiry section and had incomplete Community disclosure. These sections have been restored in Spanish and English to align with the French policy, with Web3Forms retention correctly placed under Premium enquiries. The French Privacy Policy cross-reference was corrected from section 7 to section 6. A missing article in the French supporting guide was corrected: “présente outils” to “présente des outils”.
+
+
+## 11. Structured-data validation update - 2026-12-18
+
+Added duplicate JSON-LD property-key detection to the static multilingual validation suite and extended the post-deployment live audit to inspect JSON-LD syntax, Schema.org context and typed schema nodes on each live sitemap URL. This directly addresses the earlier duplicate structured-data property concern. The live version of this audit is intended to run after deployment, not against the old production sitemap during pre-deployment PR checks.
