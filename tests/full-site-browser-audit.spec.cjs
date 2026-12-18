@@ -20,7 +20,7 @@ function localizedPath(path, language) {
 test('complete sitemap browser audit: all 162 pages, responsive layouts, accessibility and safe interactions', async ({ browser }) => {
   test.setTimeout(35 * 60 * 1000);
   const counts = { en: 0, es: 0, fr: 0 };
-  const pageFailures = [], runtimeErrors = [], localResourceFailures = [];
+  const pageFailures = [], runtimeErrors = [], localResourceFailures = [], consoleErrors = [], expectedBlockedConsoleErrors = [];
   const overflowFailures = [], accessibilityFailures = [], actionFailures = [], actionNotFound = [], feedbackFailures = [];
   let actionsTested = 0;
   let feedbackFormsTested = 0;
@@ -36,12 +36,31 @@ test('complete sitemap browser audit: all 162 pages, responsive layouts, accessi
     const request = route.request();
     const url = new URL(request.url());
     if (url.origin === BASE) return route.continue();
+    if (url.hostname === 'script.google.com') {
+      const action = url.searchParams.get('action');
+      const payload = request.method() === 'POST'
+        ? { status: 'success' }
+        : action === 'getStats'
+          ? { status: 'success', stats: { totalReviews: 0, avgRating: 0, totalSuggestions: 0, toolsRated: 0, distribution: {} } }
+          : { status: 'success', data: [], totalPages: 1 };
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(payload) });
+    }
     const staticAsset = ['script', 'stylesheet', 'font', 'image'].includes(request.resourceType());
     if (staticAsset && ['GET', 'HEAD'].includes(request.method())) return route.continue();
     return route.abort();
   });
   let activePath = '';
   page.on('pageerror', error => runtimeErrors.push({ path: activePath, error: error.message }));
+  page.on('console', message => {
+    if (message.type() !== 'error') return;
+    const location = message.location().url || '';
+    const detail = { path: activePath, text: message.text(), location };
+    if (/failed to fetch|networkerror|network error|net::err_failed/i.test(detail.text)) {
+      expectedBlockedConsoleErrors.push(detail);
+    } else if (!location || location.startsWith(BASE)) {
+      consoleErrors.push(detail);
+    }
+  });
   page.on('response', response => {
     if (response.url().startsWith(BASE) && response.status() >= 400) localResourceFailures.push({ path: activePath, status: response.status(), url: response.url() });
   });
@@ -211,6 +230,8 @@ test('complete sitemap browser audit: all 162 pages, responsive layouts, accessi
   if (accessibilityFailures.length) console.log('MYTOOLX_ACCESSIBILITY_FAILURES ' + JSON.stringify(accessibilityFailures.slice(0, 40)));
   if (actionFailures.length) console.log('MYTOOLX_ACTION_FAILURES ' + JSON.stringify(actionFailures.slice(0, 60)));
   if (feedbackFailures.length) console.log('MYTOOLX_FEEDBACK_FAILURES ' + JSON.stringify(feedbackFailures.slice(0, 60)));
+  if (consoleErrors.length) console.log('MYTOOLX_CONSOLE_ERRORS ' + JSON.stringify(consoleErrors.slice(0, 60)));
+  if (expectedBlockedConsoleErrors.length) console.log('MYTOOLX_EXPECTED_BLOCKED_API_ERRORS ' + JSON.stringify(expectedBlockedConsoleErrors.slice(0, 60)));
   console.log('MYTOOLX_NO_SAFE_ACTION_BUTTON ' + JSON.stringify(actionNotFound));
   await context.close();
   expect.soft(pageFailures, 'page, metadata, hreflang, heading and switcher failures').toEqual([]);
