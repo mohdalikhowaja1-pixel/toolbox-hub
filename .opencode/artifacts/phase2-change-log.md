@@ -335,3 +335,8 @@ The manifest below is generated from `git diff --name-status d242df2f4e0745a1d26
 - `fr/wordstorm.html`
 
 Footer-only total: 161 modified HTML files (EN 57, ES 52, FR 52).
+
+
+## 6. Follow-up on existing review branch - 2026-12-18
+
+See `.opencode/artifacts/feedback-cleanup-and-studio-showcase-followup.md` for the separate follow-up on `community-feedback-cleanup-2026-12`. It removes discontinued Premium Bundle feedback choices from matching EN/ES/FR forms, removes fixed visitor-facing catalogue counts, and adds six custom-solution enquiry categories to the three Premium Studio pages. No production release was performed; browser tests and native-language proofreading remain outstanding.
