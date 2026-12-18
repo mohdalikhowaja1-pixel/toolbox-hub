@@ -121,3 +121,33 @@ A further review was carried out on the same existing branch after the initial f
 - The repository's full static validator suite was not run. Browser/Playwright tests, responsive and accessibility checks, native-language proofreading, live HTTP checks, Search Console checks and Rich Results checks were not run.
 - No pull request was created. No merge, deployment, indexing request or production change was made. `main` and `safe-maintenance-audit` were not targeted by these updates.
 - Current branch before this documentation update: `41cde37dd04eaa4aeb9b7524f2ef2895f28e8d94`.
+
+
+## 8. Latest Privacy disclosure and consolidated release status - 2026-12-18
+
+### Latest source updates
+
+- Updated `privacy.html`, `es/privacy.html` and `fr/privacy.html` to distinguish MyToolX correspondence retention from Web3Forms form-submission retention.
+- Added a link to the provider's published Privacy Policy and stated that its policy allows retention of submissions for up to three years, subject to account retention settings and earlier deletion. The actual MyToolX Web3Forms account setting has not been verified.
+- Added a note that copies delivered to the MyToolX email inbox may remain there until separately deleted.
+- Latest corresponding handover documentation commit: `7d9805edccffe337dcf826b38e40d11cbff4b95a`.
+
+### Plain-language old versus new summary
+
+- Old feedback forms included discontinued Premium Bundle review/suggestion choices. Current reviewed forms remove those obsolete choices while preserving their existing submission flow and controls.
+- Old Premium marketing copy used a fixed catalogue count. Current visitor-facing wording refers flexibly to the collection, while structured data continues to report the actual current 23 entries.
+- The Premium pages now include six optional custom-solution enquiry categories, clearly presented as enquiries rather than ready-made products or checkout offers.
+- Old Privacy/Terms copy included discontinued giveaway/campaign information. The reviewed EN/ES/FR legal pages remove that outdated campaign material while keeping unrelated active third-party disclosures.
+- Privacy copy now more clearly distinguishes the website's own handling of enquiries from the form provider's retention policy.
+
+### Still outstanding
+
+- Full static validator suite on the latest exact branch tip.
+- Browser/Playwright functional tests, desktop/mobile responsive review, accessibility/keyboard checks and console/network checks.
+- Complete native Spanish/French proofreading.
+- Confirm actual Web3Forms retention configuration and email inbox retention practices.
+- Live HTTP, sitemap, canonical/hreflang and structured-data checks after deployment.
+- Independent review and approval of the exact release diff.
+- No merge or deployment until the owner separately approves.
+
+**Release assessment:** The documented source changes are committed on the review branch, but the latest branch state is not yet browser-tested or live-verified and must not be described as production-ready.
