@@ -206,3 +206,8 @@ Added keyboard regression coverage for theme toggle, language switcher, feedback
 ## 14. Post-merge live verification automation - 2026-12-18
 
 The full audit workflow now runs on pushes to `safe-maintenance-audit` as well as pull requests and manual dispatch. After a production-branch push, it waits for the live sitemap to update to 162 URLs, then checks live HTTP responses, canonical/hreflang/robots and JSON-LD syntax/context/types/duplicate keys. This prevents the pre-deployment PR from incorrectly failing against the old 168-URL production sitemap while ensuring the live site is verified after merge.
+
+
+## 15. Giveaway URL retirement verification - 2026-12-18
+
+The post-merge live audit now explicitly checks `/giveaway.html`, `/es/giveaway.html` and `/fr/giveaway.html` and requires HTTP 404 for each. This prevents a stale live campaign page from remaining accessible even if the sitemap no longer lists it.
