@@ -104,6 +104,19 @@ try {
   robotsStatus = 'request failed: ' + error.message;
 }
 
+const retiredGiveawayPaths = ['/giveaway.html', '/es/giveaway.html', '/fr/giveaway.html'];
+const retiredGiveawayStatuses = {};
+for (const path of retiredGiveawayPaths) {
+  try {
+    const response = await get(ORIGIN + path);
+    retiredGiveawayStatuses[path] = response.status;
+    if (response.status !== 404) errors.push(ORIGIN + path + ': retired Giveaway URL must return HTTP 404, received ' + response.status);
+  } catch (error) {
+    retiredGiveawayStatuses[path] = 'request failed: ' + error.message;
+    errors.push(ORIGIN + path + ': retired Giveaway URL check failed: ' + error.message);
+  }
+}
+
 let cursor = 0;
 async function worker() {
   while (cursor < liveUrls.length) {
@@ -192,6 +205,7 @@ console.log('MYTOOLX_LIVE_AUDIT ' + JSON.stringify({
   liveJsonLdBlocks,
   liveSchemaNodes,
   duplicateJsonProperties,
+  retiredGiveawayStatuses,
   errors: errors.length
 }, null, 2));
 if (errors.length) {
