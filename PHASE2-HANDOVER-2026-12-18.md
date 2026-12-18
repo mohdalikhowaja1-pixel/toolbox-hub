@@ -274,3 +274,28 @@ The feedback cleanup was extended after a full review of the user-facing page fa
 ### Release status
 
 **Status: Development changes documented; not yet release-ready.** The current review branch is not production. Static checks mentioned in earlier Phase 2 reports apply only to the specific Phase 2 local implementation and are not evidence that the latest current review branch has passed the full suite. No browser tests or live verification have been completed for the latest branch state.
+
+
+## 15. Urgent release work: discontinued Giveaway retirement - 2026-12-18
+
+The owner has requested completion of the remaining release checks and a live release today, with immediate priority on ending the discontinued Giveaway campaign to prevent additional entries.
+
+### Confirmed source actions
+
+- Created release branch `urgent-giveaway-retirement-release-2026-12-18` from `community-feedback-cleanup-2026-12`.
+- Deleted the three public campaign entry files from this release branch: `giveaway.html`, `es/giveaway.html`, and `fr/giveaway.html`. The intent is for those retired URLs to return the host's normal not-found response after deployment, rather than continue accepting entries.
+- The current release branch sitemap contains 162 URLs and does not list the three Giveaway URLs.
+- No production branch has been modified and no deployment has occurred at this stage.
+
+### Release checks still to run on the exact release branch
+
+- Full static validation, SEO metadata, FAQ parity and internal-link audits.
+- Pull-request browser workflow against `safe-maintenance-audit`, including responsive, accessibility and interaction checks where covered by the test suite.
+- Review any remaining Giveaway references and verify the deleted URLs are no longer linked or included in structured data/sitemaps.
+- Verify live HTTP responses, sitemap and structured data after deployment.
+- Actual Web3Forms account retention settings cannot be confirmed from repository source alone; this needs account-level verification.
+- Spanish and French editorial proofreading requires a full language review; automated parity checks are not a substitute.
+
+### Deployment gate
+
+The owner has authorized prioritizing a live release today. Merge/deployment must still wait for the exact release branch's automated checks and a final diff review. Do not deploy the stale `main` branch or the separate `premium-phase2-studio-showcase-2026-12` branch independently. The intended integration candidate is the combined release branch above, based on the documented maintenance baseline.
