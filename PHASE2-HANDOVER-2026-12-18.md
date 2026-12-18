@@ -323,3 +323,8 @@ The static multilingual validator now detects duplicate property names inside JS
 ## 18. Feedback submission regression coverage - 2026-12-18
 
 The Playwright smoke suite now tests both review and suggestion submission paths on the English, Spanish and French Community and Premium pages. It replaces `window.fetch` with a local mocked success response, so the actual form handler and payload construction are exercised without sending test submissions to Google Apps Script or creating public feedback. The full-site audit also opens and exercises feedback modals across the sitemap pages without submitting data.
+
+
+## 19. Keyboard accessibility regression coverage - 2026-12-18
+
+Added Playwright keyboard checks for the English, Spanish and French Community pages. The tests activate the theme toggle and language switcher with Enter, open the feedback dialog, and close it using keyboard activation of the dialog close button. The mocked review submission test also activates the submit button with Enter. Axe WCAG 2.1 A/AA scans remain included for the full sitemap and Premium pages.
