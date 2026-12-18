@@ -27,21 +27,21 @@ function duplicateJsonKeys(source) {
   let index = 0;
   while (index < source.length) {
     const char = source[index];
-    if (/\\s|,|:/.test(char)) { index++; continue; }
+    if (source.charCodeAt(index) <= 32 || char === ',' || char === ':') { index++; continue; }
     if (char === '{') { stack.push({ type: 'object', keys: new Set() }); index++; continue; }
     if (char === '[') { stack.push({ type: 'array' }); index++; continue; }
     if (char === '}' || char === ']') { stack.pop(); index++; continue; }
     if (char === '"') {
       const start = index++;
       while (index < source.length) {
-        if (source[index] === '\\\\') { index += 2; continue; }
+        if (source.charCodeAt(index) === 92) { index += 2; continue; }
         if (source[index] === '"') { index++; break; }
         index++;
       }
       let value;
       try { value = JSON.parse(source.slice(start, index)); } catch { continue; }
       let next = index;
-      while (/\\s/.test(source[next] || '')) next++;
+      while (next < source.length && source.charCodeAt(next) <= 32) next++;
       const frame = stack[stack.length - 1];
       if (source[next] === ':' && frame && frame.type === 'object') {
         if (frame.keys.has(value)) duplicates.push(value);
