@@ -1,0 +1,146 @@
+# Phase 2 handover - Premium Studio Showcase
+
+**Date:** 2026-12-18
+**Phase:** 2 (MyToolX Premium experience / Studio Showcase redesign, localized footer link, Privacy/Terms updates, supporting blog article, validation and handover)
+**Status:** Implemented; static tests passed; **awaiting owner approval**. Not pushed, merged, deployed or verified live.
+**Branch:** `premium-phase2-studio-showcase-2026-12` (local only)
+**Baseline:** `d242df2f4e0745a1d269609a5305efd70f1de87a`
+**Implementation commit:** `0cc4c97ce8e6233ed33180217b6eb0c718e1961a` (182 files: 179 modified, 3 added)
+**Documentation commit:** the commit immediately following `0cc4c97c` containing this handover, `.opencode/artifacts/phase2-change-log.md` and `.opencode/artifacts/phase2-validation-report.md`
+**Worktree:** `C:\Users\ITSupport\Documents\MyToolX-Agent-Workspace\.opencode\worktrees\premium-phase2`
+**Model:** DeepSeek V4.1 Flash Free (`opencode/deepseek-v4.1-flash-free`)
+
+---
+
+## 1. Objective and authorization
+
+Complete Phase 2 of the MyToolX Premium experience on a review branch based on the verified Phase 5 commit `d242df2f4e0745a1d269609a5305efd70f1de87a`:
+
+- Redesign existing Premium pages in place (EN/ES/FR) as **MyToolX Studio Showcase**.
+- Add localized Premium footer links across public HTML pages.
+- Update Privacy section 4 and Terms sections 1/4/5/6 in EN/ES/FR.
+- Add one public supporting article triplet with listing card/ItemList schema and sitemap entries.
+- Validate, document, commit, push branch and open a PR against a non-production review branch (no merge/deploy/indexing/Search Console/analytics changes).
+
+Status labels used per policy: **Implemented**, **Tests passed** (static checks only), **Awaiting owner approval**. Browser tests are **Blocked**; push/PR are **Blocked**; nothing is **Merged**, **Deployed**, or **Live verified**.
+
+---
+
+## 2. Workspace, baseline and backup
+
+| Item | Value |
+|---|---|
+| Repository | `mohdalikhowaja1-pixel/toolbox-hub` |
+| Remote | `https://github.com/mohdalikhowaja1-pixel/toolbox-hub.git` |
+| Branch | `premium-phase2-studio-showcase-2026-12` |
+| Baseline commit | `d242df2f4e0745a1d269609a5305efd70f1de87a` (Phase 5 local branch tip, verified before edits) |
+| Implementation commit | `0cc4c97ce8e6233ed33180217b6eb0c718e1961a` |
+| Node / Python / Git | Node v24.22.1 / Python 3.14.7 / Git 2.56.0.windows.1 |
+| Pre-edit backup (untracked) | `.opencode/backups/premium-phase2-pre-edit-2026-12-18/` containing `snapshot-d242df2f.zip`, `originals/`, `ROLLBACK.md`, `SHA256SUMS.txt`, `HEAD.txt`, logs and `work/` generator scripts |
+| Protected branches untouched | `main`, `safe-maintenance-audit`, local `phase5-multilingual-content-seo-2026-12`, all backup refs |
+
+The untracked `.opencode/backups/` directory was deliberately not committed.
+
+---
+
+## 3. What changed (summary)
+
+Full per-file manifest and reasons: `.opencode/artifacts/phase2-change-log.md`.
+
+1. **Premium pages (`premium.html`, `es/premium.html`, `fr/premium.html`)** - rebuilt in place as MyToolX Studio Showcase with indigo/emerald/slate identity and amber reserved for optional personalization:
+   - hero, 4-item trust bar, 4 featured cards (CV Maker, QR Code Generator, Freelance Fee & Rate Calculator, AI Prompt Studio);
+   - full 23-app localized catalogue with visual, localized description, "Free online" badge, localized tool link, primary open action, and secondary app-specific `mailto:mytoolx0@gmail.com` personalization enquiry link;
+   - 7 accessible category filters (All + 6 categories), localized status count, page-scoped CSS and inline filter script;
+   - "core tools stay free" section (3 points per language), optional personalization services (4 cards), 4-step process, 6 FAQs, contact section with `mytoolx0@gmail.com` and localized contact page link/helpful links;
+   - JSON-LD `CollectionPage` + `ItemList` of 23 apps and `BreadcrumbList`; no `Product`/`Offer`/price schema;
+   - preserved URLs, canonical, four reciprocal hreflang links, `noindex, follow`, header, feedback modal, theme/lang switcher, GA4/AdSense scripts; no `/premium-apps.html` created; Premium pages excluded from sitemap.
+2. **Footer navigation** - added exactly one localized Premium link inside the existing Company/Legal footer list:
+   - EN `Premium Studio` -> `premium.html`
+   - ES `Estudio Premium` -> `/es/premium.html`
+   - FR `Studio Premium` -> `/fr/premium.html`
+   - 173 existing files modified (EN 61 / ES 56 / FR 56); 3 new article files cloned from a footer-updated template also carry it (total 176 pages); `google029c471afb34e549.html` untouched (has no footer).
+3. **Privacy Policy (`privacy.html`, `es/privacy.html`, `fr/privacy.html`)** - only section 4 replaced with localized enquiry-data disclosures (email/Contact Form, voluntary details, purposes, Web3Forms, `mytoolx0@gmail.com` inbox, retention/deletion, rights/contact, no website checkout/card processing). Other 7 sections preserved.
+4. **Terms (`terms.html`, `es/terms.html`, `fr/terms.html`)** - sections 1, 4, 5, 6 updated in all three languages:
+   - free tools/games remain free; optional enquiries/custom work separate;
+   - Showcase is an enquiry page, not a store; no prices/payment/binding offer; individual scope/pricing and written agreement before paid work; digital delivery/support boundaries; no unverified product promises;
+   - cancellation/refund conditions set in writing before payment, statutory rights preserved;
+   - personal-use licence default for customized deliverables unless agreed otherwise in writing; MyToolX retains pre-existing materials; no resale/redistribution without written permission.
+   - Other sections preserved.
+5. **New supporting article triplet**:
+   - `blog-free-tools-personalization.html`, `es/blog-free-tools-personalization.html`, `fr/blog-free-tools-personalization.html` - localized public indexable articles, canonical + reciprocal hreflang + x-default, localized internal links, `Article`/`BlogPosting` + `BreadcrumbList` JSON-LD, dates `2026-12-18`, read-next section, Premium footer link.
+   - `blog.html`, `es/blog.html`, `fr/blog.html` - Card 24 added; `ItemList` updated to `numberOfItems: 24` with 24 entries, positions 1-24, position 24 URL pointing to the new localized article.
+   - `sitemap.xml` - added 3 localized URL entries with 4 alternates each, `lastmod 2026-12-18`, `changefreq monthly`, `priority 0.7`; total 162 URLs (54/lang). `blog-premium-bundles.html` remains excluded.
+6. **Validator/test/workflow count updates** - `scripts/validate-multilingual.js` (162/54/25), `scripts/audit-seo-metadata.js` (162/54), `scripts/audit-live-indexability.js` (162, not executed), `tests/full-site-browser-audit.spec.cjs` (162/54, not executed), `.github/workflows/free-playwright-browser-qa.yml` (162-page label).
+
+No prices, crossed-out prices, discounts, plans/subscriptions, urgency, fake purchase/checkout buttons, payment processing, fake testimonials/ratings/popularity, or unverified downloadable/offline/standalone/lifetime claims were added. No new libraries, fonts, backend, tracking or external services were introduced.
+
+---
+
+## 4. Validation results
+
+Full commands and observed output: `.opencode/artifacts/phase2-validation-report.md`.
+
+| Check | Result |
+|---|---|
+| `node scripts/validate-multilingual.js` | **PASSED** - 162 URLs (en/es/fr 54 each), 25 blog articles (incl. noindex), 54 identifier triplets, 246 JSON-LD blocks, 1791 schema types, 0 short titles/descriptions |
+| `node scripts/audit-seo-metadata.js` | **PASSED** (`MYTOOLX_SEO_METADATA_AUDIT_PASSED`) - 162 pages, 0 errors, 0 duplicate title/description groups, 4 pre-existing editorial long-title warnings only |
+| `node scripts/audit-internal-links.js` | **PASSED** - 162 sitemap pages, 7022 internal links, 0 cross-language errors, 0 textless links, 0 orphan URLs, 0 warnings |
+| `node scripts/audit-faq-parity.js` | **PASSED** - 162 sitemap pages, 54 triplets, 69 pages with FAQ schema, 23 localized FAQ triplets, 0 errors |
+| Custom Phase 2 static verification (`validate_phase2.py` in backup `work/`) | **PASSED** - all Premium/footer/privacy/terms/article/listing/sitemap checks passed (see validation report) |
+| Diff/EOL/encoding checks | 179 modified + 3 added files; footer-only files show one-line insertions; 0 accidental full-file EOL conversions; 0 mojibake hits; CRLF artifact warnings only plus template trailing spaces in cloned article lines |
+| Browser/Playwright responsive/accessibility/console audit | **Blocked / not run** - no `package.json`/`node_modules`; requires `@playwright/test` + `@axe-core/playwright`; installation not authorized |
+| `scripts/audit-live-indexability.js` live run | **Not run** - production/live HTTP/indexing check; only its count constant updated |
+| Native-language editorial review | **Not performed** |
+| Independent audit | **Not performed** |
+| Push / PR creation | **Blocked** - `git push` rejected by session permission (`Permission denied: shell`); `gh` absent; no GitHub token env vars present |
+
+A passing static test is not presented as proof of browser behavior, accessibility conformance, live indexing or production readiness.
+
+---
+
+## 5. Recovery and rollback
+
+- Backup: `.opencode/backups/premium-phase2-pre-edit-2026-12-18/` (untracked). `snapshot-d242df2f.zip` is a git archive of baseline; `originals/` contains copies of changed files; `ROLLBACK.md` has targeted restore steps; `SHA256SUMS.txt` records checksums.
+- Manual targeted rollback to baseline:
+  `git restore --source=d242df2f4e0745a1d269609a5305efd70f1de87a -- .`
+  and remove the 3 new article files if returning fully to baseline.
+- Commit revert approach:
+  - `git revert --no-edit 0cc4c97ce8e6233ed33180217b6eb0c718e1961a`
+  - revert the documentation commit as well.
+- Reversibility: **Yes** for repository edits; no external side effects were created (no deployment, DNS, analytics, AdSense, Search Console, indexing request, credential or permission change). Do not force-push or rewrite protected history.
+
+---
+
+## 6. Owner decisions / approvals still required
+
+1. **Personal-use licence scope** in Terms section 6 - confirm default personal-use licence for custom deliverables or specify a different default.
+2. **Ownership/licence transfer for custom deliverables** - confirm retention of pre-existing MyToolX materials and default personal-use licence with written-agreement override.
+3. **Delivery/support expectations** - confirm written-agreement model and disclaimers for unlimited revisions/continuous support/standalone offline/lifetime products.
+4. **Cancellation/refund wording vs statutory rights** - legal review recommended before publication.
+5. **Email/Web3Forms privacy details** - verify actual inbox provider/retention and Web3Forms processing match Privacy section 4.
+6. **Commercial-use permissions** - confirm personal-use vs written-permission treatment for customized deliverables.
+7. **Native Spanish/French proofreading** of new Premium copy and article.
+8. **Existing 4 long-title editorial warnings** - optional separate cleanup.
+9. **Push/PR access and base branch** - grant authorized push/PR operation or run in an environment with GitHub CLI/API access. Confirm the non-production review base branch: the local Phase 5 branch `phase5-multilingual-content-seo-2026-12` is not on `origin`, while remote `phase5-complete-followup-2026-12-16` diverges from this baseline. Do not use production `main`.
+10. **Merge/deploy approval** - separate explicit owner approval required before any merge or production release.
+
+---
+
+## 7. Temporary permissions and access
+
+- No persistent permission rule, saved approval, token, integration or security setting was created, changed or revoked by this task.
+- Shell permission for `git push` was denied by the current session configuration; this was not bypassed or modified.
+- Temporary/unverified session state: request-level approval state for individual tool calls in this session is **Not verified** from inside the agent; no revocation claim is made. Existing deny rules and external-directory protections were preserved.
+- `.opencode/opencode.jsonc` was not modified.
+
+---
+
+## 8. Artifacts and next action
+
+| Artifact | Purpose |
+|---|---|
+| `.opencode/artifacts/phase2-change-log.md` | Scope, changes by area, per-file manifest, rollback |
+| `.opencode/artifacts/phase2-validation-report.md` | Exact commands, results, limitations, blocked checks, owner decisions |
+| `PHASE2-HANDOVER-2026-12-18.md` | This handover |
+
+**Next action:** Owner/coordinator review of the implementation diff (`git show 0cc4c97c`) and validation report; decide owner items in section 6; grant authorized push/PR access or perform push/PR manually from local branch `premium-phase2-studio-showcase-2026-12` against the approved non-production review branch. Do not merge, deploy, request indexing or modify Search Console/analytics/production settings without separate explicit owner approval.
