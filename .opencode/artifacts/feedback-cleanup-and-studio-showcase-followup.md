@@ -201,3 +201,8 @@ Added browser tests for review and suggestion form submission on the six Communi
 ## 13. Keyboard accessibility tests - 2026-12-18
 
 Added keyboard regression coverage for theme toggle, language switcher, feedback dialog close control and feedback review submission using Enter. Coverage runs in English, Spanish and French. Axe WCAG 2.1 A/AA scans continue across all sitemap pages and Premium Studio pages.
+
+
+## 14. Post-merge live verification automation - 2026-12-18
+
+The full audit workflow now runs on pushes to `safe-maintenance-audit` as well as pull requests and manual dispatch. After a production-branch push, it waits for the live sitemap to update to 162 URLs, then checks live HTTP responses, canonical/hreflang/robots and JSON-LD syntax/context/types/duplicate keys. This prevents the pre-deployment PR from incorrectly failing against the old 168-URL production sitemap while ensuring the live site is verified after merge.
