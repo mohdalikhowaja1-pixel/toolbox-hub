@@ -31,6 +31,14 @@ jobs:
           npm install --no-save --package-lock=false @playwright/test @axe-core/playwright
           npx playwright install --with-deps chromium
 
+      - name: Confirm release-specific browser coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q "Premium Studio pages load" tests/browser-smoke.spec.cjs
+          grep -q "Premium feedback modal opens" tests/browser-smoke.spec.cjs
+          grep -q "Exercise feedback modal controls" tests/full-site-browser-audit.spec.cjs
+
       - name: Validate sitemap and multilingual inventory
         shell: bash
         run: |
