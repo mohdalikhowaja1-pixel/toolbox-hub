@@ -343,3 +343,8 @@ The post-deployment live audit now also requests the three retired Giveaway URLs
 ## 22. First full browser audit result and timeout adjustment - 2026-12-18
 
 The first completed 162-page Playwright audit reported: 0 page/metadata failures, 0 uncaught runtime errors, 0 failed same-origin resources, 0 responsive overflows, 0 pages with axe WCAG violations, 0 safe-action click failures and 0 feedback modal failures across all 162 sitemap pages. It exercised 32 recognizable safe actions. The run had one separate smoke-test failure: the six-page Community/Premium mocked submission test exceeded Playwright's default 30-second per-test timeout. The test now has a 120-second timeout; this is a test-duration adjustment, not a site failure. The latest PR run must confirm the adjusted test passes.
+
+
+## 23. Browser console and network error capture - 2026-12-18
+
+The full-site Playwright audit now captures same-origin browser console errors in addition to uncaught page errors, failed same-origin resources and HTTP failures. Google Apps Script read/write requests are mocked with local success responses during the audit, so the tests do not send real feedback or depend on external API availability. Expected blocked-network messages are logged separately from unexpected same-origin console errors.
