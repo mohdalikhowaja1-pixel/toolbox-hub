@@ -577,7 +577,10 @@ test('Community and Premium feedback review and suggestion submissions use the e
       return { ok: true, status: 200, json: async () => ({ status: 'success', data: [], stats: {} }) };
     };
     const nativeSetTimeout = window.setTimeout.bind(window);
-    window.setTimeout = (callback, delay, ...args) => delay === 3000 ? 1 : nativeSetTimeout(callback, delay, ...args);
+    window.setTimeout = (callback, delay, ...args) => {
+      if (delay === 3000) { window.__qaFeedbackClose = callback; return 1; }
+      return nativeSetTimeout(callback, delay, ...args);
+    };
   });
 
   for (const item of pages) {
@@ -595,7 +598,10 @@ test('Community and Premium feedback review and suggestion submissions use the e
     expect(reviewPayload.payload.commentText).toContain('Browser QA review');
     expect(reviewPayload.url).toContain('script.google.com');
 
-    await page.evaluate(() => window.closeFeedbackModal());
+    await page.evaluate(() => {
+      if (typeof window.__qaFeedbackClose !== 'function') throw new Error('Feedback success timer was not scheduled');
+      window.__qaFeedbackClose();
+    });
     await page.evaluate(() => window.openFeedbackModal('suggestion'));
     await page.locator('#formType').selectOption('suggestion');
     await page.locator('#suggestionTitle').fill('Browser QA suggestion');
@@ -609,7 +615,10 @@ test('Community and Premium feedback review and suggestion submissions use the e
     expect(suggestionPayload.payload.suggestionTitle).toBe('Browser QA suggestion');
     expect(suggestionPayload.payload.commentText).toContain('Browser QA suggestion');
     expect(suggestionPayload.url).toContain('script.google.com');
-    await page.evaluate(() => window.closeFeedbackModal());
+    await page.evaluate(() => {
+      if (typeof window.__qaFeedbackClose !== 'function') throw new Error('Suggestion success timer was not scheduled');
+      window.__qaFeedbackClose();
+    });
   }
 });
 
