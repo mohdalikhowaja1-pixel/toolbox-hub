@@ -170,3 +170,19 @@ The owner requested urgent retirement of the discontinued Giveaway campaign befo
 - Confirm there are no remaining internal links or structured-data references to the retired Giveaway URLs.
 - Review Spanish/French copy, check Web3Forms retention in the provider account, and complete live HTTP/sitemap/schema checks after deployment.
 - Review the final diff before merge. The owner has requested deployment today, but do not bypass failing checks or claim unperformed checks passed.
+
+
+## 10. Release QA findings and localization corrections - 2026-12-18
+
+The first automated PR run confirmed:
+
+- Multilingual static validation passed for the candidate's 162 URLs (54 per language).
+- SEO metadata audit passed with zero errors and zero duplicate title/description groups; four pre-existing long-title editorial warnings remain.
+- FAQ parity passed with zero errors.
+- Internal-link audit passed: 7,020 links, zero cross-language errors, zero textless links and zero orphan URLs.
+- GA4 localhost suppression regression passed.
+- The pre-deployment live audit found the current production sitemap still has 168 URLs. Comparison with the maintenance branch established the exact six-URL difference: three Premium URLs (candidate intentionally noindexes/excludes them) and three Giveaway URLs (candidate retires them). No app/article URL is missing.
+
+The workflow now runs the live HTTP/sitemap/indexability audit only when manually dispatched after deployment. Pull-request checks can therefore proceed with local browser QA first. Post-deployment verification remains mandatory.
+
+During manual localization review, the Spanish Privacy Policy was found to lack its Premium enquiry section and had incomplete Community disclosure. These sections have been restored in Spanish and English to align with the French policy, with Web3Forms retention correctly placed under Premium enquiries. The French Privacy Policy cross-reference was corrected from section 7 to section 6. A missing article in the French supporting guide was corrected: “présente outils” to “présente des outils”.
