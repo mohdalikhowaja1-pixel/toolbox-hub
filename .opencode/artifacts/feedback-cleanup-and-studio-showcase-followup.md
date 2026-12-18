@@ -4,8 +4,8 @@
 **Repository:** `mohdalikhowaja1-pixel/toolbox-hub`  
 **Branch:** `community-feedback-cleanup-2026-12`  
 **Starting commit:** `b735885b085e59c8cd1525f76d2fded6fdd5c61e`  
-**Current branch head:** `9c23481e3f801114e939b8362633ec5362f8d874`  
-**Comparison:** [Review branch changes](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/compare/b735885b085e59c8cd1525f76d2fded6fdd5c61e...b572526a8d7dc57d09f9e313263dfb13fd9b76f3)  
+**Current branch:** [community-feedback-cleanup-2026-12](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/tree/community-feedback-cleanup-2026-12)  
+**Comparison:** [Review branch changes](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/compare/b735885b085e59c8cd1525f76d2fded6fdd5c61e...community-feedback-cleanup-2026-12)  
 **Status:** Changes committed to the review branch. Not merged, not deployed, and not live verified.
 
 ## 1. Feedback form cleanup
@@ -50,13 +50,7 @@ Visual treatment uses the existing CV and Excel bundle cover assets and small in
 
 ## 4. Change size and history
 
-GitHub comparison from the starting commit to the current head reports:
-
-- 160 changed files.
-- 283 additions and 583 deletions.
-- 172 commits ahead of the starting commit.
-
-The commits were created as individual file updates through the repository connection. No history rewrite, force push, merge, or deployment was performed. If a pull request is opened later, a squash merge can keep the eventual integration history concise.
+The linked GitHub comparison shows the complete file-level change set. Repository writes were made as individual file updates, so the commit count is not a useful measure of the scope. No history rewrite, force push, merge, or deployment was performed. If a pull request is opened later, a squash merge can keep the eventual integration history concise.
 
 ## 5. Validation and limitations
 
