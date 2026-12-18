@@ -180,12 +180,12 @@ A passing static test is not presented as proof of browser behavior, accessibili
 
 ## 10. Feedback cleanup and custom solution showcase follow-up - 2026-12-18
 
-A separate follow-up was completed on the existing review branch `community-feedback-cleanup-2026-12`, not on production and not on the original Phase 2 branch. The current branch head at the time of this note is `b572526a8d7dc57d09f9e313263dfb13fd9b76f3`.
+A separate follow-up was completed on the existing review branch `community-feedback-cleanup-2026-12`, not on production and not on the original Phase 2 branch. The current branch head at the time of this note is `9c23481e3f801114e939b8362633ec5362f8d874`.
 
 - Removed obsolete Premium Bundle choices from matching EN/ES/FR feedback forms across the homepage, app pages, blog pages, static/legal pages, Premium pages and thank-you pages. Only the old optgroup and suggestion-category option markup was removed; form handlers, validation, buttons, IDs and submission logic were left intact.
-- Removed the fixed visitor-facing catalogue count from Premium Studio copy and relevant homepage/Privacy descriptions. The actual JSON-LD `numberOfItems: 23` and final `position: 23` remain accurate for the current catalogue and must be updated if the catalogue grows.
+- Removed the fixed visitor-facing catalogue count from Premium Studio copy, relevant homepage/Privacy descriptions, the new supporting article triplet and blog-listing descriptions. The actual JSON-LD `numberOfItems: 23` and final `position: 23` remain accurate for the current catalogue and must be updated if the catalogue grows.
 - Added a localized custom-solution enquiry section to the three existing Premium URLs, with ATS Resume Bundle, Excel Productivity Bundle, Business Contract Kit, AI Prompt Bundle, Budget Planner Bundle and Office Productivity Bundle. These are clearly described as enquiry categories, not ready-made products. Existing CV/Excel cover assets and inline SVG illustrations are used; no prices or checkout were added.
-- The follow-up comparison reports 157 changed files and 163 commits ahead of the starting cleanup commit. No history rewrite, PR, merge or deployment was performed.
+- The follow-up comparison reports 160 changed files and 172 commits ahead of the starting cleanup commit. No history rewrite, PR, merge or deployment was performed.
 - Browser tests, full static validators, native-language proofreading and live checks were not run in this session. Do not treat this follow-up as production-ready until reviewed and tested.
 
 Detailed report: `.opencode/artifacts/feedback-cleanup-and-studio-showcase-followup.md`.
