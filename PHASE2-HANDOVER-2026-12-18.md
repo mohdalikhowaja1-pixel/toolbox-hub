@@ -144,3 +144,18 @@ A passing static test is not presented as proof of browser behavior, accessibili
 | `PHASE2-HANDOVER-2026-12-18.md` | This handover |
 
 **Next action:** Owner/coordinator review of the implementation diff (`git show 0cc4c97c`) and validation report; decide owner items in section 6; grant authorized push/PR access or perform push/PR manually from local branch `premium-phase2-studio-showcase-2026-12` against the approved non-production review branch. Do not merge, deploy, request indexing or modify Search Console/analytics/production settings without separate explicit owner approval.
+
+---
+
+## 9. Transfer result - 2026-12-18
+
+- **Requested transfer:** Push local branch `premium-phase2-studio-showcase-2026-12` to GitHub for ChatGPT review without changing contents or rewriting history; no merge/deploy/PR against `main`.
+- **Pre-push state confirmed:** Local branch at `fb6861ab298a4fc4587ac228d655717610b86351`; expected commits present (`0cc4c97ce8e6233ed33180217b6eb0c718e1961a` implementation and `fb6861ab298a4fc4587ac228d655717610b86351` documentation); expected baseline `d242df2f4e0745a1d269609a5305efd70f1de87a` is an ancestor; tracked working tree clean; only untracked `.opencode/backups/` present.
+- **Remote and read authentication confirmed:** `git ls-remote --heads origin` succeeded against `https://github.com/mohdalikhowaja1-pixel/toolbox-hub.git` and listed remote heads. Remote branch `premium-phase2-studio-showcase-2026-12` is absent (not pushed).
+- **Push attempt:** `git push -u origin premium-phase2-studio-showcase-2026-12`
+- **Result:** **Blocked by the session permission layer before Git contacted the remote.** Exact observed error:
+  `{"error":{"type":"permission.rejected","message":"Permission denied: shell"},"content":[]}`
+- **Pushed commit SHA:** None. Nothing was pushed, merged, deployed or changed on GitHub.
+- **Post-failure action:** Stopped; no reset, rebase, force-push, history rewrite, branch deletion or file discard was performed. Backups and commits preserved. No changes were made to `main`, `safe-maintenance-audit`, production settings or permissions. No pull request was created.
+- **Remote review-branch options reported for confirmation:** Non-production remote branches include `phase5-complete-followup-2026-12-16` (`23caf22e4b894d71f0558f8f6fb635cec05e24a5`), `phase5-recovery-artifacts-2026-12-16` (`72db3e983fd19ca6227e7335812898c72be4374e`), `phase4-deepseek-content-seo-2026-12` (`3db56168f39bb57cfb97048633c75444036a393d`), `audit-roadmap-and-phase5-notes-2026-12-16` (`e806a722f8f2f116e425db3c33c765052ac3db96`), `adsense-es-fr-content-review-2026-12` (`bbcff217aa9a3ebf9e9aceb55869759cced358c6`) and `chatgpt-opencode-bridge-2026-12` (`6c30a7dd3a766348969cdec4f15da3e05164d12d`). None is confirmed as the intended review base; note the local Phase 5 branch `phase5-multilingual-content-seo-2026-12` is not on `origin`, so any existing remote base would also pull in the local Phase 5 ancestor commits. `main` remains production and `safe-maintenance-audit` remains the publishing branch; neither is a target.
+- **Next action:** Re-run the transfer in a session with authorized GitHub push access (or grant the shell permission for `git push`) and confirm the non-production review base branch before opening any pull request.
