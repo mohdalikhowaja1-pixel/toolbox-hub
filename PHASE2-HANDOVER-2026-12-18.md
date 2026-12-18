@@ -333,3 +333,8 @@ Added Playwright keyboard checks for the English, Spanish and French Community p
 ## 20. Automatic post-merge live verification - 2026-12-18
 
 The full browser audit workflow now also triggers when `safe-maintenance-audit` receives a push. On that post-merge event, it waits up to four minutes for the live sitemap to reach 162 URLs, then runs the live HTTP, canonical, hreflang, robots and JSON-LD validation. Pull-request runs continue to skip the live audit because production still has the old sitemap until deployment. Manual workflow dispatch remains available for a post-deployment rerun.
+
+
+## 21. Retired Giveaway URL post-deployment check - 2026-12-18
+
+The post-deployment live audit now also requests the three retired Giveaway URLs directly and requires each to return HTTP 404. This verifies that the entry pages are no longer available, in addition to confirming they are absent from the live sitemap.
