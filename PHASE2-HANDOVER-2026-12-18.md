@@ -174,3 +174,18 @@ A passing static test is not presented as proof of browser behavior, accessibili
 - **Config revocation verified:** `.opencode/opencode.jsonc` was immediately restored from the verified backup; SHA-256 is back to `D823D8B37409E1FD82FDC5421B101373E80F5B8FB16131EA81E4B21C97F7E92C` (4,701 bytes), byte-identical to the backup, with the original `git push *` deny rule and `tool.use` hard policy intact.
 - **Result:** **Blocked by GitHub email privacy restriction (GH007).** Local branch unchanged at `928c77df52c6f4ed07d542439bd5e22ae7bed9ab`; nothing pushed; remote branch still absent. No reset, rebase, force-push, amend, merge, deploy, PR or production change occurred. No dependencies installed.
 - **Next action requiring owner action:** Either disable GitHub's "Block command line pushes that expose my email" / adjust account email privacy settings, or explicitly authorize changing the commit author metadata (which would change the preserved commit SHAs). After that, retry the push of `premium-phase2-studio-showcase-2026-12` and confirm the remote HEAD SHA.
+
+
+---
+
+## 10. Feedback cleanup and custom solution showcase follow-up - 2026-12-18
+
+A separate follow-up was completed on the existing review branch `community-feedback-cleanup-2026-12`, not on production and not on the original Phase 2 branch. The current branch head at the time of this note is `b572526a8d7dc57d09f9e313263dfb13fd9b76f3`.
+
+- Removed obsolete Premium Bundle choices from matching EN/ES/FR feedback forms across the homepage, app pages, blog pages, static/legal pages, Premium pages and thank-you pages. Only the old optgroup and suggestion-category option markup was removed; form handlers, validation, buttons, IDs and submission logic were left intact.
+- Removed the fixed visitor-facing catalogue count from Premium Studio copy and relevant homepage/Privacy descriptions. The actual JSON-LD `numberOfItems: 23` and final `position: 23` remain accurate for the current catalogue and must be updated if the catalogue grows.
+- Added a localized custom-solution enquiry section to the three existing Premium URLs, with ATS Resume Bundle, Excel Productivity Bundle, Business Contract Kit, AI Prompt Bundle, Budget Planner Bundle and Office Productivity Bundle. These are clearly described as enquiry categories, not ready-made products. Existing CV/Excel cover assets and inline SVG illustrations are used; no prices or checkout were added.
+- The follow-up comparison reports 157 changed files and 163 commits ahead of the starting cleanup commit. No history rewrite, PR, merge or deployment was performed.
+- Browser tests, full static validators, native-language proofreading and live checks were not run in this session. Do not treat this follow-up as production-ready until reviewed and tested.
+
+Detailed report: `.opencode/artifacts/feedback-cleanup-and-studio-showcase-followup.md`.
