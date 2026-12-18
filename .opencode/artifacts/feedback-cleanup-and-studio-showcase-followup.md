@@ -211,3 +211,12 @@ The full audit workflow now runs on pushes to `safe-maintenance-audit` as well a
 ## 15. Giveaway URL retirement verification - 2026-12-18
 
 The post-merge live audit now explicitly checks `/giveaway.html`, `/es/giveaway.html` and `/fr/giveaway.html` and requires HTTP 404 for each. This prevents a stale live campaign page from remaining accessible even if the sitemap no longer lists it.
+
+
+## 18. Final deployment and verification results - 2026-12-18
+
+Release PR #28 merged to `safe-maintenance-audit` at `e6addbbc13d6003c5552dfcaad4c99d87c0bfea0`. Live sitemap is now 162 URLs (54 per language). The English, Spanish and French Giveaway URLs return HTTP 404 and are absent from the sitemap. Live HTTP, canonical, hreflang, robots and JSON-LD checks passed, with zero malformed JSON-LD blocks or duplicate property keys.
+
+Browser QA passed across 162 pages: zero page failures, uncaught runtime errors, same-origin resource failures, responsive overflows, axe violations, feedback modal failures or safe-action click failures. Thirty-two safe actions were exercised. Premium enquiry links and language switching passed in all three languages. Mocked review/suggestion submissions and keyboard controls passed. Same-origin console audit found zero unexpected console errors; only expected external Google ad-quality requests were blocked in CI. GA4 localhost regression passed.
+
+Remaining follow-up: verify the actual Web3Forms retention setting in its account dashboard; complete the full native-language proofreading pass across all translated pages (targeted changed Premium/Privacy/Terms/article copy was proofread); review four non-blocking overlength SEO title warnings. No runtime app JavaScript or CSS was changed by the QA additions, and `main` was not modified.
