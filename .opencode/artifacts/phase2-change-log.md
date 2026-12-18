@@ -340,3 +340,6 @@ Footer-only total: 161 modified HTML files (EN 57, ES 52, FR 52).
 ## 6. Follow-up on existing review branch - 2026-12-18
 
 See `.opencode/artifacts/feedback-cleanup-and-studio-showcase-followup.md` for the separate follow-up on `community-feedback-cleanup-2026-12`. It removes discontinued Premium Bundle feedback choices from matching EN/ES/FR forms, removes fixed visitor-facing catalogue counts, and adds six custom-solution enquiry categories to the three Premium Studio pages. No production release was performed; browser tests and native-language proofreading remain outstanding.
+
+
+Final follow-up branch state (2026-12-18): `9c23481e3f801114e939b8362633ec5362f8d874`. The comparison from the cleanup starting commit now reports 160 changed files, 283 additions, 583 deletions and 172 commits ahead. Fixed-count copy was also removed from the new supporting article triplet and the three blog listing descriptions. See the detailed follow-up report.
