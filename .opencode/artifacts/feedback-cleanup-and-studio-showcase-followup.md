@@ -196,3 +196,8 @@ Added duplicate JSON-LD property-key detection to the static multilingual valida
 ## 12. Feedback form submission tests - 2026-12-18
 
 Added browser tests for review and suggestion form submission on the six Community and Premium pages across EN/ES/FR. The actual submit handler is exercised with a local mocked fetch response, validating payload language, form type, comment and suggestion title while ensuring no test data is transmitted to Google Apps Script. The broader 162-page audit checks feedback modal open/close, form-mode switching and removal of discontinued Premium Bundle choices without submission.
+
+
+## 13. Keyboard accessibility tests - 2026-12-18
+
+Added keyboard regression coverage for theme toggle, language switcher, feedback dialog close control and feedback review submission using Enter. Coverage runs in English, Spanish and French. Axe WCAG 2.1 A/AA scans continue across all sitemap pages and Premium Studio pages.
