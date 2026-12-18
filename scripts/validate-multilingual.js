@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const ROOT = process.cwd();
 const BASE = 'https://mytoolx.org';
 const errors = [];
-const stats = { urls: 0, en: 0, es: 0, fr: 0, blogArticles: 0, identifierTriplets: 0, jsonLdBlocks: 0, schemaTypes: 0, shortTitles: 0, shortDescriptions: 0 };
+const stats = { urls: 0, en: 0, es: 0, fr: 0, blogArticles: 0, identifierTriplets: 0, jsonLdBlocks: 0, schemaTypes: 0, duplicateJsonProperties: 0, shortTitles: 0, shortDescriptions: 0 };
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const fail = message => errors.push(message);
 function attr(tag, name) {
@@ -20,6 +20,38 @@ function walkJson(v, visit) {
   if (Array.isArray(v)) return v.forEach(x => walkJson(x, visit));
   if (!v || typeof v !== 'object') return;
   visit(v); Object.values(v).forEach(x => walkJson(x, visit));
+}
+function duplicateJsonKeys(source) {
+  const duplicates = [];
+  const stack = [];
+  let index = 0;
+  while (index < source.length) {
+    const char = source[index];
+    if (/\\s|,|:/.test(char)) { index++; continue; }
+    if (char === '{') { stack.push({ type: 'object', keys: new Set() }); index++; continue; }
+    if (char === '[') { stack.push({ type: 'array' }); index++; continue; }
+    if (char === '}' || char === ']') { stack.pop(); index++; continue; }
+    if (char === '"') {
+      const start = index++;
+      while (index < source.length) {
+        if (source[index] === '\\\\') { index += 2; continue; }
+        if (source[index] === '"') { index++; break; }
+        index++;
+      }
+      let value;
+      try { value = JSON.parse(source.slice(start, index)); } catch { continue; }
+      let next = index;
+      while (/\\s/.test(source[next] || '')) next++;
+      const frame = stack[stack.length - 1];
+      if (source[next] === ':' && frame && frame.type === 'object') {
+        if (frame.keys.has(value)) duplicates.push(value);
+        else frame.keys.add(value);
+      }
+      continue;
+    }
+    index++;
+  }
+  return duplicates;
 }
 
 function schemaTypesOf(object) {
@@ -221,6 +253,11 @@ for (const row of pageRows) {
   const jsonLdBlocks = [...source.matchAll(/<script\b[^>]*type=["\x27]application\/ld\+json["\x27][^>]*>([\s\S]*?)<\/script>/gi)];
   jsonLdBlocks.forEach((block, index) => {
     try {
+      const duplicateKeys = duplicateJsonKeys(block[1]);
+      if (duplicateKeys.length) {
+        stats.duplicateJsonProperties += duplicateKeys.length;
+        fail(row.file + ': JSON-LD block ' + index + ' contains duplicate property keys: ' + [...new Set(duplicateKeys)].join(', '));
+      }
       const document = JSON.parse(block[1]);
       stats.jsonLdBlocks++;
       validateSchemaDocument(document, row.file, index);
