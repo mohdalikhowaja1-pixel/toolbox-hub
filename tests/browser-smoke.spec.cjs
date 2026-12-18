@@ -543,3 +543,59 @@ test('Premium feedback modal opens, switches form modes and retains no discontin
     await expect(page.locator('#feedbackModal')).toBeHidden();
   }
 });
+
+
+test('Community and Premium feedback review and suggestion submissions use the expected payload without external transmission', async ({ page }) => {
+  const pages = [
+    { path: '/community.html', lang: 'en' },
+    { path: '/es/community.html', lang: 'es' },
+    { path: '/fr/community.html', lang: 'fr' },
+    { path: '/premium.html', lang: 'en' },
+    { path: '/es/premium.html', lang: 'es' },
+    { path: '/fr/premium.html', lang: 'fr' }
+  ];
+
+  for (const item of pages) {
+    await openLocalPage(page, item.path);
+    await page.evaluate(() => {
+      window.__qaFeedbackRequests = [];
+      window.fetch = async (url, options = {}) => {
+        window.__qaFeedbackRequests.push({
+          url,
+          method: options.method,
+          payload: JSON.parse(options.body || '{}')
+        });
+        return { ok: true, status: 200, json: async () => ({ status: 'success' }) };
+      };
+      const nativeSetTimeout = window.setTimeout.bind(window);
+      window.setTimeout = (callback, delay, ...args) => delay === 3000 ? 1 : nativeSetTimeout(callback, delay, ...args);
+    });
+
+    await page.evaluate(() => window.openFeedbackModal('review'));
+    await page.locator('#commentText').fill('Browser QA review only. No real feedback is being sent.');
+    await page.locator('#submitModalBtn').click();
+    await expect(page.locator('#formSuccess')).toBeVisible();
+    const reviewPayload = await page.evaluate(() => window.__qaFeedbackRequests[0]);
+    expect(reviewPayload.method).toBe('POST');
+    expect(reviewPayload.payload.formType).toBe('review');
+    expect(reviewPayload.payload.language).toBe(item.lang);
+    expect(reviewPayload.payload.commentText).toContain('Browser QA review');
+    expect(reviewPayload.url).toContain('script.google.com');
+
+    await page.evaluate(() => window.closeFeedbackModal());
+    await page.evaluate(() => window.openFeedbackModal('suggestion'));
+    await page.locator('#formType').selectOption('suggestion');
+    await page.locator('#suggestionTitle').fill('Browser QA suggestion');
+    await page.locator('#commentText').fill('Browser QA suggestion only. No real feedback is being sent.');
+    await page.locator('#submitModalBtn').click();
+    await expect(page.locator('#formSuccess')).toBeVisible();
+    const suggestionPayload = await page.evaluate(() => window.__qaFeedbackRequests[1]);
+    expect(suggestionPayload.method).toBe('POST');
+    expect(suggestionPayload.payload.formType).toBe('suggestion');
+    expect(suggestionPayload.payload.language).toBe(item.lang);
+    expect(suggestionPayload.payload.suggestionTitle).toBe('Browser QA suggestion');
+    expect(suggestionPayload.payload.commentText).toContain('Browser QA suggestion');
+    expect(suggestionPayload.url).toContain('script.google.com');
+    await page.evaluate(() => window.closeFeedbackModal());
+  }
+});
