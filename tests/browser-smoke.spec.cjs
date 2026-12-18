@@ -573,7 +573,8 @@ test('Community and Premium feedback review and suggestion submissions use the e
 
     await page.evaluate(() => window.openFeedbackModal('review'));
     await page.locator('#commentText').fill('Browser QA review only. No real feedback is being sent.');
-    await page.locator('#submitModalBtn').click();
+    await page.locator('#submitModalBtn').focus();
+    await page.keyboard.press('Enter');
     await expect(page.locator('#formSuccess')).toBeVisible();
     const reviewPayload = await page.evaluate(() => window.__qaFeedbackRequests[0]);
     expect(reviewPayload.method).toBe('POST');
@@ -597,5 +598,28 @@ test('Community and Premium feedback review and suggestion submissions use the e
     expect(suggestionPayload.payload.commentText).toContain('Browser QA suggestion');
     expect(suggestionPayload.url).toContain('script.google.com');
     await page.evaluate(() => window.closeFeedbackModal());
+  }
+});
+
+
+test('theme, language switcher and feedback dialog controls work with keyboard input', async ({ page }) => {
+  const pages = ['/community.html', '/es/community.html', '/fr/community.html'];
+  for (const path of pages) {
+    await openLocalPage(page, path);
+
+    const themeBefore = await page.locator('html').getAttribute('data-theme');
+    await page.locator('#themeToggle').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', themeBefore);
+
+    await page.locator('#mtx-lang-switcher .mtx-lang-btn').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#mtx-lang-switcher .mtx-lang-menu')).toBeVisible();
+
+    await page.evaluate(() => window.openFeedbackModal('review'));
+    await expect(page.locator('#feedbackModal')).toBeVisible();
+    await page.locator('#feedbackModal .mtx-modal-close').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#feedbackModal')).toBeHidden();
   }
 });
