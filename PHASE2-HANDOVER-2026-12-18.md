@@ -338,3 +338,31 @@ The full browser audit workflow now also triggers when `safe-maintenance-audit` 
 ## 21. Retired Giveaway URL post-deployment check - 2026-12-18
 
 The post-deployment live audit now also requests the three retired Giveaway URLs directly and requires each to return HTTP 404. This verifies that the entry pages are no longer available, in addition to confirming they are absent from the live sitemap.
+
+
+## 24. Final release deployment and QA handover - 2026-12-18
+
+### Deployment
+- Release PR #28 merged into `safe-maintenance-audit` at merge commit `e6addbbc13d6003c5552dfcaad4c99d87c0bfea0`.
+- Production sitemap changed from 168 to 162 URLs: 54 English, 54 Spanish and 54 French.
+- The three Giveaway entry pages were deleted from the production branch and the live audit confirmed `/giveaway.html`, `/es/giveaway.html` and `/fr/giveaway.html` return HTTP 404.
+- The three Premium pages remain available to visitors but are noindex and excluded from the sitemap.
+- Live HTTP, canonical, hreflang, robots and JSON-LD checks passed. The live JSON-LD audit found no duplicate property keys or malformed blocks.
+
+### QA results
+- Static validation: 162 URLs; 54 per language; 246 JSON-LD blocks; 1,791 typed schema nodes; 0 duplicate JSON-LD properties; 0 short titles/descriptions; 0 duplicate title/description groups.
+- FAQ parity: 69 FAQ pages, 23 EN/ES/FR triplets, 0 errors.
+- Internal links: 7,024 checked, 0 cross-language errors, 0 textless links and 0 orphan URLs.
+- Full Playwright browser audit: 162 pages, 0 page failures, 0 uncaught runtime errors, 0 failed same-origin resources, 0 responsive overflows, 0 axe WCAG violations, 0 feedback modal failures, 0 safe-action click failures; 32 safe actions exercised.
+- Premium EN/ES/FR enquiry links, language switching, responsive layouts and axe scans passed.
+- Review and suggestion feedback handlers passed in six Community/Premium language-page tests using mocked fetch responses; no real feedback was sent.
+- Keyboard activation tests passed for theme, language switcher, feedback dialog close and review submission.
+- Same-origin console audit: 0 unexpected console errors. CI blocked expected external Google ad-quality requests; these were recorded separately.
+- GA4 localhost suppression regression passed.
+
+### Remaining owner/editorial follow-up
+- Actual Web3Forms retention configuration still requires confirmation in the Web3Forms account dashboard. The published Privacy Policy wording already states the provider's up-to-three-year range and makes clear the configured period may differ.
+- Targeted Spanish/French proofreading was completed for the changed Premium, Privacy, Terms and supporting article copy. A full native-language editorial pass across every translated page remains outstanding and should be scheduled separately.
+- SEO metadata has 4 non-blocking title-length warnings above the preferred 60-character guideline; no duplicate title/description errors remain.
+
+The urgent Giveaway retirement is live and verified. No changes were made to the `main` branch, and no runtime application JavaScript or CSS was changed as part of the release QA additions.
