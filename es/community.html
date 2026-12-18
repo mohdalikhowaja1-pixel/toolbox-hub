@@ -370,7 +370,6 @@
                 <button onclick="filterCategory('all', this)" class="btn-3d btn-primary px-3.5 sm:px-4 py-2 rounded-full">Todas</button>
                 <button onclick="filterCategory('Free Tools', this)" class="btn-3d btn-chip px-3.5 sm:px-4 py-2 rounded-full">🧰 Herramientas</button>
                 <button onclick="filterCategory('Games', this)" class="btn-3d btn-chip px-3.5 sm:px-4 py-2 rounded-full">🎮 Juegos</button>
-                <button onclick="filterCategory('Premium Products', this)" class="btn-3d btn-chip px-3.5 sm:px-4 py-2 rounded-full">⭐ Productos prémium</button>
                 <button onclick="filterCategory('Suggestions', this)" class="btn-3d btn-chip px-3.5 sm:px-4 py-2 rounded-full">💡 Ideas</button>
             </div>
 
@@ -382,7 +381,7 @@
             <div id="emptyState" class="hidden surface rounded-3xl p-8 sm:p-10 text-center max-w-lg mx-auto mb-10 shadow-sm">
                 <div class="text-4xl mb-3">📭</div>
                 <h3 class="text-base font-extrabold mb-1" style="color: var(--text);">Todavía no hay publicaciones aprobadas</h3>
-                <p class="text-xs sm:text-sm muted mb-4">¡Sé la primera persona en compartir tu experiencia o sugerir una nueva función para MyToolX!</p>
+                <p class="text-xs sm:text-sm muted mb-4">Aún no se han publicado reseñas aprobadas. Las aportaciones se revisan antes de aparecer aquí. Puedes compartir una experiencia concreta, indicar qué herramienta utilizaste y explicar qué funcionó o qué podría mejorar.</p>
                 <button onclick="openFeedbackModal('review')" class="btn-3d btn-primary px-5 py-2.5 rounded-xl text-xs font-bold">
                     ✍️ Comparte tus comentarios
                 </button>
@@ -413,7 +412,7 @@
                     MyToolX ofrece herramientas en el navegador que, para su uso habitual, no requieren cuenta. Muchas procesan archivos localmente; algunas funciones envían determinados textos o datos a servicios externos para procesarlos. Consulta el aviso de privacidad de cada herramienta antes de enviar información confidencial.
                 </p>
                 <p class="text-xs sm:text-sm muted leading-relaxed mb-4">
-                    Este espacio ofrece a escritores, profesionales independientes, estudiantes y desarrolladores un lugar para valorar herramientas, informar de problemas y votar por las próximas utilidades. Una persona moderadora revisa cada reseña antes de publicarla para mantener un espacio útil y libre de spam.
+                    Este espacio ofrece a escritores, profesionales independientes, estudiantes y desarrolladores un lugar para valorar herramientas, informar de problemas y votar por las próximas utilidades. Una persona moderadora revisa cada aportación antes de publicarla para reducir el spam y mantener el espacio útil. Por ejemplo, puedes describir un resultado que esperabas, un problema reproducible o una función que te gustaría ver. No incluyas datos personales, información privada ni contraseñas.
                 </p>
                 <h3 class="text-sm font-extrabold mb-2" style="color: var(--text);">📜 Normas de la comunidad</h3>
                 <ul class="space-y-1.5 text-xs sm:text-sm muted list-disc pl-5 leading-relaxed">
@@ -464,7 +463,7 @@
                 <button type="button" onclick="closeFeedbackModal()" aria-label="Cerrar ventana" title="Cerrar" class="mtx-modal-close">✕</button>
             </div>
 
-            <form id="communityForm" onsubmit="submitComunidadFeedback(event)" class="space-y-4">
+            <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
                 <div>
                     <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
@@ -483,6 +482,7 @@
                                 <option value="reaction-time-test">Prueba de tiempo de reacción (Juegos)</option>
                                 <option value="word-scramble">Palabras desordenadas (Juegos)</option>
                                 <option value="math-sprint">Math Sprint (Juegos)</option>
+                                <option value="love-calculator">Calculadora del amor (Juegos)</option>
                             </optgroup>
                             <optgroup label="🧰 Herramientas gratuitas e IA">
                                 <option value="cv-maker">Creador de CV en vivo (Herramientas gratuitas)</option>
@@ -503,13 +503,7 @@
                                 <option value="loan-emi">Calculadora de cuotas de préstamo (Herramientas gratuitas)</option>
                                 <option value="fee-calculator">Calculadora de comisiones (Herramientas gratuitas)</option>
                             </optgroup>
-                            <optgroup label="⭐ Paquetes prémium">
-                                <option value="ats-resume-pack">Paquete de currículum ATS (Productos prémium)</option>
-                                <option value="excel-bundle">Paquete de Excel (Productos prémium)</option>
-                                <option value="freelance-contract-kit">Kit de contratos (Productos prémium)</option>
-                                <option value="ai-prompt-vault">Biblioteca de prompts de IA (Productos prémium)</option>
-                            </optgroup>
-                        </select>
+                            </select>
                     </div>
 
                     <!-- New Clickable Stars -->
@@ -534,8 +528,7 @@
                             <option value="Nuevo juegos">Nuevo juego</option>
                             <option value="Existing Tool Improvements">Mejorar una herramienta existente</option>
                             <option value="Mejora del sitio webs">Mejora del sitio web</option>
-                            <option value="Premium Product Ideas">Nueva idea de paquete prémium</option>
-                        </select>
+                            </select>
                     </div>
                     <div id="titleGroup">
                         <label for="suggestionTitle" class="block text-xs font-bold uppercase tracking-wider muted mb-1">Título breve de la idea *</label>
@@ -609,7 +602,6 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                     <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
                         <a href="/es/">Todas las herramientas gratuitas</a>
                         <a href="/es/community.html">Comunidad Hub</a>
-                        <a href="/es/premium.html">⭐ Tienda de productos prémium</a>
                         <a href="/es/blog.html">Blog y guías</a>
                     </div>
                 </div>
@@ -620,6 +612,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                         <li><a href="/es/privacy.html">Política de privacidad</a></li>
                         <li><a href="/es/terms.html">Términos del servicio</a></li>
                         <li><a href="/es/contact.html">Contacto</a></li>
+                        <li><a href="/es/premium.html">Estudio Premium</a></li>
                     </ul>
                 </div>
             </div>

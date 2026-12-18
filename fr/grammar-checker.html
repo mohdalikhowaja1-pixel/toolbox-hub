@@ -102,7 +102,7 @@
           "name": "Mon texte est-il stocké ou envoyé quelque part ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MyToolX ne stocke pas votre texte. Pour la vérification en ligne, le texte est transmis de manière sécurisée à l’API LanguageTool et, si vous activez explicitement l’option IA, à un fournisseur gratuit de modèles d’IA pour traitement. Si vous avez besoin d’une confidentialité totale, évitez de coller des informations sensibles."
+            "text": "MyToolX ne stocke pas votre texte. Pour la vérification en ligne, le texte est transmis de manière sécurisée à l’API LanguageTool et, si vous activez explicitement l’option IA, à Pollinations AI (text.pollinations.ai) pour traitement. Si vous avez besoin d’une confidentialité totale, évitez de coller des informations sensibles."
           }
         }
       ]
@@ -346,9 +346,28 @@
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                     <h3 class="font-bold text-sm mb-1" style="color: var(--text);">🔒 Gestion transparente des données</h3>
-                    <p class="text-xs muted">MyToolX ne stocke pas votre texte. Pour la vérification en ligne, il est transmis de manière sécurisée à LanguageTool. La fonction IA facultative est désactivée par défaut et n’envoie le texte au fournisseur d’IA configuré que si vous l’activez.</p>
+                    <p class="text-xs muted">MyToolX ne stocke pas votre texte. Pour la vérification en ligne, il est transmis de manière sécurisée à LanguageTool. La fonction IA facultative est désactivée par défaut et n’envoie le texte à Pollinations AI (text.pollinations.ai) que si vous l’activez.</p>
                 </div>
             </div>
+
+            <h2 class="text-xl font-bold">Ce qui arrive à votre texte quand vous cliquez sur Corriger</h2>
+            <ol class="list-decimal pl-5 space-y-2 text-sm muted">
+                <li><strong style="color: var(--text);">La limite de 300 mots est vérifiée en premier.</strong> Un texte plus long est refusé par un message au lieu d’être tronqué en silence : découpez donc les documents longs en sections.</li>
+                <li><strong style="color: var(--text);">Un petit dictionnaire local s’applique d’abord.</strong> Onze fautes fréquentes (u, r, ur, abt, pls, teh, definately, telll, namee, ti, workk) sont remplacées avant que quoi que ce soit ne quitte le navigateur.</li>
+                <li><strong style="color: var(--text);">LanguageTool reçoit le texte par défaut.</strong> Il renvoie des suggestions que l’outil applique automatiquement, et la requête est abandonnée au bout de 10 secondes.</li>
+                <li><strong style="color: var(--text);">Si vous activez la réécriture facultative par IA, le fournisseur d’IA reçoit le texte à la place.</strong> LanguageTool est ignoré pour cette vérification. Si l’appel à l’IA échoue ou dépasse 8 secondes, l’outil revient à LanguageTool.</li>
+                <li><strong style="color: var(--text);">Si LanguageTool est injoignable,</strong> le résultat du dictionnaire est renvoyé et signalé comme « Offline dictionary fallback » dans la liste des modifications.</li>
+            </ol>
+
+            <h2 class="text-xl font-bold">Comment lire la liste des modifications</h2>
+            <p class="text-sm leading-relaxed muted">
+                Chaque ligne affiche le texte remplacé, le remplacement et le message de la règle. La liste s’arrête à 50 entrées même si davantage de modifications ont été appliquées, les correspondances qui se chevauchent sont écartées pour qu’une correction n’en écrase pas une autre, et seule la première suggestion de chaque passage signalé est utilisée. Considérez le résultat comme un brouillon corrigé : un moteur grammatical ne peut pas juger si une phrase dit réellement ce que vous voulez dire.
+            </p>
+
+            <h2 class="text-xl font-bold">Choisir la bonne langue</h2>
+            <p class="text-sm leading-relaxed muted">
+                Sélectionnez la langue lorsque vous la connaissez. « Détecter automatiquement la langue » demande à LanguageTool de la déduire et privilégie l’anglais américain, l’allemand, le portugais du Portugal et le catalan lorsque le texte est ambigu. Vérifier un texte espagnol ou français alors que l’anglais est sélectionné est la cause la plus fréquente de suggestions absurdes en contexte.
+            </p>
 
             <p class="text-sm leading-relaxed muted">Pour en savoir plus, consultez notre <a href="/fr/blog-grammar-guide.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guide de vérification grammaticale et de correction de texte</a>.</p>
             
@@ -379,7 +398,7 @@
             <div class="space-y-4">
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Mon texte est-il stocké ou envoyé quelque part ?</h3>
-                    <p class="text-xs sm:text-sm muted leading-relaxed">MyToolX ne stocke pas votre texte. Pour la vérification en ligne, le texte est transmis de manière sécurisée à l’API LanguageTool et, si vous activez explicitement l’option IA, à un fournisseur gratuit de modèles d’IA pour traitement. Si vous avez besoin d’une confidentialité totale, évitez de coller des informations sensibles.</p>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">MyToolX ne stocke pas votre texte. Pour la vérification en ligne, le texte est transmis de manière sécurisée à l’API LanguageTool et, si vous activez explicitement l’option IA, à Pollinations AI (text.pollinations.ai) pour traitement. Si vous avez besoin d’une confidentialité totale, évitez de coller des informations sensibles.</p>
                 </div>
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Existe-t-il une limite de mots pour la vérification ?</h3>
@@ -416,7 +435,7 @@
                         <span class="logo-wordmark">MyTool<span class="x">X</span></span>
                     </a>
                     <p class="text-sm leading-relaxed mb-6 pr-4">
-MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les travailleurs indépendants et les développeurs. La plupart ne nécessitent pas d’inscription. Ce correcteur envoie le texte soumis à LanguageTool et, lorsque l’option est activée, au service d’IA configuré pour traitement.
+MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les travailleurs indépendants et les développeurs. La plupart ne nécessitent pas d’inscription. Ce correcteur envoie le texte soumis à LanguageTool et, lorsque l’option IA est activée, à Pollinations AI (text.pollinations.ai) pour traitement.
                     </p>
                     <div class="social-links-row" aria-label="Réseaux sociaux de MyToolX">
                         <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX sur Facebook" title="Facebook" class="social-btn fb-btn">
@@ -441,12 +460,6 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                         <!-- Row 1 -->
                         <a href="/fr/typing-test.html">Test de vitesse de frappe</a>
                         
-                        <!-- THE PREMIUM BUTTON (Replaces Compresseur d’images) -->
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="/fr/premium.html" class="link-premium-gold" aria-label="Visiter la boutique premium">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
 
                         <!-- Row 2 -->
                         <a href="/fr/prompt-studio.html">Studio de prompts IA</a>
@@ -502,6 +515,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                                 <li><a href="/fr/contact.html">Contact</a></li>
 				<li><a href="/fr/community.html">Communauté</a></li>
 
+				<li><a href="/fr/premium.html">Studio Premium</a></li>
                             </ul>
                         </div>
                         <div>
@@ -577,7 +591,6 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                             <option value="Nouveau jeus">Nouveau jeu</option>
                             <option value="Existing Tool Improvements">Améliorer un outil existant</option>
                             <option value="Amélioration du site webs">Amélioration du site web</option>
-                            <option value="Premium Product Ideas">Nouvelle idée de pack premium</option>
                         </select>
                     </div>
                     <div id="titleGroup">
@@ -663,17 +676,13 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             API_URL: 'https://api.languagetool.org/v2/check',
             MAX_WORDS: 300,
             TIMEOUT_MS: 10000,
-            AI_ENABLED: true,
             AI_URL: 'https://text.pollinations.ai/openai',
             AI_MODEL: 'openai',
             AI_TIMEOUT_MS: 8000,
-            AI_COOLDOWN_MS: 300000,
             PREFERRED_VARIANTS: 'en-US,de-DE,pt-PT,ca-ES'
         };
         var PLACEHOLDER = 'Le texte corrigé apparaîtra ici...';
         
-        var aiDownUntil = 0;
-        var currentEnglish = false;
 
         // ELEMENTS
         var inputElem = document.getElementById('grammarInput');
@@ -802,7 +811,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
         async function correctGrammarText() {
             var original = inputElem.value;
             if (!original.trim()) {
-                showStatus('Please paste or type some text first.', 'warn');
+                showStatus('Veuillez d’abord coller ou saisir du texte.', 'warn');
                 return;
             }
             if (countWords(original) > CONFIG.MAX_WORDS) {
@@ -813,7 +822,6 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
             var chosen = langSelect.value;
             var lang = chosen;
             var wantAI = document.getElementById('aiToggle').checked;
-            var aiAllowed = wantAI && Date.now() >= aiDownUntil;
 
             hideStatus();
             setLoading(true);
@@ -823,7 +831,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 var fixes = [];
 
                 // 1. AI Model (if toggled)
-                if (aiAllowed) {
+                if (wantAI) {
                     try {
                         working = await aiCorrect(original, lang);
                         fixes.push({ before: original, after: working, message: 'AI total rewrite' });
@@ -851,12 +859,12 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                 if (fixes.length > 0 && fixes[0].message !== 'AI total rewrite') {
                     renderFixes(fixes);
                 } else if (fixes.length > 0 && fixes[0].message === 'AI total rewrite') {
-                    renderFixes([{ before: 'Original text', after: 'Corrected text', message: 'Processed by AI' }]);
+                    renderFixes([{ before: 'Texte original', after: 'Texte corrigé', message: 'Traité par IA' }]);
                 } else {
                     fixesWrap.classList.add('hidden');
                 }
 
-                showStatus('✅ Check complete. ' + (fixes.length > 0 ? fixes.length + ' modifications effectuées.' : 'Aucune erreur évidente détectée !'), 'success');
+                showStatus('✅ Vérification terminée. ' + (fixes.length > 0 ? fixes.length + ' modifications effectuées.' : 'Aucune erreur évidente détectée !'), 'success');
             } catch (err) {
                 showStatus('Une erreur s’est produite pendant la vérification. Veuillez réessayer.', 'error');
                 console.error(err);

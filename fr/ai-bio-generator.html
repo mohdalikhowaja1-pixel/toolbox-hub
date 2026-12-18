@@ -115,6 +115,22 @@
             "@type": "Answer",
             "text": "Oui, il est 100 % gratuit et ne nécessite aucune inscription."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi mon expérience n’apparaît-elle pas dans la bio ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’expérience n’est reconnue que si vous écrivez un nombre suivi de years ou yrs, par exemple 5 years ou 10+ yrs. Un nombre seul est traité comme une compétence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi l’outil n’utilise-t-il que certaines de mes compétences ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le premier élément devient votre métier et les cinq suivants deviennent des compétences. Ce qui suit la cinquième est ignoré."
+          }
         }
       ]
     }
@@ -335,6 +351,29 @@
                 </div>
             </div>
 
+            <h2 class="text-xl font-bold">Comment remplir le formulaire pour obtenir un résultat utile</h2>
+            <p class="text-sm leading-relaxed muted">
+                Le générateur ne lit pas le champ comme une personne. Il découpe votre texte sur les virgules, points-virgules, barres verticales ou retours à la ligne, prend le premier élément comme métier et les cinq suivants comme compétences. Un nombre suivi de « years » ou « yrs » — par exemple « 5 years » — est lu comme de l’expérience, et le métier est mis en majuscule initiale à chaque mot.
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-sm muted">
+                <li><strong style="color: var(--text);">Commencez par le métier.</strong> Écrivez « Développeur frontend » en premier, pas une liste d’outils : le premier élément devient l’intitulé de poste dans tous les modèles.</li>
+                <li><strong style="color: var(--text);">Ajoutez jusqu’à cinq compétences.</strong> Ce qui suit la cinquième est ignoré, donc placez devant celles que vous voulez mettre en avant.</li>
+                <li><strong style="color: var(--text);">Indiquez l’expérience explicitement.</strong> Écrivez « 5 years » ou « 10+ yrs » ; un nombre seul est traité comme une compétence. L’analyseur ne reconnaît que les formes anglaises « years » et « yrs », pas « ans ».</li>
+            </ol>
+
+            <h2 class="text-xl font-bold">Ce que contient la sortie de chaque plateforme</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm muted">
+                <li><strong style="color: var(--text);">LinkedIn :</strong> trois titres, chacun avec son compteur de 220 caractères, puis une section « À propos » avec une liste de compétences.</li>
+                <li><strong style="color: var(--text);">Upwork :</strong> un paragraphe de présentation suivi d’une liste d’expertises.</li>
+                <li><strong style="color: var(--text);">X / Twitter :</strong> une bio avec un compteur de 160 caractères.</li>
+                <li><strong style="color: var(--text);">Instagram :</strong> une bio de trois lignes avec un compteur de 150 caractères.</li>
+            </ul>
+
+            <h2 class="text-xl font-bold">Limites à connaître</h2>
+            <p class="text-sm leading-relaxed muted">
+                Le texte provient de modèles fixes : les versions X et Instagram n’adaptent donc pas leur formulation à votre secteur. Le résultat est un brouillon : il ne vérifie ni votre expérience, ni vos résultats, ni vos intitulés de poste, et il ne corrige pas sa propre orthographe. Relisez chaque affirmation avant publication et passez le texte final dans le <a href="/fr/grammar-checker.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">correcteur grammatical</a> avant de le coller dans un profil.
+            </p>
+
             <p class="text-sm leading-relaxed muted">Pour en savoir plus, consultez notre <a href="/fr/blog-linkedin-bio.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guide pour rédiger une bio professionnelle pour LinkedIn et les réseaux sociaux</a>.</p>
             
             <div class="border-t pt-6" style="border-color: var(--card-border);">
@@ -369,6 +408,14 @@
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Cet outil est-il gratuit ?</h3>
                     <p class="text-xs sm:text-sm muted leading-relaxed">Oui, il est 100 % gratuit et ne nécessite aucune inscription.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">Pourquoi mon expérience n’apparaît-elle pas dans la bio ?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">L’expérience n’est reconnue que si vous écrivez un nombre suivi de « years » ou « yrs », par exemple « 5 years » ou « 10+ yrs ». Un nombre seul est traité comme une compétence et les modèles ne peuvent donc pas l’utiliser comme expérience.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">Pourquoi l’outil n’utilise-t-il que certaines de mes compétences ?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Le premier élément devient votre métier et les cinq suivants deviennent des compétences. Ce qui suit la cinquième est ignoré : indiquez d’abord les compétences que vous voulez mettre en avant.</p>
                 </div>
             </div>
         </section>
@@ -430,12 +477,6 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                         <!-- Row 1 -->
                         <a href="/fr/typing-test.html">Test de vitesse de frappe</a>
                         
-                        <!-- THE PREMIUM BUTTON (Replaces Image Compressor) -->
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="/fr/premium.html" class="link-premium-gold" aria-label="Visiter la boutique premium">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
 
                         <!-- Row 2 -->
                         <a href="/fr/prompt-studio.html">Studio de prompts IA</a>
@@ -491,6 +532,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                                 <li><a href="/fr/contact.html">Contact</a></li>
 				<li><a href="/fr/community.html">Communauté</a></li>
 
+				<li><a href="/fr/premium.html">Studio Premium</a></li>
                             </ul>
                         </div>
                         <div>
@@ -566,7 +608,6 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                             <option value="Idée de nouveau jeus">Nouveau jeu</option>
                             <option value="Existing Tool Improvements">Améliorer un outil existant</option>
                             <option value="Amélioration du site webs">Amélioration du site</option>
-                            <option value="Premium Product Ideas">Nouvelle idée de pack premium</option>
                         </select>
                     </div>
                     <div id="titleGroup">

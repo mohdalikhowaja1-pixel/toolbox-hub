@@ -118,8 +118,8 @@ for (const entry of entries) {
 }
 
 const counts = Object.fromEntries(['en', 'es', 'fr'].map(language => [language, records.filter(record => record.language === language).length]));
-if (entries.length !== 168 || counts.en !== 56 || counts.es !== 56 || counts.fr !== 56) {
-  errors.push('Expected 168 sitemap pages (56 per language); found ' + JSON.stringify(counts));
+if (entries.length !== 162 || counts.en !== 54 || counts.es !== 54 || counts.fr !== 54) {
+  errors.push('Expected 162 sitemap pages (54 per language); found ' + JSON.stringify(counts));
 }
 
 const duplicates = { titles: [], descriptions: [] };

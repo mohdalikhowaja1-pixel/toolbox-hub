@@ -34,7 +34,6 @@
     <!-- DNS Prefetch -->
     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -154,9 +153,6 @@
 <a href="/es/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
     💬 Comunidad
 </a>                    
-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
-                        💼 Empleos remotos ↗
-                    </a>
 
                     <a href="/es/cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
     📄 Creador de CV
@@ -234,6 +230,39 @@
     </div>
 </section>
 
+        <section class="surface rounded-3xl shadow-md p-6 sm:p-10 mb-10">
+            <h2 class="text-xl font-bold border-b pb-3 mb-4" style="color: var(--text); border-color: var(--card-border);">Antes de enviar un mensaje</h2>
+            <p class="text-sm leading-relaxed mb-6 muted">
+                Cada página de herramienta termina con un bloque breve de preguntas frecuentes que explica sus límites habituales, la sección de <a href="blog.html" class="text-indigo-500 font-bold hover:underline">blog y guías</a> describe el método que hay detrás de cada herramienta y el <a href="community.html" class="text-indigo-500 font-bold hover:underline">espacio de comunidad</a> recoge las valoraciones y las sugerencias. Revisar eso suele ser más rápido que esperar una respuesta.
+            </p>
+            <h2 class="text-xl font-bold border-b pb-3 mb-4" style="color: var(--text); border-color: var(--card-border);">Qué nos ayuda a responder antes</h2>
+            <ul class="text-sm leading-relaxed space-y-3 mb-6 muted">
+                <li><strong style="color: var(--text);">Informes de errores:</strong> indica la herramienta, el navegador y el dispositivo que usaste, los pasos que seguiste y qué esperabas frente a lo que ocurrió.</li>
+                <li><strong style="color: var(--text);">Peticiones de herramientas o plantillas:</strong> describe la tarea que necesitas completar y el resultado que buscas, más que una implementación concreta.</li>
+            </ul>
+            <p class="text-sm leading-relaxed muted">
+                No envíes contraseñas, datos de tarjetas de pago, documentos de identidad ni otros registros sensibles. El formulario solo admite texto, así que describe el problema con palabras o pega un enlace en lugar de adjuntar un archivo.
+            </p>
+        </section>
+
+        <section class="surface rounded-3xl shadow-md p-6 sm:p-10 mb-10">
+            <h2 class="text-xl font-bold border-b pb-3 mb-6" style="color: var(--text); border-color: var(--card-border);">Preguntas frecuentes</h2>
+            <div class="space-y-5 text-sm">
+                <div>
+                    <h3 class="font-bold mb-1" style="color: var(--text);">Cómo llega mi mensaje?</h3>
+                    <p class="muted">El formulario lo procesa Web3Forms, que reenvía el nombre, el correo electrónico, el asunto y el mensaje que envías para poder responder por correo. La <a href="privacy.html" class="text-indigo-500 font-bold hover:underline">Política de privacidad</a> lo explica con detalle.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-1" style="color: var(--text);">Necesito una cuenta para escribir?</h3>
+                    <p class="muted">No. El formulario funciona sin cuenta; solo son obligatorios los cuatro campos que se muestran en esta página.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-1" style="color: var(--text);">Podéis explicar un resultado que me ha dado una herramienta?</h3>
+                    <p class="muted">Sí, pero incluye los datos que introdujiste siempre que no sean sensibles. Pruebas como el test de mecanografía y el test de reacción dan resultados que dependen del dispositivo y del método de entrada, así que una cifra aislada rara vez explica el resultado por sí sola.</p>
+                </div>
+            </div>
+        </section>
+
 </main>
 
     <footer class="mega-footer py-12 mt-auto">
@@ -266,11 +295,6 @@
                     <h3>Herramientas populares</h3>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <a href="/es/typing-test.html">Prueba de velocidad de escritura</a>
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="/es/premium.html" class="link-premium-gold" aria-label="Visitar la tienda prémium">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
                         <a href="/es/prompt-studio.html">Estudio de prompts de IA</a>
                         <a href="/es/image-compressor.html">Compresor de imágenes</a>
                         <a href="/es/text-suite.html">Herramientas de texto y palabras</a>
@@ -307,6 +331,7 @@
                                 <li><a href="/es/contact.html">Contacto</a></li>
 				<li><a href="/es/community.html">Comunidad</a></li>
 
+				<li><a href="/es/premium.html">Estudio Premium</a></li>
                             </ul>
                         </div>
                         <div>
@@ -380,13 +405,6 @@
                                 <option value="loan-emi">Calculadora de cuotas de préstamo (Herramientas gratuitas)</option>
                                 <option value="fee-calculator">Calculadora de comisiones (Herramientas gratuitas)</option>
                             </optgroup>
-                            <optgroup label="⭐ Paquetes prémium">
-                                <option value="ats-resume-pack">Paquete de currículum ATS (Productos prémium)</option>
-                                <option value="excel-bundle">Paquete de Excel (Productos prémium)</option>
-                                <option value="freelance-contract-kit">Kit de contratos (Productos prémium)</option>
-                                <option value="ai-prompt-vault">Biblioteca de prompts de IA (Productos prémium)</option>
-                                <option value="monthly-budget-tracker">Seguimiento mensual del presupuesto familiar (Productos prémium)</option>
-                            </optgroup>
                         </select>
                     </div>
 
@@ -411,7 +429,6 @@
                             <option value="Nuevo juegos">Nuevo juego</option>
                             <option value="Existing Tool Improvements">Mejorar una herramienta existente</option>
                             <option value="Mejora del sitio webs">Mejora del sitio web</option>
-                            <option value="Premium Product Ideas">Nueva idea de paquete prémium</option>
                         </select>
                     </div>
                     <div id="titleGroup">

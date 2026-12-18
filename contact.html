@@ -34,7 +34,6 @@
     <!-- DNS Prefetch -->
     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-    <link rel="dns-prefetch" href="https://refer.micro1.ai">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -153,9 +152,6 @@
 <a href="community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
     💬 Community
 </a>                    
-                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
-                        💼 Remote Jobs ↗
-                    </a>
 
                     <a href="cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
     📄 Live CV
@@ -233,6 +229,39 @@
     </div>
 </section>
 
+        <section class="surface rounded-3xl shadow-md p-6 sm:p-10 mb-10">
+            <h2 class="text-xl font-bold border-b pb-3 mb-4" style="color: var(--text); border-color: var(--card-border);">Before you send a message</h2>
+            <p class="text-sm leading-relaxed mb-6 muted">
+                Every dedicated tool page ends with a short FAQ block that explains the common limits, the <a href="blog.html" class="text-indigo-500 font-bold hover:underline">blog and guides</a> section covers the method behind each tool, and the <a href="community.html" class="text-indigo-500 font-bold hover:underline">Community board</a> is where ratings and feature suggestions are collected. Checking those first is often faster than waiting for a reply.
+            </p>
+            <h2 class="text-xl font-bold border-b pb-3 mb-4" style="color: var(--text); border-color: var(--card-border);">What helps us answer faster</h2>
+            <ul class="text-sm leading-relaxed space-y-3 mb-6 muted">
+                <li><strong style="color: var(--text);">Bug reports:</strong> name the tool, the browser and device you used, the steps you took, and what you expected compared with what happened.</li>
+                <li><strong style="color: var(--text);">Tool or template requests:</strong> describe the task you need to complete and the result you want, rather than a specific implementation.</li>
+            </ul>
+            <p class="text-sm leading-relaxed muted">
+                Please do not send passwords, payment card details, identity documents or other sensitive records. The form accepts text only, so describe a problem in words or paste a link instead of attaching a file.
+            </p>
+        </section>
+
+        <section class="surface rounded-3xl shadow-md p-6 sm:p-10 mb-10">
+            <h2 class="text-xl font-bold border-b pb-3 mb-6" style="color: var(--text); border-color: var(--card-border);">Frequently Asked Questions</h2>
+            <div class="space-y-5 text-sm">
+                <div>
+                    <h3 class="font-bold mb-1" style="color: var(--text);">How is my message delivered?</h3>
+                    <p class="muted">The form is processed by Web3Forms, which forwards the name, email address, subject and message you submit so that a reply can be sent by email. The <a href="privacy.html" class="text-indigo-500 font-bold hover:underline">Privacy Policy</a> describes this in full.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-1" style="color: var(--text);">Do I need an account to get in touch?</h3>
+                    <p class="muted">No. The form works without an account; only the four fields shown on this page are required.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-1" style="color: var(--text);">Can you explain a score I got from a tool?</h3>
+                    <p class="muted">Yes, but include the input you used wherever it is not sensitive. Tests such as the typing test and reaction test produce results that depend on your device and input method, so a bare number rarely explains the outcome on its own.</p>
+                </div>
+            </div>
+        </section>
+
 </main>
 
     <footer class="mega-footer py-12 mt-auto">
@@ -265,11 +294,6 @@
                     <h3>Popular Tools</h3>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <a href="typing-test.html">Typing Speed Test</a>
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="premium.html" class="link-premium-gold" aria-label="Visit the Premium Store">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
                         <a href="prompt-studio.html">AI Prompt Studio</a>
                         <a href="image-compressor.html">Image Compressor</a>
                         <a href="text-suite.html">Text &amp; Word Suite</a>
@@ -306,6 +330,7 @@
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
 
+				<li><a href="premium.html">Premium Studio</a></li>
                             </ul>
                         </div>
                         <div>
@@ -379,14 +404,7 @@
                                 <option value="loan-emi">Loan EMI Calc (Free Tools)</option>
                                 <option value="fee-calculator">Fee Calculators (Free Tools)</option>
                             </optgroup>
-                            <optgroup label="⭐ Premium Bundles">
-                                <option value="ats-resume-pack">ATS Resume Pack (Premium Products)</option>
-                                <option value="excel-bundle">Excel Bundle (Premium Products)</option>
-                                <option value="freelance-contract-kit">Contract Kit (Premium Products)</option>
-                                <option value="ai-prompt-vault">AI Prompt Vault (Premium Products)</option>
-                                <option value="monthly-budget-tracker">Monthly Household Budget Tracker (Premium Products)</option>
-                            </optgroup>
-                        </select>
+                            </select>
                     </div>
 
                     <div id="ratingGroup">
@@ -410,7 +428,6 @@
                             <option value="New Game Ideas">New Game Idea</option>
                             <option value="Existing Tool Improvements">Improve Existing Tool</option>
                             <option value="Website Improvements">Website Improvement</option>
-                            <option value="Premium Product Ideas">New Premium Bundle Idea</option>
                         </select>
                     </div>
                     <div id="titleGroup">

@@ -115,6 +115,22 @@
             "@type": "Answer",
             "text": "Sí, es 100 % gratuita y no requiere registro."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Por qué no aparece mi experiencia en la biografía?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La experiencia solo se reconoce cuando escribes un número seguido de years o yrs, por ejemplo 5 years o 10+ yrs. Un número suelto se trata como habilidad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Por qué solo utiliza algunas de mis habilidades?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El primer elemento se convierte en tu profesión y los cinco siguientes en habilidades. Lo que venga después de la quinta se ignora."
+          }
         }
       ]
     }
@@ -335,6 +351,29 @@
                 </div>
             </div>
 
+            <h2 class="text-xl font-bold">Cómo rellenar el formulario para obtener un resultado útil</h2>
+            <p class="text-sm leading-relaxed muted">
+                El generador no interpreta el campo como una persona. Divide el texto por comas, puntos y coma, barras verticales o saltos de línea, toma el primer elemento como profesión y los cinco siguientes como habilidades. Un número seguido de «years» o «yrs» —por ejemplo, «5 years»— se lee como experiencia, y la profesión se convierte a mayúscula inicial en cada palabra.
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-sm muted">
+                <li><strong style="color: var(--text);">Empieza por la profesión.</strong> Escribe «Desarrollador frontend» primero, no una lista de herramientas, porque el primer elemento se convierte en el cargo de todas las plantillas.</li>
+                <li><strong style="color: var(--text);">Añade hasta cinco habilidades.</strong> Lo que venga después de la quinta se ignora, así que coloca delante las que quieras destacar.</li>
+                <li><strong style="color: var(--text);">Indica la experiencia de forma explícita.</strong> Escribe «5 years» o «10+ yrs»; un número suelto se trata como habilidad. El analizador solo reconoce las formas inglesas «years» y «yrs», no «años».</li>
+            </ol>
+
+            <h2 class="text-xl font-bold">Qué incluye la salida de cada plataforma</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm muted">
+                <li><strong style="color: var(--text);">LinkedIn:</strong> tres titulares, cada uno con su recuento de 220 caracteres, y una sección «Acerca de» con una lista de competencias.</li>
+                <li><strong style="color: var(--text);">Upwork:</strong> un párrafo de presentación seguido de una lista de especialidades.</li>
+                <li><strong style="color: var(--text);">X / Twitter:</strong> una biografía con contador de 160 caracteres.</li>
+                <li><strong style="color: var(--text);">Instagram:</strong> una biografía de tres líneas con recuento de 150 caracteres.</li>
+            </ul>
+
+            <h2 class="text-xl font-bold">Límites que conviene conocer</h2>
+            <p class="text-sm leading-relaxed muted">
+                El texto procede de plantillas fijas, así que las versiones de X e Instagram no adaptan su redacción a tu sector. El resultado es un borrador: no puede verificar tu experiencia, tus resultados ni tus cargos, y no corrige su propia ortografía. Revisa cada afirmación antes de publicarla y pasa el texto final por el <a href="/es/grammar-checker.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">corrector gramatical</a> antes de pegarlo en un perfil.
+            </p>
+
             <p class="text-sm leading-relaxed muted">Para más información, consulta nuestra <a href="/es/blog-linkedin-bio.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guía para redactar una biografía profesional para LinkedIn y redes sociales</a>.</p>
             
             <div class="border-t pt-6" style="border-color: var(--card-border);">
@@ -369,6 +408,14 @@
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Esta herramienta es gratuita?</h3>
                     <p class="text-xs sm:text-sm muted leading-relaxed">Sí, es 100 % gratuita y no requiere registro.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">Por qué no aparece mi experiencia en la biografía?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">La experiencia solo se reconoce cuando escribes un número seguido de «years» o «yrs», por ejemplo «5 years» o «10+ yrs». Un número suelto se trata como habilidad, así que las plantillas no pueden usarlo como experiencia.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">Por qué solo utiliza algunas de mis habilidades?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">El primer elemento se convierte en tu profesión y los cinco siguientes en habilidades. Lo que venga después de la quinta se ignora, así que enumera primero las habilidades que más quieras destacar.</p>
                 </div>
             </div>
         </section>
@@ -430,12 +477,6 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                         <!-- Row 1 -->
                         <a href="/es/typing-test.html">Prueba de velocidad de escritura</a>
                         
-                        <!-- THE PREMIUM BUTTON (Replaces Image Compressor) -->
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="/es/premium.html" class="link-premium-gold" aria-label="Visitar la tienda prémium">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
 
                         <!-- Row 2 -->
                         <a href="/es/prompt-studio.html">Estudio de prompts de IA</a>
@@ -491,6 +532,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                                 <li><a href="/es/contact.html">Contacto</a></li>
 				<li><a href="/es/community.html">Comunidad</a></li>
 
+				<li><a href="/es/premium.html">Estudio Premium</a></li>
                             </ul>
                         </div>
                         <div>
@@ -566,7 +608,6 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                             <option value="Idea para un nuevo juegos">Nuevo juego</option>
                             <option value="Existing Tool Improvements">Mejorar una herramienta existente</option>
                             <option value="Mejora del sitio webs">Mejora del sitio web</option>
-                            <option value="Premium Product Ideas">Nueva idea de paquete premium</option>
                         </select>
                     </div>
                     <div id="titleGroup">

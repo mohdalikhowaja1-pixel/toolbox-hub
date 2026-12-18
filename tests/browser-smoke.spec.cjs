@@ -465,3 +465,182 @@ test('Community review and suggestion modals work without submitting external da
   await expect(page.locator('#feedbackModal')).toBeHidden();
   expect(runtimeErrors, 'Community modal runtime errors').toEqual([]);
 });
+
+
+test('Premium Studio pages load in all languages with working enquiry destinations and language switching', async ({ page }) => {
+  const pages = [
+    { path: '/premium.html', lang: 'en' },
+    { path: '/es/premium.html', lang: 'es' },
+    { path: '/fr/premium.html', lang: 'fr' }
+  ];
+
+  for (const item of pages) {
+    await openLocalPage(page, item.path);
+    await expect(page.locator('html')).toHaveAttribute('lang', item.lang);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('#mtx-lang-switcher .mtx-lang-btn')).toBeVisible();
+
+    const enquiryLinks = page.locator('a.ps-btn-amber[href^="mailto:mytoolx0@gmail.com"]');
+    const destinations = await enquiryLinks.evaluateAll(nodes => nodes.map(node => {
+      const url = new URL(node.href);
+      return {
+        recipient: url.pathname,
+        subject: url.searchParams.get('subject') || '',
+        body: url.searchParams.get('body') || ''
+      };
+    }).filter(item => /personalization|personalización|personnalisation/i.test(item.subject)));
+    expect(destinations.length).toBeGreaterThan(20);
+    for (const destination of destinations) {
+      expect(destination.recipient).toBe('mytoolx0@gmail.com');
+      expect(destination.subject.trim().length).toBeGreaterThan(5);
+      expect(destination.body).toContain('mytoolx.org');
+    }
+
+    await page.locator('#mtx-lang-switcher .mtx-lang-btn').click();
+    const languageLinks = page.locator('#mtx-lang-switcher .mtx-lang-menu a');
+    await expect(languageLinks).toHaveCount(3);
+    const hrefs = await languageLinks.evaluateAll(nodes => nodes.map(node => node.href));
+    expect(hrefs).toContain(BASE + '/premium.html');
+    expect(hrefs).toContain(BASE + '/es/premium.html');
+    expect(hrefs).toContain(BASE + '/fr/premium.html');
+
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(100);
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth
+      }));
+      expect(dimensions.content, item.path + ' horizontal overflow at ' + width + 'px').toBeLessThanOrEqual(dimensions.viewport + 2);
+    }
+
+    const accessibility = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(accessibility.violations.map(v => ({ id: v.id, impact: v.impact })), item.path + ' WCAG 2.1 A/AA scan').toEqual([]);
+  }
+});
+
+test('Premium feedback modal opens, switches form modes and retains no discontinued bundle choices', async ({ page }) => {
+  for (const path of ['/premium.html', '/es/premium.html', '/fr/premium.html']) {
+    await openLocalPage(page, path);
+    await page.evaluate(() => window.openFeedbackModal('review'));
+    await expect(page.locator('#feedbackModal')).toBeVisible();
+    await expect(page.locator('#communityForm')).toBeVisible();
+    await expect(page.locator('#targetPageId')).toHaveValue('premium');
+
+    const options = await page.locator('#targetPageId option, #suggestionCategory option').allTextContents();
+    expect(options.join(' ')).not.toMatch(/premium bundles|premium product ideas|paquetes premium|ideas de productos premium|packs premium|idées de produits premium/i);
+
+    await page.locator('#formType').selectOption('suggestion');
+    await expect(page.locator('#suggestionCategoryGroup')).toBeVisible();
+    await page.locator('#formType').selectOption('review');
+    await expect(page.locator('#targetPageGroup')).toBeVisible();
+
+    const submitHandler = await page.locator('#communityForm').getAttribute('onsubmit');
+    expect(submitHandler).toContain('submitCommunityFeedback');
+    await page.evaluate(() => window.closeFeedbackModal());
+    await expect(page.locator('#feedbackModal')).toBeHidden();
+  }
+});
+
+
+test('Community and Premium feedback review and suggestion submissions use the expected payload without external transmission', async ({ page }) => {
+  const pages = [
+    { path: '/community.html', lang: 'en' },
+    { path: '/es/community.html', lang: 'es' },
+    { path: '/fr/community.html', lang: 'fr' },
+    { path: '/premium.html', lang: 'en' },
+    { path: '/es/premium.html', lang: 'es' },
+    { path: '/fr/premium.html', lang: 'fr' }
+  ];
+
+  await page.addInitScript(() => {
+    window.__qaFeedbackRequests = [];
+    window.fetch = async (url, options = {}) => {
+      const method = (options.method || 'GET').toUpperCase();
+      if (method === 'POST') {
+        window.__qaFeedbackRequests.push({
+          url: String(url),
+          method,
+          payload: JSON.parse(options.body || '{}')
+        });
+        return { ok: true, status: 200, json: async () => ({ status: 'success' }) };
+      }
+      const address = String(url);
+      if (address.includes('getStats')) {
+        return { ok: true, status: 200, json: async () => ({ status: 'success', stats: { totalReviews: 0, avgRating: 0, totalSuggestions: 0, toolsRated: 0, distribution: {} } }) };
+      }
+      if (address.includes('getApproved') || address.includes('getTopFeatures')) {
+        return { ok: true, status: 200, json: async () => ({ status: 'success', data: [], totalPages: 1 }) };
+      }
+      return { ok: true, status: 200, json: async () => ({ status: 'success', data: [], stats: {} }) };
+    };
+    const nativeSetTimeout = window.setTimeout.bind(window);
+    window.setTimeout = (callback, delay, ...args) => {
+      if (delay === 3000) { window.__qaFeedbackClose = callback; return 1; }
+      return nativeSetTimeout(callback, delay, ...args);
+    };
+  });
+
+  for (const item of pages) {
+    await openLocalPage(page, item.path);
+    await page.evaluate(() => { window.__qaFeedbackRequests = []; });
+    await page.evaluate(() => window.openFeedbackModal('review'));
+    await page.locator('#commentText').fill('Browser QA review only. No real feedback is being sent.');
+    await page.locator('#submitModalBtn').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#formSuccess')).toBeVisible();
+    const reviewPayload = await page.evaluate(() => window.__qaFeedbackRequests[0]);
+    expect(reviewPayload.method).toBe('POST');
+    expect(reviewPayload.payload.formType).toBe('review');
+    expect(reviewPayload.payload.language).toBe(item.lang);
+    expect(reviewPayload.payload.commentText).toContain('Browser QA review');
+    expect(reviewPayload.url).toContain('script.google.com');
+
+    await page.evaluate(() => {
+      if (typeof window.__qaFeedbackClose !== 'function') throw new Error('Feedback success timer was not scheduled');
+      window.__qaFeedbackClose();
+    });
+    await page.evaluate(() => window.openFeedbackModal('suggestion'));
+    await page.locator('#formType').selectOption('suggestion');
+    await page.locator('#suggestionTitle').fill('Browser QA suggestion');
+    await page.locator('#commentText').fill('Browser QA suggestion only. No real feedback is being sent.');
+    await page.locator('#submitModalBtn').click();
+    await expect(page.locator('#formSuccess')).toBeVisible();
+    const suggestionPayload = await page.evaluate(() => window.__qaFeedbackRequests[1]);
+    expect(suggestionPayload.method).toBe('POST');
+    expect(suggestionPayload.payload.formType).toBe('suggestion');
+    expect(suggestionPayload.payload.language).toBe(item.lang);
+    expect(suggestionPayload.payload.suggestionTitle).toBe('Browser QA suggestion');
+    expect(suggestionPayload.payload.commentText).toContain('Browser QA suggestion');
+    expect(suggestionPayload.url).toContain('script.google.com');
+    await page.evaluate(() => {
+      if (typeof window.__qaFeedbackClose !== 'function') throw new Error('Suggestion success timer was not scheduled');
+      window.__qaFeedbackClose();
+    });
+  }
+});
+
+
+test('theme, language switcher and feedback dialog controls work with keyboard input', async ({ page }) => {
+  const pages = ['/community.html', '/es/community.html', '/fr/community.html'];
+  for (const path of pages) {
+    await openLocalPage(page, path);
+
+    const themeBefore = await page.locator('html').getAttribute('data-theme');
+    await page.locator('#themeToggle').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', themeBefore);
+
+    await page.locator('#mtx-lang-switcher .mtx-lang-btn').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#mtx-lang-switcher .mtx-lang-menu')).toBeVisible();
+
+    await page.evaluate(() => window.openFeedbackModal('review'));
+    await expect(page.locator('#feedbackModal')).toBeVisible();
+    await page.locator('#feedbackModal .mtx-modal-close').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#feedbackModal')).toBeHidden();
+  }
+});

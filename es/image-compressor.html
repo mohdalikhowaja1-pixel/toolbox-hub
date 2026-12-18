@@ -298,7 +298,7 @@
                     <div>
                         <label for="qualitySlider" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Calidad de imagen: <span id="qualityVal">80%</span></label>
                         <input type="range" id="qualitySlider" min="10" max="100" value="80" class="w-full accent-indigo-500 mt-2">
-<p class="text-[10px] muted mt-1">Menor calidad = archivo más pequeño.</p>                    
+<p class="text-[10px] muted mt-1">Una calidad más baja suele reducir el tamaño del archivo, pero puede hacer que se pierdan detalles de la imagen.</p>                    
 </div>
 
                 </div>
@@ -332,7 +332,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Comprime imágenes sin subirlas a ningún servidor</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    La mayoría de los compresores online exige subir los archivos a sus servidores, esperar el procesamiento y después descargar el resultado. Esta herramienta funciona de otra manera: utiliza HTML5 Canvas, integrado en tu navegador, para comprimir y redimensionar imágenes directamente en tu dispositivo. La imagen seleccionada se procesa en el navegador y esta herramienta no la sube a ningún servidor. Las estadísticas del sitio aún pueden procesar información básica de uso; consulta nuestra Política de privacidad para más detalles.
+                    La mayoría de los compresores online exige subir los archivos a sus servidores, esperar el procesamiento y después descargar el resultado. Esta herramienta funciona de otra manera: utiliza HTML5 Canvas, integrado en tu navegador, para comprimir y redimensionar imágenes directamente en tu dispositivo. La imagen seleccionada se procesa en el navegador y esta herramienta no la sube a ningún servidor. La descarga se genera en formato JPEG/JPG, que no conserva la transparencia de la imagen original. Si necesitas mantener un fondo transparente, conserva el archivo original o utiliza un formato que admita transparencia. Las estadísticas del sitio aún pueden procesar información básica de uso; consulta nuestra Política de privacidad para más detalles.
                 </p>
             </div>
 
@@ -344,12 +344,19 @@
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                     <h3 class="font-bold text-sm mb-1" style="color: var(--text);">⚡ Instantáneo</h3>
-                    <p class="text-xs muted">Sin tiempos de subida. El procesamiento se realiza en milisegundos.</p>
+                    <p class="text-xs muted">No hay que esperar a que se suba el archivo. El tiempo de procesamiento depende del tamaño de la imagen y de tu dispositivo.</p>
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                     <h3 class="font-bold text-sm mb-1" style="color: var(--text);">📐 Redimensiona y comprime</h3>
                     <p class="text-xs muted">Controla las dimensiones y el tamaño del archivo para obtener el resultado adecuado.</p>
                 </div>
+            </div>
+
+            <div class="border-t pt-5" style="border-color: var(--card-border);">
+                <h2 class="text-lg font-bold">Cómo equilibrar dimensiones, calidad y tamaño del archivo</h2>
+                <p class="text-sm leading-relaxed mt-2 muted">Empieza por las dimensiones que la imagen necesita en su destino final. Introduce un ancho objetivo solo cuando el original sea mayor de lo necesario; la herramienta calcula la altura en proporción para mantener la forma. Si dejas el campo de ancho vacío, se conservan las dimensiones originales.</p>
+                <p class="text-sm leading-relaxed mt-3 muted">El control de calidad define la calidad de codificación JPEG. Un valor bajo suele producir un archivo más pequeño, pero también puede hacer que los bordes, el texto y los detalles finos se vean menos nítidos. Compara la vista previa con el original antes de descargar, sobre todo en capturas de pantalla, diagramas o imágenes con texto pequeño. Una calidad más alta no garantiza un archivo más pequeño, y una imagen ya optimizada puede no reducirse más.</p>
+                <p class="text-sm leading-relaxed mt-3 muted">La herramienta acepta archivos JPG, PNG y WebP y exporta el resultado como JPG. JPEG no conserva los fondos transparentes, así que elige otro flujo de trabajo si la transparencia es imprescindible. Guarda una copia intacta del original antes de comprimir una imagen que quizá necesites editar de nuevo.</p>
             </div>
 
             <p class="text-sm leading-relaxed muted">Para más información, consulta nuestra <a href="/es/blog-image-compression.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guía para comprimir imágenes y equilibrar tamaño y calidad</a>.</p>
@@ -443,12 +450,6 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                         <!-- Row 1 -->
                         <a href="/es/typing-test.html">Prueba de velocidad de escritura</a>
                         
-                        <!-- THE PREMIUM BUTTON (Replaces Image Compressor) -->
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="/es/premium.html" class="link-premium-gold" aria-label="Visitar la tienda prémium">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
 
                         <!-- Row 2 -->
                         <a href="/es/prompt-studio.html">Estudio de prompts de IA</a>
@@ -504,6 +505,7 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                                 <li><a href="/es/contact.html">Contacto</a></li>
 				<li><a href="/es/community.html">Comunidad</a></li>
 
+				<li><a href="/es/premium.html">Estudio Premium</a></li>
                             </ul>
                         </div>
                         <div>
@@ -579,7 +581,6 @@ MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesion
                             <option value="Idea para un nuevo juegos">Nuevo juego</option>
                             <option value="Existing Tool Improvements">Mejorar una herramienta existente</option>
                             <option value="Mejora del sitio webs">Mejora del sitio web</option>
-                            <option value="Premium Product Ideas">Nueva idea de paquete premium</option>
                         </select>
                     </div>
                     <div id="titleGroup">

@@ -271,7 +271,7 @@
 
                 <div class="cta-box">
                     <h3 class="text-xl font-bold mb-2" style="color: var(--text);">Genera un código QR estático ahora</h3>
-                    <p class="text-sm muted mb-4">Crea códigos QR estáticos de alta resolución para URL, redes Wi-Fi o texto. El proceso se realiza en tu navegador.</p>
+                    <p class="text-sm muted mb-4">Crea códigos QR estáticos de alta resolución para URL o texto. El proceso se realiza en tu navegador.</p>
                     <a href="/es/qr-code-generator.html" class="btn-3d btn-primary inline-flex px-6 py-3 rounded-xl text-sm font-bold" style="text-decoration: none !important; color: #FFFFFF !important;">Probar generador QR gratuito →</a>
                 </div>
 
@@ -280,8 +280,8 @@
                 <h3>1. Menús de restaurantes</h3>
                 <p>En lugar de imprimir cientos de menús de papel que requieren limpieza constante, los restaurantes colocan códigos QR en las mesas. Un código estático que enlaza con un PDF o una página web evita depender de un servicio de redirección QR. Seguirá siendo útil mientras el archivo o la página enlazada esté disponible.</p>
 
-                <h3>2. Acceso a Wi-Fi</h3>
-                <p>Puedes generar un código QR con el nombre y la contraseña de tu red Wi-Fi. Cuando tus invitados lo escanean con la cámara del móvil, pueden conectarse sin tener que escribir una contraseña compleja. Comparte estos códigos solo con personas de confianza.</p>
+                <h3>2. El acceso a Wi-Fi requiere otro tipo de código</h3>
+                <p>Un código QR de Wi-Fi no es un enlace ni una línea de texto: guarda una carga breve con el formato <code>WIFI:</code> que incluye el nombre de la red, el tipo de seguridad y la contraseña, así que debe crearse con un generador que admita ese formato. El generador de MyToolX codifica un enlace o texto plano, por lo que para este caso necesitas un generador específico de Wi-Fi. Si imprimes un código de Wi-Fi, colócalo donde solo lo vean invitados de confianza y cambia la contraseña si alguien lo fotografía.</p>
 
                 <h3>3. vCards (tarjetas de visita digitales)</h3>
                 <p>Un código QR vCard contiene tu nombre, teléfono, correo electrónico y datos de empresa. Cuando un cliente lo escanea, su teléfono le permite guardar tus datos de contacto. Ya no tendrá que escribir el número manualmente.</p>
@@ -361,11 +361,6 @@
                     <h3>Herramientas populares</h3>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <a href="/es/typing-test.html">Prueba de velocidad de escritura</a>
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="/es/premium.html" class="link-premium-gold" aria-label="Visita la tienda prémium">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
                         <a href="/es/prompt-studio.html">Estudio de prompts de IA</a>
                         <a href="/es/image-compressor.html">Compresor de imágenes</a>
                         <a href="/es/text-suite.html">Herramientas de texto y palabras</a>
@@ -402,6 +397,7 @@
                                 <li><a href="/es/contact.html">Contacto</a></li>
 				<li><a href="/es/community.html">Comunidad</a></li>
 
+				<li><a href="/es/premium.html">Estudio Premium</a></li>
                             </ul>
                         </div>
                         <div>
@@ -477,13 +473,6 @@
                             <option value="loan-emi">Calculadora de cuotas de préstamo (Herramientas gratuitas)</option>
                             <option value="fee-calculator">Calculadora de comisiones (Herramientas gratuitas)</option>
                         </optgroup>
-                        <optgroup label="⭐ Paquetes prémium">
-                            <option value="ats-resume-pack">Paquete de currículum ATS (Productos prémium)</option>
-                            <option value="excel-bundle">Paquete de Excel (Productos prémium)</option>
-                            <option value="freelance-contract-kit">Kit de contratos (Productos prémium)</option>
-                            <option value="ai-prompt-vault">Biblioteca de prompts de IA (Productos prémium)</option>
-                            <option value="monthly-budget-tracker">Seguimiento mensual del presupuesto familiar (Productos prémium)</option>
-                        </optgroup>
                     </select>
                 </div>
 
@@ -508,7 +497,6 @@
                         <option value="Nuevo juegos">Nuevo juego</option>
                         <option value="Existing Tool Improvements">Mejorar una herramienta existente</option>
                         <option value="Mejora del sitio webs">Mejora del sitio web</option>
-                        <option value="Premium Product Ideas">Nueva idea de paquete prémium</option>
                     </select>
                 </div>
                 <div id="titleGroup">
@@ -620,8 +608,9 @@
   "headline": "📱 Cómo crear códigos QR estáticos",
   "description": "Los códigos QR conectan el mundo físico y el digital. Descubre las diferencias entre los códigos estáticos y dinámicos, cuándo conviene utilizar cada uno y cómo crear códigos estáticos localmente con nuestro generador gratuito.",
   "author": {
-    "@type": "Organization",
-    "name": "Muhammad Ali Khowaja"
+    "@type": "Person",
+    "name": "Muhammad Ali Khowaja",
+    "url": "https://mytoolx.org/es/about.html"
   },
   "publisher": {
     "@type": "Organization",

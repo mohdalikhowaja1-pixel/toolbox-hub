@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const ROOT = process.cwd();
 const BASE = 'https://mytoolx.org';
 const errors = [];
-const stats = { urls: 0, en: 0, es: 0, fr: 0, blogArticles: 0, identifierTriplets: 0, jsonLdBlocks: 0, schemaTypes: 0, shortTitles: 0, shortDescriptions: 0 };
+const stats = { urls: 0, en: 0, es: 0, fr: 0, blogArticles: 0, identifierTriplets: 0, jsonLdBlocks: 0, schemaTypes: 0, duplicateJsonProperties: 0, shortTitles: 0, shortDescriptions: 0 };
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const fail = message => errors.push(message);
 function attr(tag, name) {
@@ -20,6 +20,38 @@ function walkJson(v, visit) {
   if (Array.isArray(v)) return v.forEach(x => walkJson(x, visit));
   if (!v || typeof v !== 'object') return;
   visit(v); Object.values(v).forEach(x => walkJson(x, visit));
+}
+function duplicateJsonKeys(source) {
+  const duplicates = [];
+  const stack = [];
+  let index = 0;
+  while (index < source.length) {
+    const char = source[index];
+    if (source.charCodeAt(index) <= 32 || char === ',' || char === ':') { index++; continue; }
+    if (char === '{') { stack.push({ type: 'object', keys: new Set() }); index++; continue; }
+    if (char === '[') { stack.push({ type: 'array' }); index++; continue; }
+    if (char === '}' || char === ']') { stack.pop(); index++; continue; }
+    if (char === '"') {
+      const start = index++;
+      while (index < source.length) {
+        if (source.charCodeAt(index) === 92) { index += 2; continue; }
+        if (source[index] === '"') { index++; break; }
+        index++;
+      }
+      let value;
+      try { value = JSON.parse(source.slice(start, index)); } catch { continue; }
+      let next = index;
+      while (next < source.length && source.charCodeAt(next) <= 32) next++;
+      const frame = stack[stack.length - 1];
+      if (source[next] === ':' && frame && frame.type === 'object') {
+        if (frame.keys.has(value)) duplicates.push(value);
+        else frame.keys.add(value);
+      }
+      continue;
+    }
+    index++;
+  }
+  return duplicates;
 }
 
 function schemaTypesOf(object) {
@@ -162,10 +194,10 @@ for (const m of blocks) {
 }
 stats.urls = locs.length;
 if (new Set(locs).size !== locs.length) fail('Duplicate sitemap loc URL');
-if (stats.urls !== 168 || stats.en !== 56 || stats.es !== 56 || stats.fr !== 56) fail('Sitemap must contain 56 URLs per language (168 total)');
+if (stats.urls !== 162 || stats.en !== 54 || stats.es !== 54 || stats.fr !== 54) fail('Sitemap must contain 54 URLs per language (162 total)');
 
 // Ensure the sitemap covers the complete public English page inventory and its
-// Spanish/French counterparts, rather than merely containing 56 URLs per locale.
+// Spanish/French counterparts, rather than merely containing 54 URLs per locale.
 const sitemapSet = new Set(locs);
 for (const loc of locs) {
   const url = new URL(loc);
@@ -221,6 +253,11 @@ for (const row of pageRows) {
   const jsonLdBlocks = [...source.matchAll(/<script\b[^>]*type=["\x27]application\/ld\+json["\x27][^>]*>([\s\S]*?)<\/script>/gi)];
   jsonLdBlocks.forEach((block, index) => {
     try {
+      const duplicateKeys = duplicateJsonKeys(block[1]);
+      if (duplicateKeys.length) {
+        stats.duplicateJsonProperties += duplicateKeys.length;
+        fail(row.file + ': JSON-LD block ' + index + ' contains duplicate property keys: ' + [...new Set(duplicateKeys)].join(', '));
+      }
       const document = JSON.parse(block[1]);
       stats.jsonLdBlocks++;
       validateSchemaDocument(document, row.file, index);
@@ -273,7 +310,7 @@ for (const row of pageRows) {
 }
 const blogPages = fs.readdirSync(ROOT).filter(x => /^blog-[^/]+\.html$/.test(x)).sort();
 stats.blogArticles = blogPages.length;
-if (blogPages.length !== 24) fail('Expected 24 blog article pages');
+if (blogPages.length !== 25) fail('Expected 25 blog article pages');
 for (const relative of blogPages) {
   for (const lang of ['en', 'es', 'fr']) {
     const file = lang === 'en' ? relative : lang + '/' + relative, source = read(file);

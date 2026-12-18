@@ -17,16 +17,17 @@ function localizedPath(path, language) {
   return relative === '/' ? '/' + language + '/' : '/' + language + relative;
 }
 
-test('complete sitemap browser audit: all 168 pages, responsive layouts, accessibility and safe interactions', async ({ browser }) => {
+test('complete sitemap browser audit: all 162 pages, responsive layouts, accessibility and safe interactions', async ({ browser }) => {
   test.setTimeout(35 * 60 * 1000);
   const counts = { en: 0, es: 0, fr: 0 };
   const pageFailures = [], runtimeErrors = [], localResourceFailures = [];
-  const overflowFailures = [], accessibilityFailures = [], actionFailures = [], actionNotFound = [];
+  const overflowFailures = [], accessibilityFailures = [], actionFailures = [], actionNotFound = [], feedbackFailures = [];
   let actionsTested = 0;
+  let feedbackFormsTested = 0;
   const actionsTestedByLanguage = { en: 0, es: 0, fr: 0 };
-  expect(PATHS.length, 'published sitemap URL count').toBe(168);
+  expect(PATHS.length, 'published sitemap URL count').toBe(162);
   for (const path of PATHS) counts[languageOf(path)]++;
-  expect(counts).toEqual({ en: 56, es: 56, fr: 56 });
+  expect(counts).toEqual({ en: 54, es: 54, fr: 54 });
 
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
@@ -85,6 +86,43 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
         await page.locator('#mtx-lang-switcher .mtx-lang-btn').waitFor({ state: 'visible', timeout: 5000 });
       } catch (error) {
         pageFailures.push({ path, issue: 'Main heading or language switcher not visible', detail: error.message });
+      }
+
+      // Exercise feedback modal controls without submitting or transmitting any data.
+      const feedbackAvailable = await page.evaluate(() => ({
+        modal: !!document.getElementById('feedbackModal'),
+        form: !!document.getElementById('communityForm'),
+        opener: typeof window.openFeedbackModal === 'function',
+        closer: typeof window.closeFeedbackModal === 'function'
+      }));
+      if (feedbackAvailable.modal || feedbackAvailable.form || feedbackAvailable.opener) {
+        try {
+          if (!feedbackAvailable.modal || !feedbackAvailable.form || !feedbackAvailable.opener || !feedbackAvailable.closer) {
+            throw new Error('Feedback modal, form, opener or closer is missing');
+          }
+          await page.evaluate(() => window.openFeedbackModal('review'));
+          await page.locator('#feedbackModal').waitFor({ state: 'visible', timeout: 3000 });
+          await page.locator('#communityForm').waitFor({ state: 'visible', timeout: 3000 });
+          await expect(page.locator('#formType')).toHaveValue('review');
+          const formOptionText = await page.locator('#targetPageId option, #suggestionCategory option').allTextContents();
+          if (formOptionText.some(value => /premium bundles|premium product ideas|paquetes premium|ideas de productos premium|packs premium|idées de produits premium|packs de produits premium/i.test(value))) {
+            throw new Error('Discontinued Premium Bundle feedback option remains');
+          }
+          await page.locator('#formType').selectOption('suggestion');
+          await page.locator('#suggestionCategoryGroup').waitFor({ state: 'visible', timeout: 2000 });
+          await page.locator('#formType').selectOption('review');
+          await page.locator('#targetPageGroup').waitFor({ state: 'visible', timeout: 2000 });
+          const submitHandler = await page.locator('#communityForm').getAttribute('onsubmit');
+          if (!submitHandler || !submitHandler.includes('submitCommunityFeedback')) {
+            throw new Error('Feedback submission handler is missing');
+          }
+          await page.evaluate(() => window.closeFeedbackModal());
+          await page.locator('#feedbackModal').waitFor({ state: 'hidden', timeout: 3000 });
+          feedbackFormsTested++;
+        } catch (error) {
+          feedbackFailures.push({ path, error: error.message });
+          await page.evaluate(() => { if (typeof window.closeFeedbackModal === 'function') window.closeFeedbackModal(); }).catch(() => {});
+        }
       }
 
       for (const width of [320, 375, 768, 1440]) {
@@ -163,7 +201,7 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
     runtimeErrors: runtimeErrors.length, localResourceFailures: localResourceFailures.length,
     responsiveOverflows: overflowFailures.length, accessibilityPagesWithViolations: accessibilityFailures.length,
     safeActionsExecuted: actionsTested, safeActionsByLanguage: actionsTestedByLanguage, pagesWithoutRecognizableSafeAction: actionNotFound.length,
-    safeActionClickFailures: actionFailures.length
+    safeActionClickFailures: actionFailures.length, feedbackFormsTested, feedbackFailures: feedbackFailures.length
   };
   console.log('MYTOOLX_FULL_AUDIT_SUMMARY ' + JSON.stringify(summary));
   if (pageFailures.length) console.log('MYTOOLX_PAGE_FAILURES ' + JSON.stringify(pageFailures.slice(0, 60)));
@@ -172,6 +210,7 @@ test('complete sitemap browser audit: all 168 pages, responsive layouts, accessi
   if (overflowFailures.length) console.log('MYTOOLX_OVERFLOW_FAILURES ' + JSON.stringify(overflowFailures.slice(0, 60)));
   if (accessibilityFailures.length) console.log('MYTOOLX_ACCESSIBILITY_FAILURES ' + JSON.stringify(accessibilityFailures.slice(0, 40)));
   if (actionFailures.length) console.log('MYTOOLX_ACTION_FAILURES ' + JSON.stringify(actionFailures.slice(0, 60)));
+  if (feedbackFailures.length) console.log('MYTOOLX_FEEDBACK_FAILURES ' + JSON.stringify(feedbackFailures.slice(0, 60)));
   console.log('MYTOOLX_NO_SAFE_ACTION_BUTTON ' + JSON.stringify(actionNotFound));
   await context.close();
   expect.soft(pageFailures, 'page, metadata, hreflang, heading and switcher failures').toEqual([]);

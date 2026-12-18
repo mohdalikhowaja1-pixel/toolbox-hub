@@ -323,6 +323,20 @@
             </div>
 
             <p class="text-sm leading-relaxed muted">For more detail, read our <a href="blog-unit-conversion.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">related guide</a>.</p>
+
+            <h2 class="text-xl font-bold mt-6">Exact Factors Used by This Converter</h2>
+            <p class="text-sm leading-relaxed muted mb-4">Each direction applies one fixed factor, so you can check any result by hand. The output is shown with two to four decimal places.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Kilometers → miles:</strong> × 0.621371</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Miles → kilometers:</strong> ÷ 0.621371</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Meters → feet:</strong> × 3.28084</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Feet → meters:</strong> ÷ 3.28084</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Inches → centimeters:</strong> × 2.54</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Centimeters → inches:</strong> ÷ 2.54</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Kilograms → pounds:</strong> × 2.20462</div>
+                <div class="p-3 rounded-2xl" style="background: var(--chip-bg);"><strong>Pounds → kilograms:</strong> ÷ 2.20462</div>
+            </div>
+            <p class="text-sm leading-relaxed muted mt-4">Temperature works differently: it uses the standard formulas °F = °C × 9/5 + 32 and °C = (°F − 32) × 5/9 instead of a single factor. Only the ten directions in the menu are supported, so anything outside that list needs a different converter rather than a rounded guess.</p>
             
             <div class="border-t pt-6" style="border-color: var(--card-border);">
                 <h3 class="text-lg font-bold mb-3">Related Tools</h3>
@@ -417,12 +431,6 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                         <!-- Row 1 -->
                         <a href="typing-test.html">Typing Speed Test</a>
                         
-                        <!-- THE PREMIUM BUTTON (Replaces Image Compressor) -->
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="premium.html" class="link-premium-gold" aria-label="Visit the Premium Store">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
 
                         <!-- Row 2 -->
                         <a href="prompt-studio.html">AI Prompt Studio</a>
@@ -479,6 +487,7 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
 
+				<li><a href="premium.html">Premium Studio</a></li>
                             </ul>
                         </div>
                         <div>
@@ -553,7 +562,6 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                             <option value="New Game Ideas">New Game Idea</option>
                             <option value="Existing Tool Improvements">Improve Existing Tool</option>
                             <option value="Website Improvements">Website Improvement</option>
-                            <option value="Premium Product Ideas">New Premium Bundle Idea</option>
                         </select>
                     </div>
                     <div id="titleGroup">

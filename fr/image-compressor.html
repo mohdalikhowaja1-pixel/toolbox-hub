@@ -298,7 +298,7 @@
                     <div>
                         <label for="qualitySlider" class="block text-xs font-bold uppercase tracking-wider mb-1.5 muted">Qualité de l’image : <span id="qualityVal">80%</span></label>
                         <input type="range" id="qualitySlider" min="10" max="100" value="80" class="w-full accent-indigo-500 mt-2">
-<p class="text-[10px] muted mt-1">Qualité inférieure = fichier plus léger.</p>                    
+<p class="text-[10px] muted mt-1">Une qualité plus faible réduit souvent la taille du fichier, mais peut entraîner une perte de détails.</p>                    
 </div>
 
                 </div>
@@ -332,7 +332,7 @@
             <div class="pb-4 border-b" style="border-color: var(--card-border);">
                 <h2 class="text-xl font-bold">Compressez vos images sans les téléverser</h2>
                 <p class="text-sm leading-relaxed mt-2 muted">
-                    Les compresseurs d’images en ligne utilisent différentes méthodes. Certains envoient les fichiers vers un service externe, tandis que d’autres traitent les images dans le navigateur. Cet outil utilise HTML5 Canvas, intégré à votre navigateur, pour compresser et redimensionner les images directement sur votre appareil. L’image sélectionnée est traitée dans votre navigateur et n’est pas téléversée par cet outil. Les statistiques du site peuvent toutefois traiter des informations générales d’utilisation ; consultez notre Politique de confidentialité.
+                    Les compresseurs d’images en ligne utilisent différentes méthodes. Certains envoient les fichiers vers un service externe, tandis que d’autres traitent les images dans le navigateur. Cet outil utilise HTML5 Canvas, intégré à votre navigateur, pour compresser et redimensionner les images directement sur votre appareil. L’image sélectionnée est traitée dans votre navigateur et n’est pas téléversée par cet outil. Le fichier téléchargé est exporté au format JPEG/JPG, qui ne conserve pas la transparence de l’image d’origine. Si vous devez préserver un arrière-plan transparent, gardez le fichier original ou utilisez un format compatible avec la transparence. Les statistiques du site peuvent toutefois traiter des informations générales d’utilisation ; consultez notre Politique de confidentialité.
                 </p>
             </div>
 
@@ -344,12 +344,19 @@
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                     <h3 class="font-bold text-sm mb-1" style="color: var(--text);">⚡ Instantané</h3>
-                    <p class="text-xs muted">Aucun temps de téléversement. Le traitement s’effectue en quelques millisecondes.</p>
+                    <p class="text-xs muted">Aucun téléversement n’est nécessaire. Le temps de traitement dépend de la taille de l’image et de votre appareil.</p>
                 </div>
                 <div class="p-4 rounded-2xl" style="background: var(--chip-bg);">
                     <h3 class="font-bold text-sm mb-1" style="color: var(--text);">📐 Redimensionner et compresser</h3>
                     <p class="text-xs muted">Contrôlez les dimensions et la taille du fichier pour obtenir le résultat souhaité.</p>
                 </div>
+            </div>
+
+            <div class="border-t pt-5" style="border-color: var(--card-border);">
+                <h2 class="text-lg font-bold">Comment équilibrer dimensions, qualité et poids du fichier</h2>
+                <p class="text-sm leading-relaxed mt-2 muted">Partez des dimensions dont l’image a besoin à son emplacement final. N’indiquez une largeur cible que si l’original est plus grand que nécessaire ; l’outil calcule la hauteur proportionnellement pour conserver la forme. Si vous laissez le champ largeur vide, les dimensions d’origine sont conservées.</p>
+                <p class="text-sm leading-relaxed mt-3 muted">Le curseur de qualité règle la qualité d’encodage JPEG. Une valeur basse produit souvent un fichier plus léger, mais elle peut aussi rendre les contours, le texte et les détails fins moins nets. Comparez l’aperçu à l’original avant de télécharger, en particulier pour les captures d’écran, les schémas ou les images contenant du texte fin. Une qualité plus élevée ne garantit pas un fichier plus léger, et une image déjà optimisée peut ne pas diminuer davantage.</p>
+                <p class="text-sm leading-relaxed mt-3 muted">L’outil accepte les fichiers JPG, PNG et WebP, puis exporte le résultat en JPG. Le JPEG ne conserve pas les fonds transparents : choisissez un autre flux de travail si la transparence est indispensable. Conservez une copie intacte de l’original avant de compresser une image que vous devrez peut-être retoucher.</p>
             </div>
 
             <p class="text-sm leading-relaxed muted">Pour en savoir plus, consultez notre <a href="/fr/blog-image-compression.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guide pour compresser les images en équilibrant taille et qualité</a>.</p>
@@ -443,12 +450,6 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                         <!-- Row 1 -->
                         <a href="/fr/typing-test.html">Test de vitesse de frappe</a>
                         
-                        <!-- THE PREMIUM BUTTON (Replaces Image Compressor) -->
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="/fr/premium.html" class="link-premium-gold" aria-label="Visiter la boutique premium">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
 
                         <!-- Row 2 -->
                         <a href="/fr/prompt-studio.html">Studio de prompts IA</a>
@@ -504,6 +505,7 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                                 <li><a href="/fr/contact.html">Contact</a></li>
 				<li><a href="/fr/community.html">Communauté</a></li>
 
+				<li><a href="/fr/premium.html">Studio Premium</a></li>
                             </ul>
                         </div>
                         <div>
@@ -579,7 +581,6 @@ MyToolX propose des outils gratuits dans le navigateur pour les rédacteurs, les
                             <option value="Idée de nouveau jeus">Nouveau jeu</option>
                             <option value="Existing Tool Improvements">Améliorer un outil existant</option>
                             <option value="Amélioration du site webs">Amélioration du site</option>
-                            <option value="Premium Product Ideas">Nouvelle idée de pack premium</option>
                         </select>
                     </div>
                     <div id="titleGroup">

@@ -89,7 +89,9 @@
           "@type": "FAQPage",
           "mainEntity": [
             { "@type": "Question", "name": "How does the Bio Generator work?", "acceptedAnswer": { "@type": "Answer", "text": "You type your role and skills. The tool builds multiple bio variations that fit the character limits of LinkedIn, X, Upwork, and Instagram." } },
-            { "@type": "Question", "name": "Is this tool free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is 100% free with no registration required." } }
+            { "@type": "Question", "name": "Is this tool free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is 100% free with no registration required." } },
+            { "@type": "Question", "name": "Why is my experience missing from the bio?", "acceptedAnswer": { "@type": "Answer", "text": "Experience is only recognised when you write a number followed by years or yrs, such as 5 years or 10+ yrs. A bare number is treated as a skill." } },
+            { "@type": "Question", "name": "Why does the generator use only some of my skills?", "acceptedAnswer": { "@type": "Answer", "text": "The first item becomes your role and the next five items become skills. Anything after the fifth skill is ignored, so list the most relevant skills first." } }
           ]
         }
       ]
@@ -309,6 +311,29 @@
                 </div>
             </div>
 
+            <h2 class="text-xl font-bold">How to Fill the Form So the Output Is Usable</h2>
+            <p class="text-sm leading-relaxed muted">
+                The generator does not read the field like a person. It splits your text on commas, semicolons, pipes or line breaks, takes the first item as your role and the next five as skills. A number followed by "years" or "yrs" - for example "5 years" or "10+ yrs" - is read as your experience, and the role is converted to title case.
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-sm muted">
+                <li><strong style="color: var(--text);">Lead with the role.</strong> Write "Frontend Developer" first, not a list of tools, because the first item becomes the job title in every template.</li>
+                <li><strong style="color: var(--text);">Add up to five skills.</strong> Anything after the fifth skill is ignored, so put the skills you most want to be hired for first.</li>
+                <li><strong style="color: var(--text);">State experience explicitly.</strong> Write "5 years" or "10+ yrs"; a bare number is treated as a skill, not as experience.</li>
+            </ol>
+
+            <h2 class="text-xl font-bold">What Each Platform Output Contains</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm muted">
+                <li><strong style="color: var(--text);">LinkedIn:</strong> three headline options, each with a 220-character count, plus an About section with a bullet list of core competencies.</li>
+                <li><strong style="color: var(--text);">Upwork:</strong> an overview paragraph followed by an expertise bullet list.</li>
+                <li><strong style="color: var(--text);">X / Twitter:</strong> one bio with a live 160-character count.</li>
+                <li><strong style="color: var(--text);">Instagram:</strong> a three-line bio with a 150-character count.</li>
+            </ul>
+
+            <h2 class="text-xl font-bold">Limits Worth Knowing</h2>
+            <p class="text-sm leading-relaxed muted">
+                The wording comes from fixed templates, so the X and Instagram versions do not adapt their phrasing to your industry. The result is a draft: it cannot verify your years of experience, your results or your job titles, and it does not proofread itself. Edit every claim before publishing, and check the final text with the <a href="grammar-checker.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">Grammar Checker</a> before you paste it into a profile.
+            </p>
+
             <p class="text-sm leading-relaxed muted">For more detail, read our <a href="blog-linkedin-bio.html" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">guide to writing a professional LinkedIn and social media bio</a>.</p>
             
             <div class="border-t pt-6" style="border-color: var(--card-border);">
@@ -343,6 +368,14 @@
                 <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
                     <h3 class="text-sm font-bold mb-1">Is this tool free?</h3>
                     <p class="text-xs sm:text-sm muted leading-relaxed">Yes, it is 100% free with no registration required.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">Why is my experience missing from the bio?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">Experience is only recognised when you write a number followed by "years" or "yrs", such as "5 years" or "10+ yrs". A bare number is treated as a skill, so the templates cannot use it as experience.</p>
+                </div>
+                <div class="rounded-2xl p-4" style="background: var(--chip-bg);">
+                    <h3 class="text-sm font-bold mb-1">Why does the generator use only some of my skills?</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">The first item becomes your role and the next five items become skills. Anything after the fifth skill is ignored, so list the skills you most want to be hired for first.</p>
                 </div>
             </div>
         </section>
@@ -404,12 +437,6 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                         <!-- Row 1 -->
                         <a href="typing-test.html">Typing Speed Test</a>
                         
-                        <!-- THE PREMIUM BUTTON (Replaces Image Compressor) -->
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="premium.html" class="link-premium-gold" aria-label="Visit the Premium Store">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
 
                         <!-- Row 2 -->
                         <a href="prompt-studio.html">AI Prompt Studio</a>
@@ -465,6 +492,7 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
 
+				<li><a href="premium.html">Premium Studio</a></li>
                             </ul>
                         </div>
                         <div>
@@ -540,7 +568,6 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                             <option value="New Game Ideas">New Game Idea</option>
                             <option value="Existing Tool Improvements">Improve Existing Tool</option>
                             <option value="Website Improvements">Website Improvement</option>
-                            <option value="Premium Product Ideas">New Premium Bundle Idea</option>
                         </select>
                     </div>
                     <div id="titleGroup">

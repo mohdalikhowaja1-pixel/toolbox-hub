@@ -31,36 +31,6 @@
                 <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://mytoolx.org/premium.html</loc>
-                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/premium.html" />
-                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/premium.html" />
-                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/premium.html" />
-                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/premium.html" />
-                <lastmod>2026-11-08</lastmod>
-                <changefreq>weekly</changefreq>
-                <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://mytoolx.org/es/premium.html</loc>
-                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/premium.html" />
-                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/premium.html" />
-                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/premium.html" />
-                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/premium.html" />
-                <lastmod>2026-11-08</lastmod>
-                <changefreq>weekly</changefreq>
-                <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://mytoolx.org/fr/premium.html</loc>
-                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/premium.html" />
-                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/premium.html" />
-                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/premium.html" />
-                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/premium.html" />
-                <lastmod>2026-11-08</lastmod>
-                <changefreq>weekly</changefreq>
-                <priority>0.9</priority>
-    </url>
-    <url>
         <loc>https://mytoolx.org/cv-maker.html</loc>
                 <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/cv-maker.html" />
                 <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/cv-maker.html" />
@@ -1351,36 +1321,6 @@
                 <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://mytoolx.org/blog-premium-bundles.html</loc>
-                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-premium-bundles.html" />
-                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-premium-bundles.html" />
-                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-premium-bundles.html" />
-                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-premium-bundles.html" />
-                <lastmod>2026-11-08</lastmod>
-                <changefreq>monthly</changefreq>
-                <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://mytoolx.org/es/blog-premium-bundles.html</loc>
-                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-premium-bundles.html" />
-                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-premium-bundles.html" />
-                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-premium-bundles.html" />
-                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-premium-bundles.html" />
-                <lastmod>2026-11-08</lastmod>
-                <changefreq>monthly</changefreq>
-                <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://mytoolx.org/fr/blog-premium-bundles.html</loc>
-                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-premium-bundles.html" />
-                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-premium-bundles.html" />
-                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-premium-bundles.html" />
-                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-premium-bundles.html" />
-                <lastmod>2026-11-08</lastmod>
-                <changefreq>monthly</changefreq>
-                <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://mytoolx.org/blog-math-sprint.html</loc>
                 <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-math-sprint.html" />
                 <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-math-sprint.html" />
@@ -1531,36 +1471,6 @@
                 <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://mytoolx.org/giveaway.html</loc>
-                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/giveaway.html" />
-                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/giveaway.html" />
-                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/giveaway.html" />
-                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/giveaway.html" />
-                <lastmod>2026-11-27</lastmod>
-                <changefreq>weekly</changefreq>
-                <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://mytoolx.org/es/giveaway.html</loc>
-                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/giveaway.html" />
-                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/giveaway.html" />
-                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/giveaway.html" />
-                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/giveaway.html" />
-                <lastmod>2026-11-27</lastmod>
-                <changefreq>weekly</changefreq>
-                <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://mytoolx.org/fr/giveaway.html</loc>
-                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/giveaway.html" />
-                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/giveaway.html" />
-                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/giveaway.html" />
-                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/giveaway.html" />
-                <lastmod>2026-11-27</lastmod>
-                <changefreq>weekly</changefreq>
-                <priority>0.8</priority>
-    </url>
-    <url>
         <loc>https://mytoolx.org/about.html</loc>
                 <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/about.html" />
                 <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/about.html" />
@@ -1679,5 +1589,35 @@
                 <lastmod>2026-11-08</lastmod>
                 <changefreq>yearly</changefreq>
                 <priority>0.5</priority>
+    </url>
+<url>
+        <loc>https://mytoolx.org/blog-free-tools-personalization.html</loc>
+                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-free-tools-personalization.html" />
+                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-free-tools-personalization.html" />
+                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-free-tools-personalization.html" />
+                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-free-tools-personalization.html" />
+                <lastmod>2026-12-18</lastmod>
+                <changefreq>monthly</changefreq>
+                <priority>0.7</priority>
+    </url>
+<url>
+        <loc>https://mytoolx.org/es/blog-free-tools-personalization.html</loc>
+                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-free-tools-personalization.html" />
+                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-free-tools-personalization.html" />
+                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-free-tools-personalization.html" />
+                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-free-tools-personalization.html" />
+                <lastmod>2026-12-18</lastmod>
+                <changefreq>monthly</changefreq>
+                <priority>0.7</priority>
+    </url>
+<url>
+        <loc>https://mytoolx.org/fr/blog-free-tools-personalization.html</loc>
+                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-free-tools-personalization.html" />
+                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-free-tools-personalization.html" />
+                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-free-tools-personalization.html" />
+                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-free-tools-personalization.html" />
+                <lastmod>2026-12-18</lastmod>
+                <changefreq>monthly</changefreq>
+                <priority>0.7</priority>
     </url>
 </urlset>

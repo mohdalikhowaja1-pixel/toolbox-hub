@@ -270,7 +270,7 @@
 
                 <div class="cta-box">
                     <h3 class="text-xl font-bold mb-2" style="color: var(--text);">Generate a static QR code now</h3>
-                    <p class="text-sm muted mb-4">Create high-resolution static QR codes for URLs, Wi-Fi, or text. The code is generated locally in your browser.</p>
+                    <p class="text-sm muted mb-4">Create high-resolution static QR codes for URLs or text. The code is generated locally in your browser.</p>
                     <a href="qr-code-generator.html" class="btn-3d btn-primary inline-flex px-6 py-3 rounded-xl text-sm font-bold" style="text-decoration: none !important; color: #FFFFFF !important;">Try Free QR Generator →</a>
                 </div>
 
@@ -279,8 +279,8 @@
                 <h3>1. Restaurant Menus</h3>
                 <p>Instead of printing hundreds of paper menus that need constant cleaning, restaurants use QR codes on the table. A static QR code linking to a PDF or web page avoids reliance on a QR redirect provider. It remains usable as long as the linked file or page is available.</p>
 
-                <h3>2. Wi-Fi Access</h3>
-                <p>You can generate a QR code that contains your Wi-Fi network name and password. When guests scan it with their phone camera, they connect to the Wi-Fi automatically without you having to spell out a complex password.</p>
+                <h3>2. Wi-Fi access needs a different code type</h3>
+                <p>A Wi-Fi QR code is not a link or a line of text: it stores a short <code>WIFI:</code> payload with the network name, security type and password, so it must be created with a generator that supports that format. The MyToolX generator encodes a link or plain text, so use a dedicated Wi-Fi generator for this case. If you print a Wi-Fi code, keep it somewhere only trusted guests can see it, and change the password if the code is photographed.</p>
 
                 <h3>3. vCards (Digital Business Cards)</h3>
                 <p>A vCard QR code contains your name, phone number, email, and company details. When a client scans it with a compatible phone or QR reader, they may be offered an option to save your contact details. No more typing out phone numbers manually.</p>
@@ -360,11 +360,6 @@
                     <h3>Popular Tools</h3>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <a href="typing-test.html">Typing Speed Test</a>
-                        <div class="flex items-start mt-0.5"> 
-                            <a href="premium.html" class="link-premium-gold" aria-label="Visit the Premium Store">
-                                <span class="star-icon">⭐</span> Premium
-                            </a>
-                        </div>
                         <a href="prompt-studio.html">AI Prompt Studio</a>
                         <a href="image-compressor.html">Image Compressor</a>
                         <a href="text-suite.html">Text &amp; Word Suite</a>
@@ -401,6 +396,7 @@
                                 <li><a href="contact.html">Contact Us</a></li>
 				<li><a href="community.html">Community</a></li>
 
+				<li><a href="premium.html">Premium Studio</a></li>
                             </ul>
                         </div>
                         <div>
@@ -476,14 +472,7 @@
                             <option value="loan-emi">Loan EMI Calc (Free Tools)</option>
                             <option value="fee-calculator">Fee Calculators (Free Tools)</option>
                         </optgroup>
-                        <optgroup label="⭐ Premium Bundles">
-                            <option value="ats-resume-pack">ATS Resume Pack (Premium Products)</option>
-                            <option value="excel-bundle">Excel Bundle (Premium Products)</option>
-                            <option value="freelance-contract-kit">Contract Kit (Premium Products)</option>
-                            <option value="ai-prompt-vault">AI Prompt Vault (Premium Products)</option>
-                            <option value="monthly-budget-tracker">Monthly Household Budget Tracker (Premium Products)</option>
-                        </optgroup>
-                    </select>
+                        </select>
                 </div>
 
                 <div id="ratingGroup">
@@ -507,7 +496,6 @@
                         <option value="New Game Ideas">New Game Idea</option>
                         <option value="Existing Tool Improvements">Improve Existing Tool</option>
                         <option value="Website Improvements">Website Improvement</option>
-                        <option value="Premium Product Ideas">New Premium Bundle Idea</option>
                     </select>
                 </div>
                 <div id="titleGroup">
@@ -619,8 +607,9 @@
   "headline": "Creating Static QR Codes",
   "description": "QR codes connect the physical and digital worlds. Learn the differences between static and dynamic QR codes, when to use each, and how to create static codes locally with our free generator.",
   "author": {
-    "@type": "Organization",
-    "name": "Muhammad Ali Khowaja"
+    "@type": "Person",
+    "name": "Muhammad Ali Khowaja",
+    "url": "https://mytoolx.org/about.html"
   },
   "publisher": {
     "@type": "Organization",
