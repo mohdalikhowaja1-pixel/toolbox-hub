@@ -465,3 +465,81 @@ test('Community review and suggestion modals work without submitting external da
   await expect(page.locator('#feedbackModal')).toBeHidden();
   expect(runtimeErrors, 'Community modal runtime errors').toEqual([]);
 });
+
+
+test('Premium Studio pages load in all languages with working enquiry destinations and language switching', async ({ page }) => {
+  const pages = [
+    { path: '/premium.html', lang: 'en' },
+    { path: '/es/premium.html', lang: 'es' },
+    { path: '/fr/premium.html', lang: 'fr' }
+  ];
+
+  for (const item of pages) {
+    await openLocalPage(page, item.path);
+    await expect(page.locator('html')).toHaveAttribute('lang', item.lang);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('#mtx-lang-switcher .mtx-lang-btn')).toBeVisible();
+
+    const enquiryLinks = page.locator('a.ps-btn-amber[href^="mailto:mytoolx0@gmail.com"]');
+    await expect(enquiryLinks).toHaveCount(27);
+    const destinations = await enquiryLinks.evaluateAll(nodes => nodes.map(node => {
+      const url = new URL(node.href);
+      return {
+        recipient: url.pathname,
+        subject: url.searchParams.get('subject') || '',
+        body: url.searchParams.get('body') || ''
+      };
+    }));
+    for (const destination of destinations) {
+      expect(destination.recipient).toBe('mytoolx0@gmail.com');
+      expect(destination.subject.trim().length).toBeGreaterThan(5);
+      expect(destination.body).toContain('mytoolx.org');
+    }
+
+    await page.locator('#mtx-lang-switcher .mtx-lang-btn').click();
+    const languageLinks = page.locator('#mtx-lang-switcher .mtx-lang-menu a');
+    await expect(languageLinks).toHaveCount(3);
+    const hrefs = await languageLinks.evaluateAll(nodes => nodes.map(node => node.href));
+    expect(hrefs).toContain(BASE + '/premium.html');
+    expect(hrefs).toContain(BASE + '/es/premium.html');
+    expect(hrefs).toContain(BASE + '/fr/premium.html');
+
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(100);
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth
+      }));
+      expect(dimensions.content, item.path + ' horizontal overflow at ' + width + 'px').toBeLessThanOrEqual(dimensions.viewport + 2);
+    }
+
+    const accessibility = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(accessibility.violations.map(v => ({ id: v.id, impact: v.impact })), item.path + ' WCAG 2.1 A/AA scan').toEqual([]);
+  }
+});
+
+test('Premium feedback modal opens, switches form modes and retains no discontinued bundle choices', async ({ page }) => {
+  for (const path of ['/premium.html', '/es/premium.html', '/fr/premium.html']) {
+    await openLocalPage(page, path);
+    await page.evaluate(() => window.openFeedbackModal('review'));
+    await expect(page.locator('#feedbackModal')).toBeVisible();
+    await expect(page.locator('#communityForm')).toBeVisible();
+    await expect(page.locator('#targetPageId')).toHaveValue('premium');
+
+    const options = await page.locator('#targetPageId option, #suggestionCategory option').allTextContents();
+    expect(options.join(' ')).not.toMatch(/premium bundles|premium product ideas|paquetes premium|ideas de productos premium|packs premium|idées de produits premium/i);
+
+    await page.locator('#formType').selectOption('suggestion');
+    await expect(page.locator('#suggestionCategoryGroup')).toBeVisible();
+    await page.locator('#formType').selectOption('review');
+    await expect(page.locator('#targetPageGroup')).toBeVisible();
+
+    const submitHandler = await page.locator('#communityForm').getAttribute('onsubmit');
+    expect(submitHandler).toContain('submitCommunityFeedback');
+    await page.evaluate(() => window.closeFeedbackModal());
+    await expect(page.locator('#feedbackModal')).toBeHidden();
+  }
+});
