@@ -216,3 +216,8 @@ The post-merge live audit now explicitly checks `/giveaway.html`, `/es/giveaway.
 ## 16. Full-site browser audit result - 2026-12-18
 
 The first completed full sitemap browser audit passed across all 162 pages: zero page/metadata failures, runtime errors, failed same-origin resources, responsive overflows, axe WCAG violations, safe-action click failures or feedback modal failures. Thirty-two recognizable safe actions were exercised. One separate six-page mocked feedback submission smoke test exceeded its default 30-second timeout; its timeout has been increased to 120 seconds and will be rerun in the latest release PR.
+
+
+## 17. Browser console and network validation - 2026-12-18
+
+Extended the full-site browser audit to capture same-origin console errors as well as uncaught runtime errors, failed same-origin resources and HTTP failures. Google Apps Script calls are mocked locally with CORS headers so no real feedback or external API requests are sent during tests. Expected blocked-network messages are separated from unexpected console errors.
