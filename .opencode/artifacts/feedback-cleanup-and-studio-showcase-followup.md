@@ -4,7 +4,7 @@
 **Repository:** `mohdalikhowaja1-pixel/toolbox-hub`  
 **Branch:** `community-feedback-cleanup-2026-12`  
 **Starting commit:** `b735885b085e59c8cd1525f76d2fded6fdd5c61e`  
-**Current branch head:** `b572526a8d7dc57d09f9e313263dfb13fd9b76f3`  
+**Current branch head:** `9c23481e3f801114e939b8362633ec5362f8d874`  
 **Comparison:** [Review branch changes](https://github.com/mohdalikhowaja1-pixel/toolbox-hub/compare/b735885b085e59c8cd1525f76d2fded6fdd5c61e...b572526a8d7dc57d09f9e313263dfb13fd9b76f3)  
 **Status:** Changes committed to the review branch. Not merged, not deployed, and not live verified.
 
@@ -29,7 +29,7 @@ The feedback form structure and behavior were not intentionally changed. Form ID
 
 Removed the fixed marketing count from the Premium Studio Showcase in English, Spanish and French. The copy now refers to all tools or the growing collection rather than promising a fixed number.
 
-The same fixed-count wording was removed from the relevant homepage structured-data descriptions and Privacy Policy explanatory copy.
+The same fixed-count wording was removed from relevant homepage structured-data descriptions, Privacy Policy explanatory copy, the new supporting article triplet and the three blog-listing descriptions.
 
 The Premium and homepage JSON-LD `ItemList` values `numberOfItems: 23` and the final list item's `position: 23` were intentionally retained. They describe the current actual catalogue for search engines, not visitor-facing marketing copy. These machine-readable values must be updated when the catalogue itself changes.
 
@@ -52,9 +52,9 @@ Visual treatment uses the existing CV and Excel bundle cover assets and small in
 
 GitHub comparison from the starting commit to the current head reports:
 
-- 157 changed files.
-- 152 additions and 556 deletions.
-- 163 commits ahead of the starting commit.
+- 160 changed files.
+- 283 additions and 583 deletions.
+- 172 commits ahead of the starting commit.
 
 The commits were created as individual file updates through the repository connection. No history rewrite, force push, merge, or deployment was performed. If a pull request is opened later, a squash merge can keep the eventual integration history concise.
 
