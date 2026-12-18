@@ -122,3 +122,44 @@ Static audits catch structural mistakes, not editorial ones. A page can pass eve
 Before-edit baseline for comparison: the same repository scripts passed at 168 sitemap URLs (56/56/56); `scripts/validate-multilingual.js`, `scripts/audit-seo-metadata.js`, `scripts/audit-live-indexability.js`, `tests/full-site-browser-audit.spec.cjs` and the workflow step label were updated to 159/53. `scripts/audit-live-indexability.js` was **not run** because it targets production. `tests/browser-smoke.spec.cjs` was not changed (56 files per language remain on disk).
 
 **Not performed / exclusions:** browser and Playwright smoke/full-site audits (no `package.json`/`node_modules`; dependency installation requires owner approval), rendered layout/responsive/keyboard/console/app-interaction checks, native Spanish/French human proofreading, AdSense dashboard/CMP verification (source contains GA4/AdSense tags but no CMP framework or `adsbygoogle.push`), external verification of Google Drive/Thank You delivery dependencies, W3C HTML validator, Google Rich Results Test, Lighthouse/axe, live crawl, Search Console access and any production/deployment verification.
+
+## 11. 2026-12-18 Community feedback follow-up validation (ES/FR)
+
+- **Branch:** `phase5-multilingual-content-seo-2026-12`
+- **Starting tip:** `3f0c23d1856480e4e5a295220a9af250787c3e83`
+- **Site files changed:** `es/community.html`, `fr/community.html` (one `onsubmit` attribute line each; 2 lines total)
+- **Status:** Static and focused checks passed; awaiting owner approval. Nothing merged, pushed, deployed or verified live.
+
+### Defect corrected
+
+The ES and FR Community forms called undefined functions (`submitComunidadFeedback(event)` and `submitCommunautéFeedback(event)`). Both now call the existing `submitCommunityFeedback(event)` defined in `community.js`, matching the English form. `community.js` reads `LANG` from `<html lang>` and already supplies localized validation, success and error messages. All form fields, IDs, names, options, validation, API endpoint, payload structure, success/error behavior and layout remain unchanged.
+
+### Checks actually run
+
+| Check | Command | Exit | Result |
+|---|---|---|---|
+| JS syntax (tracked JS/CJS) | `node --check` on all 10 files | 0 | All 10 OK (`community.js`, `lang-switcher.js`, `tailwind.config.js`, 5 scripts, 2 specs) |
+| Focused static/runtime check | `node .opencode/tmp/verify-community-fix.cjs` | 0 | `PASSED`: 3 pages use `submitCommunityFeedback(event)`, no undefined localized names, handler exists as global function, inline scripts parse; stubbed DOM/fetch verified review and suggestion payload keys, API POST, localized success/error strings and no-fetch validation path for EN/ES/FR |
+| Whole-site inline JS parse | `python .opencode/tmp/extract-inline.py` + `node .opencode/tmp/check-inline.cjs` | 0 | 666 inline scripts checked, 666 OK, 0 failures |
+| Multilingual static validation | `node scripts/validate-multilingual.js` | 0 | PASSED: 159 URLs (53/53/53), 24 blog articles, 53 identifier triplets, 240 JSON-LD blocks, 1,761 schema types |
+| SEO metadata audit | `node scripts/audit-seo-metadata.js` | 0 | PASSED: 159 pages, 0 errors, 0 duplicate title/description groups |
+| Internal link audit | `node scripts/audit-internal-links.js` | 0 | PASSED: 159 sitemap pages, 6,842 internal links, 0 warnings |
+| FAQ parity audit | `node scripts/audit-faq-parity.js` | 0 | PASSED: 159 sitemap pages, 53 triplets, 0 errors |
+| Phase 5 custom verifier | `node .opencode/tmp/verify-phase5.cjs` | 0 | `ok: true`, 0 errors: 159 URLs, 666 inline scripts, UTF-8 clean, 0 duplicate IDs/meta, analytics tag sets unchanged |
+| XML/JSON-LD/HTML verifier | `python .opencode/tmp/verify-phase5.py` | 0 | `ok: true`, 0 errors: XML well-formed, 159 URLs, 258 JSON-LD blocks, 0 duplicate keys, 0 tag imbalances, 0 lxml errors |
+
+### Backup / recovery verification
+
+- New backup before edits: `recovery/phase5-community-feedback-fix-2026-12-17/` with `original-commit.txt`, `pre-edit-status.txt`, `manifest.json`, `manifest.sha256`, `originals/` (5 files) and `pre-edit-originals.zip` (49,643 bytes, SHA-256 `bfaf092e83eab823abe47c36f035e2f0db939954755eb317ef60afe3c9baac0c`).
+- Existing `recovery/phase5-owner-approved-implementation-2026-12-16/` and `.opencode/backups/` preserved unchanged.
+- Rollback: `git revert --no-edit <follow-up-commit>` or restore the 5 files from `originals/`; no external side effect.
+
+### Browser testing and exclusions
+
+Browser/Playwright testing **cannot be performed without installing additional dependencies**:
+
+- No `package.json`, `package-lock.json` or `node_modules` in the worktree, workspace root or other worktrees.
+- `@playwright/test`, `@axe-core/playwright`, `playwright` and `playwright-core` do not resolve from local or global Node module paths; global npm modules contain only `@deepseek-ai`.
+- Cached browser binaries exist in `%LOCALAPPDATA%\ms-playwright`, but the Node test runner packages are missing. Nothing was installed; owner approval is requested before installing `@playwright/test` and `@axe-core/playwright`.
+
+Not performed: rendered browser/modal interaction, responsive layout, accessibility/keyboard, console errors, native-language human proofreading, live/production/Search Console checks, external form submissions (none triggered), W3C/Rich Results/Lighthouse/axe. The focused runtime check used only a local stubbed DOM/fetch with no network or external side effects.

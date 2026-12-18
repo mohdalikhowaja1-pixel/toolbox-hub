@@ -641,3 +641,78 @@ Rollback summary (full commands in `rollback-instructions.md`):
 - Per-file restore from backup: copy `originals/<path>` over `<path>` for the 173 modified HTML, `sitemap.xml`, scripts, test and workflow files; restore `.opencode/artifacts/` docs from baseline commit because `.opencode` was excluded from `originals/` per the backup manifest.
 - Reverse apply: `git apply -R --binary --check recovery/phase5-owner-approved-implementation-2026-12-16/post-edit-changes.patch` then apply without `--check`.
 - Never overwrite `recovery/phase5-owner-approved-implementation-2026-12-16/` or its pre-edit archive.
+
+## 2026-12-18 - Community feedback follow-up fix (ES/FR)
+
+### Objective and authorization
+
+Owner-authorized narrow Phase 5 follow-up on `phase5-multilingual-content-seo-2026-12`: fix the confirmed pre-existing Spanish/French Community feedback submission issue where the localized forms call undefined functions, while preserving all behavior and without redesign, merge, push or deploy.
+
+- **Starting tip:** `3f0c23d1856480e4e5a295220a9af250787c3e83`
+- **Branch:** `phase5-multilingual-content-seo-2026-12`
+- **Worktree:** `.opencode/worktrees/phase5`
+- **Status:** Implemented locally; static/focused checks passed; awaiting owner approval. Nothing pushed, merged, deployed or verified live.
+
+### Root cause
+
+`community.js` defines one shared submission handler, `submitCommunityFeedback(event)`, which derives `LANG` from `<html lang>` and uses localized validation, success and error strings. The English `community.html` called it, but `es/community.html` called `submitComunidadFeedback(event)` and `fr/community.html` called `submitCommunautéFeedback(event)`. Neither function exists in the page or shared script, so submitting either form would fail with a `ReferenceError` before calling the handler. The issue was present at baseline and unchanged by the initial Phase 5 implementation.
+
+### Site changes - 2 files
+
+| File | Change | Reason |
+|---|---|---|
+| `es/community.html` | Line 467 `onsubmit="submitComunidadFeedback(event)"` → `onsubmit="submitCommunityFeedback(event)"` | Use the existing handler defined in `community.js`; preserve localized behavior via `<html lang="es">` |
+| `fr/community.html` | Line 467 `onsubmit="submitCommunautéFeedback(event)"` → `onsubmit="submitCommunityFeedback(event)"` | Use the existing handler defined in `community.js`; preserve localized behavior via `<html lang="fr">` |
+
+- `git diff --numstat`: 1 insertion / 1 deletion in each file; total 2 lines.
+- No change to `community.js`, English `community.html`, form fields, IDs, names, options, validation, API endpoint, payload structure, success/error behavior, layout, styling, metadata, sitemap or scripts.
+- Localization preserved because the shared handler reads `document.documentElement.lang` (`es` / `fr`) and contains the localized validation/messages already used by the pages.
+
+### Documentation updated - 3 files
+
+| File | Update |
+|---|---|
+| `PHASE5-HANDOVER-2026-12.md` | Added section 17 documenting the follow-up fix, validation, backup and browser-dependency status |
+| `.opencode/artifacts/phase5-change-log.md` | Appended this follow-up record |
+| `.opencode/artifacts/phase5-validation-report.md` | Appended section 11 with follow-up validation results and exclusions |
+
+### Backup and recovery
+
+New dated backup created before edits (existing recovery directories untouched):
+
+```text
+recovery/phase5-community-feedback-fix-2026-12-17/
+  originals/ (es/community.html, fr/community.html, 3 docs)
+  manifest.json, manifest.sha256
+  pre-edit-originals.zip  (49,643 bytes; SHA-256 bfaf092e83eab823abe47c36f035e2f0db939954755eb317ef60afe3c9baac0c)
+  pre-edit-status.txt, original-commit.txt
+  rollback-instructions.md
+```
+
+- Backup created 2026-12-17T07:30Z before any edits; validation and commit recorded 2026-12-18.
+- `recovery/phase5-owner-approved-implementation-2026-12-16/` and `.opencode/backups/` were not modified or overwritten.
+- Rollback: `git revert --no-edit <follow-up-commit>` (preferred), or copy the 5 matching files from `originals/`, or `git checkout 3f0c23d1856480e4e5a295220a9af250787c3e83 -- <files>`.
+- No external side effects; reverting the commit fully reverses the fix.
+
+### Validation
+
+| Command | Result |
+|---|---|
+| `node --check` on 10 tracked JS/CJS files | All 10 OK (`community.js`, `lang-switcher.js`, `tailwind.config.js`, 5 scripts, 2 test specs) |
+| `node .opencode/tmp/verify-community-fix.cjs` | PASSED: 3 Community pages use the existing `submitCommunityFeedback(event)`; handler resolves in `community.js`; inline scripts parse; stubbed-DOM runtime checks verify review/suggestion payload keys, API POST, localized success/error strings and validation does not fetch for EN/ES/FR |
+| Whole-site inline script parse (`.opencode/tmp/extract-inline.py` + `check-inline.cjs`) | 666 scripts checked, 666 OK, 0 failures |
+| `node scripts/validate-multilingual.js` | PASSED: 159 URLs (53/53/53), 24 blog articles, 53 triplets, 240 JSON-LD blocks, 1,761 schema types |
+| `node scripts/audit-seo-metadata.js` | PASSED: 159 pages, 0 errors, 0 duplicate title/description groups |
+| `node scripts/audit-internal-links.js` | PASSED: 159 pages, 6,842 links, 0 warnings |
+| `node scripts/audit-faq-parity.js` | PASSED: 159 pages, 53 triplets, 0 errors |
+| `node .opencode/tmp/verify-phase5.cjs` / `python .opencode/tmp/verify-phase5.py` | `ok: true`, 0 errors; 159 sitemap URLs; 258 JSON-LD blocks; 0 duplicate IDs; 666 inline scripts parsed; analytics tag sets unchanged |
+| Existing handler parity comparison | `community.html` triplet now equal (`cur_equal True`); previously differed from baseline (pre-existing) |
+
+### Browser test dependency status
+
+Browser/Playwright testing cannot currently be performed without installing additional dependencies:
+
+- No `package.json`, `package-lock.json` or `node_modules` exist in the worktree, workspace root or other worktrees.
+- `@playwright/test`, `@axe-core/playwright`, `playwright` and `playwright-core` are not resolvable from Node local/global module paths; the global npm module directory contains only `@deepseek-ai`.
+- Browser binaries exist in `%LOCALAPPDATA%\ms-playwright` (Chromium/Firefox/WebKit), but the test runner packages are missing.
+- Nothing was installed. Owner approval is requested before installing `@playwright/test` and `@axe-core/playwright` if browser testing is desired; no browser test was run for this fix.
