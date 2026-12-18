@@ -299,3 +299,17 @@ The owner has requested completion of the remaining release checks and a live re
 ### Deployment gate
 
 The owner has authorized prioritizing a live release today. Merge/deployment must still wait for the exact release branch's automated checks and a final diff review. Do not deploy the stale `main` branch or the separate `premium-phase2-studio-showcase-2026-12` branch independently. The intended integration candidate is the combined release branch above, based on the documented maintenance baseline.
+
+
+## 16. Live sitemap count investigation and browser workflow correction - 2026-12-18
+
+The first pull-request audit reported that the live sitemap has 168 URLs while the release candidate has 162. This difference was investigated against the current `safe-maintenance-audit` source:
+
+- The six URL difference is exactly the three Premium pages (`premium.html`, `es/premium.html`, `fr/premium.html`) plus the three Giveaway pages (`giveaway.html`, `es/giveaway.html`, `fr/giveaway.html`).
+- The candidate intentionally excludes Premium pages because they are marked `noindex, follow`, and excludes Giveaway pages because the campaign is retired.
+- The 162 remaining URLs still form 54 English, 54 Spanish and 54 French pages. This is not six missing app or article pages.
+- The first static checks passed: multilingual inventory, SEO metadata (0 errors and 0 duplicate title/description groups), FAQ parity and internal links (7,020 links, 0 cross-language errors, 0 orphan URLs).
+- The live-indexability step failed only because it was executed on a pre-deployment PR and expected the future 162-URL production sitemap while the live site still serves the old 168-URL sitemap. The workflow was corrected so the live-site audit runs only when manually dispatched after deployment; the PR workflow can now complete local browser checks without confusing the old live sitemap with the release candidate.
+- The separate GA4 localhost regression workflow passed.
+
+The exact live-site check must be run again after deployment to confirm the live sitemap has changed to 162 URLs and the three retired Giveaway URLs no longer serve campaign pages.
