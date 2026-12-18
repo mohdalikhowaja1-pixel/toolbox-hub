@@ -191,3 +191,8 @@ During manual localization review, the Spanish Privacy Policy was found to lack 
 ## 11. Structured-data validation update - 2026-12-18
 
 Added duplicate JSON-LD property-key detection to the static multilingual validation suite and extended the post-deployment live audit to inspect JSON-LD syntax, Schema.org context and typed schema nodes on each live sitemap URL. This directly addresses the earlier duplicate structured-data property concern. The live version of this audit is intended to run after deployment, not against the old production sitemap during pre-deployment PR checks.
+
+
+## 12. Feedback form submission tests - 2026-12-18
+
+Added browser tests for review and suggestion form submission on the six Community and Premium pages across EN/ES/FR. The actual submit handler is exercised with a local mocked fetch response, validating payload language, form type, comment and suggestion title while ensuring no test data is transmitted to Google Apps Script. The broader 162-page audit checks feedback modal open/close, form-mode switching and removal of discontinued Premium Bundle choices without submission.
