@@ -1441,6 +1441,36 @@
                 <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://mytoolx.org/premium.html</loc>
+                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/premium.html" />
+                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/premium.html" />
+                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/premium.html" />
+                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/premium.html" />
+                <lastmod>2026-12-18</lastmod>
+                <changefreq>monthly</changefreq>
+                <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://mytoolx.org/es/premium.html</loc>
+                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/premium.html" />
+                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/premium.html" />
+                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/premium.html" />
+                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/premium.html" />
+                <lastmod>2026-12-18</lastmod>
+                <changefreq>monthly</changefreq>
+                <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://mytoolx.org/fr/premium.html</loc>
+                <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/premium.html" />
+                <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/premium.html" />
+                <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/premium.html" />
+                <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/premium.html" />
+                <lastmod>2026-12-18</lastmod>
+                <changefreq>monthly</changefreq>
+                <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://mytoolx.org/community.html</loc>
                 <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/community.html" />
                 <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/community.html" />
