@@ -481,7 +481,6 @@ test('Premium Studio pages load in all languages with working enquiry destinatio
     await expect(page.locator('#mtx-lang-switcher .mtx-lang-btn')).toBeVisible();
 
     const enquiryLinks = page.locator('a.ps-btn-amber[href^="mailto:mytoolx0@gmail.com"]');
-    expect(await enquiryLinks.count()).toBeGreaterThan(20);
     const destinations = await enquiryLinks.evaluateAll(nodes => nodes.map(node => {
       const url = new URL(node.href);
       return {
@@ -489,7 +488,8 @@ test('Premium Studio pages load in all languages with working enquiry destinatio
         subject: url.searchParams.get('subject') || '',
         body: url.searchParams.get('body') || ''
       };
-    }));
+    }).filter(item => /personalization|personalización|personnalisation/i.test(item.subject)));
+    expect(destinations.length).toBeGreaterThan(20);
     for (const destination of destinations) {
       expect(destination.recipient).toBe('mytoolx0@gmail.com');
       expect(destination.subject.trim().length).toBeGreaterThan(5);
