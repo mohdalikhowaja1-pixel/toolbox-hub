@@ -76,3 +76,48 @@ Therefore, these changes are committed to the review branch but are not represen
 - No pull request was created.
 - No merge, deployment, indexing request, Search Console change, analytics change or production setting change was made.
 - The branch is ready for owner review before any PR or release decision.
+
+
+## 7. Sitewide feedback and discontinued-campaign follow-up - 2026-12-18
+
+A further review was carried out on the same existing branch after the initial follow-up above.
+
+### Feedback form cleanup
+
+- Removed the five obsolete Premium Bundle review choices from all 25 Spanish and all 25 French blog article feedback dropdowns: 50 blog files and 250 old choices.
+- Removed the same five choices from the Spanish and French Contact forms and the Spanish and French About-page feedback forms: 4 files and 20 additional old choices.
+- Total removed: **270 obsolete Premium Bundle choices across 54 feedback-form files** (50 blog articles, 2 Contact pages and 2 About pages).
+- English versions did not contain those five legacy choices.
+- A targeted sitewide scan covered the 69 app pages, 78 blog pages including the three blog indexes, the three homepages, three Community pages, three Contact pages, three About pages, three Premium pages, three Privacy pages, three Terms pages, three Giveaway pages and five thank-you pages. No remaining old Premium Bundle feedback option IDs were found outside the intended Premium Showcase content.
+- The six custom-solution cards on the three Premium Studio pages remain in place. Their bundle names are enquiry categories, not feedback choices or ready-made products. The Premium page's own page-specific feedback remains distinct from rating the individual bundle categories.
+- Only obsolete feedback option-group markup was removed. Existing form IDs, buttons, event handlers, validation, star-rating controls, submission handlers and API payload construction were not edited.
+
+### Discontinued giveaway disclosures
+
+- Removed the discontinued giveaway/campaign section from Privacy and Terms in EN/ES/FR.
+- Updated the Terms descriptions and opening copy so they no longer describe seasonal giveaways as an active site feature.
+- Renumbered the remaining sections in all six legal pages.
+- Kept genuine unrelated third-party disclosures, including Micro1 referral attribution, analytics, advertising, LanguageTool, Pollinations AI, contact-form delivery and community submission processing. The Micro1 referral URL's campaign attribution parameter is not a giveaway disclosure and was retained.
+
+### Catalogue count and Premium Showcase
+
+- No fixed catalogue count appears in the visitor-facing Premium page copy in EN/ES/FR.
+- The JSON-LD catalogue count `numberOfItems: 23` and final item position `23` remain as accurate machine-readable data for the current 23-item catalogue. Update these values if the catalogue changes.
+- The six localized custom-enquiry categories remain: ATS Resume Bundle, Excel Productivity Bundle, Business Contract Kit, AI Prompt Bundle, Budget Planner Bundle and Office Productivity Bundle.
+- Verified the two cover image assets `cv-bundle-cover.webp` and `excel-bundle-cover.webp` exist in the repository. Other cards use inline SVG illustrations.
+- No prices, discounts, checkout, payment processing, fake testimonials or claims of ready-made downloads were introduced.
+
+### Commits added for this follow-up
+
+- Legal copy: `1f04de65169218fc4ce6d0caf06fe326c707f82a`, `81d2c12b3f77c13f576a31ad4bf08f77c970a001`, `2c37fca40e223f4548bed456182e185aa1cd40c3`.
+- Contact forms: `653f04476b5882d8672faa73c29595078fa8b988`.
+- Spanish blog forms: `440ed3ada217adc7399237efdfa6574525d54890`, `73878f365a41bde5dc6f4accbd66665fdb8d91d1`, `6d4efbc02a201ea1a24bf6e42c2537cb9b1401b9`, `bb96fd0256d6b087f02c35a7606e1bfc06968459`, `38ecc21b84921c91683c7aef4b40934b01cd921f`.
+- French blog forms: `de26867b93382fd20ebb59f8487616886ff4f5b5`, `21ff72e5870b89a2c34de5efd063501ca0133110`, `ce5ff97168091bf329bbe0fb8b528283ec6d86e8`, `a88b6a139d7acd50dcec4a982a00cb15e8b902a4`, `ee422f7d4e83ca035b8277fbe517d37de871f2f4`.
+- About-page forms: `41cde37dd04eaa4aeb9b7524f2ef2895f28e8d94`.
+
+### Validation limits and release boundary
+
+- Targeted checks confirmed the expected five options were removed from each edited form, and the 69 app pages and all blog pages were scanned for the legacy bundle identifiers.
+- The repository's full static validator suite was not run. Browser/Playwright tests, responsive and accessibility checks, native-language proofreading, live HTTP checks, Search Console checks and Rich Results checks were not run.
+- No pull request was created. No merge, deployment, indexing request or production change was made. `main` and `safe-maintenance-audit` were not targeted by these updates.
+- Current branch before this documentation update: `41cde37dd04eaa4aeb9b7524f2ef2895f28e8d94`.

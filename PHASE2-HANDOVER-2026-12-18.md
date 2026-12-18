@@ -189,3 +189,19 @@ A separate follow-up was completed on the existing review branch `community-feed
 - Browser tests, full static validators, native-language proofreading and live checks were not run in this session. Do not treat this follow-up as production-ready until reviewed and tested.
 
 Detailed report: `.opencode/artifacts/feedback-cleanup-and-studio-showcase-followup.md`.
+
+
+---
+
+## 11. Sitewide feedback cleanup continuation - 2026-12-18
+
+The feedback cleanup was extended after a full review of the user-facing page families on the existing branch `community-feedback-cleanup-2026-12`.
+
+- Removed 270 legacy Premium Bundle feedback choices from 54 files: all 25 Spanish and 25 French blog articles, plus Spanish/French Contact and About pages.
+- Checked the 69 localized app pages, blog indexes, homepage, Community, Premium, Privacy, Terms, About, Contact, Giveaway and thank-you page families for remaining legacy bundle choices. No old bundle feedback options remain outside the Premium Showcase cards.
+- Removed the discontinued seasonal giveaway section from Privacy and Terms in English, Spanish and French; refreshed related Terms descriptions and opening copy, and renumbered remaining sections.
+- Preserved form logic, IDs, validation, buttons, star ratings, handlers and payload construction. Only the obsolete option-group markup was removed from feedback forms.
+- The six Premium custom-enquiry cards were already present in all three Premium pages and were verified. Visitor-facing fixed catalogue counts remain absent; the accurate current JSON-LD count remains 23.
+- Detailed file/commit inventory and validation limitations are recorded in `.opencode/artifacts/feedback-cleanup-and-studio-showcase-followup.md`.
+- No PR, merge, deployment, indexing request or production change was made. Full static/browser validation and native ES/FR proofreading remain outstanding.
+
