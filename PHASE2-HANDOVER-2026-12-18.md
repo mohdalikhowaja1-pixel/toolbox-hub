@@ -328,3 +328,8 @@ The Playwright smoke suite now tests both review and suggestion submission paths
 ## 19. Keyboard accessibility regression coverage - 2026-12-18
 
 Added Playwright keyboard checks for the English, Spanish and French Community pages. The tests activate the theme toggle and language switcher with Enter, open the feedback dialog, and close it using keyboard activation of the dialog close button. The mocked review submission test also activates the submit button with Enter. Axe WCAG 2.1 A/AA scans remain included for the full sitemap and Premium pages.
+
+
+## 20. Automatic post-merge live verification - 2026-12-18
+
+The full browser audit workflow now also triggers when `safe-maintenance-audit` receives a push. On that post-merge event, it waits up to four minutes for the live sitemap to reach 162 URLs, then runs the live HTTP, canonical, hreflang, robots and JSON-LD validation. Pull-request runs continue to skip the live audit because production still has the old sitemap until deployment. Manual workflow dispatch remains available for a post-deployment rerun.
