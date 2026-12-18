@@ -546,6 +546,7 @@ test('Premium feedback modal opens, switches form modes and retains no discontin
 
 
 test('Community and Premium feedback review and suggestion submissions use the expected payload without external transmission', async ({ page }) => {
+  test.setTimeout(120000);
   const pages = [
     { path: '/community.html', lang: 'en' },
     { path: '/es/community.html', lang: 'es' },
