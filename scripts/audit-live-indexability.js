@@ -3,6 +3,9 @@ const TIMEOUT_MS = 20000;
 const CONCURRENCY = 5;
 const errors = [];
 const results = [];
+let liveJsonLdBlocks = 0;
+let liveSchemaNodes = 0;
+let duplicateJsonProperties = 0;
 
 function decodeEntities(value) {
   return (value || '').replace(/&amp;/gi, '&').replace(/&quot;/gi, '"')
@@ -19,6 +22,44 @@ function attrs(tag) {
 }
 function tags(html, name) {
   return [...html.matchAll(new RegExp('<' + name + '\\b[^>]*>', 'gi'))].map(m => attrs(m[0]));
+}
+function walkJson(value, visit) {
+  if (Array.isArray(value)) return value.forEach(item => walkJson(item, visit));
+  if (!value || typeof value !== 'object') return;
+  visit(value);
+  Object.values(value).forEach(item => walkJson(item, visit));
+}
+function duplicateJsonKeys(source) {
+  const duplicates = [];
+  const stack = [];
+  let index = 0;
+  while (index < source.length) {
+    const char = source[index];
+    if (source.charCodeAt(index) <= 32 || char === ',' || char === ':') { index++; continue; }
+    if (char === '{') { stack.push({ type: 'object', keys: new Set() }); index++; continue; }
+    if (char === '[') { stack.push({ type: 'array' }); index++; continue; }
+    if (char === '}' || char === ']') { stack.pop(); index++; continue; }
+    if (char === '"') {
+      const start = index++;
+      while (index < source.length) {
+        if (source.charCodeAt(index) === 92) { index += 2; continue; }
+        if (source[index] === '"') { index++; break; }
+        index++;
+      }
+      let value;
+      try { value = JSON.parse(source.slice(start, index)); } catch { continue; }
+      let next = index;
+      while (next < source.length && source.charCodeAt(next) <= 32) next++;
+      const frame = stack[stack.length - 1];
+      if (source[next] === ':' && frame && frame.type === 'object') {
+        if (frame.keys.has(value)) duplicates.push(value);
+        else frame.keys.add(value);
+      }
+      continue;
+    }
+    index++;
+  }
+  return duplicates;
 }
 function language(path) {
   return path === '/es/' || path.startsWith('/es/') ? 'es'
@@ -80,6 +121,32 @@ async function worker() {
       if (!/text\/html/i.test(type)) errors.push(url + ': unexpected content-type ' + type);
       if (response.url && response.url !== url) errors.push(url + ': redirected to ' + response.url);
       const html = await response.text();
+      const jsonLdBlocks = [...html.matchAll(/<script\\b[^>]*type=["\\x27]application\\/ld\\+json["\\x27][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+      if (!jsonLdBlocks.length) errors.push(url + ': missing live JSON-LD structured data');
+      jsonLdBlocks.forEach((block, blockIndex) => {
+        const duplicateKeys = duplicateJsonKeys(block[1]);
+        if (duplicateKeys.length) {
+          duplicateJsonProperties += duplicateKeys.length;
+          errors.push(url + ': JSON-LD block ' + blockIndex + ' contains duplicate property keys: ' + [...new Set(duplicateKeys)].join(', '));
+        }
+        try {
+          const document = JSON.parse(block[1]);
+          liveJsonLdBlocks++;
+          const context = document && document['@context'];
+          const contexts = Array.isArray(context) ? context : [context];
+          if (!contexts.some(value => typeof value === 'string' && /schema\\.org\\/?$/i.test(value))) {
+            errors.push(url + ': JSON-LD block ' + blockIndex + ' missing Schema.org @context');
+          }
+          let typedNodes = 0;
+          walkJson(document, node => {
+            if (node['@type']) typedNodes++;
+          });
+          liveSchemaNodes += typedNodes;
+          if (!typedNodes) errors.push(url + ': JSON-LD block ' + blockIndex + ' contains no typed schema nodes');
+        } catch (error) {
+          errors.push(url + ': invalid live JSON-LD block ' + blockIndex + ': ' + error.message);
+        }
+      });
       const path = new URL(url).pathname;
       const lang = language(path);
       const title = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)];
@@ -122,6 +189,9 @@ console.log('MYTOOLX_LIVE_AUDIT ' + JSON.stringify({
   pagesChecked: results.length,
   statusCounts,
   robotsHttpStatus: robotsStatus,
+  liveJsonLdBlocks,
+  liveSchemaNodes,
+  duplicateJsonProperties,
   errors: errors.length
 }, null, 2));
 if (errors.length) {
