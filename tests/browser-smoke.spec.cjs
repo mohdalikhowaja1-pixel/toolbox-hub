@@ -555,22 +555,34 @@ test('Community and Premium feedback review and suggestion submissions use the e
     { path: '/fr/premium.html', lang: 'fr' }
   ];
 
-  for (const item of pages) {
-    await openLocalPage(page, item.path);
-    await page.evaluate(() => {
-      window.__qaFeedbackRequests = [];
-      window.fetch = async (url, options = {}) => {
+  await page.addInitScript(() => {
+    window.__qaFeedbackRequests = [];
+    window.fetch = async (url, options = {}) => {
+      const method = (options.method || 'GET').toUpperCase();
+      if (method === 'POST') {
         window.__qaFeedbackRequests.push({
-          url,
-          method: options.method,
+          url: String(url),
+          method,
           payload: JSON.parse(options.body || '{}')
         });
         return { ok: true, status: 200, json: async () => ({ status: 'success' }) };
-      };
-      const nativeSetTimeout = window.setTimeout.bind(window);
-      window.setTimeout = (callback, delay, ...args) => delay === 3000 ? 1 : nativeSetTimeout(callback, delay, ...args);
-    });
+      }
+      const address = String(url);
+      if (address.includes('getStats')) {
+        return { ok: true, status: 200, json: async () => ({ status: 'success', stats: { totalReviews: 0, avgRating: 0, totalSuggestions: 0, toolsRated: 0, distribution: {} } }) };
+      }
+      if (address.includes('getApproved') || address.includes('getTopFeatures')) {
+        return { ok: true, status: 200, json: async () => ({ status: 'success', data: [], totalPages: 1 }) };
+      }
+      return { ok: true, status: 200, json: async () => ({ status: 'success', data: [], stats: {} }) };
+    };
+    const nativeSetTimeout = window.setTimeout.bind(window);
+    window.setTimeout = (callback, delay, ...args) => delay === 3000 ? 1 : nativeSetTimeout(callback, delay, ...args);
+  });
 
+  for (const item of pages) {
+    await openLocalPage(page, item.path);
+    await page.evaluate(() => { window.__qaFeedbackRequests = []; });
     await page.evaluate(() => window.openFeedbackModal('review'));
     await page.locator('#commentText').fill('Browser QA review only. No real feedback is being sent.');
     await page.locator('#submitModalBtn').focus();
