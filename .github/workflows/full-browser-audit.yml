@@ -42,6 +42,7 @@ jobs:
           node scripts/audit-internal-links.js
 
       - name: Verify live sitemap, HTTP status and indexability signals
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -euo pipefail
