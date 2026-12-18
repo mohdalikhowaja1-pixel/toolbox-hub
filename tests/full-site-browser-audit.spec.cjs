@@ -43,7 +43,12 @@ test('complete sitemap browser audit: all 162 pages, responsive layouts, accessi
         : action === 'getStats'
           ? { status: 'success', stats: { totalReviews: 0, avgRating: 0, totalSuggestions: 0, toolsRated: 0, distribution: {} } }
           : { status: 'success', data: [], totalPages: 1 };
-      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(payload) });
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'Content-Type' },
+        body: JSON.stringify(payload)
+      });
     }
     const staticAsset = ['script', 'stylesheet', 'font', 'image'].includes(request.resourceType());
     if (staticAsset && ['GET', 'HEAD'].includes(request.method())) return route.continue();
