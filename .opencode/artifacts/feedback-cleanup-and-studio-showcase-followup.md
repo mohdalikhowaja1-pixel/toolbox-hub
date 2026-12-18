@@ -151,3 +151,22 @@ A further review was carried out on the same existing branch after the initial f
 - No merge or deployment until the owner separately approves.
 
 **Release assessment:** The documented source changes are committed on the review branch, but the latest branch state is not yet browser-tested or live-verified and must not be described as production-ready.
+
+
+## 9. Urgent Giveaway retirement release - 2026-12-18
+
+The owner requested urgent retirement of the discontinued Giveaway campaign before any additional entries can be submitted.
+
+- Created `urgent-giveaway-retirement-release-2026-12-18` from the combined review branch `community-feedback-cleanup-2026-12`.
+- Deleted `giveaway.html`, `es/giveaway.html`, and `fr/giveaway.html` from the release branch. After deployment, the retired paths are expected to return the static host's normal 404 response; this has not yet been live-verified.
+- The current sitemap on the candidate branch has 162 URLs and excludes Giveaway pages.
+- The existing Privacy and Terms cleanup remains in the candidate history. Other unrelated disclosures are retained.
+- No production branch was changed and no deployment was made by this update.
+
+### Remaining release gates
+
+- Run all static validators on the exact release branch and fix any failures.
+- Run the full Playwright browser workflow by opening a PR to `safe-maintenance-audit`; the workflow is configured to run on pull requests targeting that branch.
+- Confirm there are no remaining internal links or structured-data references to the retired Giveaway URLs.
+- Review Spanish/French copy, check Web3Forms retention in the provider account, and complete live HTTP/sitemap/schema checks after deployment.
+- Review the final diff before merge. The owner has requested deployment today, but do not bypass failing checks or claim unperformed checks passed.
