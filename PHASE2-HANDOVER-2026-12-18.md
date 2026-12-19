@@ -394,3 +394,12 @@ The urgent Giveaway retirement is live and verified. No changes were made to the
 - Review preview: no production or branch preview deployment has been created. A rendered preview must be generated separately (for example, via an isolated screenshot artifact) if the owner needs to inspect the UI before merge.
 
 - Added a dedicated screenshot capture script and workflow artifact step for visual owner review. The full-browser workflow will capture six full-page screenshots: EN/ES/FR at desktop (1440px) and mobile (390px), without deploying the branch to production. The artifact is retained for seven days.
+
+
+### Premium UI refinement and browser QA correction - 2026-12-19
+- The first screenshot-preview workflow successfully captured and uploaded all six Premium screenshots (EN/ES/FR, desktop/mobile). The run later failed in the full-site browser audit, so the workflow page displayed an overall failed status even though the preview artifact step succeeded.
+- The actual failing assertion was in `tests/full-site-browser-audit.spec.cjs`, which still expected 162 URLs and 54 URLs per language. Updated it to 165 total and 55 per language. The separate GA4 localhost regression passed on commit `f62de228e5eb7dd30d5ba0c27402b5127aab3ec8`.
+- Further elevated the CSS-only Premium presentation across English, Spanish and French pages: refined app-card surfaces and hover elevation, layered app-icon tiles, clearer primary/secondary/amber/accent button treatments, improved keyboard focus rings, and more consistent green trust/check indicators.
+- No HTML content, labels, links, form fields, IDs, JavaScript, analytics, metadata, JSON-LD or sitemap entries were changed in the visual refinement.
+- Latest branch head: `249fad1fec46f984f8aa00a4ce1a5cad6ccd916e`. Full browser audit and GA4 regression were triggered again; latest runs at note time: full browser `50467412762` queued and GA4 `50467412709` queued. Earlier full browser run `50467401620` was in progress. Do not merge or deploy until the latest complete audit passes.
+- PR #32 remains open and unmerged against `safe-maintenance-audit`. Owner review and explicit approval are still required before production release.
