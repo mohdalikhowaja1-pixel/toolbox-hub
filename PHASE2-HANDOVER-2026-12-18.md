@@ -384,3 +384,11 @@ The urgent Giveaway retirement is live and verified. No changes were made to the
 - The green check indicators in the trust highlights and free-tools assurance list have been refined with larger, more consistent containers and improved alignment with their text.
 - No button labels, destinations, mailto enquiry content, HTML IDs, form markup, JavaScript, analytics, SEO metadata, structured data or sitemap entries were changed by this UI-only patch.
 - The visual change is not yet merged or deployed. Run multilingual static checks and browser/responsive/accessibility regression tests before proposing merge. Keep this work separate from the Premium indexability release.
+
+
+### QA follow-up - 2026-12-19
+- First PR #32 full-browser workflow stopped during static validation because three existing QA scripts and the workflow deployment wait still expected the previous 162-page sitemap (54 URLs per language).
+- The Premium indexability change already increased the intended sitemap to 165 URLs (55 EN + 55 ES + 55 FR). The failure was therefore a stale QA expectation, not an error in the Premium CSS patch.
+- Updated `scripts/validate-multilingual.js`, `scripts/audit-seo-metadata.js`, `scripts/audit-live-indexability.js` and `.github/workflows/full-browser-audit.yml` to expect 165 URLs and 55 per language.
+- Re-run the complete PR checks after these updates. Do not merge or deploy until the static audits, browser regression, responsive checks and accessibility checks pass.
+- Review preview: no production or branch preview deployment has been created. A rendered preview must be generated separately (for example, via an isolated screenshot artifact) if the owner needs to inspect the UI before merge.
