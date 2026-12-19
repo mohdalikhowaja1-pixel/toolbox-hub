@@ -366,3 +366,21 @@ The post-deployment live audit now also requests the three retired Giveaway URLs
 - SEO metadata has 4 non-blocking title-length warnings above the preferred 60-character guideline; no duplicate title/description errors remain.
 
 The urgent Giveaway retirement is live and verified. No changes were made to the `main` branch, and no runtime application JavaScript or CSS was changed as part of the release QA additions.
+
+
+## 25. Premium indexability and UI refresh - 2026-12-19
+
+### Indexability release
+- PR #31 merged into `safe-maintenance-audit` at merge commit `ff2289719b807665c3ac4dc6a9131b2fbfdcbcf3`.
+- The English, Spanish and French Premium pages no longer contain a `noindex` robots directive.
+- All three Premium URLs were added to the sitemap, bringing the expected total to 165 URLs: 55 English, 55 Spanish and 55 French.
+- The Premium pages remain available as normal visitor-facing pages. Their indexability does not guarantee that Google will index them; Google must recrawl and assess them.
+- The post-merge live verification workflow was started separately. Do not record the production deployment as verified until that workflow confirms the live sitemap and page signals.
+
+### Premium visual refinement in progress
+- A separate working branch, `premium-ui-refresh-2026-12-19`, was created from `safe-maintenance-audit`.
+- Added CSS-only refinements to `premium.html`, `es/premium.html` and `fr/premium.html`.
+- The Premium app-card actions and page calls to action now use a more polished button treatment with consistent height, spacing, rounded corners, clearer hover and active states, and visible keyboard focus.
+- The green check indicators in the trust highlights and free-tools assurance list have been refined with larger, more consistent containers and improved alignment with their text.
+- No button labels, destinations, mailto enquiry content, HTML IDs, form markup, JavaScript, analytics, SEO metadata, structured data or sitemap entries were changed by this UI-only patch.
+- The visual change is not yet merged or deployed. Run multilingual static checks and browser/responsive/accessibility regression tests before proposing merge. Keep this work separate from the Premium indexability release.
