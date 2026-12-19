@@ -403,3 +403,10 @@ The urgent Giveaway retirement is live and verified. No changes were made to the
 - No HTML content, labels, links, form fields, IDs, JavaScript, analytics, metadata, JSON-LD or sitemap entries were changed in the visual refinement.
 - Latest branch head: `249fad1fec46f984f8aa00a4ce1a5cad6ccd916e`. Full browser audit and GA4 regression were triggered again; latest runs at note time: full browser `50467412762` queued and GA4 `50467412709` queued. Earlier full browser run `50467401620` was in progress. Do not merge or deploy until the latest complete audit passes.
 - PR #32 remains open and unmerged against `safe-maintenance-audit`. Owner review and explicit approval are still required before production release.
+
+
+### Premium dark-theme accessibility follow-up - 2026-12-19
+- Full-site audit on commit `249fad1fec46f984f8aa00a4ce1a5cad6ccd916e` confirmed 165 sitemap URLs (55 per language), zero page failures, zero runtime errors, zero local-resource failures, zero responsive overflows, and zero feedback-form failures across 165 pages.
+- That audit identified dark-theme WCAG AA contrast failures on small indigo eyebrow labels and featured/selected controls across EN/ES/FR. Corrected all three pages with lighter dark-theme eyebrow text and a deeper indigo surface for featured badges and selected filters. The selected indigo/white contrast is approximately 5.32:1; eyebrow indigo on the dark surface is approximately 8.02:1.
+- Latest full browser and GA4 regression runs were triggered on the final contrast-fix revision `d677b91f042fa2be8fa7b31fe11ca3c1e84231d4`; at note update time both were still running. Do not mark PR #32 QA complete until these exact-revision runs finish successfully.
+- The preview artifact from the earlier run `50467412762` was uploaded successfully (six desktop/mobile screenshots for EN/ES/FR), but it predates the final contrast-only adjustment. The final revision workflow also captures and uploads a refreshed artifact when complete.
