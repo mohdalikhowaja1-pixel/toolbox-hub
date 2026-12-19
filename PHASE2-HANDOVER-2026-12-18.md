@@ -392,3 +392,5 @@ The urgent Giveaway retirement is live and verified. No changes were made to the
 - Updated `scripts/validate-multilingual.js`, `scripts/audit-seo-metadata.js`, `scripts/audit-live-indexability.js` and `.github/workflows/full-browser-audit.yml` to expect 165 URLs and 55 per language.
 - Re-run the complete PR checks after these updates. Do not merge or deploy until the static audits, browser regression, responsive checks and accessibility checks pass.
 - Review preview: no production or branch preview deployment has been created. A rendered preview must be generated separately (for example, via an isolated screenshot artifact) if the owner needs to inspect the UI before merge.
+
+- Added a dedicated screenshot capture script and workflow artifact step for visual owner review. The full-browser workflow will capture six full-page screenshots: EN/ES/FR at desktop (1440px) and mobile (390px), without deploying the branch to production. The artifact is retained for seven days.
