@@ -661,6 +661,21 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
   .ps-btn, .ps-filter { transition: none; }
 }
 
+        /* Dark-theme contrast tuning: keep small labels and active controls WCAG AA readable */
+        html[data-theme="dark"] .ps-eyebrow:not(.ps-eyebrow-amber):not(.ps-eyebrow-emerald) {
+          color: #A5B4FC;
+          border-color: rgba(165, 180, 252, 0.34);
+        }
+        html[data-theme="dark"] .ps-badge-feature {
+          background: #5558E8;
+          border-color: #5558E8;
+          color: #FFFFFF;
+        }
+        html[data-theme="dark"] .ps-filter[aria-pressed="true"] {
+          background: #5558E8;
+          border-color: #5558E8;
+          color: #FFFFFF;
+        }
         /* Premium UI refresh: elevated actions, refined cards and accessible trust indicators */
         .ps-card {
           position: relative;
