@@ -366,3 +366,55 @@ The post-deployment live audit now also requests the three retired Giveaway URLs
 - SEO metadata has 4 non-blocking title-length warnings above the preferred 60-character guideline; no duplicate title/description errors remain.
 
 The urgent Giveaway retirement is live and verified. No changes were made to the `main` branch, and no runtime application JavaScript or CSS was changed as part of the release QA additions.
+
+
+## 25. Premium indexability and UI refresh - 2026-12-19
+
+### Indexability release
+- PR #31 merged into `safe-maintenance-audit` at merge commit `ff2289719b807665c3ac4dc6a9131b2fbfdcbcf3`.
+- The English, Spanish and French Premium pages no longer contain a `noindex` robots directive.
+- All three Premium URLs were added to the sitemap, bringing the expected total to 165 URLs: 55 English, 55 Spanish and 55 French.
+- The Premium pages remain available as normal visitor-facing pages. Their indexability does not guarantee that Google will index them; Google must recrawl and assess them.
+- The post-merge live verification workflow was started separately. Do not record the production deployment as verified until that workflow confirms the live sitemap and page signals.
+
+### Premium visual refinement in progress
+- A separate working branch, `premium-ui-refresh-2026-12-19`, was created from `safe-maintenance-audit`.
+- Added CSS-only refinements to `premium.html`, `es/premium.html` and `fr/premium.html`.
+- The Premium app-card actions and page calls to action now use a more polished button treatment with consistent height, spacing, rounded corners, clearer hover and active states, and visible keyboard focus.
+- The green check indicators in the trust highlights and free-tools assurance list have been refined with larger, more consistent containers and improved alignment with their text.
+- No button labels, destinations, mailto enquiry content, HTML IDs, form markup, JavaScript, analytics, SEO metadata, structured data or sitemap entries were changed by this UI-only patch.
+- The visual change is not yet merged or deployed. Run multilingual static checks and browser/responsive/accessibility regression tests before proposing merge. Keep this work separate from the Premium indexability release.
+
+
+### QA follow-up - 2026-12-19
+- First PR #32 full-browser workflow stopped during static validation because three existing QA scripts and the workflow deployment wait still expected the previous 162-page sitemap (54 URLs per language).
+- The Premium indexability change already increased the intended sitemap to 165 URLs (55 EN + 55 ES + 55 FR). The failure was therefore a stale QA expectation, not an error in the Premium CSS patch.
+- Updated `scripts/validate-multilingual.js`, `scripts/audit-seo-metadata.js`, `scripts/audit-live-indexability.js` and `.github/workflows/full-browser-audit.yml` to expect 165 URLs and 55 per language.
+- Re-run the complete PR checks after these updates. Do not merge or deploy until the static audits, browser regression, responsive checks and accessibility checks pass.
+- Review preview: no production or branch preview deployment has been created. A rendered preview must be generated separately (for example, via an isolated screenshot artifact) if the owner needs to inspect the UI before merge.
+
+- Added a dedicated screenshot capture script and workflow artifact step for visual owner review. The full-browser workflow will capture six full-page screenshots: EN/ES/FR at desktop (1440px) and mobile (390px), without deploying the branch to production. The artifact is retained for seven days.
+
+
+### Premium UI refinement and browser QA correction - 2026-12-19
+- The first screenshot-preview workflow successfully captured and uploaded all six Premium screenshots (EN/ES/FR, desktop/mobile). The run later failed in the full-site browser audit, so the workflow page displayed an overall failed status even though the preview artifact step succeeded.
+- The actual failing assertion was in `tests/full-site-browser-audit.spec.cjs`, which still expected 162 URLs and 54 URLs per language. Updated it to 165 total and 55 per language. The separate GA4 localhost regression passed on commit `f62de228e5eb7dd30d5ba0c27402b5127aab3ec8`.
+- Further elevated the CSS-only Premium presentation across English, Spanish and French pages: refined app-card surfaces and hover elevation, layered app-icon tiles, clearer primary/secondary/amber/accent button treatments, improved keyboard focus rings, and more consistent green trust/check indicators.
+- No HTML content, labels, links, form fields, IDs, JavaScript, analytics, metadata, JSON-LD or sitemap entries were changed in the visual refinement.
+- Latest branch head: `249fad1fec46f984f8aa00a4ce1a5cad6ccd916e`. Full browser audit and GA4 regression were triggered again; latest runs at note time: full browser `50467412762` queued and GA4 `50467412709` queued. Earlier full browser run `50467401620` was in progress. Do not merge or deploy until the latest complete audit passes.
+- PR #32 remains open and unmerged against `safe-maintenance-audit`. Owner review and explicit approval are still required before production release.
+
+
+### Premium dark-theme accessibility follow-up - 2026-12-19
+- Full-site audit on commit `249fad1fec46f984f8aa00a4ce1a5cad6ccd916e` confirmed 165 sitemap URLs (55 per language), zero page failures, zero runtime errors, zero local-resource failures, zero responsive overflows, and zero feedback-form failures across 165 pages.
+- That audit identified dark-theme WCAG AA contrast failures on small indigo eyebrow labels and featured/selected controls across EN/ES/FR. Corrected all three pages with lighter dark-theme eyebrow text and a deeper indigo surface for featured badges and selected filters. The selected indigo/white contrast is approximately 5.32:1; eyebrow indigo on the dark surface is approximately 8.02:1.
+- Latest full browser and GA4 regression runs were triggered on the final contrast-fix revision `d677b91f042fa2be8fa7b31fe11ca3c1e84231d4`; at note update time both were still running. Do not mark PR #32 QA complete until these exact-revision runs finish successfully.
+- The preview artifact from the earlier run `50467412762` was uploaded successfully (six desktop/mobile screenshots for EN/ES/FR), but it predates the final contrast-only adjustment. The final revision workflow also captures and uploads a refreshed artifact when complete.
+
+### Owner-requested Premium feature and enquiry CTA redesign - 2026-12-19
+- Updated only the English and French Premium pages for the new two-component design request; the Spanish page was not changed by this follow-up.
+- Reworked the free-tools assurance feature bullets (`.ps-point`) into compact 30px centered check indicators with editorial title/description alignment, tokenized light/dark surfaces, subtle borders and readable contrast.
+- Refined the four-column trust feature strip (`.ps-trust`) for even card alignment and responsive two-column/one-column layouts, with wrapping safeguards to prevent clipped copy.
+- Replaced the enquiry CTA's raw mail emoji with a consistent 16px inline mail SVG across 33 enquiry links on each page. Updated `.ps-btn-amber` to use theme tokens, a translucent secondary surface, hover lift, active scale, border sheen and keyboard-visible focus ring. Primary indigo CTA styling and destinations remain unchanged.
+- Added theme variables for light and dark modes; retained all English/French visible wording, mailto destinations and enquiry content. No navigation, app-card grid, page layout, JavaScript, analytics, metadata, JSON-LD, forms or IDs were changed.
+- Code revision at the time of this note: `4d9c5169c157e260cbbf5c48ec24bfae4b07aee9`. The full browser/responsive/accessibility and GA4 regression workflows are running; do not merge or deploy until they complete successfully and the owner has reviewed the visual preview.
