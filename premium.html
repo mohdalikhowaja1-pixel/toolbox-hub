@@ -676,6 +676,12 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
           border-color: #5558E8;
           color: #FFFFFF;
         }
+        /* Keep numbered process indicators readable in dark mode (WCAG AA). */
+        html[data-theme="dark"] .ps-step-num {
+          color: #FFFFFF;
+          background: #5558E8;
+          border: 1px solid #777AF0;
+        }
         /* Premium UI refresh: elevated actions, refined cards and accessible trust indicators */
         .ps-card {
           position: relative;
