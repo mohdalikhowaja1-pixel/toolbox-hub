@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>
+    (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('mtx-theme'); } catch (e) {}
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+    })();
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    
+    <!-- PRIMARY SEO (Meta description 139 chars — under 150 limit) -->
+    <title>MyToolX Studio Showcase: Herramientas gratuitas | MyToolX</title>
+    <meta name="description" content="Explora herramientas gratuitas en el navegador en MyToolX Studio Showcase y consulta la personalización opcional. Sin precios online; presupuesto por consulta.">    <link rel="canonical" href="https://mytoolx.org/es/premium.html">
+
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://mytoolx.org/premium.html">
+    <link rel="alternate" hreflang="es" href="https://mytoolx.org/es/premium.html">
+    <link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/premium.html">
+    <link rel="alternate" hreflang="x-default" href="https://mytoolx.org/premium.html">
+
+    <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+
+    <!-- PWA MANIFEST & THEME -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#4F46E5">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+
+    <!-- ADSENSE ACCOUNT -->
+    <meta name="google-adsense-account" content="ca-pub-3410254230554312">
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MyToolX">
+    <meta property="og:url" content="https://mytoolx.org/es/premium.html">
+    <meta property="og:title" content="MyToolX Studio Showcase: Herramientas gratuitas | MyToolX">
+    <meta property="og:description" content="Explora herramientas gratuitas en el navegador en MyToolX Studio Showcase y consulta la personalización opcional. Sin precios online; presupuesto por consulta.">
+    <meta property="og:image" content="https://mytoolx.org/og-image.png">
+    <meta property="og:image:alt" content="MyToolX Studio Showcase — herramientas gratuitas con personalización opcional">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:locale" content="es_ES">
+
+    <!-- TWITTER / X CARD -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://mytoolx.org/es/premium.html">
+    <meta name="twitter:title" content="MyToolX Studio Showcase: Herramientas gratuitas | MyToolX">
+    <meta name="twitter:description" content="Explora herramientas gratuitas en el navegador en MyToolX Studio Showcase y consulta la personalización opcional. Sin precios online; presupuesto por consulta.">
+    <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
+    <meta name="twitter:image:alt" content="MyToolX Studio Showcase — herramientas gratuitas con personalización opcional">
+
+    <!-- STRUCTURED DATA (JSON-LD SCHEMA) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "MyToolX Studio Showcase",
+  "description": "Explora herramientas gratuitas en el navegador en MyToolX Studio Showcase y consulta la personalización opcional. Sin precios online; presupuesto por consulta.",
+  "url": "https://mytoolx.org/es/premium.html",
+  "inLanguage": "es",
+  "publisher": {
+    "@type": "Organization",
+    "name": "MyToolX",
+    "url": "https://mytoolx.org/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mytoolx.org/icon-192.png"
+    }
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 23,
+    "itemListOrder": "https://schema.org/ItemListOrderAscending",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Thing",
+          "name": "Creador de currículums (CV)",
+          "description": "Crea tu currículum en el navegador, añade tu experiencia, revisa el diseño y guarda un PDF. Comprueba los requisitos ATS de cada oferta.",
+          "url": "https://mytoolx.org/es/cv-maker.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Thing",
+          "name": "Corrector gramatical y ortográfico",
+          "description": "Corrige gramática, ortografía y puntuación con LanguageTool. Las correcciones opcionales con IA están desactivadas por defecto; admite varios idiomas.",
+          "url": "https://mytoolx.org/es/grammar-checker.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "Thing",
+          "name": "Suite de texto y palabras",
+          "description": "Cuenta palabras, caracteres y frases, estima el tiempo de lectura y cambia el uso de mayúsculas al instante en tu navegador.",
+          "url": "https://mytoolx.org/es/text-suite.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "Thing",
+          "name": "Estudio de prompts con IA",
+          "description": "Crea y mejora prompts para herramientas de chat e imagen, y genera borradores para redes sociales o metadatos de YouTube para copiar.",
+          "url": "https://mytoolx.org/es/prompt-studio.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "Thing",
+          "name": "Generador de biografías con IA",
+          "description": "Completa plantillas editables y guiadas de biografía para LinkedIn, Upwork, X e Instagram. No se llama a ningún modelo de IA en directo.",
+          "url": "https://mytoolx.org/es/ai-bio-generator.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "item": {
+          "@type": "Thing",
+          "name": "Generador de esquemas de artículos",
+          "description": "Genera esquemas de blog estructurados con H1, H2 y H3 a partir de plantillas predefinidas. No se llama a ningún modelo de IA en directo.",
+          "url": "https://mytoolx.org/es/article-outline.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "item": {
+          "@type": "Thing",
+          "name": "Resumidor de textos",
+          "description": "Crea un resumen extractivo más breve de textos largos localmente en tu navegador. Compáralo con el original; no se usa IA generativa.",
+          "url": "https://mytoolx.org/es/text-summarizer.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "item": {
+          "@type": "Thing",
+          "name": "Calculadora de comisiones y tarifas freelance",
+          "description": "Calcula en USD comisiones de Stripe y PayPal en EE. UU., el pago neto y el importe de factura, o estima una tarifa por hora freelance.",
+          "url": "https://mytoolx.org/es/fee-calculator.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "item": {
+          "@type": "Thing",
+          "name": "Calculadora SIP",
+          "description": "Estima el capital aportado, las ganancias potenciales y el valor futuro de un SIP mensual según depósito, rendimiento y plazo.",
+          "url": "https://mytoolx.org/es/sip-calculator.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "item": {
+          "@type": "Thing",
+          "name": "Calculadora de cuotas (EMI)",
+          "description": "Calcula la cuota mensual de un préstamo, los intereses totales y el coste de devolución a partir del capital, el tipo y el plazo.",
+          "url": "https://mytoolx.org/es/loan-emi.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "item": {
+          "@type": "Thing",
+          "name": "Compresor de imágenes",
+          "description": "Comprime imágenes JPG, PNG y WebP en tu navegador, con opciones de redimensionado y calidad, y descarga el resultado.",
+          "url": "https://mytoolx.org/es/image-compressor.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "item": {
+          "@type": "Thing",
+          "name": "Generador de códigos QR",
+          "description": "Crea códigos QR estáticos desde texto o un enlace, previsualízalos, copia el contenido y descarga una imagen de alta resolución.",
+          "url": "https://mytoolx.org/es/qr-code-generator.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "item": {
+          "@type": "Thing",
+          "name": "Conversor de unidades",
+          "description": "Convierte unidades habituales de longitud, distancia, peso, masa y temperatura con resultados rápidos y precisos.",
+          "url": "https://mytoolx.org/es/unit-converter.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "item": {
+          "@type": "Thing",
+          "name": "Generador de contraseñas",
+          "description": "Genera contraseñas aleatorias con longitud y conjuntos de caracteres configurables mediante la API Web Crypto del navegador.",
+          "url": "https://mytoolx.org/es/password-generator.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 15,
+        "item": {
+          "@type": "Thing",
+          "name": "Formateador JSON",
+          "description": "Formatea, valida y minifica JSON para detectar errores de sintaxis y hacer más legibles los datos de una API.",
+          "url": "https://mytoolx.org/es/json-formatter.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 16,
+        "item": {
+          "@type": "Thing",
+          "name": "Herramienta Base64",
+          "description": "Codifica texto en Base64 o decodifícalo de vuelta, incluidas variantes Unicode, emoji y seguras para URL, en tu navegador.",
+          "url": "https://mytoolx.org/es/base64-tool.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 17,
+        "item": {
+          "@type": "Thing",
+          "name": "Conversor de colores",
+          "description": "Convierte entre valores de color HEX, RGB y CSS, previsualiza colores y consulta nombres estándar de colores CSS.",
+          "url": "https://mytoolx.org/es/color-converter.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 18,
+        "item": {
+          "@type": "Thing",
+          "name": "Prueba de velocidad de escritura",
+          "description": "Mide tu velocidad de escritura en palabras por minuto y tu precisión con práctica cronometrada en varios niveles de dificultad.",
+          "url": "https://mytoolx.org/es/typing-test.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 19,
+        "item": {
+          "@type": "Thing",
+          "name": "Prueba de tiempo de reacción",
+          "description": "Mide tu tiempo de reacción visual en milisegundos y registra tus intentos en el navegador.",
+          "url": "https://mytoolx.org/es/reaction-time-test.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 20,
+        "item": {
+          "@type": "Thing",
+          "name": "Palabras desordenadas",
+          "description": "Ordena palabras mezcladas contra un reloj de 60 segundos e intenta superar tu puntuación.",
+          "url": "https://mytoolx.org/es/word-scramble.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 21,
+        "item": {
+          "@type": "Thing",
+          "name": "Calculadora del amor",
+          "description": "Obtén una puntuación lúdica de compatibilidad a partir de dos nombres con numerología pitagórica. Solo entretenimiento, no evalúa una relación.",
+          "url": "https://mytoolx.org/es/love-calculator.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 22,
+        "item": {
+          "@type": "Thing",
+          "name": "Math Sprint (cálculo mental)",
+          "description": "Practica sumas y porcentajes cronometrados en rondas de 30, 60 o 90 segundos con varios niveles de dificultad.",
+          "url": "https://mytoolx.org/es/math-sprint.html"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 23,
+        "item": {
+          "@type": "Thing",
+          "name": "WordStorm",
+          "description": "Escribe palabras que caen antes de que lleguen al suelo, consigue combos y elige entre cinco mundos en escritorio o móvil.",
+          "url": "https://mytoolx.org/es/wordstorm.html"
+        }
+      }
+    ]
+  }
+}
+</script>
+
+    <!-- YOUR MAIN STYLESHEET -->
+    <link rel="stylesheet" href="/styles.css">
+
+    <!-- SPEED HINTS -->
+    <link rel="dns-prefetch" href="//pagead2.googlesyndication.com">
+    <link rel="dns-prefetch" href="//www.googletagmanager.com">
+    <link rel="dns-prefetch" href="//refer.micro1.ai">
+
+    <!-- Same theme & CSS variables as index.html -->
+    <style>
+        :root {
+            --bg: #F8FAFC; --card: #FFFFFF; --card-border: #E2E8F0; --text: #0F172A; --text-muted: #475569;
+            --primary: #4F46E5; --primary-hover: #4338CA; --accent: #10B981; --accent-hover: #059669;
+            --input-bg: #F8FAFC; --input-border: #E2E8F0; --chip-bg: #F1F5F9; --chip-text: #334155;
+            --footer-bg: #FFFFFF; --footer-border: #E2E8F0; --footer-heading: #0F172A; --footer-link: #475569;
+        }
+        html[data-theme="dark"] {
+            --bg: #0B1220; --card: #111827; --card-border: #1F2937; --text: #F1F5F9; --text-muted: #94A3B8;
+            --primary: #6366F1; --primary-hover: #818CF8; --accent: #34D399; --accent-hover: #6EE7B7;
+            --input-bg: #0F172A; --input-border: #1F2937; --chip-bg: #1F2937; --chip-text: #CBD5E1;
+            --footer-bg: #0B1220; --footer-border: #1F2937; --footer-heading: #F1F5F9; --footer-link: #94A3B8;
+        }
+        html, body { overflow-x: clip; max-width: 100vw; scroll-behavior: smooth; }
+        body { background-color: var(--bg); color: var(--text); transition: background-color 0.25s ease, color 0.25s ease; }
+        header { padding-top: env(safe-area-inset-top, 0); }
+        .surface { background: var(--card); border: 1px solid var(--card-border); }
+        .muted { color: var(--text-muted); }
+        .input-field { background: var(--input-bg); border: 1px solid var(--input-border); color: var(--text); }
+        
+        .logo-mark { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), #6366F1); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 18px; letter-spacing: -1px; box-shadow: 0 4px 12px rgba(79,70,229,0.25), inset 0 1px 0 rgba(255,255,255,0.2); transition: transform 0.2s ease; }
+        .group:hover .logo-mark { transform: scale(1.05); }
+        .logo-mark .x { color: var(--accent); margin-left: 1px; }
+        .logo-wordmark { font-weight: 900; letter-spacing: -0.03em; color: var(--text); font-size: 1.25rem; }
+        .logo-wordmark .x { color: var(--accent); }
+
+        .btn-3d { position: relative; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease; box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 -2px 0 rgba(0,0,0,0.12) inset, 0 4px 6px -1px rgba(0,0,0,0.10), 0 2px 4px -2px rgba(0,0,0,0.06); }
+        .btn-3d:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 -2px 0 rgba(0,0,0,0.12) inset, 0 8px 12px -2px rgba(0,0,0,0.12), 0 4px 6px -2px rgba(0,0,0,0.08); }
+        .btn-3d:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 -1px 0 rgba(0,0,0,0.12) inset, 0 1px 2px rgba(0,0,0,0.10); }
+        .btn-primary { background: var(--primary); color: #fff; } .btn-primary:hover { background: var(--primary-hover); }
+        .btn-accent { background: var(--accent); color: #fff; } .btn-accent:hover { background: var(--accent-hover); }
+        .btn-chip { background: var(--chip-bg); color: var(--chip-text); }
+
+        /* --- FEEDBACK MODAL CSS --- */
+        .mtx-modal-backdrop {
+            position: fixed; inset: 0; z-index: 9999;
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+            display: flex; align-items: center; justify-content: center; padding: 12px;
+        }
+        .mtx-modal-backdrop.hidden { display: none !important; }
+        .mtx-modal-dialog {
+            background: var(--card); border: 1px solid var(--card-border); color: var(--text);
+            width: 100%; max-width: 480px; max-height: 88dvh; overflow-y: auto;
+            border-radius: 22px; padding: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); position: relative;
+        }
+        @media (min-width: 640px) { .mtx-modal-dialog { padding: 28px; } }
+        .mtx-modal-close {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: var(--chip-bg); color: var(--text); border: none;
+            font-size: 16px; font-weight: 800; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .mtx-modal-close:hover { background: #EF4444; color: #FFFFFF; }
+        .star-click { cursor: pointer; transition: transform 0.1s; }
+        .star-click:hover { transform: scale(1.15); }
+        .star-click svg { width: 32px; height: 32px; fill: currentColor; }
+        select option, select optgroup {
+            background-color: var(--card) !important;
+            color: var(--text) !important;
+        }
+
+        /* --- MEGA FOOTER --- */
+        .mega-footer { background: var(--footer-bg); border-top: 1px solid var(--footer-border); color: var(--footer-link); }
+        .mega-footer h3 { color: var(--footer-heading); font-weight: 800; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
+        .mega-footer a { transition: color 0.15s ease; }
+        .mega-footer a:hover { color: var(--primary); }
+
+        /* --- FOOTER SOCIAL ICONS --- */
+        .social-links-row { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+        .social-btn {
+            width: 42px; height: 42px; border-radius: 12px;
+            display: inline-flex; align-items: center; justify-content: center;
+            color: #FFFFFF !important; text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            box-shadow: 0 6px 14px -3px rgba(0, 0, 0, 0.28);
+        }
+        .social-btn svg { width: 20px; height: 20px; fill: currentColor; }
+        .social-btn.fb-btn {
+            background: linear-gradient(135deg, #1877F2 0%, #0D5BD6 100%);
+        }
+        .social-btn.ig-btn {
+            background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%);
+        }
+        .social-btn:hover {
+            transform: translateY(-2px) scale(1.06);
+            box-shadow: 0 10px 20px -4px rgba(79, 70, 229, 0.35);
+            filter: brightness(1.05);
+        }
+        
+        #themeToggle { transition: transform 0.2s ease; } #themeToggle:hover { transform: scale(1.08); }
+        :focus-visible { outline: none; }
+        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        ::selection { background: rgba(79,70,229,0.25); }
+    </style>
+
+    <!-- GLOBAL LANGUAGE SWITCHER -->
+    <link rel="stylesheet" href="/lang-switcher.css">
+    <script src="/lang-switcher.js" defer></script>
+    <style id="studio-showcase-css">
+/* MyToolX Studio Showcase — page-scoped styles (premium Phase 2) */
+:root {
+  --ps-amber-bg: #FEF3C7;
+  --ps-amber-border: #FCD34D;
+  --ps-amber-text: #92400E;
+  --ps-indigo-soft: rgba(79, 70, 229, 0.08);
+  --ps-emerald-soft: rgba(16, 185, 129, 0.11);
+  --ps-shadow: 0 18px 38px -26px rgba(15, 23, 42, 0.38);
+  --ps-prism-a: #4338CA;
+  --ps-prism-b: #4F46E5;
+  --ps-prism-c: #0D9488;
+  --ps-prism-ring: rgba(79, 70, 229, 0.11);
+  --ps-prism-shadow: 0 10px 20px -12px rgba(30, 64, 175, 0.72);
+  --ps-mark-sheen: rgba(255, 255, 255, 0.34);
+  --ps-mark-spark: #FDE68A;
+  --ps-card-tint: rgba(79, 70, 229, 0.055);
+  --ps-card-blush: rgba(13, 148, 136, 0.085);
+  --ps-card-stroke: rgba(148, 163, 184, 0.28);
+  --ps-card-hover-stroke: rgba(79, 70, 229, 0.4);
+  --ps-card-shadow: 0 14px 30px -26px rgba(15, 23, 42, 0.35);
+  --ps-card-hover-shadow: 0 20px 34px -24px rgba(30, 64, 175, 0.28);
+  --ps-bullet-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.075) 0%, rgba(255, 255, 255, 0) 38%, var(--card) 100%);
+  --ps-bullet-stroke: rgba(148, 163, 184, 0.28);
+  --ps-bullet-rail: linear-gradient(180deg, var(--ps-prism-b), var(--ps-prism-c));
+  --ps-bullet-shadow: 0 8px 20px -22px rgba(15, 23, 42, 0.32);
+  --ps-bullet-hover-stroke: rgba(79, 70, 229, 0.34);
+  --ps-bullet-hover-shadow: 0 14px 24px -22px rgba(30, 64, 175, 0.35);
+  --ps-enq-bg: linear-gradient(115deg, #FFFBF2 0%, #FFF2D8 42%, #FFE7B8 68%, #FFF8EA 100%);
+  --ps-enq-border: rgba(180, 83, 9, 0.28);
+  --ps-enq-border-hover: rgba(180, 83, 9, 0.62);
+  --ps-enq-text: #7C2D12;
+  --ps-enq-icon-bg: linear-gradient(145deg, #D97706 0%, #B45309 58%, #92400E 100%);
+  --ps-enq-icon-color: #FFFFFF;
+  --ps-enq-shadow: 0 10px 22px -16px rgba(180, 83, 9, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --ps-enq-shadow-hover: 0 16px 28px -16px rgba(180, 83, 9, 0.55), 0 0 0 1px rgba(245, 158, 11, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --ps-enq-focus: #B45309;
+  --ps-sec-bg: linear-gradient(115deg, #F5FCF9 0%, #E7F8F1 48%, #D7F3E9 72%, #F3FBF8 100%);
+  --ps-sec-border: rgba(5, 150, 105, 0.26);
+  --ps-sec-border-hover: rgba(5, 150, 105, 0.58);
+  --ps-sec-text: #065F46;
+  --ps-sec-icon-bg: linear-gradient(145deg, #34D399 0%, #059669 58%, #047857 100%);
+  --ps-sec-icon-color: #FFFFFF;
+  --ps-sec-shadow: 0 10px 22px -16px rgba(5, 150, 105, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --ps-sec-shadow-hover: 0 16px 28px -16px rgba(5, 150, 105, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --ps-sec-focus: #047857;
+}
+html[data-theme="dark"] {
+  --ps-amber-bg: rgba(245, 158, 11, 0.14);
+  --ps-amber-border: rgba(245, 158, 11, 0.38);
+  --ps-amber-text: #FCD34D;
+  --ps-indigo-soft: rgba(99, 102, 241, 0.16);
+  --ps-emerald-soft: rgba(52, 211, 153, 0.12);
+  --ps-shadow: 0 18px 38px -24px rgba(0, 0, 0, 0.62);
+  --ps-prism-a: #818CF8;
+  --ps-prism-b: #6366F1;
+  --ps-prism-c: #2DD4BF;
+  --ps-prism-ring: rgba(129, 140, 248, 0.18);
+  --ps-prism-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.75);
+  --ps-mark-sheen: rgba(255, 255, 255, 0.26);
+  --ps-mark-spark: #FEF3C7;
+  --ps-card-tint: rgba(99, 102, 241, 0.08);
+  --ps-card-blush: rgba(45, 212, 191, 0.075);
+  --ps-card-stroke: rgba(148, 163, 184, 0.16);
+  --ps-card-hover-stroke: rgba(129, 140, 248, 0.48);
+  --ps-card-shadow: 0 16px 32px -24px rgba(0, 0, 0, 0.72);
+  --ps-card-hover-shadow: 0 22px 38px -24px rgba(0, 0, 0, 0.8);
+  --ps-bullet-bg: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(17, 24, 39, 0) 38%, var(--card) 100%);
+  --ps-bullet-stroke: rgba(148, 163, 184, 0.16);
+  --ps-bullet-rail: linear-gradient(180deg, var(--ps-prism-a), var(--ps-prism-c));
+  --ps-bullet-shadow: 0 10px 22px -20px rgba(0, 0, 0, 0.6);
+  --ps-bullet-hover-stroke: rgba(129, 140, 248, 0.42);
+  --ps-bullet-hover-shadow: 0 14px 24px -22px rgba(0, 0, 0, 0.75);
+  --ps-enq-bg: linear-gradient(115deg, rgba(245, 158, 11, 0.13) 0%, rgba(217, 119, 6, 0.17) 42%, rgba(180, 83, 9, 0.16) 68%, rgba(245, 158, 11, 0.1) 100%);
+  --ps-enq-border: rgba(251, 191, 36, 0.3);
+  --ps-enq-border-hover: rgba(253, 224, 71, 0.62);
+  --ps-enq-text: #FDE68A;
+  --ps-enq-icon-bg: linear-gradient(145deg, #FDE68A 0%, #FBBF24 55%, #F59E0B 100%);
+  --ps-enq-icon-color: #451A03;
+  --ps-enq-shadow: 0 10px 22px -16px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --ps-enq-shadow-hover: 0 16px 28px -16px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --ps-enq-focus: #FDE68A;
+  --ps-sec-bg: linear-gradient(115deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.14) 48%, rgba(4, 120, 87, 0.16) 72%, rgba(16, 185, 129, 0.08) 100%);
+  --ps-sec-border: rgba(52, 211, 153, 0.28);
+  --ps-sec-border-hover: rgba(110, 231, 183, 0.56);
+  --ps-sec-text: #A7F3D0;
+  --ps-sec-icon-bg: linear-gradient(145deg, #6EE7B7 0%, #34D399 52%, #10B981 100%);
+  --ps-sec-icon-color: #022C22;
+  --ps-sec-shadow: 0 10px 22px -16px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --ps-sec-shadow-hover: 0 16px 28px -16px rgba(16, 185, 129, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  --ps-sec-focus: #6EE7B7;
+}
+.ps-main { display: flex; flex-direction: column; gap: clamp(2rem, 4vw, 3.25rem); }
+.ps-section, .ps-hero, .ps-free, .ps-contact { scroll-margin-top: 96px; }
+.ps-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--card-border);
+  background:
+    radial-gradient(900px 380px at 6% 0%, var(--ps-indigo-soft), transparent 62%),
+    radial-gradient(820px 380px at 100% 100%, var(--ps-emerald-soft), transparent 62%),
+    var(--card);
+  padding: clamp(1.35rem, 4vw, 3.25rem);
+  box-shadow: var(--ps-shadow);
+}
+.ps-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: end; }
+.ps-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.36rem 0.8rem; border-radius: 999px;
+  font-size: 0.68rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--primary); background: var(--ps-indigo-soft); border: 1px solid rgba(79, 70, 229, 0.22);
+}
+.ps-eyebrow-amber { color: var(--ps-amber-text); background: var(--ps-amber-bg); border-color: var(--ps-amber-border); }
+.ps-eyebrow-emerald { color: var(--accent); background: var(--ps-emerald-soft); border-color: rgba(16, 185, 129, 0.26); }
+.ps-hero-title {
+  margin: 1rem 0 0.85rem; color: var(--text);
+  font-size: clamp(1.9rem, 4.6vw, 3.05rem); line-height: 1.08; font-weight: 900; letter-spacing: -0.04em;
+  max-width: 19ch;
+}
+.ps-hero-lead { margin: 0; max-width: 62ch; color: var(--text-muted); font-size: clamp(0.95rem, 1.6vw, 1.06rem); line-height: 1.7; }
+.ps-hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.35rem; }
+.ps-hero-note { margin: 0.9rem 0 0; font-size: 0.76rem; line-height: 1.6; color: var(--text-muted); font-weight: 600; }
+.ps-hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin: 0; }
+.ps-stat {
+  display: flex; flex-direction: column; gap: 0.3rem;
+  padding: 1rem; border-radius: 18px; background: var(--bg); border: 1px solid var(--card-border);
+  min-width: 0;
+}
+.ps-stat strong { display: block; color: var(--primary); font-size: clamp(1.5rem, 3vw, 1.9rem); line-height: 1; font-weight: 900; letter-spacing: -0.03em; }
+.ps-stat span { display: block; color: var(--text-muted); font-size: 0.7rem; line-height: 1.45; font-weight: 700; }
+.ps-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  min-height: 44px; padding: 0.62rem 0.95rem; border-radius: 12px;
+  border: 1px solid transparent; font-size: 0.8rem; font-weight: 800; line-height: 1.25;
+  text-align: center; text-decoration: none; cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ps-btn:active { transform: translateY(1px); }
+.ps-btn-primary { background: var(--primary); color: #ffffff !important; box-shadow: 0 10px 18px -12px rgba(79, 70, 229, 0.75); }
+.ps-btn-primary:hover { background: var(--primary-hover); }
+.ps-btn-ghost { background: var(--chip-bg); color: var(--chip-text) !important; border-color: var(--card-border); }
+.ps-btn-ghost:hover { border-color: var(--primary); color: var(--primary) !important; }
+.ps-btn-amber,
+.ps-btn-accent {
+  position: relative;
+  isolation: isolate;
+  gap: 0.55rem;
+  padding: 0.58rem 0.9rem 0.58rem 0.72rem;
+  border-radius: 15px 15px 15px 5px;
+  font-size: 0.79rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  transition: transform 0.24s cubic-bezier(0.2, 0.75, 0.25, 1), background-position 0.55s cubic-bezier(0.2, 0.75, 0.25, 1), border-color 0.22s ease, box-shadow 0.24s ease, color 0.22s ease;
+}
+.ps-btn-amber {
+  background-image: var(--ps-enq-bg);
+  border-color: var(--ps-enq-border);
+  color: var(--ps-enq-text) !important;
+  box-shadow: var(--ps-enq-shadow);
+}
+.ps-btn-accent {
+  background-image: var(--ps-sec-bg);
+  border-color: var(--ps-sec-border);
+  color: var(--ps-sec-text) !important;
+  box-shadow: var(--ps-sec-shadow);
+}
+.ps-btn-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 10px 10px 10px 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 12px -8px rgba(15, 23, 42, 0.45);
+  transition: transform 0.24s cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 0.24s ease;
+}
+.ps-btn-icon svg { display: block; width: 16px; height: 16px; }
+.ps-btn-amber .ps-btn-icon { background: var(--ps-enq-icon-bg); color: var(--ps-enq-icon-color); }
+.ps-btn-accent .ps-btn-icon { background: var(--ps-sec-icon-bg); color: var(--ps-sec-icon-color); }
+.ps-btn-label { position: relative; min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+.ps-card-actions .ps-btn { font-size: 0.72rem; padding: 0.55rem 0.68rem; line-height: 1.3; }
+.ps-card-actions .ps-btn-amber,
+.ps-card-actions .ps-btn-accent { gap: 0.38rem; padding: 0.55rem 0.55rem 0.55rem 0.45rem; }
+.ps-card-actions .ps-btn-icon { width: 23px; height: 23px; border-radius: 8px 8px 8px 3px; }
+.ps-card-actions .ps-btn-icon svg { width: 13px; height: 13px; }
+.ps-btn-amber:active,
+.ps-btn-accent:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 0.08s;
+}
+.ps-btn-amber:active { box-shadow: 0 4px 12px -10px rgba(180, 83, 9, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.ps-btn-accent:active { box-shadow: 0 4px 12px -10px rgba(5, 150, 105, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+.ps-btn-amber:focus-visible {
+  outline: 2px solid var(--ps-enq-focus);
+  outline-offset: 3px;
+}
+.ps-btn-accent:focus-visible {
+  outline: 2px solid var(--ps-sec-focus);
+  outline-offset: 3px;
+}
+.ps-trust {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  align-items: stretch;
+}
+.ps-trust-item {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  min-width: 0;
+  min-height: 168px;
+  padding: 1.15rem 1.15rem 1.2rem;
+  border-radius: 20px;
+  background:
+    radial-gradient(220px 140px at 100% 0%, var(--ps-card-blush), transparent 68%),
+    linear-gradient(155deg, var(--card) 0%, var(--card) 58%, var(--ps-card-tint) 100%);
+  border: 1px solid var(--ps-card-stroke);
+  box-shadow: var(--ps-card-shadow);
+  transition: transform 0.24s cubic-bezier(0.2, 0.75, 0.25, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+}
+.ps-trust-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.15rem;
+  right: 1.15rem;
+  height: 2px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, transparent, var(--ps-prism-b) 28%, var(--ps-prism-c) 72%, transparent);
+  opacity: 0.72;
+  pointer-events: none;
+}
+.ps-trust-item::after {
+  content: "";
+  position: absolute;
+  right: -46px;
+  bottom: -52px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ps-card-blush), transparent 68%);
+  pointer-events: none;
+  z-index: -1;
+}
+.ps-trust-item > div { display: flex; flex-direction: column; gap: 0.32rem; min-width: 0; }
+.ps-trust-item strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.84rem;
+  line-height: 1.38;
+  font-weight: 850;
+  letter-spacing: -0.012em;
+}
+.ps-trust-item > div > span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.58;
+}
+.ps-trust-icon,
+.ps-point-icon {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  background: linear-gradient(140deg, var(--ps-prism-a) 0%, var(--ps-prism-b) 45%, var(--ps-prism-c) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 3px var(--ps-prism-ring), var(--ps-prism-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.ps-trust-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px 14px 14px 5px;
+}
+.ps-point-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px 12px 12px 4px;
+}
+.ps-trust-icon::before,
+.ps-point-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--ps-mark-sheen) 0%, transparent 46%, rgba(255, 255, 255, 0.08) 100%);
+  pointer-events: none;
+}
+.ps-trust-icon::after,
+.ps-point-icon::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 9px;
+  height: 9px;
+  background: var(--ps-mark-spark);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.65));
+  opacity: 0.95;
+  pointer-events: none;
+  z-index: 2;
+}
+.ps-trust-icon svg,
+.ps-point-icon svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 21px;
+  height: 21px;
+  filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.28));
+}
+.ps-point-icon svg { width: 17px; height: 17px; }
+.ps-section-head { max-width: 760px; margin-bottom: 1.35rem; }
+.ps-section-head h2 {
+  margin: 0.75rem 0 0.45rem; color: var(--text);
+  font-size: clamp(1.45rem, 3vw, 2.05rem); line-height: 1.18; font-weight: 900; letter-spacing: -0.03em;
+}
+.ps-section-head p { margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
+.ps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem; }
+.ps-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 22px; background: var(--card); border: 1px solid var(--card-border);
+  box-shadow: var(--ps-shadow); min-width: 0;
+}
+.ps-card[hidden] { display: none !important; }
+.ps-visual {
+  position: relative; height: 92px; flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(circle at 25% 25%, var(--ps-emerald-soft), transparent 55%),
+    linear-gradient(135deg, var(--ps-indigo-soft), transparent 65%),
+    var(--bg);
+  border-bottom: 1px solid var(--card-border);
+  overflow: hidden;
+}
+.ps-visual::before, .ps-visual::after {
+  content: ""; position: absolute; border-radius: 999px; pointer-events: none;
+}
+.ps-visual::before { width: 110px; height: 110px; border: 1px solid var(--card-border); right: -28px; top: -48px; opacity: 0.8; }
+.ps-visual::after { width: 64px; height: 64px; border: 1px solid var(--card-border); left: -18px; bottom: -28px; opacity: 0.75; }
+.ps-visual-emoji { position: relative; z-index: 1; font-size: 2.35rem; line-height: 1; filter: drop-shadow(0 7px 10px rgba(15, 23, 42, 0.16)); }
+.ps-featured-card .ps-visual { height: 104px; }
+.ps-card-body { display: flex; flex-direction: column; gap: 0.58rem; padding: 1.05rem; flex: 1; min-width: 0; }
+.ps-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.ps-badge {
+  display: inline-flex; align-items: center; padding: 0.22rem 0.55rem; border-radius: 999px;
+  font-size: 0.62rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.25;
+  border: 1px solid transparent;
+}
+.ps-badge-free { color: #065f46; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.28); }
+html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
+.ps-badge-cat { color: var(--text-muted); background: var(--chip-bg); border-color: var(--card-border); }
+.ps-badge-feature { color: #ffffff; background: var(--primary); border-color: var(--primary); }
+.ps-card-title { margin: 0; color: var(--text); font-size: 1.02rem; line-height: 1.3; font-weight: 850; letter-spacing: -0.01em; }
+.ps-card-desc { margin: 0; color: var(--text-muted); font-size: 0.79rem; line-height: 1.65; }
+.ps-card-extra {
+  margin: 0; padding-top: 0.55rem; border-top: 1px dashed var(--card-border);
+  color: var(--text-muted); font-size: 0.76rem; line-height: 1.6;
+}
+.ps-card-actions { margin-top: auto; padding-top: 0.65rem; display: flex; flex-direction: column; gap: 0.48rem; }
+.ps-card-actions .ps-btn { width: 100%; }
+.ps-filter-bar { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 0.75rem; }
+.ps-filter-label { color: var(--text-muted); font-size: 0.68rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+.ps-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ps-filter {
+  min-height: 44px; padding: 0.5rem 0.85rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--card-border); background: var(--card); color: var(--text-muted);
+  font-size: 0.75rem; font-weight: 800; line-height: 1.25;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.ps-filter:hover { border-color: var(--primary); color: var(--primary); }
+.ps-filter[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #ffffff; box-shadow: 0 8px 16px -10px rgba(79, 70, 229, 0.7); }
+.ps-status { margin: 0 0 1rem; color: var(--text-muted); font-size: 0.75rem; font-weight: 700; }
+.ps-free {
+  border-radius: 26px; border: 1px solid var(--card-border);
+  background: linear-gradient(135deg, var(--ps-indigo-soft), transparent 58%), var(--card);
+  padding: clamp(1.25rem, 3vw, 2.25rem); box-shadow: var(--ps-shadow);
+}
+.ps-free-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 1.25rem; align-items: start; }
+.ps-free-copy p { margin: 0 0 0.85rem; color: var(--text-muted); font-size: 0.86rem; line-height: 1.75; }
+.ps-free-copy p:last-child { margin-bottom: 0; }
+.ps-points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.ps-point {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.05rem 1rem 1.15rem;
+  border-radius: 18px;
+  background: var(--ps-bullet-bg);
+  border: 1px solid var(--ps-bullet-stroke);
+  box-shadow: var(--ps-bullet-shadow);
+  transition: transform 0.24s cubic-bezier(0.2, 0.75, 0.25, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+}
+.ps-point::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--ps-bullet-rail);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.ps-point > div { display: flex; flex-direction: column; gap: 0.22rem; min-width: 0; }
+.ps-point strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  font-weight: 850;
+  letter-spacing: -0.01em;
+}
+.ps-point > div > span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  line-height: 1.56;
+}
+.ps-services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0.9rem; }
+.ps-service { padding: 1.15rem; border-radius: 20px; background: var(--card); border: 1px solid var(--card-border); min-width: 0; }
+.ps-service-icon {
+  width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; background: var(--ps-indigo-soft); border: 1px solid var(--card-border);
+}
+.ps-service:nth-child(1) .ps-service-icon,
+.ps-service:nth-child(2) .ps-service-icon { background: var(--ps-amber-bg); border-color: var(--ps-amber-border); }
+.ps-service h3 { margin: 0.75rem 0 0.4rem; color: var(--text); font-size: 0.98rem; line-height: 1.35; font-weight: 850; }
+.ps-service p { margin: 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.68; }
+.ps-note {
+  margin: 1rem 0 0; padding: 0.85rem 1rem; border-radius: 14px;
+  background: var(--bg); border: 1px solid var(--card-border); border-left: 3px solid var(--primary);
+  color: var(--text-muted); font-size: 0.76rem; line-height: 1.65; font-weight: 600;
+}
+.ps-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.9rem; }
+.ps-step { padding: 1.15rem; border-radius: 20px; background: var(--card); border: 1px solid var(--card-border); min-width: 0; }
+.ps-step-num {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 38px;
+  padding: 0.28rem 0.55rem; border-radius: 999px;
+  color: var(--primary); background: var(--ps-indigo-soft); font-size: 0.7rem; font-weight: 900; letter-spacing: 0.08em;
+}
+.ps-step h3 { margin: 0.7rem 0 0.35rem; color: var(--text); font-size: 0.96rem; line-height: 1.35; font-weight: 850; }
+.ps-step p { margin: 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.68; }
+.ps-faq-list { display: flex; flex-direction: column; gap: 0.6rem; max-width: 880px; }
+.ps-faq-item { border-radius: 16px; background: var(--card); border: 1px solid var(--card-border); padding: 0.95rem 1.05rem; }
+.ps-faq-item summary { cursor: pointer; color: var(--text); font-size: 0.88rem; line-height: 1.5; font-weight: 850; }
+.ps-faq-item summary:hover { color: var(--primary); }
+.ps-faq-item p { margin: 0.6rem 0 0; color: var(--text-muted); font-size: 0.82rem; line-height: 1.72; }
+.ps-contact {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: clamp(1.1rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 26px; border: 1px solid var(--card-border);
+  background:
+    radial-gradient(680px 260px at 100% 0%, var(--ps-emerald-soft), transparent 65%),
+    var(--card);
+  box-shadow: var(--ps-shadow);
+}
+.ps-contact-title { margin: 0.75rem 0 0.5rem; color: var(--text); font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.2; font-weight: 900; letter-spacing: -0.03em; }
+.ps-contact-body { margin: 0; color: var(--text-muted); font-size: 0.89rem; line-height: 1.75; }
+.ps-contact-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.15rem; }
+.ps-small { margin: 0.85rem 0 0; color: var(--text-muted); font-size: 0.74rem; line-height: 1.65; }
+.ps-contact-aside { align-self: start; padding: 1.1rem; border-radius: 18px; background: var(--bg); border: 1px solid var(--card-border); min-width: 0; }
+.ps-contact-aside h3 { margin: 0 0 0.7rem; color: var(--text); font-size: 0.7rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+.ps-aside-links { display: flex; flex-direction: column; gap: 0.35rem; }
+.ps-aside-links a {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0.55rem 0.15rem; color: var(--text-muted); font-size: 0.8rem; font-weight: 700;
+  text-decoration: none; border-bottom: 1px solid var(--card-border);
+}
+.ps-aside-links a:last-child { border-bottom: none; }
+.ps-aside-links a:hover { color: var(--primary); }
+.ps-aside-links a span { color: var(--primary); }
+@media (hover: hover) {
+  .ps-btn-amber:hover,
+  .ps-btn-accent:hover {
+    transform: translateY(-2px);
+    background-position: 100% 50%;
+  }
+  .ps-btn-amber:hover {
+    border-color: var(--ps-enq-border-hover);
+    box-shadow: var(--ps-enq-shadow-hover);
+  }
+  .ps-btn-accent:hover {
+    border-color: var(--ps-sec-border-hover);
+    box-shadow: var(--ps-sec-shadow-hover);
+  }
+  .ps-btn-amber:hover .ps-btn-icon,
+  .ps-btn-accent:hover .ps-btn-icon {
+    transform: translateY(-1px) rotate(-4deg) scale(1.05);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 14px -7px rgba(15, 23, 42, 0.5);
+  }
+  .ps-trust-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--ps-card-hover-stroke);
+    box-shadow: var(--ps-card-hover-shadow);
+  }
+  .ps-point:hover {
+    transform: translateX(2px);
+    border-color: var(--ps-bullet-hover-stroke);
+    box-shadow: var(--ps-bullet-hover-shadow);
+  }
+}
+@media (max-width: 1080px) {
+  .ps-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .ps-hero-grid, .ps-free-grid, .ps-contact { grid-template-columns: 1fr; }
+  .ps-hero-title { max-width: none; }
+  .ps-contact-aside { align-self: stretch; }
+}
+@media (max-width: 600px) {
+  .ps-trust { grid-template-columns: 1fr; gap: 0.65rem; }
+  .ps-trust-item {
+    min-height: 0;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+  .ps-trust-item::before { left: 1rem; right: 1rem; }
+  .ps-trust-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px 13px 13px 5px;
+  }
+  .ps-points { gap: 0.55rem; }
+  .ps-point { padding: 0.9rem 0.95rem 0.9rem 1.05rem; }
+}
+@media (max-width: 420px) {
+  .ps-hero { border-radius: 22px; }
+  .ps-hero-stats { grid-template-columns: 1fr; }
+  .ps-hero-actions .ps-btn { width: 100%; }
+  .ps-btn { width: 100%; }
+  .ps-hero-actions, .ps-contact-actions { flex-direction: column; align-items: stretch; }
+  .ps-filter-bar .ps-filters { gap: 0.4rem; }
+  .ps-filter { flex: 1 1 auto; }
+  .ps-btn-amber, .ps-btn-accent { padding-left: 0.8rem; padding-right: 0.8rem; }
+  .ps-btn-icon { width: 27px; height: 27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-btn, .ps-filter, .ps-trust-item, .ps-point, .ps-btn-icon { transition: none !important; }
+  .ps-btn-amber:hover, .ps-btn-accent:hover, .ps-trust-item:hover, .ps-point:hover,
+  .ps-btn-amber:hover .ps-btn-icon, .ps-btn-accent:hover .ps-btn-icon { transform: none; }
+}
+    </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER (Untouched) -->
+    <header class="surface sticky top-0 z-50 shadow-sm" style="background: var(--card); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
+        <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
+            
+            <!-- TOP ROW: Logo + Back Button + Right Buttons -->
+            <div class="flex items-center justify-between gap-2 sm:gap-4">
+                
+                <!-- LEFT SIDE: Logo & Desktop Back Button -->
+                <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+                    <!-- Desktop Back Button (Hidden on Mobile) -->
+                    <a href="/es/" class="hidden sm:flex btn-3d btn-chip px-2.5 py-1.5 text-xs font-bold items-center gap-1">
+                        ← Todas las herramientas
+                    </a>
+                    
+                    <!-- Logo -->
+                    <a href="/es/" class="flex items-center gap-1.5 sm:gap-2 group cursor-pointer select-none" aria-label="Inicio de MyToolX">
+                        <div class="logo-mark w-7 h-7 sm:w-9 sm:h-9 text-sm sm:text-base flex items-center justify-center">M<span class="x">X</span></div>
+                        <span class="logo-wordmark text-base sm:text-xl block">MyTool<span class="x">X</span></span>
+                    </a>
+                </div>
+
+                <!-- RIGHT SIDE: Modo oscuro + Comunidad + Jobs + CV -->
+                <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                    <button id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar tema" title="Alternar modo claro u oscuro" class="h-8 sm:h-10 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 text-[10px] sm:text-xs font-bold transition-all hover:opacity-80" style="background: var(--chip-bg); color: var(--chip-text);">
+                        <span id="themeIcon" aria-hidden="true">🌙</span>
+                        <span id="themeText" class="hidden sm:block">Modo oscuro</span>
+                    </button>
+
+                    <!-- Comunidad Link -->
+                    <a href="/es/community.html" class="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap" style="background: var(--chip-bg); color: var(--text);">
+                        💬 Comunidad
+                    </a>                    
+                    
+                    <a href="https://refer.micro1.ai/referral/jobs?referralCode=87002b6a-1b45-4d6a-beae-54f934f0fe50&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="sponsored noopener" class="inline-flex items-center text-[10px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+                        💼 Empleos remotos ↗
+                    </a>
+
+                    <a href="/es/cv-maker.html" class="hidden md:inline-flex text-xs font-bold text-white px-3 py-2 rounded-xl shadow-sm hover:opacity-90 transition whitespace-nowrap" style="background: linear-gradient(90deg, #6366F1, #9333EA);">
+                        📄 Creador de CV
+                    </a>
+                </div>
+            </div>
+
+            <!-- BOTTOM ROW: Mobile Back Button (Only shows on Mobile) -->
+            <div class="mt-2 sm:hidden">
+                <a href="/es/" class="btn-3d btn-chip w-full py-2 flex items-center justify-center gap-2 text-xs font-bold">
+                    ← Volver a todas las herramientas
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 w-full flex-grow ps-main">
+  <section class="ps-hero" aria-labelledby="ps-title">
+    <div class="ps-hero-grid">
+      <div class="ps-hero-copy">
+        <span class="ps-eyebrow">✨ MyToolX Studio Showcase</span>
+        <h1 id="ps-title" class="ps-hero-title">Herramientas gratuitas en el navegador, con personalización opcional cuando la necesites</h1>
+        <p class="ps-hero-lead">Empieza por las herramientas gratuitas. El Studio Showcase reúne todas las aplicaciones de MyToolX en un solo lugar, explica qué hace cada una y abre una vía sencilla para consultar sobre personalización opcional para tu propio proyecto.</p>
+        <div class="ps-hero-actions">
+          <a class="ps-btn ps-btn-primary" href="#catalogue">Explorar todas las herramientas</a>
+          <a class="ps-btn ps-btn-amber" href="#contact"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+        </div>
+        <p class="ps-hero-note">Aquí no se muestran precios, pagos ni suscripciones. Los trabajos opcionales se definen y presupuestan individualmente.</p>
+      </div>
+      <div class="ps-hero-panel">
+        <div class="ps-hero-stats"><div class="ps-stat"><strong>Todas</strong><span>las herramientas gratuitas online</span></div><div class="ps-stat"><strong>6</strong><span>categorías claras</span></div><div class="ps-stat"><strong>4</strong><span>puntos de partida destacados</span></div><div class="ps-stat"><strong>0</strong><span>pagos realizados en esta página</span></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="ps-trust" aria-label="MyToolX Studio Showcase">
+    <div class="ps-trust-item">
+      <span class="ps-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="4" y="4" width="6.3" height="6.3" rx="1.8"/><rect x="13.7" y="4" width="6.3" height="6.3" rx="1.8"/><rect x="4" y="13.7" width="6.3" height="6.3" rx="1.8"/><rect x="13.7" y="13.7" width="6.3" height="6.3" rx="1.8"/></svg></span>
+      <div><strong>Todas las herramientas online gratuitas</strong><span>Cada tarjeta enlaza a una herramienta localizada que funciona.</span></div>
+    </div><div class="ps-trust-item">
+      <span class="ps-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 3.6c.6 4.8 3.6 7.8 8.4 8.4-4.8.6-7.8 3.6-8.4 8.4-.6-4.8-3.6-7.8-8.4-8.4 4.8-.6 7.8-3.6 8.4-8.4z"/></svg></span>
+      <div><strong>4 puntos de partida destacados</strong><span>Creador de CV, códigos QR, comisiones freelance y prompts de IA.</span></div>
+    </div><div class="ps-trust-item">
+      <span class="ps-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.4 19.3c.95-2.95 3.3-4.7 6.6-4.7 1.45 0 2.75.32 3.85 1"/><path d="m4.3 4.3 15.4 15.4"/></svg></span>
+      <div><strong>Sin cuenta para las herramientas básicas</strong><span>Las herramientas gratuitas no tienen suscripción ni muro de pago.</span></div>
+    </div><div class="ps-trust-item">
+      <span class="ps-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.8 19.2 15.9 8.1"/><path d="M17.6 3.2c.6 1.6 1.2 2.2 2.8 2.8-1.6.6-2.2 1.2-2.8 2.8-.6-1.6-1.2-2.2-2.8-2.8 1.6-.6 2.2-1.2 2.8-2.8z"/><path d="M6.4 4.4c.4 1.05.8 1.45 1.85 1.85-1.05.4-1.45.8-1.85 1.85-.4-1.05-.8-1.45-1.85-1.85 1.05-.4 1.45-.8 1.85-1.85z"/></svg></span>
+      <div><strong>Personalización opcional por consulta</strong><span>Alcance, precio y condiciones se acuerdan antes de cualquier trabajo remunerado.</span></div>
+    </div>
+  </section>
+  <section id="featured" class="ps-section" aria-labelledby="ps-featured-title">
+    <div class="ps-section-head">
+  <span class="ps-eyebrow">Puntos de partida destacados</span>
+  <h2 id="ps-featured-title">Cuatro herramientas gratuitas para empezar</h2>
+  <p>Prueba primero cualquiera de estas herramientas gratuitas. Si más adelante necesitas ayuda para adaptar algo a tu propio uso, la acción de personalización identifica la aplicación y abre un borrador de correo que puedes editar.</p>
+</div>
+    <div class="ps-grid ps-featured-grid">
+<article class="ps-card surface ps-featured-card" data-app="cv-maker">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">📄</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-feature">Destacada</span><span class="ps-badge ps-badge-cat">Empleo y redacción</span></div>
+    <h3 class="ps-card-title">Creador de currículums (CV)</h3>
+    <p class="ps-card-desc">Crea tu currículum en el navegador, añade tu experiencia, revisa el diseño y guarda un PDF. Comprueba los requisitos ATS de cada oferta.</p>
+        <p class="ps-card-extra">Empieza con el creador de currículums gratuito en el navegador y, si la herramienta gratuita no cubre tu caso, pregunta por ayuda opcional de diseño o contenido para tu propio CV.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/cv-maker.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Creador%20de%20curr%C3%ADculums%20%28CV%29&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Creador%20de%20curr%C3%ADculums%20%28CV%29%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fcv-maker.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-featured-card" data-app="qr-code-generator">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">📱</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-feature">Destacada</span><span class="ps-badge ps-badge-cat">Utilidades y seguridad</span></div>
+    <h3 class="ps-card-title">Generador de códigos QR</h3>
+    <p class="ps-card-desc">Crea códigos QR estáticos desde texto o un enlace, previsualízalos, copia el contenido y descarga una imagen de alta resolución.</p>
+        <p class="ps-card-extra">Crea códigos QR estáticos para enlaces o texto y descarga la imagen. Consulta la personalización solo si tu proyecto necesita algo que el generador gratuito no ofrece.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/qr-code-generator.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Generador%20de%20c%C3%B3digos%20QR&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Generador%20de%20c%C3%B3digos%20QR%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fqr-code-generator.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-featured-card" data-app="fee-calculator">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">💰</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-feature">Destacada</span><span class="ps-badge ps-badge-cat">Finanzas</span></div>
+    <h3 class="ps-card-title">Calculadora de comisiones y tarifas freelance</h3>
+    <p class="ps-card-desc">Calcula en USD comisiones de Stripe y PayPal en EE. UU., el pago neto y el importe de factura, o estima una tarifa por hora freelance.</p>
+        <p class="ps-card-extra">Estima en USD las comisiones de Stripe y PayPal en EE. UU. y planifica una tarifa por hora. Puedes consultar por correo la ayuda opcional para adaptar un cálculo a tu propio flujo de trabajo.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/fee-calculator.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Calculadora%20de%20comisiones%20y%20tarifas%20freelance&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Calculadora%20de%20comisiones%20y%20tarifas%20freelance%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Ffee-calculator.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-featured-card" data-app="prompt-studio">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">🤖</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-feature">Destacada</span><span class="ps-badge ps-badge-cat">IA y contenido</span></div>
+    <h3 class="ps-card-title">Estudio de prompts con IA</h3>
+    <p class="ps-card-desc">Crea y mejora prompts para herramientas de chat e imagen, y genera borradores para redes sociales o metadatos de YouTube para copiar.</p>
+        <p class="ps-card-extra">Prepara prompts, borradores para redes sociales y metadatos de YouTube para copiar. Si necesitas ayuda para adaptar prompts a tu propio proceso de contenido, envía una consulta de personalización.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/prompt-studio.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Estudio%20de%20prompts%20con%20IA&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Estudio%20de%20prompts%20con%20IA%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fprompt-studio.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+    </div>
+  </section>
+  <section id="catalogue" class="ps-section" aria-labelledby="ps-catalogue-title">
+    <div class="ps-section-head">
+  <span class="ps-eyebrow">Catálogo completo</span>
+  <h2 id="ps-catalogue-title">Todas las herramientas gratuitas</h2>
+  <p>Filtra el catálogo por categoría o explora todas las aplicaciones. Cada tarjeta muestra una descripción clara de lo que hace la herramienta verificada, un enlace para abrirla en tu idioma y una acción de consulta independiente para la personalización opcional.</p>
+</div>
+    <div class="ps-filter-bar">
+      <span id="ps-filter-label" class="ps-filter-label">Filtrar herramientas por categoría</span>
+      <div class="ps-filters" role="group" aria-labelledby="ps-filter-label">
+        <button type="button" class="ps-filter" data-filter="all" aria-pressed="true">Todas las herramientas</button><button type="button" class="ps-filter" data-filter="career" aria-pressed="false">Empleo y redacción</button><button type="button" class="ps-filter" data-filter="ai" aria-pressed="false">IA y contenido</button><button type="button" class="ps-filter" data-filter="finance" aria-pressed="false">Finanzas</button><button type="button" class="ps-filter" data-filter="utilities" aria-pressed="false">Utilidades y seguridad</button><button type="button" class="ps-filter" data-filter="developer" aria-pressed="false">Herramientas para desarrolladores</button><button type="button" class="ps-filter" data-filter="focus" aria-pressed="false">Concentración y juegos</button>
+      </div>
+    </div>
+    <p id="ps-filter-status" class="ps-status" role="status" aria-live="polite" data-status-template="Mostrando {n} herramientas">Mostrando todas las herramientas</p>
+    <div id="ps-catalogue-grid" class="ps-grid">
+<article class="ps-card surface ps-catalogue-card" data-category="career" data-app="cv-maker">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">📄</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Empleo y redacción</span></div>
+    <h3 class="ps-card-title">Creador de currículums (CV)</h3>
+    <p class="ps-card-desc">Crea tu currículum en el navegador, añade tu experiencia, revisa el diseño y guarda un PDF. Comprueba los requisitos ATS de cada oferta.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/cv-maker.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Creador%20de%20curr%C3%ADculums%20%28CV%29&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Creador%20de%20curr%C3%ADculums%20%28CV%29%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fcv-maker.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="career" data-app="grammar-checker">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">📝</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Empleo y redacción</span></div>
+    <h3 class="ps-card-title">Corrector gramatical y ortográfico</h3>
+    <p class="ps-card-desc">Corrige gramática, ortografía y puntuación con LanguageTool. Las correcciones opcionales con IA están desactivadas por defecto; admite varios idiomas.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/grammar-checker.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Corrector%20gramatical%20y%20ortogr%C3%A1fico&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Corrector%20gramatical%20y%20ortogr%C3%A1fico%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fgrammar-checker.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="career" data-app="text-suite">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">✍️</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Empleo y redacción</span></div>
+    <h3 class="ps-card-title">Suite de texto y palabras</h3>
+    <p class="ps-card-desc">Cuenta palabras, caracteres y frases, estima el tiempo de lectura y cambia el uso de mayúsculas al instante en tu navegador.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/text-suite.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Suite%20de%20texto%20y%20palabras&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Suite%20de%20texto%20y%20palabras%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Ftext-suite.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="ai" data-app="prompt-studio">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">🤖</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">IA y contenido</span></div>
+    <h3 class="ps-card-title">Estudio de prompts con IA</h3>
+    <p class="ps-card-desc">Crea y mejora prompts para herramientas de chat e imagen, y genera borradores para redes sociales o metadatos de YouTube para copiar.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/prompt-studio.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Estudio%20de%20prompts%20con%20IA&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Estudio%20de%20prompts%20con%20IA%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fprompt-studio.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="ai" data-app="ai-bio-generator">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">✨</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">IA y contenido</span></div>
+    <h3 class="ps-card-title">Generador de biografías con IA</h3>
+    <p class="ps-card-desc">Completa plantillas editables y guiadas de biografía para LinkedIn, Upwork, X e Instagram. No se llama a ningún modelo de IA en directo.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/ai-bio-generator.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Generador%20de%20biograf%C3%ADas%20con%20IA&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Generador%20de%20biograf%C3%ADas%20con%20IA%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fai-bio-generator.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="ai" data-app="article-outline">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">📑</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">IA y contenido</span></div>
+    <h3 class="ps-card-title">Generador de esquemas de artículos</h3>
+    <p class="ps-card-desc">Genera esquemas de blog estructurados con H1, H2 y H3 a partir de plantillas predefinidas. No se llama a ningún modelo de IA en directo.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/article-outline.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Generador%20de%20esquemas%20de%20art%C3%ADculos&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Generador%20de%20esquemas%20de%20art%C3%ADculos%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Farticle-outline.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="ai" data-app="text-summarizer">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">📝</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">IA y contenido</span></div>
+    <h3 class="ps-card-title">Resumidor de textos</h3>
+    <p class="ps-card-desc">Crea un resumen extractivo más breve de textos largos localmente en tu navegador. Compáralo con el original; no se usa IA generativa.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/text-summarizer.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Resumidor%20de%20textos&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Resumidor%20de%20textos%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Ftext-summarizer.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="finance" data-app="fee-calculator">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">💰</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Finanzas</span></div>
+    <h3 class="ps-card-title">Calculadora de comisiones y tarifas freelance</h3>
+    <p class="ps-card-desc">Calcula en USD comisiones de Stripe y PayPal en EE. UU., el pago neto y el importe de factura, o estima una tarifa por hora freelance.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/fee-calculator.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Calculadora%20de%20comisiones%20y%20tarifas%20freelance&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Calculadora%20de%20comisiones%20y%20tarifas%20freelance%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Ffee-calculator.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="finance" data-app="sip-calculator">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">📈</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Finanzas</span></div>
+    <h3 class="ps-card-title">Calculadora SIP</h3>
+    <p class="ps-card-desc">Estima el capital aportado, las ganancias potenciales y el valor futuro de un SIP mensual según depósito, rendimiento y plazo.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/sip-calculator.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Calculadora%20SIP&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Calculadora%20SIP%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fsip-calculator.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="finance" data-app="loan-emi">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">🏦</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Finanzas</span></div>
+    <h3 class="ps-card-title">Calculadora de cuotas (EMI)</h3>
+    <p class="ps-card-desc">Calcula la cuota mensual de un préstamo, los intereses totales y el coste de devolución a partir del capital, el tipo y el plazo.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/loan-emi.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Calculadora%20de%20cuotas%20%28EMI%29&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Calculadora%20de%20cuotas%20%28EMI%29%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Floan-emi.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="utilities" data-app="image-compressor">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">🖼️</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Utilidades y seguridad</span></div>
+    <h3 class="ps-card-title">Compresor de imágenes</h3>
+    <p class="ps-card-desc">Comprime imágenes JPG, PNG y WebP en tu navegador, con opciones de redimensionado y calidad, y descarga el resultado.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/image-compressor.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Compresor%20de%20im%C3%A1genes&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Compresor%20de%20im%C3%A1genes%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fimage-compressor.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="utilities" data-app="qr-code-generator">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">📱</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Utilidades y seguridad</span></div>
+    <h3 class="ps-card-title">Generador de códigos QR</h3>
+    <p class="ps-card-desc">Crea códigos QR estáticos desde texto o un enlace, previsualízalos, copia el contenido y descarga una imagen de alta resolución.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/qr-code-generator.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Generador%20de%20c%C3%B3digos%20QR&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Generador%20de%20c%C3%B3digos%20QR%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fqr-code-generator.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="utilities" data-app="unit-converter">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">⚖️</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Utilidades y seguridad</span></div>
+    <h3 class="ps-card-title">Conversor de unidades</h3>
+    <p class="ps-card-desc">Convierte unidades habituales de longitud, distancia, peso, masa y temperatura con resultados rápidos y precisos.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/unit-converter.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Conversor%20de%20unidades&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Conversor%20de%20unidades%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Funit-converter.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="utilities" data-app="password-generator">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">🔑</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Utilidades y seguridad</span></div>
+    <h3 class="ps-card-title">Generador de contraseñas</h3>
+    <p class="ps-card-desc">Genera contraseñas aleatorias con longitud y conjuntos de caracteres configurables mediante la API Web Crypto del navegador.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/password-generator.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Generador%20de%20contrase%C3%B1as&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Generador%20de%20contrase%C3%B1as%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fpassword-generator.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="developer" data-app="json-formatter">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">⚡</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Herramientas para desarrolladores</span></div>
+    <h3 class="ps-card-title">Formateador JSON</h3>
+    <p class="ps-card-desc">Formatea, valida y minifica JSON para detectar errores de sintaxis y hacer más legibles los datos de una API.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/json-formatter.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Formateador%20JSON&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Formateador%20JSON%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fjson-formatter.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="developer" data-app="base64-tool">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">🔤</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Herramientas para desarrolladores</span></div>
+    <h3 class="ps-card-title">Herramienta Base64</h3>
+    <p class="ps-card-desc">Codifica texto en Base64 o decodifícalo de vuelta, incluidas variantes Unicode, emoji y seguras para URL, en tu navegador.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/base64-tool.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Herramienta%20Base64&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Herramienta%20Base64%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fbase64-tool.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="developer" data-app="color-converter">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">🎨</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Herramientas para desarrolladores</span></div>
+    <h3 class="ps-card-title">Conversor de colores</h3>
+    <p class="ps-card-desc">Convierte entre valores de color HEX, RGB y CSS, previsualiza colores y consulta nombres estándar de colores CSS.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/color-converter.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Conversor%20de%20colores&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Conversor%20de%20colores%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fcolor-converter.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="focus" data-app="typing-test">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">⌨️</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Concentración y juegos</span></div>
+    <h3 class="ps-card-title">Prueba de velocidad de escritura</h3>
+    <p class="ps-card-desc">Mide tu velocidad de escritura en palabras por minuto y tu precisión con práctica cronometrada en varios niveles de dificultad.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/typing-test.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Prueba%20de%20velocidad%20de%20escritura&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Prueba%20de%20velocidad%20de%20escritura%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Ftyping-test.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="focus" data-app="reaction-time-test">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">⚡</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Concentración y juegos</span></div>
+    <h3 class="ps-card-title">Prueba de tiempo de reacción</h3>
+    <p class="ps-card-desc">Mide tu tiempo de reacción visual en milisegundos y registra tus intentos en el navegador.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/reaction-time-test.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Prueba%20de%20tiempo%20de%20reacci%C3%B3n&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Prueba%20de%20tiempo%20de%20reacci%C3%B3n%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Freaction-time-test.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="focus" data-app="word-scramble">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">🔀</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Concentración y juegos</span></div>
+    <h3 class="ps-card-title">Palabras desordenadas</h3>
+    <p class="ps-card-desc">Ordena palabras mezcladas contra un reloj de 60 segundos e intenta superar tu puntuación.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/word-scramble.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Palabras%20desordenadas&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Palabras%20desordenadas%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fword-scramble.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="focus" data-app="love-calculator">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">❤️</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Concentración y juegos</span></div>
+    <h3 class="ps-card-title">Calculadora del amor</h3>
+    <p class="ps-card-desc">Obtén una puntuación lúdica de compatibilidad a partir de dos nombres con numerología pitagórica. Solo entretenimiento, no evalúa una relación.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/love-calculator.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Calculadora%20del%20amor&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Calculadora%20del%20amor%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Flove-calculator.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="focus" data-app="math-sprint">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">🧮</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Concentración y juegos</span></div>
+    <h3 class="ps-card-title">Math Sprint (cálculo mental)</h3>
+    <p class="ps-card-desc">Practica sumas y porcentajes cronometrados en rondas de 30, 60 o 90 segundos con varios niveles de dificultad.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/math-sprint.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20Math%20Sprint%20%28c%C3%A1lculo%20mental%29&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20Math%20Sprint%20%28c%C3%A1lculo%20mental%29%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fmath-sprint.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+<article class="ps-card surface ps-catalogue-card" data-category="focus" data-app="wordstorm">
+  <div class="ps-visual" aria-hidden="true">
+    <span class="ps-visual-emoji">🌧️</span>
+  </div>
+  <div class="ps-card-body">
+    <div class="ps-badges"><span class="ps-badge ps-badge-free">Gratis online</span><span class="ps-badge ps-badge-cat">Concentración y juegos</span></div>
+    <h3 class="ps-card-title">WordStorm</h3>
+    <p class="ps-card-desc">Escribe palabras que caen antes de que lleguen al suelo, consigue combos y elige entre cinco mundos en escritorio o móvil.</p>
+    <div class="ps-card-actions">
+      <a class="ps-btn ps-btn-primary" href="/es/wordstorm.html">Abrir herramienta gratis →</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20de%20personalizaci%C3%B3n%3A%20WordStorm&amp;body=Hola%20MyToolX%3A%0A%0AMe%20gustar%C3%ADa%20consultar%20sobre%20la%20personalizaci%C3%B3n%20opcional%20de%20la%20aplicaci%C3%B3n%20WordStorm%20%28https%3A%2F%2Fmytoolx.org%2Fes%2Fwordstorm.html%29.%0A%0ALo%20que%20necesito%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar personalización</span></a>
+    </div>
+  </div>
+</article>
+    </div>
+  </section>
+  <section id="custom-solutions" class="ps-section" aria-labelledby="ps-custom-title">
+  <div class="ps-section-head">
+    <span class="ps-eyebrow">Más formas en las que podemos ayudarte</span>
+    <h2 id="ps-custom-title">Solicita una solución adaptada a tus necesidades</h2>
+    <p>¿Buscas algo más allá de las herramientas online gratuitas? Puedes consultar sobre un paquete o flujo de trabajo adaptado a tus necesidades. Estas categorías son para consultas, no son descargas listas ni productos disponibles para compra inmediata.</p>
+  </div>
+  <div class="ps-grid">
+    <article class="ps-card surface"><div class="ps-visual"><img src="/cv-bundle-cover.webp" alt="Concepto de paquete de currículum ATS" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:14px;"></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Consulta personalizada</span></div><h3 class="ps-card-title">Paquete de currículum ATS</h3><p class="ps-card-desc">Consulta sobre diseños de currículum, formato orientado a ATS y documentos de candidatura adaptados a tus necesidades.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20Paquete%20de%20curr%C3%ADculum%20ATS"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar este paquete</span></a></div></div></article>
+    <article class="ps-card surface"><div class="ps-visual"><img src="/excel-bundle-cover.webp" alt="Concepto de paquete de productividad Excel" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:14px;"></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Consulta personalizada</span></div><h3 class="ps-card-title">Paquete de productividad Excel</h3><p class="ps-card-desc">Consulta sobre plantillas de hojas de cálculo, seguimiento empresarial, fórmulas y planificación de flujos de trabajo.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20Paquete%20de%20productividad%20Excel"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar este paquete</span></a></div></div></article>
+    <article class="ps-card surface"><div class="ps-visual" aria-hidden="true"><svg viewBox="0 0 120 80" width="100%" height="100%"><rect x="32" y="7" width="56" height="66" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><path d="M44 24h32M44 34h32M44 44h24" stroke="#64748b" stroke-width="3" stroke-linecap="round"/><path d="M43 59c7-10 10 8 18-1s11 2 17-5" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/></svg></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Consulta personalizada</span></div><h3 class="ps-card-title">Kit de contratos empresariales</h3><p class="ps-card-desc">Consulta sobre organización de documentos empresariales y plantillas de contratos. Un profesional cualificado debe revisar cualquier documento legal.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20Kit%20de%20contratos%20empresariales"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar este paquete</span></a></div></div></article>
+    <article class="ps-card surface"><div class="ps-visual" aria-hidden="true"><svg viewBox="0 0 120 80" width="100%" height="100%"><defs><linearGradient id="aiBundleGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><rect x="18" y="10" width="84" height="60" rx="12" fill="url(#aiBundleGradient)"/><path d="M39 29h42M39 39h29M39 49h35" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M88 13l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fbbf24"/></svg></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Consulta personalizada</span></div><h3 class="ps-card-title">Paquete de prompts de IA</h3><p class="ps-card-desc">Consulta sobre colecciones de prompts y flujos de trabajo repetibles para redacción, investigación y creación de contenido.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20Paquete%20de%20prompts%20de%20IA"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar este paquete</span></a></div></div></article>
+    <article class="ps-card surface"><div class="ps-visual" aria-hidden="true"><svg viewBox="0 0 120 80" width="100%" height="100%"><rect x="17" y="9" width="86" height="62" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><path d="M30 23h60M30 33h60M30 43h60M30 53h60" stroke="#e2e8f0" stroke-width="2"/><path d="M40 61V47h9v14M57 61V39h9v22M74 61V29h9v32" fill="#10b981" opacity=".9"/></svg></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Consulta personalizada</span></div><h3 class="ps-card-title">Paquete de planificación de presupuesto</h3><p class="ps-card-desc">Consulta sobre planificación del presupuesto familiar, seguimiento de gastos e ideas para hojas de cálculo de ahorro.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20Paquete%20de%20presupuesto"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar este paquete</span></a></div></div></article>
+    <article class="ps-card surface"><div class="ps-visual" aria-hidden="true"><svg viewBox="0 0 120 80" width="100%" height="100%"><rect x="18" y="18" width="42" height="48" rx="6" fill="#e0e7ff" stroke="#818cf8" stroke-width="2"/><rect x="39" y="10" width="42" height="48" rx="6" fill="#dcfce7" stroke="#34d399" stroke-width="2"/><rect x="60" y="18" width="42" height="48" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><path d="M70 31h22M70 39h22M70 47h15" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Consulta personalizada</span></div><h3 class="ps-card-title">Paquete de productividad de oficina</h3><p class="ps-card-desc">Consulta sobre plantillas de documentos, hojas de cálculo y presentaciones adaptadas a tu forma de trabajar.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Consulta%20Paquete%20de%20productividad%20de%20oficina"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Consultar este paquete</span></a></div></div></article>
+  </div>
+  <p class="ps-hero-note">Todas las solicitudes requieren una conversación previa. El alcance, la viabilidad, el presupuesto, la licencia y las condiciones de entrega se confirman por escrito antes de realizar cualquier trabajo o pago.</p>
+</section>
+
+  <section id="free" class="ps-free ps-section" aria-labelledby="ps-free-title">
+    <div class="ps-section-head">
+  <span class="ps-eyebrow">Lo gratis sigue siendo gratis</span>
+  <h2 id="ps-free-title">Las herramientas básicas siguen siendo gratuitas</h2>
+  <p>Todas las herramientas del Showcase están disponibles gratis online en sus direcciones actuales. La personalización opcional o el trabajo a medida son una consulta aparte y voluntaria; no necesitas comprar nada para seguir usando las herramientas gratuitas.</p>
+</div>
+    <div class="ps-free-grid">
+      <div class="ps-free-copy">
+        <p>En esta página no mostramos precios, precios tachados, porcentajes de descuento, planes de suscripción ni falsos botones de compra. Si se acuerda un trabajo opcional, el alcance, el precio final, el método de pago, la licencia y las condiciones de entrega se confirman individualmente por escrito antes de cualquier pago.</p>
+      </div>
+      <ul class="ps-points">
+      <li class="ps-point">
+        <span class="ps-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="4.5" y="10.4" width="15" height="9.8" rx="2.4"/><path d="M8 10.4V7.7a4 4 0 0 1 7.75-1.4"/><path d="M12 14.3v2.2"/></svg></span>
+        <div><strong>Sin muro de pago en las herramientas gratuitas</strong><span>Las herramientas gratuitas siguen siendo accesibles sin un plan de pago.</span></div>
+      </li><li class="ps-point">
+        <span class="ps-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><path d="M3.5 9.8h17"/><path d="m5.6 18.4 12.8-12.8"/></svg></span>
+        <div><strong>Sin falsa pasarela de pago</strong><span>Esta página no cobra ni procesa pedidos.</span></div>
+      </li><li class="ps-point">
+        <span class="ps-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.6"/></svg></span>
+        <div><strong>Sin obligación de consultar</strong><span>Una consulta es solo una forma de preguntar si es posible recibir ayuda opcional.</span></div>
+      </li>
+      </ul>
+    </div>
+  </section>
+  <section id="services" class="ps-section" aria-labelledby="ps-services-title">
+    <div class="ps-section-head">
+  <span class="ps-eyebrow ps-eyebrow-amber">Personalización opcional</span>
+  <h2 id="ps-services-title">Servicios de uso personal y personalización</h2>
+  <p>Si la herramienta gratuita no cubre tu situación concreta, puedes preguntar por la personalización opcional. Las solicitudes se revisan individualmente; la disponibilidad, el alcance y las condiciones se confirman por escrito antes de cualquier trabajo remunerado.</p>
+</div>
+    <div class="ps-services-grid">
+<article class="ps-service">
+        <span class="ps-service-icon" aria-hidden="true">🛠️</span>
+        <h3>Adaptaciones para uso personal</h3>
+        <p>Pregunta por la adaptación de entradas, diseño o flujo de trabajo de una herramienta existente para tu propio uso personal o profesional, cuando sea técnicamente viable.</p>
+      </article><article class="ps-service">
+        <span class="ps-service-icon" aria-hidden="true">💬</span>
+        <h3>Consultas de personalización</h3>
+        <p>Describe la aplicación, el resultado que necesitas y cualquier limitación por correo electrónico o mediante el formulario de contacto. Una consulta no crea una obligación ni un contrato.</p>
+      </article><article class="ps-service">
+        <span class="ps-service-icon" aria-hidden="true">📜</span>
+        <h3>Alcance y licencia</h3>
+        <p>El uso permitido, la titularidad de los entregables personalizados y las restricciones se confirman por escrito para cada proyecto. No se permite revender o redistribuir archivos de MyToolX como producto propio.</p>
+      </article><article class="ps-service">
+        <span class="ps-service-icon" aria-hidden="true">📦</span>
+        <h3>Entrega y soporte</h3>
+        <p>Cualquier trabajo remunerado se acuerda individualmente, indicando antes del pago el método de entrega, las expectativas de soporte y las condiciones de cancelación o reembolso. Aquí no se ofrecen garantías de productos descargables, sin conexión ni de por vida.</p>
+      </article>
+    </div>
+    <p class="ps-note">Esta página no promete productos descargables, sin conexión, independientes ni de por vida, y no publica testimonios, valoraciones ni afirmaciones de popularidad de clientes.</p>
+  </section>
+  <section id="process" class="ps-section" aria-labelledby="ps-process-title">
+    <div class="ps-section-head">
+  <span class="ps-eyebrow">Cómo funciona</span>
+  <h2 id="ps-process-title">Cuatro pasos de la herramienta gratuita a la ayuda opcional</h2>
+  <p>Empieza gratis y consulta solo si quieres adaptar algo. En este sitio web no se cobra nada.</p>
+</div>
+    <div class="ps-steps">
+<article class="ps-step">
+        <span class="ps-step-num">01</span>
+        <h3>Empieza gratis</h3>
+        <p>Abre la herramienta y comprueba si la versión gratuita ya cubre lo que necesitas.</p>
+      </article><article class="ps-step">
+        <span class="ps-step-num">02</span>
+        <h3>Envía una consulta</h3>
+        <p>Escribe a mytoolx0@gmail.com o usa el formulario de contacto localizado, indicando la aplicación y qué quieres adaptar.</p>
+      </article><article class="ps-step">
+        <span class="ps-step-num">03</span>
+        <h3>Acuerda las condiciones por escrito</h3>
+        <p>Confirmamos alcance, precio, método de pago, licencia, entrega y expectativas de soporte antes de iniciar cualquier trabajo remunerado.</p>
+      </article><article class="ps-step">
+        <span class="ps-step-num">04</span>
+        <h3>Entrega y seguimiento</h3>
+        <p>La entrega digital y el soporte acordados siguen las condiciones escritas; las condiciones de cancelación y reembolso se fijan antes del pago.</p>
+      </article>
+    </div>
+  </section>
+  <section id="faq" class="ps-section" aria-labelledby="ps-faq-title">
+    <div class="ps-section-head">
+  <span class="ps-eyebrow">Preguntas frecuentes</span>
+  <h2 id="ps-faq-title">Preguntas sobre el Showcase y las consultas</h2>
+  <p>Respuestas breves sobre el uso gratuito, los precios individuales, la personalización y la privacidad.</p>
+</div>
+    <div class="ps-faq-list">
+<details class="ps-faq-item" open>
+        <summary>¿Las herramientas son realmente gratuitas?</summary>
+        <p>Sí. Las herramientas online básicas siguen siendo gratuitas, sin suscripción ni muro de pago. La personalización opcional o el trabajo a medida son independientes y nunca son obligatorios para usar una herramienta gratuita.</p>
+      </details><details class="ps-faq-item">
+        <summary>¿Por qué no hay precios en esta página?</summary>
+        <p>El trabajo opcional se define individualmente, por lo que los precios se tratan de forma individual en lugar de publicarse aquí. No empieza ningún trabajo remunerado antes de acordar por escrito el alcance, el precio y las condiciones.</p>
+      </details><details class="ps-faq-item">
+        <summary>¿Cómo pregunto por la personalización de una aplicación?</summary>
+        <p>Usa el botón de personalización de la tarjeta de la aplicación para abrir un borrador de correo que la identifica, o utiliza la página de contacto. También puedes escribir directamente a mytoolx0@gmail.com.</p>
+      </details><details class="ps-faq-item">
+        <summary>¿Puedo usar comercialmente un entregable personalizado?</summary>
+        <p>La base es una licencia de uso personal, salvo que un acuerdo escrito distinto indique otra cosa. El alcance de la licencia, la titularidad y cualquier uso comercial permitido se confirman por escrito para cada proyecto.</p>
+      </details><details class="ps-faq-item">
+        <summary>¿Qué pasa con las cancelaciones, reembolsos y soporte?</summary>
+        <p>Las condiciones de cancelación, reembolso y soporte se indican en el acuerdo escrito antes del pago. Nada aquí garantiza disponibilidad sin conexión, independiente o de por vida.</p>
+      </details><details class="ps-faq-item">
+        <summary>¿Qué ocurre con los datos que envío en una consulta?</summary>
+        <p>Los usamos para responder a tu consulta y gestionar cualquier trabajo acordado, según se describe en la Política de privacidad. No envíes contraseñas, números de tarjeta ni otra información sensible por correo electrónico o mediante el formulario de contacto.</p>
+      </details>
+    </div>
+  </section>
+  <section id="contact" class="ps-contact ps-section" aria-labelledby="ps-contact-title">
+    <div class="ps-contact-main">
+      <span class="ps-eyebrow ps-eyebrow-emerald">Contacto</span>
+      <h2 id="ps-contact-title" class="ps-contact-title">Hablemos de la personalización opcional</h2>
+      <p class="ps-contact-body">Escribe a mytoolx0@gmail.com o usa el formulario de contacto localizado. Indícanos qué aplicación usas y qué necesitas. Responderemos para valorar si la solicitud es viable y qué condiciones se aplicarían.</p>
+      <div class="ps-contact-actions">
+        <a class="ps-btn ps-btn-primary" href="mailto:mytoolx0@gmail.com">Escribir a mytoolx0@gmail.com</a>
+        <a class="ps-btn ps-btn-accent" href="/es/contact.html"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="4.5" y="3.75" width="15" height="16.5" rx="2.2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg></span><span class="ps-btn-label">Abrir formulario de contacto</span></a>
+      </div>
+      <p class="ps-small">No incluyas contraseñas, números de tarjeta ni otra información sensible en una consulta. En este sitio web no se realiza ningún cobro.</p>
+    </div>
+    <aside class="ps-contact-aside" aria-label="Enlaces útiles">
+      <h3>Enlaces útiles</h3>
+      <div class="ps-aside-links">
+        <a href="/es/">Todas las herramientas <span aria-hidden="true">→</span></a>
+        <a href="/es/blog.html">Ver el blog <span aria-hidden="true">→</span></a>
+        <a href="/es/privacy.html">Política de privacidad <span aria-hidden="true">→</span></a>
+        <a href="/es/terms.html">Términos del servicio <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
+  </section>
+  <script>
+  (function () {
+    var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.ps-filter'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.ps-catalogue-card'));
+    var status = document.getElementById('ps-filter-status');
+    if (!filterButtons.length || !cards.length) return;
+    function applyFilter(filter) {
+      var visible = 0;
+      filterButtons.forEach(function (button) {
+        var active = button.getAttribute('data-filter') === filter;
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      cards.forEach(function (card) {
+        var match = filter === 'all' || card.getAttribute('data-category') === filter;
+        if (match) {
+          card.removeAttribute('hidden');
+          visible += 1;
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+      if (status) {
+        var template = status.getAttribute('data-status-template') || '{n}';
+        status.textContent = template.replace('{n}', String(visible));
+      }
+    }
+    filterButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        applyFilter(button.getAttribute('data-filter') || 'all');
+      });
+    });
+    applyFilter('all');
+  })();
+  </script>
+</main>
+
+    <!-- MEGA FOOTER (Untouched) -->
+    <footer class="mega-footer py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
+                
+                <!-- COLUMN 1: Logo & Description -->
+                <div class="lg:col-span-5">
+                    <a href="/es/" class="flex items-center gap-2 mb-4 group" aria-label="Inicio de MyToolX">
+                        <div class="logo-mark">M<span class="x">X</span></div>
+                        <span class="logo-wordmark">MyTool<span class="x">X</span></span>
+                    </a>
+                    <p class="text-sm leading-relaxed mb-6 pr-4">
+                        MyToolX ofrece herramientas gratuitas en el navegador para escritores, profesionales independientes y desarrolladores. La mayoría no requiere una cuenta. Muchas procesan el contenido localmente, mientras que algunas funciones y las estadísticas del sitio utilizan servicios externos. Consulta nuestra Política de privacidad para más información.
+                    </p>
+                    <div class="social-links-row" aria-label="Enlaces a redes sociales de MyToolX">
+                        <a href="https://www.facebook.com/profile.php?id=61596813242660" target="_blank" rel="noopener noreferrer" aria-label="MyToolX en Facebook" title="Facebook" class="social-btn fb-btn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/mytoolx0?fqnt=dm05bDBzazZ6Nmpp" target="_blank" rel="noopener noreferrer" aria-label="MyToolX en Instagram" title="Instagram" class="social-btn ig-btn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- COLUMN 2: Herramientas populares & Premium Link -->
+                <div class="lg:col-span-4">
+                    <h3>Herramientas populares</h3>
+                    
+                    <div class="grid grid-cols-2 gap-3 text-sm">
+                        <!-- Row 1 -->
+                        <a href="/es/typing-test.html">Prueba de velocidad de escritura</a>
+                        
+
+                        <!-- Row 2 -->
+                        <a href="/es/prompt-studio.html">Estudio de prompts de IA</a>
+                        <a href="/es/image-compressor.html">Compresor de imágenes</a>
+                        
+                        <!-- Row 3 -->
+                        <a href="/es/text-suite.html">Herramientas de texto y palabras</a>
+                        <a href="/es/grammar-checker.html">Corrector gramatical</a>
+                        
+                        <!-- Row 4 -->
+                        <a href="/es/sip-calculator.html">Calculadora SIP</a>
+                        <a href="/es/fee-calculator.html">Calculadora de comisiones</a>
+                        
+                        <!-- Row 5 -->
+                        <a href="/es/json-formatter.html">Formateador JSON</a>
+                        <a href="/es/loan-emi.html">Calculadora de cuotas de préstamo</a>
+                        
+                        <!-- Row 6 -->
+                        <a href="/es/qr-code-generator.html">Generador de códigos QR</a>
+                        <a href="/es/base64-tool.html">Herramienta Base64</a>
+                        
+                        <!-- Row 7 -->
+                        <a href="/es/unit-converter.html">Conversor de unidades</a>
+                        <a href="/es/password-generator.html">Generador de contraseñas</a>
+                        
+                        <!-- Row 8 -->
+                        <a href="/es/article-outline.html">Esquema de artículos</a>
+                        <a href="/es/ai-bio-generator.html">Generador de biografías con IA</a>
+                        
+                        <!-- Row 9 -->
+                        <a href="/es/love-calculator.html">Calculadora del amor</a>
+                        <a href="/es/cv-maker.html">Creador de currículums</a> 
+                        
+                        <!-- Row 10 -->
+                        <a href="/es/text-summarizer.html">Resumidor con IA</a>
+                        <a href="/es/color-converter.html">Conversor de colores</a>
+                        <a href="/es/math-sprint.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Juego Math Sprint</a>
+                        <a href="/es/wordstorm.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Juego WordStorm</a>
+                        <a href="/es/reaction-time-test.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Prueba de reflejos</a>
+                        <a href="/es/word-scramble.html" class="footer-game-link"><span aria-hidden="true">⭐</span> Palabras desordenadas</a>
+                    </div>
+                </div>
+
+                <!-- COLUMN 3: Empresa & Legal Links -->
+                <div class="lg:col-span-3">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <h3>Empresa</h3>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="/es/">Inicio</a></li>
+                                <li><a href="/es/about.html">Acerca de nosotros</a></li>
+                                <li><a href="/es/contact.html">Contacto</a></li>
+                                <li><a href="/es/community.html">Comunidad</a></li>
+                                <li><a href="/es/premium.html">Estudio Premium</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Legal</h3>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="/es/blog.html">Blog y guías</a></li>
+                                <li><a href="/es/privacy.html">Política de privacidad</a></li>
+                                <li><a href="/es/terms.html">Términos del servicio</a></li>
+                                <li><a href="/es/">Mapa del sitio</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--footer-border);">
+                <p>&copy; 2026 MyToolX. Todos los derechos reservados.</p>
+                <p>Muchas herramientas procesan el contenido en tu navegador, mientras que algunas funciones utilizan servicios externos. Consulta nuestra Política de privacidad para obtener más información.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- THEME SCRIPT -->
+    <script>
+        (function initTheme() {
+            var saved = null;
+            try { saved = localStorage.getItem('mtx-theme'); } catch (e) {}
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = saved || (prefersDark ? 'dark' : 'light');
+            applyTheme(theme);
+        })();
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            var icon = document.getElementById('themeIcon');
+            var text = document.getElementById('themeText');
+            
+            if (icon && text) {
+                if (theme === 'dark') {
+                    icon.textContent = '🌙';
+                    text.textContent = 'Modo oscuro';
+                } else {
+                    icon.textContent = '☀️';
+                    text.textContent = 'Modo claro';
+                }
+            }
+            
+            var btn = document.getElementById('themeToggle');
+            if (btn) {
+                btn.setAttribute('aria-label', theme === 'dark' ? 'Cambiar al modo claro' : 'Cambiar al modo oscuro');
+                btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+            }
+        }
+
+        function toggleTheme() {
+            var cur = document.documentElement.getAttribute('data-theme') || 'light';
+            var next = cur === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            try { localStorage.setItem('mtx-theme', next); } catch (e) {}
+        }
+    </script>
+
+    <!-- FEEDBACK MODAL SCRIPT (Unaltered logic) -->
+    <script>
+        function openFeedbackModal(type = "review") {
+            document.getElementById("formType").value = type;
+            toggleFormFields();
+            document.getElementById("feedbackModal").classList.remove("hidden");
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById("feedbackModal").classList.add("hidden");
+            document.getElementById("communityForm").reset();
+            document.getElementById("formError").classList.add("hidden");
+            document.getElementById("formSuccess").classList.add("hidden");
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target && e.target.id === 'feedbackModal') closeFeedbackModal();
+        }
+
+        function toggleFormFields() {
+            const type = document.getElementById("formType").value;
+            const targetPageGroup = document.getElementById("targetPageGroup");
+            const suggestionCategoryGroup = document.getElementById("suggestionCategoryGroup");
+            const ratingGroup = document.getElementById("ratingGroup");
+            const titleGroup = document.getElementById("titleGroup");
+            const commentLabel = document.getElementById("commentLabel");
+            const modalTitle = document.getElementById("modalTitle");
+
+            if (type === "suggestion") {
+                targetPageGroup.classList.add("hidden");
+                suggestionCategoryGroup.classList.remove("hidden");
+                ratingGroup.classList.add("hidden");
+                titleGroup.classList.remove("hidden");
+                commentLabel.textContent = "Descripción detallada de la sugerencia *";
+                modalTitle.textContent = "Sugerir una nueva herramienta o función";
+            } else {
+                targetPageGroup.classList.remove("hidden");
+                suggestionCategoryGroup.classList.add("hidden");
+                ratingGroup.classList.remove("hidden");
+                titleGroup.classList.add("hidden");
+                commentLabel.textContent = "Comentario escrito *";
+                modalTitle.textContent = "Comparte tu opinión";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const container = document.getElementById("starRatingContainer");
+            const input = document.getElementById("starRating");
+            if (!container || !input) return;
+
+            const stars = container.querySelectorAll(".star-click");
+            let currentRating = 5;
+
+            function updateStars(rating) {
+                stars.forEach((star, index) => {
+                    if (index < rating) {
+                        star.classList.add("text-amber-500");
+                        star.classList.remove("text-gray-300", "dark:text-gray-600");
+                    } else {
+                        star.classList.remove("text-amber-500");
+                        star.classList.add("text-gray-300", "dark:text-gray-600");
+                    }
+                });
+            }
+
+            stars.forEach((star, index) => {
+                star.addEventListener("mouseenter", () => updateStars(index + 1));
+                star.addEventListener("mouseleave", () => updateStars(currentRating));
+                star.addEventListener("click", () => {
+                    currentRating = index + 1;
+                    input.value = currentRating;
+                    updateStars(currentRating);
+                });
+                star.addEventListener("touchstart", (e) => {
+                    e.preventDefault();
+                    currentRating = index + 1;
+                    input.value = currentRating;
+                    updateStars(currentRating);
+                });
+            });
+            updateStars(currentRating);
+        });
+
+        async function submitCommunityFeedback(event) {
+            event.preventDefault();
+            const errorBox = document.getElementById("formError");
+            const successBox = document.getElementById("formSuccess");
+            const submitBtn = document.getElementById("submitModalBtn");
+            const API_URL = "https://script.google.com/macros/s/AKfycbxMZGHXUkzX04Z3slFH5F3GveBOIrj-XiKPl04aPOTHjBur8uSg57kb-PRr781vcStd5w/exec";
+
+            errorBox.classList.add("hidden");
+            successBox.classList.add("hidden");
+
+            const formType = document.getElementById("formType").value;
+            const commentText = document.getElementById("commentText").value.trim();
+            const authorName = document.getElementById("authorName") ? document.getElementById("authorName").value.trim() : "";
+            const country = document.getElementById("country") ? document.getElementById("country").value.trim() : "";
+
+            let payload = {
+                formType: formType,
+                commentText: commentText,
+                authorName: authorName,
+                country: country,
+                recommendation: "",
+                language: document.documentElement.lang
+            };
+
+            if (formType === "suggestion") {
+                payload.suggestionCategory = document.getElementById("suggestionCategory").value;
+                payload.suggestionTitle = document.getElementById("suggestionTitle").value.trim();
+                if (!payload.suggestionTitle || !commentText) {
+                    errorBox.textContent = "Completa todos los campos obligatorios de la sugerencia.";
+                    errorBox.classList.remove("hidden");
+                    return;
+                }
+            } else {
+                payload.targetPageId = "premium";
+                payload.starRating = document.getElementById("starRating").value;
+                payload.pageUrl = "premium.html";
+                if (!commentText) {
+                    errorBox.textContent = "Escribe tu reseña, por favor.";
+                    errorBox.classList.remove("hidden");
+                    return;
+                }
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "⏳...";
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    successBox.textContent = "🎉 ¡Gracias! Tu envío está pendiente de revisión.";
+                    successBox.classList.remove("hidden");
+                    document.getElementById("communityForm").reset();
+                    setTimeout(() => {
+                        closeFeedbackModal();
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = "🚀 Enviar opinión";
+                    }, 3000);
+                } else {
+                    errorBox.textContent = result.message || "No se pudo enviar.";
+                    errorBox.classList.remove("hidden");
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "🚀 Enviar opinión";
+                }
+            } catch (err) {
+                errorBox.textContent = "Error de conexión. Inténtalo de nuevo.";
+                errorBox.classList.remove("hidden");
+                submitBtn.disabled = false;
+                submitBtn.textContent = "🚀 Enviar opinión";
+            }
+        }
+    </script>
+
+    <!-- Google Analytics & AdSense (Deferred to bottom for fast FCP/LCP) -->
+    
+    <script>
+(function () {
+  var hostname = (window.location.hostname || '').toLowerCase();
+  if (hostname !== 'mytoolx.org' && hostname !== 'www.mytoolx.org') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-W8KM3G3BYL');
+
+  var googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8KM3G3BYL';
+  document.head.appendChild(googleTag);
+})();
+</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3410254230554312" crossorigin="anonymous"></script>
+
+    <!-- FEEDBACK MODAL HTML (LOCKED TO PREMIUM — UNALTERED) -->
+    <div id="feedbackModal" class="mtx-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleBackdropClick(event)">
+        <div class="mtx-modal-dialog" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div>
+                    <h3 id="modalTitle" class="text-lg sm:text-xl font-black" style="color: var(--text);">Comparte tu opinión</h3>
+                    <p class="text-xs muted mt-0.5">Solo 20 segundos • No necesitas registrarte</p>
+                </div>
+                <button type="button" onclick="closeFeedbackModal()" aria-label="Cerrar ventana" title="Cerrar" class="mtx-modal-close">✕</button>
+            </div>
+
+            <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
+                <div>
+                    <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Qué te gustaría compartir? *</label>
+                    <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+                        <option value="review">⭐ Valorar y reseñar una herramienta o juego</option>
+                        <option value="suggestion">💡 Sugerir una herramienta o función</option>
+                    </select>
+                </div>
+
+                <div id="targetPageGroup" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider muted mb-1">Valoración de:</label>
+                        <div class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-black flex items-center gap-2" style="background: var(--chip-bg); color: var(--primary);">
+                            ⭐ MyToolX Premium
+                        </div>
+                        <input type="hidden" id="targetPageId" value="premium">
+                    </div>
+
+                    <div id="ratingGroup">
+                        <label class="block text-xs font-bold uppercase tracking-wider muted mb-1">Tu valoración *</label>
+                        <div id="starRatingContainer" class="flex items-center gap-1 mt-1">
+                            <span class="star-click text-amber-500"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></span>
+                            <span class="star-click text-amber-500"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></span>
+                            <span class="star-click text-amber-500"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></span>
+                            <span class="star-click text-amber-500"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></span>
+                            <span class="star-click text-amber-500"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></span>
+                            <input type="hidden" id="starRating" name="starRating" value="5">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="suggestionCategoryGroup" class="hidden space-y-3">
+                    <div>
+                        <label for="suggestionCategory" class="block text-xs font-bold uppercase tracking-wider muted mb-1">2. Categoría de la idea *</label>
+                        <select id="suggestionCategory" name="suggestionCategory" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+                            <option value="Nueva herramientas">Nueva herramienta</option>
+                            <option value="Nuevo juegos">Nuevo juego</option>
+                            <option value="Existing Tool Improvements">Mejorar una herramienta existente</option>
+                            <option value="Mejora del sitio webs">Mejora del sitio web</option>
+                        </select>
+                    </div>
+                    <div id="titleGroup">
+                        <label for="suggestionTitle" class="block text-xs font-bold uppercase tracking-wider muted mb-1">Título breve de la idea *</label>
+                        <input type="text" id="suggestionTitle" name="suggestionTitle" maxlength="80" placeholder="p. ej., combinar PDF o generar facturas" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="authorName" class="block text-xs font-bold uppercase tracking-wider muted mb-1">Nombre (opcional)</label>
+                        <input type="text" id="authorName" name="authorName" maxlength="40" placeholder="Anónimo" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label for="country" class="block text-xs font-bold uppercase tracking-wider muted mb-1">País (opcional)</label>
+                        <input type="text" id="country" name="country" maxlength="40" placeholder="p. ej., ES, MX, AR" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="commentText" id="commentLabel" class="block text-xs font-bold uppercase tracking-wider muted mb-1">3. Tu comentario *</label>
+                    <textarea id="commentText" name="commentText" required rows="3" maxlength="400" placeholder="Cuéntanos brevemente tu experiencia..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-medium"></textarea>
+                </div>
+
+                <p class="text-[11px] muted leading-relaxed">
+                    🔒 Envío voluntario. Las publicaciones aprobadas se muestran públicamente sin datos personales.
+                </p>
+
+                <div id="formError" class="hidden p-3 rounded-xl text-xs font-bold text-red-500 bg-red-500/10 border border-red-500/30"></div>
+                <div id="formSuccess" class="hidden p-3 rounded-xl text-xs font-bold text-emerald-500 bg-emerald-500/10 border border-emerald-500/30"></div>
+
+                <div class="flex items-center gap-2.5 pt-1">
+                    <button type="button" onclick="closeFeedbackModal()" class="btn-3d btn-chip px-4 py-3 rounded-xl text-xs sm:text-sm font-bold">Cancelar</button>
+                    <button type="submit" id="submitModalBtn" class="btn-3d btn-primary flex-1 py-3 rounded-xl text-xs sm:text-sm font-black">🚀 Enviar opinión</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://mytoolx.org/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Estudio Premium",
+      "item": "https://mytoolx.org/es/premium.html"
+    }
+  ]
+}
+</script>
+</body>
+</html>
