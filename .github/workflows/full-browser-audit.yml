@@ -76,6 +76,28 @@ jobs:
           set -euo pipefail
           node scripts/audit-live-indexability.js
 
+      - name: Capture isolated Premium visual previews
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 >"$RUNNER_TEMP/premium-preview-http.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          READY=0
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then READY=1; break; fi
+            sleep 1
+          done
+          if [ "$READY" -ne 1 ]; then cat "$RUNNER_TEMP/premium-preview-http.log"; exit 1; fi
+          node scripts/capture-premium-preview.cjs
+      - name: Upload Premium visual preview screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: premium-ui-preview-en-es-fr-desktop-mobile
+          path: premium-preview/*.png
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Run browser regression and full-site audit
         shell: bash
         run: |
