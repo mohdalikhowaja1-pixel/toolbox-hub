@@ -1,0 +1,91 @@
+{
+  "verifiedAtDate": "2026-12-19",
+  "workingTree": {
+    "branch": "premium-phase2-latest-content-ui-2026-12-19",
+    "baseCommit": "ff2289719b807665c3ac4dc6a9131b2fbfdcbcf3",
+    "results": {
+      "scripts/validate-multilingual.js": {
+        "exitCode": 1,
+        "status": "FAIL",
+        "tail": [
+          "FAILED: 1 issue(s)",
+          " - Sitemap must contain 54 URLs per language (162 total)"
+        ]
+      },
+      "scripts/audit-seo-metadata.js": {
+        "exitCode": 1,
+        "status": "FAIL",
+        "tail": [
+          "]",
+          "MYTOOLX_SEO_AUDIT_FAILED [",
+          "  \"Expected 162 sitemap pages (54 per language); found {\\\"en\\\":55,\\\"es\\\":55,\\\"fr\\\":55}\"",
+          "]"
+        ]
+      },
+      "scripts/audit-internal-links.js": {
+        "exitCode": 0,
+        "status": "PASS",
+        "tail": [
+          "  \"orphanUrlList\": [],",
+          "  \"warnings\": []",
+          "}",
+          "MYTOOLX_INTERNAL_LINK_AUDIT_PASSED"
+        ]
+      },
+      "scripts/audit-faq-parity.js": {
+        "exitCode": 0,
+        "status": "PASS",
+        "tail": [
+          "  ],",
+          "  \"errors\": 0",
+          "}",
+          "MYTOOLX_FAQ_AUDIT_PASSED"
+        ]
+      }
+    }
+  },
+  "baseline": {
+    "commit": "ff2289719b807665c3ac4dc6a9131b2fbfdcbcf3",
+    "results": {
+      "scripts/validate-multilingual.js": {
+        "exitCode": 1,
+        "status": "FAIL",
+        "tail": [
+          "FAILED: 1 issue(s)",
+          " - Sitemap must contain 54 URLs per language (162 total)"
+        ]
+      },
+      "scripts/audit-seo-metadata.js": {
+        "exitCode": 1,
+        "status": "FAIL",
+        "tail": [
+          "]",
+          "MYTOOLX_SEO_AUDIT_FAILED [",
+          "  \"Expected 162 sitemap pages (54 per language); found {\\\"en\\\":55,\\\"es\\\":55,\\\"fr\\\":55}\"",
+          "]"
+        ]
+      },
+      "scripts/audit-internal-links.js": {
+        "exitCode": 0,
+        "status": "PASS",
+        "tail": [
+          "  \"orphanUrlList\": [],",
+          "  \"warnings\": []",
+          "}",
+          "MYTOOLX_INTERNAL_LINK_AUDIT_PASSED"
+        ]
+      },
+      "scripts/audit-faq-parity.js": {
+        "exitCode": 0,
+        "status": "PASS",
+        "tail": [
+          "  ],",
+          "  \"errors\": 0",
+          "}",
+          "MYTOOLX_FAQ_AUDIT_PASSED"
+        ]
+      }
+    }
+  },
+  "note": "Both failing checks are pre-existing on the authoritative baseline commit ff2289719b807665c3ac4dc6a9131b2fbfdcbcf3: commit 343e5ce2 added the three Premium URLs to sitemap.xml (165 total; 55/language), while both validator scripts hard-code 162 total / 54 per language. No sitemap.xml or validator scripts were changed by this UI port."
+}

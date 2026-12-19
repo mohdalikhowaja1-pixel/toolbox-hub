@@ -1,0 +1,76 @@
+# Preservation QA report
+# Generated read-only while assembling premium-redesign-review.zip on 2026-12-19.
+# Command: python .opencode/backups/premium-latest-source-2026-12-19/work/verify_preservation.py
+# Exit code: 0
+
+
+## premium.html
+  PASS All content outside scoped style / icons / button markup byte-identical
+  PASS Scoped style equals approved design block
+  PASS All <a> hrefs identical in order
+  PASS All JSON-LD identical
+  PASS All script tags identical
+  PASS All style blocks except studio-showcase identical
+  PASS Metadata text identical
+  PASS Form controls/options/ids identical (outside style)
+  PASS Visible page text identical (ignoring decorative button envelope emoji)
+  PASS No old check glyph remains
+  PASS No envelope emoji remains in page
+  PASS 4 unique trust icons
+  PASS 3 unique point icons
+  PASS Button counts: 34 amber, 1 accent, 29 primary
+  PASS All amber/accent buttons have icon + label spans
+  PASS Flexible wording retained (H1 free browser tools, no 23 count)
+  PASS ATS Resume Bundle + 5 other custom bundles present
+  PASS ATS wording in CV Maker description present
+  PASS Robots meta unchanged from latest source (indexable)
+  PASS Catalogue/featured data-app count preserved (27 occurrences / 23 unique)
+  PASS 8 H2 sections and 6 FAQ summaries preserved
+
+## es/premium.html
+  PASS All content outside scoped style / icons / button markup byte-identical
+  PASS Scoped style equals approved design block
+  PASS All <a> hrefs identical in order
+  PASS All JSON-LD identical
+  PASS All script tags identical
+  PASS All style blocks except studio-showcase identical
+  PASS Metadata text identical
+  PASS Form controls/options/ids identical (outside style)
+  PASS Visible page text identical (ignoring decorative button envelope emoji)
+  PASS No old check glyph remains
+  PASS No envelope emoji remains in page
+  PASS 4 unique trust icons
+  PASS 3 unique point icons
+  PASS Button counts: 34 amber, 1 accent, 29 primary
+  PASS All amber/accent buttons have icon + label spans
+  PASS Flexible wording retained (ES H1, no 23 count)
+  PASS ATS Resume Bundle + 5 other custom bundles present
+  PASS ATS wording in CV Maker description present
+  PASS Robots meta unchanged from latest source (indexable)
+  PASS Catalogue/featured data-app count preserved (27 occurrences / 23 unique)
+  PASS 8 H2 sections and 6 FAQ summaries preserved
+
+## fr/premium.html
+  PASS All content outside scoped style / icons / button markup byte-identical
+  PASS Scoped style equals approved design block
+  PASS All <a> hrefs identical in order
+  PASS All JSON-LD identical
+  PASS All script tags identical
+  PASS All style blocks except studio-showcase identical
+  PASS Metadata text identical
+  PASS Form controls/options/ids identical (outside style)
+  PASS Visible page text identical (ignoring decorative button envelope emoji)
+  PASS No old check glyph remains
+  PASS No envelope emoji remains in page
+  PASS 4 unique trust icons
+  PASS 3 unique point icons
+  PASS Button counts: 34 amber, 1 accent, 29 primary
+  PASS All amber/accent buttons have icon + label spans
+  PASS Flexible wording retained (FR H1, no 23 count)
+  PASS ATS Resume Bundle + 5 other custom bundles present
+  PASS ATS wording in CV Maker description present
+  PASS Robots meta unchanged from latest source (indexable)
+  PASS Catalogue/featured data-app count preserved (27 occurrences / 23 unique)
+  PASS 8 H2 sections and 6 FAQ summaries preserved
+
+OVERALL: PASS

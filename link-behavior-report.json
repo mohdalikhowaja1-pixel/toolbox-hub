@@ -1,0 +1,161 @@
+{
+  "en": {
+    "sourceAnchors": 64,
+    "anchorCount": 64,
+    "anchorsMatchSource": true,
+    "classCounts": {
+      "primary": 29,
+      "amber": 34,
+      "accent": 1
+    },
+    "destinationsAllOk": true,
+    "destinationCounts": {
+      "mailto": 34,
+      "hash": 2,
+      "http": 28
+    },
+    "destinationFailures": [],
+    "clickTestedCount": 64,
+    "clickRecordedCount": 64,
+    "clickErrors": [],
+    "clickHrefsMatch": true,
+    "hashLinkClick": {
+      "hash": "#contact",
+      "contactTop": 96.5,
+      "contactTopInViewport": true,
+      "ok": true
+    },
+    "contactFormNav": {
+      "href": "contact.html",
+      "finalUrl": "http://127.0.0.1:8787/contact.html",
+      "title": "📬 Contact Us | MyToolX Support & Feedback",
+      "ok": true
+    },
+    "primaryToolNav": {
+      "href": "cv-maker.html",
+      "finalUrl": "http://127.0.0.1:8787/cv-maker.html",
+      "title": "Free Online Resume Builder | MyToolX",
+      "ok": true
+    },
+    "heroPrimaryAnchor": {
+      "href": "#catalogue",
+      "hash": "#catalogue",
+      "targetTop": 95.546875,
+      "ok": true
+    },
+    "filterBehavior": {
+      "filterCount": 7,
+      "visibleAfterFilter1": 13,
+      "ariaPressedFilter1": "true",
+      "visibleAfterAll": 33,
+      "statusText": "Showing 23 tools",
+      "ok": true
+    }
+  },
+  "es": {
+    "sourceAnchors": 64,
+    "anchorCount": 64,
+    "anchorsMatchSource": true,
+    "classCounts": {
+      "primary": 29,
+      "amber": 34,
+      "accent": 1
+    },
+    "destinationsAllOk": true,
+    "destinationCounts": {
+      "mailto": 34,
+      "hash": 2,
+      "http": 28
+    },
+    "destinationFailures": [],
+    "clickTestedCount": 64,
+    "clickRecordedCount": 64,
+    "clickErrors": [],
+    "clickHrefsMatch": true,
+    "hashLinkClick": {
+      "hash": "#contact",
+      "contactTop": 95.8,
+      "contactTopInViewport": true,
+      "ok": true
+    },
+    "contactFormNav": {
+      "href": "/es/contact.html",
+      "finalUrl": "http://127.0.0.1:8787/es/contact.html",
+      "title": "📬 Contacto y asistencia de MyToolX",
+      "ok": true
+    },
+    "primaryToolNav": {
+      "href": "/es/cv-maker.html",
+      "finalUrl": "http://127.0.0.1:8787/es/cv-maker.html",
+      "title": "Creador gratuito de currículums online | MyToolX",
+      "ok": true
+    },
+    "heroPrimaryAnchor": {
+      "href": "#catalogue",
+      "hash": "#catalogue",
+      "targetTop": 96.25,
+      "ok": true
+    },
+    "filterBehavior": {
+      "filterCount": 7,
+      "visibleAfterFilter1": 13,
+      "ariaPressedFilter1": "true",
+      "visibleAfterAll": 33,
+      "statusText": "Mostrando 23 herramientas",
+      "ok": true
+    }
+  },
+  "fr": {
+    "sourceAnchors": 64,
+    "anchorCount": 64,
+    "anchorsMatchSource": true,
+    "classCounts": {
+      "primary": 29,
+      "amber": 34,
+      "accent": 1
+    },
+    "destinationsAllOk": true,
+    "destinationCounts": {
+      "mailto": 34,
+      "hash": 2,
+      "http": 28
+    },
+    "destinationFailures": [],
+    "clickTestedCount": 64,
+    "clickRecordedCount": 64,
+    "clickErrors": [],
+    "clickHrefsMatch": true,
+    "hashLinkClick": {
+      "hash": "#contact",
+      "contactTop": 95.7,
+      "contactTopInViewport": true,
+      "ok": true
+    },
+    "contactFormNav": {
+      "href": "/fr/contact.html",
+      "finalUrl": "http://127.0.0.1:8787/fr/contact.html",
+      "title": "📬 Contacter MyToolX | Assistance et commentaires",
+      "ok": true
+    },
+    "primaryToolNav": {
+      "href": "/fr/cv-maker.html",
+      "finalUrl": "http://127.0.0.1:8787/fr/cv-maker.html",
+      "title": "Créateur de CV gratuit en ligne | MyToolX",
+      "ok": true
+    },
+    "heroPrimaryAnchor": {
+      "href": "#catalogue",
+      "hash": "#catalogue",
+      "targetTop": 95.578125,
+      "ok": true
+    },
+    "filterBehavior": {
+      "filterCount": 7,
+      "visibleAfterFilter1": 13,
+      "ariaPressedFilter1": "true",
+      "visibleAfterAll": 33,
+      "statusText": "Affichage de 23 outils",
+      "ok": true
+    }
+  }
+}

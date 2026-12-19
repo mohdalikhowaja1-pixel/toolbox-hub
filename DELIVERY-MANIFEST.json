@@ -1,0 +1,28 @@
+{
+  "branch": "premium-phase2-latest-content-ui-2026-12-19",
+  "headCommit": "9785f1c79ec1097c95e48a936f7312c063b365ad",
+  "implementationCommit": "5b479ece8cf9c583d79f780eadac788ea66317de",
+  "baselineCommit": "ff2289719b807665c3ac4dc6a9131b2fbfdcbcf3",
+  "sourceBranch": "origin/safe-maintenance-audit",
+  "reviewBranchParent": "ff2289719b807665c3ac4dc6a9131b2fbfdcbcf3",
+  "files": {
+    "premium.html": {
+      "bytes": 143479,
+      "sha256": "1a9bffabf696e014141a26a4a91fd54d8661478fa28af33ec1b0626790da4c1d"
+    },
+    "es/premium.html": {
+      "bytes": 149883,
+      "sha256": "e2fe503712a86e0389effdd59e1c5c38c58d6655ce51636dcb17ebb94159d480"
+    },
+    "fr/premium.html": {
+      "bytes": 150913,
+      "sha256": "31ee02d99b996d77d4e807eec1a46605c63ddcfa800535b2ce8482ebaf1237ac"
+    }
+  },
+  "deliverables": {
+    "sourceCopies": ".opencode/backups/premium-latest-source-2026-12-19/{premium.html,es_premium.html,fr_premium.html,SOURCE-INFO.txt}",
+    "report": "COMPARISON-REPORT.md / .opencode/artifacts/premium-latest-content-ui-redesign-2026-12-19.md",
+    "qa": ".opencode/backups/premium-latest-source-2026-12-19/qa/{qa-report.json,link-behavior-report.json,static-validators-report.json}",
+    "screenshots": ".opencode/backups/premium-latest-source-2026-12-19/screenshots/ (138 PNGs)"
+  }
+}
