@@ -59,14 +59,14 @@ jobs:
           set -euo pipefail
           for attempt in $(seq 1 24); do
             count=$(curl --fail --silent --show-error https://mytoolx.org/sitemap.xml | grep -o '<loc>' | wc -l | tr -d ' ')
-            if [ "$count" = "162" ]; then
-              echo "Live sitemap now contains the expected 162 URLs."
+            if [ "$count" = "165" ]; then
+              echo "Live sitemap now contains the expected 165 URLs."
               exit 0
             fi
             echo "Waiting for deployment: live sitemap currently has $count URLs."
             sleep 10
           done
-          echo "Live sitemap did not update to 162 URLs within four minutes."
+          echo "Live sitemap did not update to 165 URLs within four minutes."
           exit 1
 
       - name: Verify live sitemap, HTTP status and indexability signals
