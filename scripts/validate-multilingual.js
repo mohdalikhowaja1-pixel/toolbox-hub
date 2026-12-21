@@ -194,7 +194,7 @@ for (const m of blocks) {
 }
 stats.urls = locs.length;
 if (new Set(locs).size !== locs.length) fail('Duplicate sitemap loc URL');
-if (stats.urls !== 162 || stats.en !== 54 || stats.es !== 54 || stats.fr !== 54) fail('Sitemap must contain 54 URLs per language (162 total)');
+if (stats.urls !== 165 || stats.en !== 55 || stats.es !== 55 || stats.fr !== 55) fail('Sitemap must contain 55 URLs per language (165 total)');
 
 // Ensure the sitemap covers the complete public English page inventory and its
 // Spanish/French counterparts, rather than merely containing 54 URLs per locale.

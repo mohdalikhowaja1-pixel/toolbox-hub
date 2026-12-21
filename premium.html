@@ -430,6 +430,43 @@
   --ps-indigo-soft: rgba(79, 70, 229, 0.08);
   --ps-emerald-soft: rgba(16, 185, 129, 0.11);
   --ps-shadow: 0 18px 38px -26px rgba(15, 23, 42, 0.38);
+  --ps-prism-a: #4338CA;
+  --ps-prism-b: #4F46E5;
+  --ps-prism-c: #0D9488;
+  --ps-prism-ring: rgba(79, 70, 229, 0.11);
+  --ps-prism-shadow: 0 10px 20px -12px rgba(30, 64, 175, 0.72);
+  --ps-mark-sheen: rgba(255, 255, 255, 0.34);
+  --ps-mark-spark: #FDE68A;
+  --ps-card-tint: rgba(79, 70, 229, 0.055);
+  --ps-card-blush: rgba(13, 148, 136, 0.085);
+  --ps-card-stroke: rgba(148, 163, 184, 0.28);
+  --ps-card-hover-stroke: rgba(79, 70, 229, 0.4);
+  --ps-card-shadow: 0 14px 30px -26px rgba(15, 23, 42, 0.35);
+  --ps-card-hover-shadow: 0 20px 34px -24px rgba(30, 64, 175, 0.28);
+  --ps-bullet-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.075) 0%, rgba(255, 255, 255, 0) 38%, var(--card) 100%);
+  --ps-bullet-stroke: rgba(148, 163, 184, 0.28);
+  --ps-bullet-rail: linear-gradient(180deg, var(--ps-prism-b), var(--ps-prism-c));
+  --ps-bullet-shadow: 0 8px 20px -22px rgba(15, 23, 42, 0.32);
+  --ps-bullet-hover-stroke: rgba(79, 70, 229, 0.34);
+  --ps-bullet-hover-shadow: 0 14px 24px -22px rgba(30, 64, 175, 0.35);
+  --ps-enq-bg: linear-gradient(115deg, #FFFBF2 0%, #FFF2D8 42%, #FFE7B8 68%, #FFF8EA 100%);
+  --ps-enq-border: rgba(180, 83, 9, 0.28);
+  --ps-enq-border-hover: rgba(180, 83, 9, 0.62);
+  --ps-enq-text: #7C2D12;
+  --ps-enq-icon-bg: linear-gradient(145deg, #D97706 0%, #B45309 58%, #92400E 100%);
+  --ps-enq-icon-color: #FFFFFF;
+  --ps-enq-shadow: 0 10px 22px -16px rgba(180, 83, 9, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --ps-enq-shadow-hover: 0 16px 28px -16px rgba(180, 83, 9, 0.55), 0 0 0 1px rgba(245, 158, 11, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --ps-enq-focus: #B45309;
+  --ps-sec-bg: linear-gradient(115deg, #F5FCF9 0%, #E7F8F1 48%, #D7F3E9 72%, #F3FBF8 100%);
+  --ps-sec-border: rgba(5, 150, 105, 0.26);
+  --ps-sec-border-hover: rgba(5, 150, 105, 0.58);
+  --ps-sec-text: #065F46;
+  --ps-sec-icon-bg: linear-gradient(145deg, #34D399 0%, #059669 58%, #047857 100%);
+  --ps-sec-icon-color: #FFFFFF;
+  --ps-sec-shadow: 0 10px 22px -16px rgba(5, 150, 105, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --ps-sec-shadow-hover: 0 16px 28px -16px rgba(5, 150, 105, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --ps-sec-focus: #047857;
 }
 html[data-theme="dark"] {
   --ps-amber-bg: rgba(245, 158, 11, 0.14);
@@ -438,7 +475,48 @@ html[data-theme="dark"] {
   --ps-indigo-soft: rgba(99, 102, 241, 0.16);
   --ps-emerald-soft: rgba(52, 211, 153, 0.12);
   --ps-shadow: 0 18px 38px -24px rgba(0, 0, 0, 0.62);
+  --ps-prism-a: #818CF8;
+  --ps-prism-b: #6366F1;
+  --ps-prism-c: #2DD4BF;
+  --ps-prism-ring: rgba(129, 140, 248, 0.18);
+  --ps-prism-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.75);
+  --ps-mark-sheen: rgba(255, 255, 255, 0.26);
+  --ps-mark-spark: #FEF3C7;
+  --ps-card-tint: rgba(99, 102, 241, 0.08);
+  --ps-card-blush: rgba(45, 212, 191, 0.075);
+  --ps-card-stroke: rgba(148, 163, 184, 0.16);
+  --ps-card-hover-stroke: rgba(129, 140, 248, 0.48);
+  --ps-card-shadow: 0 16px 32px -24px rgba(0, 0, 0, 0.72);
+  --ps-card-hover-shadow: 0 22px 38px -24px rgba(0, 0, 0, 0.8);
+  --ps-bullet-bg: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(17, 24, 39, 0) 38%, var(--card) 100%);
+  --ps-bullet-stroke: rgba(148, 163, 184, 0.16);
+  --ps-bullet-rail: linear-gradient(180deg, var(--ps-prism-a), var(--ps-prism-c));
+  --ps-bullet-shadow: 0 10px 22px -20px rgba(0, 0, 0, 0.6);
+  --ps-bullet-hover-stroke: rgba(129, 140, 248, 0.42);
+  --ps-bullet-hover-shadow: 0 14px 24px -22px rgba(0, 0, 0, 0.75);
+  --ps-enq-bg: linear-gradient(115deg, rgba(245, 158, 11, 0.13) 0%, rgba(217, 119, 6, 0.17) 42%, rgba(180, 83, 9, 0.16) 68%, rgba(245, 158, 11, 0.1) 100%);
+  --ps-enq-border: rgba(251, 191, 36, 0.3);
+  --ps-enq-border-hover: rgba(253, 224, 71, 0.62);
+  --ps-enq-text: #FDE68A;
+  --ps-enq-icon-bg: linear-gradient(145deg, #FDE68A 0%, #FBBF24 55%, #F59E0B 100%);
+  --ps-enq-icon-color: #451A03;
+  --ps-enq-shadow: 0 10px 22px -16px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --ps-enq-shadow-hover: 0 16px 28px -16px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --ps-enq-focus: #FDE68A;
+  --ps-sec-bg: linear-gradient(115deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.14) 48%, rgba(4, 120, 87, 0.16) 72%, rgba(16, 185, 129, 0.08) 100%);
+  --ps-sec-border: rgba(52, 211, 153, 0.28);
+  --ps-sec-border-hover: rgba(110, 231, 183, 0.56);
+  --ps-sec-text: #A7F3D0;
+  --ps-sec-icon-bg: linear-gradient(145deg, #6EE7B7 0%, #34D399 52%, #10B981 100%);
+  --ps-sec-icon-color: #022C22;
+  --ps-sec-shadow: 0 10px 22px -16px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --ps-sec-shadow-hover: 0 16px 28px -16px rgba(16, 185, 129, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  --ps-sec-focus: #6EE7B7;
 }
+html[data-theme="dark"] .ps-eyebrow { color: #818CF8; }
+html[data-theme="dark"] .ps-eyebrow-emerald { color: #A7F3D0; }
+html[data-theme="dark"] .ps-step-num { color: #A5B4FC; }
+html[data-theme="dark"] .ps-filter[aria-pressed="true"] { background: #5558D9; border-color: #5558D9; color: #FFFFFF; }
 .ps-main { display: flex; flex-direction: column; gap: clamp(2rem, 4vw, 3.25rem); }
 .ps-section, .ps-hero, .ps-free, .ps-contact { scroll-margin-top: 96px; }
 .ps-hero {
@@ -458,10 +536,10 @@ html[data-theme="dark"] {
   display: inline-flex; align-items: center; gap: 0.4rem;
   padding: 0.36rem 0.8rem; border-radius: 999px;
   font-size: 0.68rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--primary); background: var(--ps-indigo-soft); border: 1px solid rgba(79, 70, 229, 0.22);
+  color: #4338CA; background: var(--ps-indigo-soft); border: 1px solid rgba(79, 70, 229, 0.22);
 }
 .ps-eyebrow-amber { color: var(--ps-amber-text); background: var(--ps-amber-bg); border-color: var(--ps-amber-border); }
-.ps-eyebrow-emerald { color: var(--accent); background: var(--ps-emerald-soft); border-color: rgba(16, 185, 129, 0.26); }
+.ps-eyebrow-emerald { color: #047857; background: var(--ps-emerald-soft); border-color: rgba(16, 185, 129, 0.26); }
 .ps-hero-title {
   margin: 1rem 0 0.85rem; color: var(--text);
   font-size: clamp(1.9rem, 4.6vw, 3.05rem); line-height: 1.08; font-weight: 900; letter-spacing: -0.04em;
@@ -486,29 +564,193 @@ html[data-theme="dark"] {
   transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .ps-btn:active { transform: translateY(1px); }
-.ps-btn-primary { background: var(--primary); color: #ffffff !important; box-shadow: 0 10px 18px -12px rgba(79, 70, 229, 0.75); }
-.ps-btn-primary:hover { background: var(--primary-hover); }
+.ps-btn-primary { background: #5558D9; color: #ffffff !important; box-shadow: 0 10px 18px -12px rgba(79, 70, 229, 0.75); }
+.ps-btn-primary:hover { background: #4F46E5; }
 .ps-btn-ghost { background: var(--chip-bg); color: var(--chip-text) !important; border-color: var(--card-border); }
 .ps-btn-ghost:hover { border-color: var(--primary); color: var(--primary) !important; }
-.ps-btn-amber { background: var(--ps-amber-bg); color: var(--ps-amber-text) !important; border-color: var(--ps-amber-border); }
-.ps-btn-amber:hover { border-color: var(--ps-amber-text); }
-.ps-btn-accent { background: var(--accent); color: #052e22 !important; }
-.ps-btn-accent:hover { background: var(--accent-hover); }
-html[data-theme="dark"] .ps-btn-accent { color: #052e22 !important; }
-.ps-trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 0.75rem; }
+.ps-btn-amber,
+.ps-btn-accent {
+  position: relative;
+  isolation: isolate;
+  gap: 0.55rem;
+  padding: 0.58rem 0.9rem 0.58rem 0.72rem;
+  border-radius: 15px 15px 15px 5px;
+  font-size: 0.79rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  transition: transform 0.24s cubic-bezier(0.2, 0.75, 0.25, 1), background-position 0.55s cubic-bezier(0.2, 0.75, 0.25, 1), border-color 0.22s ease, box-shadow 0.24s ease, color 0.22s ease;
+}
+.ps-btn-amber {
+  background-image: var(--ps-enq-bg);
+  border-color: var(--ps-enq-border);
+  color: var(--ps-enq-text) !important;
+  box-shadow: var(--ps-enq-shadow);
+}
+.ps-btn-accent {
+  background-image: var(--ps-sec-bg);
+  border-color: var(--ps-sec-border);
+  color: var(--ps-sec-text) !important;
+  box-shadow: var(--ps-sec-shadow);
+}
+.ps-btn-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 10px 10px 10px 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 12px -8px rgba(15, 23, 42, 0.45);
+  transition: transform 0.24s cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 0.24s ease;
+}
+.ps-btn-icon svg { display: block; width: 16px; height: 16px; }
+.ps-btn-amber .ps-btn-icon { background: var(--ps-enq-icon-bg); color: var(--ps-enq-icon-color); }
+.ps-btn-accent .ps-btn-icon { background: var(--ps-sec-icon-bg); color: var(--ps-sec-icon-color); }
+.ps-btn-label { position: relative; min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+.ps-card-actions .ps-btn { font-size: 0.72rem; padding: 0.55rem 0.68rem; line-height: 1.3; }
+.ps-card-actions .ps-btn-amber,
+.ps-card-actions .ps-btn-accent { gap: 0.38rem; padding: 0.55rem 0.55rem 0.55rem 0.45rem; }
+.ps-card-actions .ps-btn-icon { width: 23px; height: 23px; border-radius: 8px 8px 8px 3px; }
+.ps-card-actions .ps-btn-icon svg { width: 13px; height: 13px; }
+.ps-btn-amber:active,
+.ps-btn-accent:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 0.08s;
+}
+.ps-btn-amber:active { box-shadow: 0 4px 12px -10px rgba(180, 83, 9, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.ps-btn-accent:active { box-shadow: 0 4px 12px -10px rgba(5, 150, 105, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+.ps-btn-amber:focus-visible {
+  outline: 2px solid var(--ps-enq-focus);
+  outline-offset: 3px;
+}
+.ps-btn-accent:focus-visible {
+  outline: 2px solid var(--ps-sec-focus);
+  outline-offset: 3px;
+}
+.ps-trust {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  align-items: stretch;
+}
 .ps-trust-item {
-  display: flex; align-items: flex-start; gap: 0.7rem;
-  padding: 1rem; border-radius: 18px; background: var(--card); border: 1px solid var(--card-border);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
   min-width: 0;
+  min-height: 168px;
+  padding: 1.15rem 1.15rem 1.2rem;
+  border-radius: 20px;
+  background:
+    radial-gradient(220px 140px at 100% 0%, var(--ps-card-blush), transparent 68%),
+    linear-gradient(155deg, var(--card) 0%, var(--card) 58%, var(--ps-card-tint) 100%);
+  border: 1px solid var(--ps-card-stroke);
+  box-shadow: var(--ps-card-shadow);
+  transition: transform 0.24s cubic-bezier(0.2, 0.75, 0.25, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+}
+.ps-trust-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.15rem;
+  right: 1.15rem;
+  height: 2px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, transparent, var(--ps-prism-b) 28%, var(--ps-prism-c) 72%, transparent);
+  opacity: 0.72;
+  pointer-events: none;
+}
+.ps-trust-item::after {
+  content: "";
+  position: absolute;
+  right: -46px;
+  bottom: -52px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ps-card-blush), transparent 68%);
+  pointer-events: none;
+  z-index: -1;
+}
+.ps-trust-item > div { display: flex; flex-direction: column; gap: 0.32rem; min-width: 0; }
+.ps-trust-item strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.84rem;
+  line-height: 1.38;
+  font-weight: 850;
+  letter-spacing: -0.012em;
+}
+.ps-trust-item > div > span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.58;
+}
+.ps-trust-icon,
+.ps-point-icon {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  background: linear-gradient(140deg, var(--ps-prism-a) 0%, var(--ps-prism-b) 45%, var(--ps-prism-c) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 3px var(--ps-prism-ring), var(--ps-prism-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 .ps-trust-icon {
-  flex: 0 0 auto; width: 28px; height: 28px; border-radius: 9px;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--ps-emerald-soft); color: var(--accent);
+  width: 46px;
+  height: 46px;
+  border-radius: 14px 14px 14px 5px;
 }
-.ps-trust-icon svg { width: 15px; height: 15px; }
-.ps-trust-item strong { display: block; color: var(--text); font-size: 0.8rem; line-height: 1.35; font-weight: 850; }
-.ps-trust-item span { display: block; margin-top: 0.2rem; color: var(--text-muted); font-size: 0.72rem; line-height: 1.55; }
+.ps-point-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px 12px 12px 4px;
+}
+.ps-trust-icon::before,
+.ps-point-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--ps-mark-sheen) 0%, transparent 46%, rgba(255, 255, 255, 0.08) 100%);
+  pointer-events: none;
+}
+.ps-trust-icon::after,
+.ps-point-icon::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 9px;
+  height: 9px;
+  background: var(--ps-mark-spark);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.65));
+  opacity: 0.95;
+  pointer-events: none;
+  z-index: 2;
+}
+.ps-trust-icon svg,
+.ps-point-icon svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 21px;
+  height: 21px;
+  filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.28));
+}
+.ps-point-icon svg { width: 17px; height: 17px; }
 .ps-section-head { max-width: 760px; margin-bottom: 1.35rem; }
 .ps-section-head h2 {
   margin: 0.75rem 0 0.45rem; color: var(--text);
@@ -549,7 +791,7 @@ html[data-theme="dark"] .ps-btn-accent { color: #052e22 !important; }
 .ps-badge-free { color: #065f46; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.28); }
 html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
 .ps-badge-cat { color: var(--text-muted); background: var(--chip-bg); border-color: var(--card-border); }
-.ps-badge-feature { color: #ffffff; background: var(--primary); border-color: var(--primary); }
+.ps-badge-feature { color: #ffffff; background: #5558D9; border-color: #5558D9; }
 .ps-card-title { margin: 0; color: var(--text); font-size: 1.02rem; line-height: 1.3; font-weight: 850; letter-spacing: -0.01em; }
 .ps-card-desc { margin: 0; color: var(--text-muted); font-size: 0.79rem; line-height: 1.65; }
 .ps-card-extra {
@@ -578,19 +820,48 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
 .ps-free-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 1.25rem; align-items: start; }
 .ps-free-copy p { margin: 0 0 0.85rem; color: var(--text-muted); font-size: 0.86rem; line-height: 1.75; }
 .ps-free-copy p:last-child { margin-bottom: 0; }
-.ps-points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.ps-points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; }
 .ps-point {
-  display: flex; gap: 0.65rem; align-items: flex-start; padding: 0.85rem;
-  border-radius: 16px; background: var(--bg); border: 1px solid var(--card-border);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.05rem 1rem 1.15rem;
+  border-radius: 18px;
+  background: var(--ps-bullet-bg);
+  border: 1px solid var(--ps-bullet-stroke);
+  box-shadow: var(--ps-bullet-shadow);
+  transition: transform 0.24s cubic-bezier(0.2, 0.75, 0.25, 1), border-color 0.22s ease, box-shadow 0.24s ease;
 }
-.ps-point-icon {
-  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--ps-emerald-soft); color: var(--accent);
+.ps-point::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--ps-bullet-rail);
+  opacity: 0.9;
+  pointer-events: none;
 }
-.ps-point-icon svg { width: 14px; height: 14px; }
-.ps-point strong { display: block; color: var(--text); font-size: 0.79rem; line-height: 1.4; font-weight: 850; }
-.ps-point span { display: block; margin-top: 0.15rem; color: var(--text-muted); font-size: 0.72rem; line-height: 1.55; }
+.ps-point > div { display: flex; flex-direction: column; gap: 0.22rem; min-width: 0; }
+.ps-point strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  font-weight: 850;
+  letter-spacing: -0.01em;
+}
+.ps-point > div > span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  line-height: 1.56;
+}
 .ps-services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0.9rem; }
 .ps-service { padding: 1.15rem; border-radius: 20px; background: var(--card); border: 1px solid var(--card-border); min-width: 0; }
 .ps-service-icon {
@@ -643,10 +914,61 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
 .ps-aside-links a:last-child { border-bottom: none; }
 .ps-aside-links a:hover { color: var(--primary); }
 .ps-aside-links a span { color: var(--primary); }
+@media (hover: hover) {
+  .ps-btn-amber:hover,
+  .ps-btn-accent:hover {
+    transform: translateY(-2px);
+    background-position: 100% 50%;
+  }
+  .ps-btn-amber:hover {
+    border-color: var(--ps-enq-border-hover);
+    box-shadow: var(--ps-enq-shadow-hover);
+  }
+  .ps-btn-accent:hover {
+    border-color: var(--ps-sec-border-hover);
+    box-shadow: var(--ps-sec-shadow-hover);
+  }
+  .ps-btn-amber:hover .ps-btn-icon,
+  .ps-btn-accent:hover .ps-btn-icon {
+    transform: translateY(-1px) rotate(-4deg) scale(1.05);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 14px -7px rgba(15, 23, 42, 0.5);
+  }
+  .ps-trust-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--ps-card-hover-stroke);
+    box-shadow: var(--ps-card-hover-shadow);
+  }
+  .ps-point:hover {
+    transform: translateX(2px);
+    border-color: var(--ps-bullet-hover-stroke);
+    box-shadow: var(--ps-bullet-hover-shadow);
+  }
+}
+@media (max-width: 1080px) {
+  .ps-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 860px) {
   .ps-hero-grid, .ps-free-grid, .ps-contact { grid-template-columns: 1fr; }
   .ps-hero-title { max-width: none; }
   .ps-contact-aside { align-self: stretch; }
+}
+@media (max-width: 600px) {
+  .ps-trust { grid-template-columns: 1fr; gap: 0.65rem; }
+  .ps-trust-item {
+    min-height: 0;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+  .ps-trust-item::before { left: 1rem; right: 1rem; }
+  .ps-trust-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px 13px 13px 5px;
+  }
+  .ps-points { gap: 0.55rem; }
+  .ps-point { padding: 0.9rem 0.95rem 0.9rem 1.05rem; }
 }
 @media (max-width: 420px) {
   .ps-hero { border-radius: 22px; }
@@ -654,11 +976,15 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
   .ps-hero-actions .ps-btn { width: 100%; }
   .ps-btn { width: 100%; }
   .ps-hero-actions, .ps-contact-actions { flex-direction: column; align-items: stretch; }
-  .ps-filters { gap: 0.4rem; }
+  .ps-filter-bar .ps-filters { gap: 0.4rem; }
   .ps-filter { flex: 1 1 auto; }
+  .ps-btn-amber, .ps-btn-accent { padding-left: 0.8rem; padding-right: 0.8rem; }
+  .ps-btn-icon { width: 27px; height: 27px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ps-btn, .ps-filter { transition: none; }
+  .ps-btn, .ps-filter, .ps-trust-item, .ps-point, .ps-btn-icon { transition: none !important; }
+  .ps-btn-amber:hover, .ps-btn-accent:hover, .ps-trust-item:hover, .ps-point:hover,
+  .ps-btn-amber:hover .ps-btn-icon, .ps-btn-accent:hover .ps-btn-icon { transform: none; }
 }
     </style>
 </head>
@@ -726,7 +1052,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
         <p class="ps-hero-lead">Start with the free tools first. The Studio Showcase brings every MyToolX app together in one place, explains what each one does and opens a simple path to ask about optional personalization for your own project.</p>
         <div class="ps-hero-actions">
           <a class="ps-btn ps-btn-primary" href="#catalogue">Explore all tools</a>
-          <a class="ps-btn ps-btn-amber" href="#contact">Ask about personalization</a>
+          <a class="ps-btn ps-btn-amber" href="#contact"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Ask about personalization</span></a>
         </div>
         <p class="ps-hero-note">No prices, checkout or subscriptions are shown here. Optional work is scoped and priced individually.</p>
       </div>
@@ -737,16 +1063,16 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
   </section>
   <section class="ps-trust" aria-label="MyToolX Studio Showcase">
     <div class="ps-trust-item">
-      <span class="ps-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="ps-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="4" y="4" width="6.3" height="6.3" rx="1.8"/><rect x="13.7" y="4" width="6.3" height="6.3" rx="1.8"/><rect x="4" y="13.7" width="6.3" height="6.3" rx="1.8"/><rect x="13.7" y="13.7" width="6.3" height="6.3" rx="1.8"/></svg></span>
       <div><strong>All free online tools</strong><span>Every app card links to a working localized tool.</span></div>
     </div><div class="ps-trust-item">
-      <span class="ps-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="ps-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 3.6c.6 4.8 3.6 7.8 8.4 8.4-4.8.6-7.8 3.6-8.4 8.4-.6-4.8-3.6-7.8-8.4-8.4 4.8-.6 7.8-3.6 8.4-8.4z"/></svg></span>
       <div><strong>4 featured starting points</strong><span>CV Maker, QR codes, freelance fees and AI prompts.</span></div>
     </div><div class="ps-trust-item">
-      <span class="ps-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="ps-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.4 19.3c.95-2.95 3.3-4.7 6.6-4.7 1.45 0 2.75.32 3.85 1"/><path d="m4.3 4.3 15.4 15.4"/></svg></span>
       <div><strong>No account required for core tools</strong><span>No subscription or paywall on the free tools.</span></div>
     </div><div class="ps-trust-item">
-      <span class="ps-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="ps-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.8 19.2 15.9 8.1"/><path d="M17.6 3.2c.6 1.6 1.2 2.2 2.8 2.8-1.6.6-2.2 1.2-2.8 2.8-.6-1.6-1.2-2.2-2.8-2.8 1.6-.6 2.2-1.2 2.8-2.8z"/><path d="M6.4 4.4c.4 1.05.8 1.45 1.85 1.85-1.05.4-1.45.8-1.85 1.85-.4-1.05-.8-1.45-1.85-1.85 1.05-.4 1.45-.8 1.85-1.85z"/></svg></span>
       <div><strong>Optional personalization by enquiry</strong><span>Scope, price and terms are agreed before any paid work.</span></div>
     </div>
   </section>
@@ -768,7 +1094,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
         <p class="ps-card-extra">Start with the free browser resume builder, then ask about optional layout or content help for your own CV if the free tool does not cover your situation.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="cv-maker.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20CV%20Maker&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20CV%20Maker%20%28https%3A%2F%2Fmytoolx.org%2Fcv-maker.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20CV%20Maker&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20CV%20Maker%20%28https%3A%2F%2Fmytoolx.org%2Fcv-maker.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -783,7 +1109,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
         <p class="ps-card-extra">Create static QR codes for links or text and download the image. Enquire about personalization only if your project needs something beyond the free generator.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="qr-code-generator.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20QR%20Code%20Generator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20QR%20Code%20Generator%20%28https%3A%2F%2Fmytoolx.org%2Fqr-code-generator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20QR%20Code%20Generator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20QR%20Code%20Generator%20%28https%3A%2F%2Fmytoolx.org%2Fqr-code-generator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -798,7 +1124,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
         <p class="ps-card-extra">Estimate US Stripe and PayPal fees in USD and plan an hourly rate. Optional help adapting a calculation to your own workflow can be discussed by email.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="fee-calculator.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Freelance%20Fee%20%26%20Rate%20Calculator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Freelance%20Fee%20%26%20Rate%20Calculator%20%28https%3A%2F%2Fmytoolx.org%2Ffee-calculator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Freelance%20Fee%20%26%20Rate%20Calculator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Freelance%20Fee%20%26%20Rate%20Calculator%20%28https%3A%2F%2Fmytoolx.org%2Ffee-calculator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -813,7 +1139,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
         <p class="ps-card-extra">Draft prompts, social posts and YouTube metadata to copy. If you need help tailoring prompts to your own content process, send a personalization enquiry.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="prompt-studio.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20AI%20Prompt%20Studio&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20AI%20Prompt%20Studio%20%28https%3A%2F%2Fmytoolx.org%2Fprompt-studio.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20AI%20Prompt%20Studio&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20AI%20Prompt%20Studio%20%28https%3A%2F%2Fmytoolx.org%2Fprompt-studio.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -843,7 +1169,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Build a resume in your browser, add your experience, preview the layout and save a PDF. Check each employer&#x27;s ATS requirements.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="cv-maker.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20CV%20Maker&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20CV%20Maker%20%28https%3A%2F%2Fmytoolx.org%2Fcv-maker.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20CV%20Maker&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20CV%20Maker%20%28https%3A%2F%2Fmytoolx.org%2Fcv-maker.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -857,7 +1183,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Check grammar, spelling and punctuation with LanguageTool. Optional AI corrections are off by default; multiple languages are supported.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="grammar-checker.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Grammar%20Checker&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Grammar%20Checker%20%28https%3A%2F%2Fmytoolx.org%2Fgrammar-checker.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Grammar%20Checker&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Grammar%20Checker%20%28https%3A%2F%2Fmytoolx.org%2Fgrammar-checker.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -871,7 +1197,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Count words, characters and sentences, estimate reading time and convert text case instantly in your browser.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="text-suite.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Text%20%26%20Word%20Suite&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Text%20%26%20Word%20Suite%20%28https%3A%2F%2Fmytoolx.org%2Ftext-suite.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Text%20%26%20Word%20Suite&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Text%20%26%20Word%20Suite%20%28https%3A%2F%2Fmytoolx.org%2Ftext-suite.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -885,7 +1211,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Create and refine prompts for chat and image tools, and generate social post drafts or YouTube metadata to copy.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="prompt-studio.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20AI%20Prompt%20Studio&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20AI%20Prompt%20Studio%20%28https%3A%2F%2Fmytoolx.org%2Fprompt-studio.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20AI%20Prompt%20Studio&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20AI%20Prompt%20Studio%20%28https%3A%2F%2Fmytoolx.org%2Fprompt-studio.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -899,7 +1225,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Fill guided, editable bio templates for LinkedIn, Upwork, X and Instagram profiles. No live AI model is called.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="ai-bio-generator.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20AI%20Bio%20Generator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20AI%20Bio%20Generator%20%28https%3A%2F%2Fmytoolx.org%2Fai-bio-generator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20AI%20Bio%20Generator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20AI%20Bio%20Generator%20%28https%3A%2F%2Fmytoolx.org%2Fai-bio-generator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -913,7 +1239,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Generate structured H1, H2 and H3 blog outlines from predefined templates. No live AI model is called.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="article-outline.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Article%20Outline%20Generator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Article%20Outline%20Generator%20%28https%3A%2F%2Fmytoolx.org%2Farticle-outline.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Article%20Outline%20Generator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Article%20Outline%20Generator%20%28https%3A%2F%2Fmytoolx.org%2Farticle-outline.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -927,7 +1253,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Create a shorter extractive summary of long text locally in your browser. Review it against the source; no generative AI model is used.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="text-summarizer.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Text%20Summarizer&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Text%20Summarizer%20%28https%3A%2F%2Fmytoolx.org%2Ftext-summarizer.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Text%20Summarizer&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Text%20Summarizer%20%28https%3A%2F%2Fmytoolx.org%2Ftext-summarizer.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -941,7 +1267,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Estimate US Stripe and PayPal fees in USD, work out net payouts and invoice amounts, or plan an hourly freelance rate.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="fee-calculator.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Freelance%20Fee%20%26%20Rate%20Calculator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Freelance%20Fee%20%26%20Rate%20Calculator%20%28https%3A%2F%2Fmytoolx.org%2Ffee-calculator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Freelance%20Fee%20%26%20Rate%20Calculator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Freelance%20Fee%20%26%20Rate%20Calculator%20%28https%3A%2F%2Fmytoolx.org%2Ffee-calculator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -955,7 +1281,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Estimate invested amount, potential gains and future value for a monthly SIP from deposit, return and time inputs.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="sip-calculator.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20SIP%20Calculator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20SIP%20Calculator%20%28https%3A%2F%2Fmytoolx.org%2Fsip-calculator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20SIP%20Calculator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20SIP%20Calculator%20%28https%3A%2F%2Fmytoolx.org%2Fsip-calculator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -969,7 +1295,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Calculate a monthly loan EMI, total interest and repayment cost from principal, interest rate and tenure.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="loan-emi.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Loan%20EMI%20Calculator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Loan%20EMI%20Calculator%20%28https%3A%2F%2Fmytoolx.org%2Floan-emi.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Loan%20EMI%20Calculator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Loan%20EMI%20Calculator%20%28https%3A%2F%2Fmytoolx.org%2Floan-emi.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -983,7 +1309,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Compress JPG, PNG and WebP images in your browser, with optional resizing and quality settings, then download the result.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="image-compressor.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Image%20Compressor&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Image%20Compressor%20%28https%3A%2F%2Fmytoolx.org%2Fimage-compressor.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Image%20Compressor&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Image%20Compressor%20%28https%3A%2F%2Fmytoolx.org%2Fimage-compressor.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -997,7 +1323,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Create static QR codes from text or a link, preview them, copy the content and download a high-resolution image.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="qr-code-generator.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20QR%20Code%20Generator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20QR%20Code%20Generator%20%28https%3A%2F%2Fmytoolx.org%2Fqr-code-generator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20QR%20Code%20Generator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20QR%20Code%20Generator%20%28https%3A%2F%2Fmytoolx.org%2Fqr-code-generator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -1011,7 +1337,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Convert common length, distance, weight, mass and temperature units with quick, accurate results.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="unit-converter.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Unit%20Converter&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Unit%20Converter%20%28https%3A%2F%2Fmytoolx.org%2Funit-converter.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Unit%20Converter&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Unit%20Converter%20%28https%3A%2F%2Fmytoolx.org%2Funit-converter.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -1025,7 +1351,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Generate random passwords with configurable length and character sets using the browser&#x27;s Web Crypto API.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="password-generator.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Password%20Generator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Password%20Generator%20%28https%3A%2F%2Fmytoolx.org%2Fpassword-generator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Password%20Generator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Password%20Generator%20%28https%3A%2F%2Fmytoolx.org%2Fpassword-generator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -1039,7 +1365,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Format, validate and minify JSON so you can spot syntax errors and make API data easier to read.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="json-formatter.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20JSON%20Formatter&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20JSON%20Formatter%20%28https%3A%2F%2Fmytoolx.org%2Fjson-formatter.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20JSON%20Formatter&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20JSON%20Formatter%20%28https%3A%2F%2Fmytoolx.org%2Fjson-formatter.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -1053,7 +1379,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Encode text to Base64 or decode Base64 back to text, including Unicode, emoji and URL-safe variants, in your browser.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="base64-tool.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Base64%20Tool&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Base64%20Tool%20%28https%3A%2F%2Fmytoolx.org%2Fbase64-tool.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Base64%20Tool&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Base64%20Tool%20%28https%3A%2F%2Fmytoolx.org%2Fbase64-tool.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -1067,7 +1393,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Convert between HEX, RGB and CSS color values, preview colors and look up standard CSS color names.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="color-converter.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Color%20Converter&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Color%20Converter%20%28https%3A%2F%2Fmytoolx.org%2Fcolor-converter.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Color%20Converter&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Color%20Converter%20%28https%3A%2F%2Fmytoolx.org%2Fcolor-converter.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -1081,7 +1407,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Measure typing speed in words per minute and accuracy with timed practice across several difficulty levels.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="typing-test.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Typing%20Speed%20Test&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Typing%20Speed%20Test%20%28https%3A%2F%2Fmytoolx.org%2Ftyping-test.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Typing%20Speed%20Test&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Typing%20Speed%20Test%20%28https%3A%2F%2Fmytoolx.org%2Ftyping-test.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -1095,7 +1421,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Test your visual reaction time in milliseconds and track your attempts in the browser.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="reaction-time-test.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Reaction%20Time%20Test&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Reaction%20Time%20Test%20%28https%3A%2F%2Fmytoolx.org%2Freaction-time-test.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Reaction%20Time%20Test&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Reaction%20Time%20Test%20%28https%3A%2F%2Fmytoolx.org%2Freaction-time-test.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -1109,7 +1435,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Unscramble mixed-up words against a 60-second clock and try to beat your score.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="word-scramble.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Word%20Scramble&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Word%20Scramble%20%28https%3A%2F%2Fmytoolx.org%2Fword-scramble.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Word%20Scramble&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Word%20Scramble%20%28https%3A%2F%2Fmytoolx.org%2Fword-scramble.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -1123,7 +1449,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Get a playful name-based compatibility score using Pythagorean numerology. For entertainment only, not a relationship assessment.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="love-calculator.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Love%20Calculator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Love%20Calculator%20%28https%3A%2F%2Fmytoolx.org%2Flove-calculator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Love%20Calculator&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Love%20Calculator%20%28https%3A%2F%2Fmytoolx.org%2Flove-calculator.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -1137,7 +1463,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Practice timed addition and percentage questions in 30, 60 or 90-second rounds with multiple difficulty tiers.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="math-sprint.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Math%20Sprint&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Math%20Sprint%20%28https%3A%2F%2Fmytoolx.org%2Fmath-sprint.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20Math%20Sprint&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20Math%20Sprint%20%28https%3A%2F%2Fmytoolx.org%2Fmath-sprint.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -1151,7 +1477,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p class="ps-card-desc">Type falling words before they reach the bottom, build combos and choose from five worlds on desktop or mobile.</p>
     <div class="ps-card-actions">
       <a class="ps-btn ps-btn-primary" href="wordstorm.html">Open free tool →</a>
-      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20WordStorm&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20WordStorm%20%28https%3A%2F%2Fmytoolx.org%2Fwordstorm.html%29.%0A%0AWhat%20I%20need%3A%0A%0A">Enquire about personalization ✉️</a>
+      <a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Personalization%20enquiry%3A%20WordStorm&amp;body=Hello%20MyToolX%2C%0A%0AI%20would%20like%20to%20ask%20about%20optional%20personalization%20for%20the%20app%20WordStorm%20%28https%3A%2F%2Fmytoolx.org%2Fwordstorm.html%29.%0A%0AWhat%20I%20need%3A%0A%0A"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about personalization</span></a>
     </div>
   </div>
 </article>
@@ -1164,12 +1490,12 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
     <p>Looking for something beyond the free online tools? You can ask about a tailored bundle or workflow below. These are enquiry categories, not ready-made downloads or products currently available for instant purchase.</p>
   </div>
   <div class="ps-grid">
-    <article class="ps-card surface"><div class="ps-visual"><img src="/cv-bundle-cover.webp" alt="ATS resume bundle concept" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:14px;"></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Custom enquiry</span></div><h3 class="ps-card-title">ATS Resume Bundle</h3><p class="ps-card-desc">Ask about resume layouts, ATS-conscious formatting and application document support tailored to your needs.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=ATS%20Resume%20Bundle%20enquiry">Enquire about this bundle ✉️</a></div></div></article>
-    <article class="ps-card surface"><div class="ps-visual"><img src="/excel-bundle-cover.webp" alt="Excel productivity bundle concept" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:14px;"></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Custom enquiry</span></div><h3 class="ps-card-title">Excel Productivity Bundle</h3><p class="ps-card-desc">Ask about spreadsheet templates, business tracking, formulas and practical workflow planning.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Excel%20Productivity%20Bundle%20enquiry">Enquire about this bundle ✉️</a></div></div></article>
-    <article class="ps-card surface"><div class="ps-visual" aria-hidden="true"><svg viewBox="0 0 120 80" width="100%" height="100%"><rect x="32" y="7" width="56" height="66" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><path d="M44 24h32M44 34h32M44 44h24" stroke="#64748b" stroke-width="3" stroke-linecap="round"/><path d="M43 59c7-10 10 8 18-1s11 2 17-5" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/></svg></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Custom enquiry</span></div><h3 class="ps-card-title">Business Contract Kit</h3><p class="ps-card-desc">Ask about business document and contract template organization. Any legal documents should be reviewed by a qualified professional.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Business%20Contract%20Kit%20enquiry">Enquire about this bundle ✉️</a></div></div></article>
-    <article class="ps-card surface"><div class="ps-visual" aria-hidden="true"><svg viewBox="0 0 120 80" width="100%" height="100%"><defs><linearGradient id="aiBundleGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><rect x="18" y="10" width="84" height="60" rx="12" fill="url(#aiBundleGradient)"/><path d="M39 29h42M39 39h29M39 49h35" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M88 13l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fbbf24"/></svg></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Custom enquiry</span></div><h3 class="ps-card-title">AI Prompt Bundle</h3><p class="ps-card-desc">Ask about prompt collections and repeatable workflows for writing, research and content tasks.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=AI%20Prompt%20Bundle%20enquiry">Enquire about this bundle ✉️</a></div></div></article>
-    <article class="ps-card surface"><div class="ps-visual" aria-hidden="true"><svg viewBox="0 0 120 80" width="100%" height="100%"><rect x="17" y="9" width="86" height="62" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><path d="M30 23h60M30 33h60M30 43h60M30 53h60" stroke="#e2e8f0" stroke-width="2"/><path d="M40 61V47h9v14M57 61V39h9v22M74 61V29h9v32" fill="#10b981" opacity=".9"/></svg></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Custom enquiry</span></div><h3 class="ps-card-title">Budget Planner Bundle</h3><p class="ps-card-desc">Ask about household budget planning, expense tracking and savings spreadsheet ideas.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Budget%20Planner%20Bundle%20enquiry">Enquire about this bundle ✉️</a></div></div></article>
-    <article class="ps-card surface"><div class="ps-visual" aria-hidden="true"><svg viewBox="0 0 120 80" width="100%" height="100%"><rect x="18" y="18" width="42" height="48" rx="6" fill="#e0e7ff" stroke="#818cf8" stroke-width="2"/><rect x="39" y="10" width="42" height="48" rx="6" fill="#dcfce7" stroke="#34d399" stroke-width="2"/><rect x="60" y="18" width="42" height="48" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><path d="M70 31h22M70 39h22M70 47h15" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Custom enquiry</span></div><h3 class="ps-card-title">Office Productivity Bundle</h3><p class="ps-card-desc">Ask about document, spreadsheet and presentation templates designed around your work process.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Office%20Productivity%20Bundle%20enquiry">Enquire about this bundle ✉️</a></div></div></article>
+    <article class="ps-card surface"><div class="ps-visual"><img src="/cv-bundle-cover.webp" alt="ATS resume bundle concept" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:14px;"></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Custom enquiry</span></div><h3 class="ps-card-title">ATS Resume Bundle</h3><p class="ps-card-desc">Ask about resume layouts, ATS-conscious formatting and application document support tailored to your needs.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=ATS%20Resume%20Bundle%20enquiry"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about this bundle</span></a></div></div></article>
+    <article class="ps-card surface"><div class="ps-visual"><img src="/excel-bundle-cover.webp" alt="Excel productivity bundle concept" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:14px;"></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Custom enquiry</span></div><h3 class="ps-card-title">Excel Productivity Bundle</h3><p class="ps-card-desc">Ask about spreadsheet templates, business tracking, formulas and practical workflow planning.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Excel%20Productivity%20Bundle%20enquiry"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about this bundle</span></a></div></div></article>
+    <article class="ps-card surface"><div class="ps-visual" aria-hidden="true"><svg viewBox="0 0 120 80" width="100%" height="100%"><rect x="32" y="7" width="56" height="66" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><path d="M44 24h32M44 34h32M44 44h24" stroke="#64748b" stroke-width="3" stroke-linecap="round"/><path d="M43 59c7-10 10 8 18-1s11 2 17-5" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/></svg></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Custom enquiry</span></div><h3 class="ps-card-title">Business Contract Kit</h3><p class="ps-card-desc">Ask about business document and contract template organization. Any legal documents should be reviewed by a qualified professional.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Business%20Contract%20Kit%20enquiry"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about this bundle</span></a></div></div></article>
+    <article class="ps-card surface"><div class="ps-visual" aria-hidden="true"><svg viewBox="0 0 120 80" width="100%" height="100%"><defs><linearGradient id="aiBundleGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><rect x="18" y="10" width="84" height="60" rx="12" fill="url(#aiBundleGradient)"/><path d="M39 29h42M39 39h29M39 49h35" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M88 13l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fbbf24"/></svg></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Custom enquiry</span></div><h3 class="ps-card-title">AI Prompt Bundle</h3><p class="ps-card-desc">Ask about prompt collections and repeatable workflows for writing, research and content tasks.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=AI%20Prompt%20Bundle%20enquiry"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about this bundle</span></a></div></div></article>
+    <article class="ps-card surface"><div class="ps-visual" aria-hidden="true"><svg viewBox="0 0 120 80" width="100%" height="100%"><rect x="17" y="9" width="86" height="62" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><path d="M30 23h60M30 33h60M30 43h60M30 53h60" stroke="#e2e8f0" stroke-width="2"/><path d="M40 61V47h9v14M57 61V39h9v22M74 61V29h9v32" fill="#10b981" opacity=".9"/></svg></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Custom enquiry</span></div><h3 class="ps-card-title">Budget Planner Bundle</h3><p class="ps-card-desc">Ask about household budget planning, expense tracking and savings spreadsheet ideas.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Budget%20Planner%20Bundle%20enquiry"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about this bundle</span></a></div></div></article>
+    <article class="ps-card surface"><div class="ps-visual" aria-hidden="true"><svg viewBox="0 0 120 80" width="100%" height="100%"><rect x="18" y="18" width="42" height="48" rx="6" fill="#e0e7ff" stroke="#818cf8" stroke-width="2"/><rect x="39" y="10" width="42" height="48" rx="6" fill="#dcfce7" stroke="#34d399" stroke-width="2"/><rect x="60" y="18" width="42" height="48" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><path d="M70 31h22M70 39h22M70 47h15" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="ps-card-body"><div class="ps-badges"><span class="ps-badge ps-badge-cat">Custom enquiry</span></div><h3 class="ps-card-title">Office Productivity Bundle</h3><p class="ps-card-desc">Ask about document, spreadsheet and presentation templates designed around your work process.</p><div class="ps-card-actions"><a class="ps-btn ps-btn-amber" href="mailto:mytoolx0@gmail.com?subject=Office%20Productivity%20Bundle%20enquiry"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.5 7.25h15v10.5h-15z"/><path d="m4.5 7.75 7.5 5.25 7.5-5.25"/></svg></span><span class="ps-btn-label">Enquire about this bundle</span></a></div></div></article>
   </div>
   <p class="ps-hero-note">All requests are subject to a separate discussion. Scope, feasibility, quotation, licence and delivery terms are confirmed in writing before any work or payment.</p>
 </section>
@@ -1186,13 +1512,13 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
       </div>
       <ul class="ps-points">
       <li class="ps-point">
-        <span class="ps-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="ps-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="4.5" y="10.4" width="15" height="9.8" rx="2.4"/><path d="M8 10.4V7.7a4 4 0 0 1 7.75-1.4"/><path d="M12 14.3v2.2"/></svg></span>
         <div><strong>No paywall on the free tools</strong><span>The free tools remain accessible without a paid plan.</span></div>
       </li><li class="ps-point">
-        <span class="ps-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="ps-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><path d="M3.5 9.8h17"/><path d="m5.6 18.4 12.8-12.8"/></svg></span>
         <div><strong>No fake checkout</strong><span>This page takes no payment and processes no orders.</span></div>
       </li><li class="ps-point">
-        <span class="ps-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="ps-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.6"/></svg></span>
         <div><strong>No obligation to enquire</strong><span>An enquiry is simply a way to ask whether optional help is possible.</span></div>
       </li>
       </ul>
@@ -1286,7 +1612,7 @@ html[data-theme="dark"] .ps-badge-free { color: #6ee7b7; }
       <p class="ps-contact-body">Email mytoolx0@gmail.com or use the localized contact form. Tell us which app you are using and what you need. We will reply to discuss whether the request is practical and what terms would apply.</p>
       <div class="ps-contact-actions">
         <a class="ps-btn ps-btn-primary" href="mailto:mytoolx0@gmail.com">Email mytoolx0@gmail.com</a>
-        <a class="ps-btn ps-btn-accent" href="contact.html">Open contact form</a>
+        <a class="ps-btn ps-btn-accent" href="contact.html"><span class="ps-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="4.5" y="3.75" width="15" height="16.5" rx="2.2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg></span><span class="ps-btn-label">Open contact form</span></a>
       </div>
       <p class="ps-small">Do not include passwords, card numbers or other sensitive information in an enquiry. No payment is taken on this website.</p>
     </div>
