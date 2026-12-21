@@ -27,3 +27,11 @@ Before a security-related change is deployed:
 ## Known limitations
 
 A successful static code scan does not prove the website is secure. GitHub Pages does not provide arbitrary custom response headers through repository files alone. Strong edge rate limiting and response-header policies require a separately configured edge service. The public Apps Script endpoint also requires its own server-side hardening and deployment verification.
+
+## Community backend hardening status
+
+A hardened Apps Script replacement candidate is maintained at `security/Code.gs`. It adds strict server-side field validation, bounded public query parameters, canonical tool URLs, spreadsheet formula-injection protection, serialized sheet writes, and a short duplicate-submission window. It preserves the existing 16-column sheet layout and public response actions.
+
+This candidate is not the live Apps Script deployment. It must be tested in the owner's Apps Script project and deployed as a new version only after the owner confirms the live sheet and API behavior. Keep the previous Apps Script deployment available for rollback.
+
+Apps Script web-app requests do not provide a dependable visitor IP address to this handler. The duplicate-submission window therefore helps stop identical retries but is not a per-visitor rate limiter and cannot stop a determined sender who varies their payload. Strong per-IP throttling or CAPTCHA protection requires a separately configured edge proxy or verification service.
