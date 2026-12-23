@@ -176,13 +176,54 @@ function parseSubmission_(data) {
   };
 }
 
+function submissionSignature_(record) {
+  // JSON encoding avoids ambiguous signatures when a field contains a separator.
+  const fields = [
+    record.formType, record.toolId, record.suggestionCategory,
+    record.suggestionTitle, record.starRating, record.commentText,
+    record.recommendation, record.authorName, record.country, record.language
+  ];
+  return JSON.stringify(fields.map(function(value) {
+    return safeSheetText_(value).trim().toLowerCase();
+  }));
+}
+
+function hasRecentSheetDuplicate_(sheet, parsed, nowMs) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return false;
+
+  // Read only the most recent 500 submissions to keep each request bounded.
+  const firstRow = Math.max(2, lastRow - 499);
+  const rows = sheet.getRange(firstRow, 1, lastRow - firstRow + 1, 16).getValues();
+  const targetSignature = submissionSignature_(parsed);
+  const windowMs = DUPLICATE_WINDOW_SECONDS * 1000;
+
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const row = rows[i];
+    const submittedAt = new Date(row[1]).getTime();
+    if (!Number.isFinite(submittedAt) || nowMs - submittedAt < 0 || nowMs - submittedAt > windowMs) {
+      continue;
+    }
+    const existing = {
+      formType: row[2],
+      toolId: row[3],
+      suggestionCategory: row[6],
+      suggestionTitle: row[7],
+      starRating: row[8],
+      commentText: row[9],
+      recommendation: row[10],
+      language: row[11],
+      authorName: row[14],
+      country: row[15]
+    };
+    if (submissionSignature_(existing) === targetSignature) return true;
+  }
+  return false;
+}
+
 function handleSubmission(data) {
   const parsed = parseSubmission_(data);
-  const signatureSource = [
-    parsed.formType, parsed.toolId, parsed.suggestionCategory,
-    parsed.suggestionTitle, parsed.starRating, parsed.commentText,
-    parsed.authorName, parsed.country, parsed.language
-  ].join("|").toLowerCase();
+  const signatureSource = submissionSignature_(parsed);
   const digest = Utilities.computeDigest(
     Utilities.DigestAlgorithm.SHA_256,
     signatureSource,
@@ -197,15 +238,22 @@ function handleSubmission(data) {
   }
 
   try {
+    const sheet = getSheet_();
+    const now = Date.now();
+
+    // The sheet is the durable duplicate check; cache is only an additional fast check.
+    if (hasRecentSheetDuplicate_(sheet, parsed, now)) {
+      return handleResponse({ status: "error", message: "This submission was already received. Please wait before submitting it again." });
+    }
+
     const cache = CacheService.getScriptCache();
     if (cache.get(duplicateKey)) {
       return handleResponse({ status: "error", message: "This submission was already received. Please wait before submitting it again." });
     }
 
-    const sheet = getSheet_();
     const row = [
       "MTX-COMM-" + Utilities.getUuid().split("-")[0].toUpperCase(),
-      new Date().toISOString(),
+      new Date(now).toISOString(),
       parsed.formType,
       parsed.toolId,
       parsed.pageName,
