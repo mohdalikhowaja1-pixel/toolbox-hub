@@ -10,7 +10,7 @@ function validateMetadataSafety(){
     'nested entities must be decoded only once');
   assert.equal(decodeEntities('&#x3C;script&#x3E;'), '<script>',
     'numeric entities must decode correctly');
-  assert.equal(escapeMetadata('<script>alert(1)</script>\\n- injected'),
+  assert.equal(escapeMetadata('<script>alert(1)</script>\n- injected'),
     '&lt;script&gt;alert(1)&lt;/script&gt; - injected',
     'metadata must neutralize raw HTML and line breaks');
   assert.equal(escapeMarkdownLabel('name] [other]'),
