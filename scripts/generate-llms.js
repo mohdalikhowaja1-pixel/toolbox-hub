@@ -30,14 +30,14 @@ const OPTIONAL_TOOL_PAGES = [];
 // nested input such as &amp;lt; from becoming a literal angle bracket.
 function decodeEntities(value) {
   const named = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' };
-  return value.replace(/&(?:amp|quot|apos|lt|gt);|&#(?:\\d+|x[\\da-f]+);/gi, entity => {
+  return value.replace(/&(?:amp|quot|apos|lt|gt);|&#(?:\d+|x[\da-f]+);/gi, entity => {
     const key = entity.slice(1, -1).toLowerCase();
     if (Object.prototype.hasOwnProperty.call(named, key)) return named[key];
     const numeric = key[0] === '#'
       ? (key[1] === 'x' ? parseInt(key.slice(2), 16) : Number(key.slice(1)))
       : NaN;
     if (!Number.isInteger(numeric) || numeric < 0 || numeric > 0x10ffff ||
-        (numeric >= 0xd800 && numeric <= 0xdfff)) return '\\uFFFD';
+        (numeric >= 0xd800 && numeric <= 0xdfff)) return '\uFFFD';
     return String.fromCodePoint(numeric);
   });
 }
@@ -46,38 +46,38 @@ function decodeEntities(value) {
 // control characters so page metadata cannot inject HTML or extra list items.
 function escapeMetadata(value) {
   return String(value)
-    .replace(/[\\u0000-\\u001f\\u007f]/g, ' ')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/\\s+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 function escapeMarkdownLabel(value) {
   return escapeMetadata(value)
-    .replace(/\\\\/g, '\\\\\\\\')
-    .replace(/\\[/g, '\\\\[')
-    .replace(/\\]/g, '\\\\]');
+    .replace(/\\/g, '\\\\')
+    .replace(/\[/g, '\\[')
+    .replace(/\]/g, '\\]');
 }
 function parseAttributes(tag) {
   const attrs = {};
-  const pattern = /([\\w:-]+)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/g;
+  const pattern = /([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
   let match;
   while ((match=pattern.exec(tag))) attrs[match[1].toLowerCase()]=decodeEntities(match[2]??match[3]??match[4]??'');
   return attrs;
 }
 function extractPage(html, relativePath) {
-  const tm=html.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title\\s*>/i);
-  const title=tm?decodeEntities(tm[1].replace(/<[^>]*>/g,'').trim()).replace(/\\s*\\|\\s*MyToolX\\s*$/i,'').trim():'';
+  const tm=html.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i);
+  const title=tm?decodeEntities(tm[1].replace(/<[^>]*>/g,'').trim()).replace(/\s*\|\s*MyToolX\s*$/i,'').trim():'';
   let description='',canonical='';
-  for (const m of html.matchAll(/<meta\\b[^>]*>/gi)) {
+  for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
     const a=parseAttributes(m[0]);
     if ((a.name||'').toLowerCase()==='description') { description=(a.content||'').trim(); break; }
   }
-  for (const m of html.matchAll(/<link\\b[^>]*>/gi)) {
+  for (const m of html.matchAll(/<link\b[^>]*>/gi)) {
     const a=parseAttributes(m[0]);
-    if ((a.rel||'').toLowerCase().split(/\\s+/).includes('canonical')) { canonical=(a.href||'').trim(); break; }
+    if ((a.rel||'').toLowerCase().split(/\s+/).includes('canonical')) { canonical=(a.href||'').trim(); break; }
   }
-  const normalized=relativePath.replace(/\\\\/g,'/');
+  const normalized=relativePath.replace(/\\/g,'/');
   const expectedCanonical=normalized==='index.html'?SITE_ORIGIN+'/':SITE_ORIGIN+'/'+normalized;
   return {title,description,canonical,expectedCanonical,relativePath:normalized};
 }
@@ -138,14 +138,14 @@ function render(inv) {
     }
     out.push('');
   }
-  return out.join('\\n').trimEnd()+'\\n';
+  return out.join('\n').trimEnd()+'\n';
 }
 function main() {
   const errors=[],inv=buildInventory(errors);
   if (errors.length) {
-    console.error('\\nllms.txt generation failed. No output file was written.');
+    console.error('\nllms.txt generation failed. No output file was written.');
     for (const e of errors) console.error(' - '+e);
-    console.error('\\nChecked '+inv.inspected+'/'+inv.expected+' expected URLs; found '+errors.length+' issue(s).');
+    console.error('\nChecked '+inv.inspected+'/'+inv.expected+' expected URLs; found '+errors.length+' issue(s).');
     process.exitCode=1; return;
   }
   fs.writeFileSync(path.join(ROOT,'llms.txt'),render(inv),'utf8');
