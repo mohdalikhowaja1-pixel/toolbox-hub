@@ -1,6 +1,6 @@
 # MyToolX
 
-> Free online tools for writing, productivity, finance, images, text and everyday tasks. Processing methods and external services are explained on each tool page. Google Search does not use llms.txt; this file is an optional discovery aid for AI assistants, with no guaranteed ranking or citation lift.
+> Free online tools for writing, productivity, finance, images, text and everyday tasks. Processing methods and external services are explained on each tool page. Google Search does not use llms.txt; this file is an optional discovery aid for AI assistants, with no guaranteed ranking or citation lift. Google Search does not use llms.txt; this file is an optional discovery aid for AI assistants, with no guaranteed ranking or citation lift.
 
 ## Website
 
