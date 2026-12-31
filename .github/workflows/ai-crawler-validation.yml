@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
@@ -31,6 +31,13 @@ jobs:
           set -euo pipefail
           node --check scripts/generate-llms.js
           node scripts/generate-llms.js
+          if ! git diff --quiet -- llms.txt; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add llms.txt
+            git commit -m 'Regenerate llms.txt from validated metadata'
+            git push
+          fi
 
       - name: Validate sitemap XML
         run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml'); print('sitemap.xml is well-formed')"
