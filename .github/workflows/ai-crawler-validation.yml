@@ -41,6 +41,46 @@ jobs:
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
 
+      - name: Verify generator fails safely for missing metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          backup="$RUNNER_TEMP/cv-maker.html"
+          cp cv-maker.html "$backup"
+          before=$(sha256sum llms.txt)
+          restore() { cp "$backup" cv-maker.html; }
+          trap restore EXIT
+
+          for test_case in title description canonical; do
+            restore
+            case "$test_case" in
+              title)
+                python3 -c "from pathlib import Path; import re; p=Path('cv-maker.html'); s=p.read_text(); s,n=re.subn(r'<title\\b[^>]*>[\\s\\S]*?</title\\s*>', '', s, count=1, flags=re.I); assert n == 1; p.write_text(s)"
+                expected='[MISSING TITLE] cv-maker.html'
+                ;;
+              description)
+                python3 -c "from pathlib import Path; import re; p=Path('cv-maker.html'); s=p.read_text(); s,n=re.subn(r'<meta\\b(?=[^>]*name=[\\\"\\\']description[\\\"\\\'])[^>]*>', '', s, count=1, flags=re.I); assert n == 1; p.write_text(s)"
+                expected='[MISSING META DESCRIPTION] cv-maker.html'
+                ;;
+              canonical)
+                python3 -c "from pathlib import Path; import re; p=Path('cv-maker.html'); s=p.read_text(); s,n=re.subn(r'<link\\b(?=[^>]*rel=[\\\"\\\']canonical[\\\"\\\'])[^>]*>', '', s, count=1, flags=re.I); assert n == 1; p.write_text(s)"
+                expected='[MISSING CANONICAL URL] cv-maker.html'
+                ;;
+            esac
+
+            if node scripts/generate-llms.js >"$RUNNER_TEMP/llms-negative-test.log" 2>&1; then
+              echo "Generator unexpectedly passed with missing $test_case."
+              exit 1
+            fi
+            grep -Fq "$expected" "$RUNNER_TEMP/llms-negative-test.log"
+          done
+
+          restore
+          trap - EXIT
+          after=$(sha256sum llms.txt)
+          test "$before" = "$after"
+          echo "Missing title, description and canonical tests failed closed; llms.txt was preserved."
+
       - name: Validate sitemap XML
         run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml'); print('sitemap.xml is well-formed')"
 
