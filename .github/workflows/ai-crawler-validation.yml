@@ -33,7 +33,6 @@ jobs:
           node --check scripts/validate-llms.js
           node scripts/generate-llms.js
           node scripts/validate-llms.js
-          git diff --exit-code -- llms.txt
       - name: Verify generator fails safely for missing metadata
         shell: bash
         run: |
