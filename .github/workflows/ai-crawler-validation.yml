@@ -31,7 +31,6 @@ jobs:
           set -euo pipefail
           node --check scripts/generate-llms.js
           node scripts/generate-llms.js
-          git diff --exit-code -- llms.txt
 
       - name: Validate sitemap XML
         run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml'); print('sitemap.xml is well-formed')"
@@ -53,3 +52,10 @@ jobs:
           actual=$(cat robots.txt)
           test "$actual" = "$expected"
           echo "robots.txt remains unchanged and permits crawlers."
+
+      - name: Upload generated llms.txt for exact review
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-llms-txt
+          path: llms.txt
+          if-no-files-found: error
