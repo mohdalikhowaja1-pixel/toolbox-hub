@@ -1,0 +1,110 @@
+name: AI crawler discovery validation
+
+on:
+  push:
+    branches:
+      - feat/geo-worldwide-readiness
+  pull_request:
+    branches:
+      - safe-maintenance-audit
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate and validate llms.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check scripts/generate-llms.js
+          node scripts/generate-llms.js
+          if ! git diff --quiet -- llms.txt; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add llms.txt
+            git commit -m 'Regenerate llms.txt from validated metadata'
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+
+      - name: Verify generator fails safely for missing metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          backup="$RUNNER_TEMP/cv-maker.html"
+          cp cv-maker.html "$backup"
+          before=$(sha256sum llms.txt)
+          restore() { cp "$backup" cv-maker.html; }
+          trap restore EXIT
+
+          for test_case in title description canonical; do
+            restore
+            case "$test_case" in
+              title)
+                python3 -c "from pathlib import Path; import re; p=Path('cv-maker.html'); s=p.read_text(); s,n=re.subn(r'<title\\b[^>]*>[\\s\\S]*?</title\\s*>', '', s, count=1, flags=re.I); assert n == 1; p.write_text(s)"
+                expected='[MISSING TITLE] cv-maker.html'
+                ;;
+              description)
+                python3 -c "from pathlib import Path; import re; p=Path('cv-maker.html'); s=p.read_text(); s,n=re.subn(r'<meta\\b(?=[^>]*name=\"description\")[^>]*>', '', s, count=1, flags=re.I); assert n == 1; p.write_text(s)"
+                expected='[MISSING META DESCRIPTION] cv-maker.html'
+                ;;
+              canonical)
+                python3 -c "from pathlib import Path; import re; p=Path('cv-maker.html'); s=p.read_text(); s,n=re.subn(r'<link\\b(?=[^>]*rel=\"canonical\")[^>]*>', '', s, count=1, flags=re.I); assert n == 1; p.write_text(s)"
+                expected='[MISSING CANONICAL URL] cv-maker.html'
+                ;;
+            esac
+
+            if node scripts/generate-llms.js >"$RUNNER_TEMP/llms-negative-test.log" 2>&1; then
+              echo "Generator unexpectedly passed with missing $test_case."
+              exit 1
+            fi
+            grep -Fq "$expected" "$RUNNER_TEMP/llms-negative-test.log"
+          done
+
+          restore
+          trap - EXIT
+          after=$(sha256sum llms.txt)
+          test "$before" = "$after"
+          echo "Missing title, description and canonical tests failed closed; llms.txt was preserved."
+
+      - name: Validate sitemap XML
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml'); print('sitemap.xml is well-formed')"
+
+      - name: Run multilingual and SEO validators
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/validate-multilingual.js
+          node scripts/audit-seo-metadata.js
+          node scripts/audit-faq-parity.js
+          node scripts/audit-internal-links.js
+
+      - name: Confirm crawler policy was not changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=$(printf 'User-agent: *\nAllow: /\n\nSitemap: https://mytoolx.org/sitemap.xml')
+          actual=$(cat robots.txt)
+          test "$actual" = "$expected"
+          echo "robots.txt remains unchanged and permits crawlers."
+
+      - name: Upload generated llms.txt for exact review
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-llms-txt
+          path: llms.txt
+          if-no-files-found: error
