@@ -42,13 +42,14 @@ function decodeEntities(value) {
   });
 }
 
-// Metadata is published as Markdown plain text. Neutralize raw HTML and
-// control characters so page metadata cannot inject HTML or extra list items.
+// Metadata is published as Markdown plain text. Replace angle brackets with
+// non-HTML glyphs rather than HTML entities, which downstream Markdown
+// renderers may decode back into an HTML-looking sequence.
 function escapeMetadata(value) {
   return String(value)
     .replace(/[\u0000-\u001f\u007f]/g, ' ')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
+    .replace(/</g, '‹')
+    .replace(/>/g, '›')
     .replace(/\s+/g, ' ')
     .trim();
 }
