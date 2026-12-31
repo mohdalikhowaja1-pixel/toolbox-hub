@@ -1,0 +1,89 @@
+# MyToolX
+
+> Free online tools for writing, productivity, finance, images, text and everyday tasks. Tool pages describe their own processing method and any external services used.
+
+> Google Search does not use llms.txt; this file serves AI assistants.
+
+## Website
+
+- [MyToolX homepage](https://mytoolx.org/): Browse the collection of free online tools.
+- [About MyToolX](https://mytoolx.org/about.html)
+- [Contact](https://mytoolx.org/contact.html)
+
+## English tools
+
+- [Free Online Resume Builder | MyToolX](https://mytoolx.org/cv-maker.html): Build a resume in your browser, add experience, preview the layout and save a PDF.
+- [Free Typing Speed Test & WPM Checker | MyToolX](https://mytoolx.org/typing-test.html): Test typing speed and accuracy, measure words per minute and practise different difficulty levels.
+- [Free Online Reaction Time Test | MyToolX](https://mytoolx.org/reaction-time-test.html): Measure reaction speed in milliseconds and track your reflex test results.
+- [Free Online Word Scramble Game | MyToolX](https://mytoolx.org/word-scramble.html): Solve mixed-up words against the clock and test vocabulary.
+- [Compress JPG, PNG & WebP Images Online | MyToolX](https://mytoolx.org/image-compressor.html): Compress and resize common image formats in the browser.
+- [Free Grammar & Spelling Checker Online | MyToolX](https://mytoolx.org/grammar-checker.html): Check grammar, spelling and punctuation with LanguageTool and optional AI corrections.
+- [Free AI Prompt Generator for ChatGPT & More | MyToolX](https://mytoolx.org/prompt-studio.html): Create and refine prompts for ChatGPT, Gemini, Claude and image tools.
+- [Free Bio Template Generator for LinkedIn & Upwork | MyToolX](https://mytoolx.org/ai-bio-generator.html): Create editable professional and social media bio templates.
+- [Free Article Outline Generator for Blogs | MyToolX](https://mytoolx.org/article-outline.html): Organize article ideas with H1, H2 and H3 headings.
+- [Free Word Counter & Character Counter | MyToolX](https://mytoolx.org/text-suite.html): Count words, characters and sentences, estimate reading time and change text case.
+- [Love Compatibility Calculator by Names | MyToolX](https://mytoolx.org/love-calculator.html): Generate a playful match score from two names for entertainment.
+- [Free Mental Math Practice Game Online | MyToolX](https://mytoolx.org/math-sprint.html): Practise timed addition and percentage challenges.
+- [WordStorm: Free Falling Words Typing Game | MyToolX](https://mytoolx.org/wordstorm.html): Type falling words before they reach the bottom and build combos.
+- [Freelance Fee & Rate Calculator | MyToolX](https://mytoolx.org/fee-calculator.html): Estimate US Stripe and PayPal fees in USD, net payouts and freelance hourly rates.
+- [Free SIP Calculator for Monthly Investments | MyToolX](https://mytoolx.org/sip-calculator.html): Estimate monthly investment value, potential gains and invested amount.
+- [Free Loan EMI & Monthly Payment Calculator | MyToolX](https://mytoolx.org/loan-emi.html): Calculate monthly loan payments, total interest and repayment cost.
+- [Free JSON Formatter & Validator Online | MyToolX](https://mytoolx.org/json-formatter.html): Format, validate, beautify and minify JSON.
+- [Base64 Encoder & Decoder Online | MyToolX](https://mytoolx.org/base64-tool.html): Encode or decode Base64 text, including Unicode and URL-safe values.
+- [HEX to RGB Color Converter Online | MyToolX](https://mytoolx.org/color-converter.html): Convert HEX, RGB and CSS color values and preview colors.
+- [Free QR Code Generator for Links & Text | MyToolX](https://mytoolx.org/qr-code-generator.html): Create and download QR code images for links and plain text.
+- [Strong Random Password Generator | MyToolX](https://mytoolx.org/password-generator.html): Generate unique passwords with customizable length and character sets using browser Web Crypto.
+- [Free Online Unit & Measurement Converter | MyToolX](https://mytoolx.org/unit-converter.html): Convert length, distance, weight, mass and temperature units.
+- [Free Text Summarizer & Article Summarizer | MyToolX](https://mytoolx.org/text-summarizer.html): Summarize long text using local extractive analysis, not a generative AI model.
+
+## Herramientas en español
+
+- [Creador gratuito de currículums online | MyToolX](https://mytoolx.org/es/cv-maker.html): Crea tu currículum en el navegador, revisa el diseño y guarda un PDF.
+- [Prueba gratuita de velocidad de escritura y WPM | MyToolX](https://mytoolx.org/es/typing-test.html): Mide tu velocidad y precisión de escritura en palabras por minuto.
+- [Prueba gratuita de tiempo de reacción online | MyToolX](https://mytoolx.org/es/reaction-time-test.html): Mide tu velocidad de reacción en milisegundos.
+- [Juego gratuito de palabras desordenadas online | MyToolX](https://mytoolx.org/es/word-scramble.html): Ordena palabras mezcladas contra el reloj y pon a prueba tu vocabulario.
+- [Comprimir imágenes JPG, PNG y WebP online | MyToolX](https://mytoolx.org/es/image-compressor.html): Comprime y redimensiona imágenes en tu navegador.
+- [Corrector gramatical y ortográfico gratis | MyToolX](https://mytoolx.org/es/grammar-checker.html): Revisa gramática, ortografía y puntuación con LanguageTool y correcciones opcionales mediante IA.
+- [Generador de prompts para ChatGPT y otras IA | MyToolX](https://mytoolx.org/es/prompt-studio.html): Crea y mejora prompts para asistentes y herramientas de imagen.
+- [Generador de biografías para LinkedIn y Upwork | MyToolX](https://mytoolx.org/es/ai-bio-generator.html): Crea biografías editables para perfiles profesionales y redes sociales.
+- [Generador de esquemas de artículos SEO gratis | MyToolX](https://mytoolx.org/es/article-outline.html): Crea esquemas con encabezados H1, H2 y H3 mediante plantillas.
+- [Contador de palabras y caracteres gratis | MyToolX](https://mytoolx.org/es/text-suite.html): Cuenta palabras, caracteres y frases y estima el tiempo de lectura.
+- [Calculadora de compatibilidad amorosa por nombres | MyToolX](https://mytoolx.org/es/love-calculator.html): Calcula una puntuación lúdica de compatibilidad a partir de dos nombres.
+- [Juego de cálculo mental online | MyToolX](https://mytoolx.org/es/math-sprint.html): Practica cálculo mental con desafíos cronometrados.
+- [WordStorm: juego de mecanografía online | MyToolX](https://mytoolx.org/es/wordstorm.html): Escribe palabras que caen antes de que lleguen al suelo.
+- [Calculadora de comisiones Stripe y PayPal | MyToolX](https://mytoolx.org/es/fee-calculator.html): Calcula comisiones en USD, pagos netos e importes de factura.
+- [Calculadora SIP para inversiones mensuales | MyToolX](https://mytoolx.org/es/sip-calculator.html): Estima el rendimiento de inversiones mensuales y las ganancias potenciales.
+- [Calculadora de cuotas de préstamos | MyToolX](https://mytoolx.org/es/loan-emi.html): Calcula cuotas mensuales, intereses y coste total de préstamos.
+- [Formateador y validador JSON online gratis | MyToolX](https://mytoolx.org/es/json-formatter.html): Formatea, valida y minifica datos JSON.
+- [Codificador y decodificador Base64 online gratis | MyToolX](https://mytoolx.org/es/base64-tool.html): Codifica o decodifica Base64 con compatibilidad Unicode y URL.
+- [Conversor de colores HEX a RGB online | MyToolX](https://mytoolx.org/es/color-converter.html): Convierte valores HEX, RGB y CSS y previsualiza colores.
+- [Generador de códigos QR gratis | MyToolX](https://mytoolx.org/es/qr-code-generator.html): Crea códigos QR para enlaces y texto y descarga imágenes.
+- [Generador de contraseñas aleatorias seguras | MyToolX](https://mytoolx.org/es/password-generator.html): Genera contraseñas aleatorias con longitud y caracteres personalizables.
+- [Conversor de unidades online gratuito | MyToolX](https://mytoolx.org/es/unit-converter.html): Convierte unidades de longitud, distancia, peso, masa y temperatura.
+- [Resumidor de texto y artículos gratis online | MyToolX](https://mytoolx.org/es/text-summarizer.html): Resume textos con análisis extractivo local en el navegador.
+
+## Outils en français
+
+- [Créateur de CV gratuit en ligne | MyToolX](https://mytoolx.org/fr/cv-maker.html): Créez votre CV dans le navigateur, vérifiez la mise en page et enregistrez un PDF.
+- [Test gratuit de vitesse de frappe et WPM | MyToolX](https://mytoolx.org/fr/typing-test.html): Mesurez votre vitesse et votre précision de frappe en mots par minute.
+- [Test gratuit de temps de réaction en ligne | MyToolX](https://mytoolx.org/fr/reaction-time-test.html): Mesurez votre vitesse de réaction en millisecondes.
+- [Jeu gratuit de mots mélangés en ligne | MyToolX](https://mytoolx.org/fr/word-scramble.html): Remettez des mots dans l’ordre contre la montre.
+- [Compresser des images JPG, PNG et WebP en ligne | MyToolX](https://mytoolx.org/fr/image-compressor.html): Compressez et redimensionnez des images dans le navigateur.
+- [Correcteur grammatical et orthographique gratuit | MyToolX](https://mytoolx.org/fr/grammar-checker.html): Vérifiez grammaire, orthographe et ponctuation avec LanguageTool et des corrections facultatives par IA.
+- [Générateur de prompts pour ChatGPT et autres IA | MyToolX](https://mytoolx.org/fr/prompt-studio.html): Créez et améliorez des prompts pour assistants et outils d’image.
+- [Générateur de bio pour LinkedIn et Upwork | MyToolX](https://mytoolx.org/fr/ai-bio-generator.html): Créez des bios modifiables pour profils professionnels et réseaux sociaux.
+- [Générateur de plans d’articles SEO gratuit | MyToolX](https://mytoolx.org/fr/article-outline.html): Créez des plans avec titres H1, H2 et H3 grâce à des modèles.
+- [Compteur de mots et de caractères gratuit | MyToolX](https://mytoolx.org/fr/text-suite.html): Comptez les mots, caractères et phrases et estimez le temps de lecture.
+- [Calculateur de compatibilité amoureuse par prénoms | MyToolX](https://mytoolx.org/fr/love-calculator.html): Calculez un score ludique à partir de deux prénoms.
+- [Jeu de calcul mental en ligne | MyToolX](https://mytoolx.org/fr/math-sprint.html): Entraînez-vous au calcul mental avec des défis chronométrés.
+- [WordStorm : jeu de frappe en ligne | MyToolX](https://mytoolx.org/fr/wordstorm.html): Tapez les mots qui tombent avant qu’ils touchent le sol.
+- [Calculateur de frais Stripe et PayPal | MyToolX](https://mytoolx.org/fr/fee-calculator.html): Estimez les frais en USD, le versement net et le montant à facturer.
+- [Calculateur SIP pour investir chaque mois | MyToolX](https://mytoolx.org/fr/sip-calculator.html): Estimez le rendement de placements mensuels et les gains potentiels.
+- [Calculateur gratuit de mensualités de prêt | MyToolX](https://mytoolx.org/fr/loan-emi.html): Calculez les mensualités, les intérêts et le coût total des prêts.
+- [Formateur et validateur JSON en ligne gratuit | MyToolX](https://mytoolx.org/fr/json-formatter.html): Formatez, validez et minifiez les données JSON.
+- [Encodeur et décodeur Base64 en ligne gratuit | MyToolX](https://mytoolx.org/fr/base64-tool.html): Encodez ou décodez du Base64 avec Unicode et les valeurs adaptées aux URL.
+- [Convertisseur de couleurs HEX vers RGB en ligne | MyToolX](https://mytoolx.org/fr/color-converter.html): Convertissez HEX, RGB et CSS et prévisualisez les couleurs.
+- [Générateur de QR codes gratuit | MyToolX](https://mytoolx.org/fr/qr-code-generator.html): Créez des QR codes pour liens et texte et téléchargez les images.
+- [Générateur de mots de passe aléatoires sécurisés | MyToolX](https://mytoolx.org/fr/password-generator.html): Générez des mots de passe robustes avec longueur et caractères personnalisables.
+- [Convertisseur d’unités en ligne gratuit | MyToolX](https://mytoolx.org/fr/unit-converter.html): Convertissez les unités de longueur, distance, poids, masse et température.
+- [Résumé de texte et d’articles gratuit en ligne | MyToolX](https://mytoolx.org/fr/text-summarizer.html): Résumez des textes avec une analyse extractive locale dans le navigateur.
