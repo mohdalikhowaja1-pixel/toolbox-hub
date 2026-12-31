@@ -59,11 +59,11 @@ jobs:
                 expected='[MISSING TITLE] cv-maker.html'
                 ;;
               description)
-                python3 -c "from pathlib import Path; import re; p=Path('cv-maker.html'); s=p.read_text(); s,n=re.subn(r'<meta\\b(?=[^>]*name=[\\\"\\\']description[\\\"\\\'])[^>]*>', '', s, count=1, flags=re.I); assert n == 1; p.write_text(s)"
+                python3 -c "from pathlib import Path; import re; p=Path('cv-maker.html'); s=p.read_text(); s,n=re.subn(r'<meta\\b(?=[^>]*name=\"description\")[^>]*>', '', s, count=1, flags=re.I); assert n == 1; p.write_text(s)"
                 expected='[MISSING META DESCRIPTION] cv-maker.html'
                 ;;
               canonical)
-                python3 -c "from pathlib import Path; import re; p=Path('cv-maker.html'); s=p.read_text(); s,n=re.subn(r'<link\\b(?=[^>]*rel=[\\\"\\\']canonical[\\\"\\\'])[^>]*>', '', s, count=1, flags=re.I); assert n == 1; p.write_text(s)"
+                python3 -c "from pathlib import Path; import re; p=Path('cv-maker.html'); s=p.read_text(); s,n=re.subn(r'<link\\b(?=[^>]*rel=\"canonical\")[^>]*>', '', s, count=1, flags=re.I); assert n == 1; p.write_text(s)"
                 expected='[MISSING CANONICAL URL] cv-maker.html'
                 ;;
             esac
