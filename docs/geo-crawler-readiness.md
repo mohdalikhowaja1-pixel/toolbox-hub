@@ -55,3 +55,5 @@ The dependency-free generator checks all 69 expected tool pages. It reports miss
 The GitHub Actions workflow `.github/workflows/ai-crawler-validation.yml` runs on pushes to the feature branch and pull requests targeting the maintenance branch. It checks generator syntax, validates all 69 page metadata records, regenerates `llms.txt` from the actual HTML metadata, runs the existing multilingual and SEO validators, checks sitemap XML, and confirms the robots.txt policy is unchanged. If generated `llms.txt` differs, the workflow commits the exact generated file back to the feature branch. This keeps the published discovery file synchronized with the page metadata.
 
 The CI commit step rebases against the latest feature-branch head before pushing the generated file, so simultaneous documentation or workflow commits do not cause a non-fast-forward failure.
+
+The CI also performs negative tests by temporarily removing a title, meta description and canonical tag from a disposable runner copy. Each case must fail with the matching diagnostic, and the existing llms.txt must remain unchanged.
