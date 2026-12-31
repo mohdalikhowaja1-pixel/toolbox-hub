@@ -1,12 +1,21 @@
 # MyToolX crawler and AI discovery readiness
 
+## Priority order
+
+AI discovery work is prioritized in this order:
+
+1. Confirm that important crawlers can actually reach the website. The public robots.txt policy is only one part of this check; hosting, CDN and WAF rules must also permit requests.
+2. Make each tool page useful immediately. Put a concise, accurate answer near the top that explains what the tool does, its main limitation and any external service involved.
+3. Preserve and maintain existing structured data. Keep WebApplication descriptions aligned with visible functionality and keep FAQPage answers aligned with visible FAQs. Do not add FAQ markup solely to pursue FAQ rich results or assume Google will display them.
+4. Keep llms.txt as low-priority supporting metadata. It is optional discovery context for AI assistants, not a ranking mechanism and not a guarantee of crawling, indexing, citations or traffic.
+
 ## Scope
 
-This work adds a root-level `llms.txt` file generated from the existing 23 tool pages in English, Spanish and French. It does not add or rename HTML URLs, alter the sitemap, change robots.txt, or modify tool execution logic.
+The root llms.txt is generated from 69 tool pages in English, Spanish and French, plus the homepage, About page and Contact page. The expected inventory is 72 URLs. No HTML URLs are added or renamed by this implementation.
 
 ## Crawler access
 
-The existing `robots.txt` is intentionally unchanged:
+The existing robots.txt is intentionally unchanged:
 
 ```
 User-agent: *
@@ -15,45 +24,46 @@ Allow: /
 Sitemap: https://mytoolx.org/sitemap.xml
 ```
 
-This broad rule permits both OAI-SearchBot and GPTBot. They are separate crawlers: OAI-SearchBot is used for ChatGPT search discovery, while GPTBot is associated with OpenAI crawling that may be used for model improvement. The current policy permits both. Any future decision to restrict GPTBot should be made separately and explicitly.
+The wildcard allow rule permits OAI-SearchBot and Bingbot at the robots.txt layer. OAI-SearchBot is used for ChatGPT search discovery. GPTBot is a separate crawler associated with OpenAI model improvement and is not a substitute for OAI-SearchBot. Bingbot is Microsoft's search crawler.
 
-A robots.txt allow rule is not proof that a crawler can reach the site. Hosting, CDN and WAF access logs are the operational source of truth for actual requests, status codes, rate limits and blocks. Review those logs where the hosting provider exposes them. Do not infer crawler access from robots.txt alone.
+A robots.txt allow rule is not proof that a crawler can reach the site. Hosting, CDN and WAF access logs are the operational source of truth for actual requests, status codes, rate limits and blocks. Review those logs where the hosting provider exposes them. No claim of successful OAI-SearchBot or Bingbot access should be made without those logs or equivalent request evidence. Do not weaken security controls simply to permit a crawler; allow only verified crawler traffic and retain normal abuse protection.
+
+## Answer-first page content and structured data
+
+For each tool page, review the first visible explanatory content below the heading and tool interface. It should quickly answer what the tool does, what input it accepts, what result it provides, and any material limitation. Keep this copy consistent with the actual UI and behavior. Do not insert generic AI-oriented text or claim capabilities that the tool does not provide.
+
+Keep existing WebApplication and FAQPage JSON-LD where it accurately describes visible content. Check names, descriptions, free-use claims, processing behavior, currency or regional limitations and FAQ answer parity. Correct only demonstrable mismatches. FAQPage markup is not a promise of a Google FAQ rich result.
 
 ## llms.txt expectations
 
-Google Search does not use llms.txt; this file serves AI assistants. It is a discovery aid and does not guarantee crawling, indexing, ranking, citations or traffic.
+Google Search does not use llms.txt. This file is an optional discovery aid for AI assistants. It has no guaranteed ranking, citation or traffic lift. The file uses one top summary blockquote, concise link labels without repeated brand suffixes, and unchanged destination URLs. The generator supports an optional section for lower-priority tools if the catalogue grows.
 
-## Generator validation
+## Generator and validator
 
 Run:
 
 ```sh
 node scripts/generate-llms.js
+node scripts/validate-llms.js
 ```
 
-The dependency-free generator checks all 69 expected tool pages. It reports missing files, titles, meta descriptions, missing canonical URLs, canonical mismatches and duplicate canonical URLs. Any issue causes a non-zero exit status, and the script does not overwrite llms.txt when validation fails.
+The generator checks all 72 expected repository URLs: the homepage, About and Contact pages, plus 23 tool pages in each of three locales. It fails loudly for missing files, titles, meta descriptions, missing or mismatched canonicals, and duplicate canonicals. It does not overwrite llms.txt when inventory validation fails.
+
+The validator confirms the exact 72-link inventory, generated-file parity, a single summary blockquote, clean link titles, US/USD fee disclosures on EN/ES/FR fee pages, and qualified local-processing statements plus external-service exceptions on EN/ES/FR privacy pages.
 
 ## Protected items
 
 - Existing robots.txt rules
 - Existing sitemap.xml and all indexed HTML URLs
 - Canonical and hreflang tags
-- Header, footer, styling and theme
+- Header, footer, CSS, styling and theme
 - Tool functionality, forms, API payloads and integrations
 - Existing structured data, except for separately approved future corrections
 
-## Verification still required before production
+## Verification
 
-- Run the generator from a clean checkout and confirm exactly 69 pages validate.
-- Confirm llms.txt contains 23 entries for each language.
-- Run existing site SEO and multilingual validators.
-- Verify the preview deployment and inspect hosting/WAF logs if available.
-- Do not merge or deploy without owner approval.
+The GitHub Actions workflow runs on pushes to the feature branch and pull requests targeting the maintenance branch. It checks both scripts, generates and validates llms.txt, runs negative tests for missing title, description and canonical metadata, validates sitemap XML, runs the existing multilingual and SEO validators, checks FAQ parity and internal links, and confirms robots.txt remains unchanged. The workflow has read-only repository permission and does not push generated changes, merge a pull request or deploy the website.
 
-## Automated verification
+Before any production decision, inspect hosting/WAF logs for OAI-SearchBot and Bingbot where available. If such logs are unavailable, report that limitation rather than treating the robots.txt wildcard rule as proof of access.
 
-The GitHub Actions workflow `.github/workflows/ai-crawler-validation.yml` runs on pushes to the feature branch and pull requests targeting the maintenance branch. It checks generator syntax, validates all 69 page metadata records, regenerates `llms.txt` from the actual HTML metadata, runs the existing multilingual and SEO validators, checks sitemap XML, and confirms the robots.txt policy is unchanged. If generated `llms.txt` differs, the workflow commits the exact generated file back to the feature branch. This keeps the published discovery file synchronized with the page metadata.
-
-The CI commit step rebases against the latest feature-branch head before pushing the generated file, so simultaneous documentation or workflow commits do not cause a non-fast-forward failure.
-
-The CI also performs negative tests by temporarily removing a title, meta description and canonical tag from a disposable runner copy. Each case must fail with the matching diagnostic, and the existing llms.txt must remain unchanged.
+Do not merge or deploy without explicit owner approval.
