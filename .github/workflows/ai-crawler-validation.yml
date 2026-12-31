@@ -31,13 +31,11 @@ jobs:
           set -euo pipefail
           node --check scripts/generate-llms.js
           node scripts/generate-llms.js
-          if ! git diff --quiet -- llms.txt; then
+          if ! git diff --quiet -- llms.txt && [[ "$GITHUB_EVENT_NAME" != "pull_request" ]]; then
             git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git config user.email '41898282+users.noreply.github.com'
             git add llms.txt
             git commit -m 'Regenerate llms.txt from validated metadata'
-            git fetch origin "$GITHUB_REF_NAME"
-            git rebase "origin/$GITHUB_REF_NAME"
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
 
