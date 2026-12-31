@@ -2,7 +2,21 @@
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');
-const {ROOT,SITE_ORIGIN,LOCALES,SITE_PAGES,TOOL_PAGES,OPTIONAL_TOOL_PAGES,buildInventory,render}=require('./generate-llms');
+const assert=require('node:assert/strict');
+const {ROOT,SITE_ORIGIN,LOCALES,SITE_PAGES,TOOL_PAGES,OPTIONAL_TOOL_PAGES,decodeEntities,escapeMetadata,escapeMarkdownLabel,buildInventory,render}=require('./generate-llms');
+
+function validateMetadataSafety(){
+  assert.equal(decodeEntities('&amp;lt;script&amp;gt;'), '&lt;script&gt;',
+    'nested entities must be decoded only once');
+  assert.equal(decodeEntities('&#x3C;script&#x3E;'), '<script>',
+    'numeric entities must decode correctly');
+  assert.equal(escapeMetadata('<script>alert(1)</script>\\n- injected'),
+    '&lt;script&gt;alert(1)&lt;/script&gt; - injected',
+    'metadata must neutralize raw HTML and line breaks');
+  assert.equal(escapeMarkdownLabel('name] [other]'),
+    'name\\] \\[other\\]',
+    'Markdown link labels must escape square brackets');
+}
 
 function fail(errors,message){errors.push(message);}
 function validateClaims(inventory,errors){
@@ -43,6 +57,7 @@ function main(){
   if(linkCount!==72) fail(errors,'[URL COUNT] Expected exactly 72 listed URLs, found '+linkCount+'.');
   if((actual.match(/^>/gm)||[]).length!==1) fail(errors,'[SUMMARY BLOCKQUOTE] Expected exactly one top summary blockquote.');
   if(/^\- \[[^\]]+\s+\|\s+MyToolX\]/m.test(actual)) fail(errors,'[LINK TITLE] Redundant "| MyToolX" suffix remains in a link title.');
+  validateMetadataSafety();
   validateClaims(inventory,errors);
   if(errors.length){
     console.error('llms.txt validation FAILED');
@@ -54,6 +69,7 @@ function main(){
   console.log('PASS: llms.txt contains exactly 72 unique links, one summary blockquote and no redundant brand suffixes.');
   console.log('PASS: EN, ES and FR fee pages visibly disclose US domestic pricing and USD.');
   console.log('PASS: EN, ES and FR privacy pages qualify local processing and disclose external-service exceptions.');
+  console.log('PASS: metadata entity decoding is single-pass and hostile HTML/Markdown metadata is neutralized.');
   console.log('PASS: optional lower-priority tool section is supported by scripts/generate-llms.js.');
 }
 if(require.main===module) main();
