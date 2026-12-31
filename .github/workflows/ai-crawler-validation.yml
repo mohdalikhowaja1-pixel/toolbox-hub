@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   validate:
@@ -30,17 +30,10 @@ jobs:
         run: |
           set -euo pipefail
           node --check scripts/generate-llms.js
+          node --check scripts/validate-llms.js
           node scripts/generate-llms.js
-          if ! git diff --quiet -- llms.txt; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add llms.txt
-            git commit -m 'Regenerate llms.txt from validated metadata'
-            git fetch origin "$GITHUB_REF_NAME"
-            git rebase "origin/$GITHUB_REF_NAME"
-            git push origin "HEAD:$GITHUB_REF_NAME"
-          fi
-
+          node scripts/validate-llms.js
+          git diff --exit-code -- llms.txt
       - name: Verify generator fails safely for missing metadata
         shell: bash
         run: |
