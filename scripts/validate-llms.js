@@ -3,7 +3,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
-const {ROOT,SITE_ORIGIN,LOCALES,SITE_PAGES,TOOL_PAGES,OPTIONAL_TOOL_PAGES,decodeEntities,escapeMetadata,escapeMarkdownLabel,buildInventory,render}=require('./generate-llms');
+const {ROOT,SITE_ORIGIN,LOCALES,SITE_PAGES,TOOL_PAGES,OPTIONAL_TOOL_PAGES,GUIDE_PAGES,decodeEntities,escapeMetadata,escapeMarkdownLabel,buildInventory,render}=require('./generate-llms');
 
 function validateMetadataSafety(){
   assert.equal(decodeEntities('&amp;lt;script&amp;gt;'), '&lt;script&gt;',
@@ -54,7 +54,7 @@ function main(){
   const expected=render(inventory);
   if(actual!==expected) fail(errors,'[OUTPUT MISMATCH] llms.txt does not exactly match validated repository metadata. Run node scripts/generate-llms.js.');
   const linkCount=(actual.match(/^\- \[[^\]]+\]\(https:\/\/mytoolx\.org\//gm)||[]).length;
-  if(linkCount!==72) fail(errors,'[URL COUNT] Expected exactly 72 listed URLs, found '+linkCount+'.');
+  if(linkCount!==78) fail(errors,'[URL COUNT] Expected exactly 78 listed URLs, found '+linkCount+'.');
   if((actual.match(/^>/gm)||[]).length!==1) fail(errors,'[SUMMARY BLOCKQUOTE] Expected exactly one top summary blockquote.');
   if(/^\- \[[^\]]+\s+\|\s+MyToolX\]/m.test(actual)) fail(errors,'[LINK TITLE] Redundant "| MyToolX" suffix remains in a link title.');
   validateMetadataSafety();
@@ -65,8 +65,8 @@ function main(){
     console.error('Checked '+inventory.inspected+'/'+inventory.expected+' repository URLs; '+errors.length+' issue(s).');
     process.exitCode=1;return;
   }
-  console.log('PASS: '+inventory.inspected+'/72 repository URLs exist and have title, meta description and matching canonical URL.');
-  console.log('PASS: llms.txt contains exactly 72 unique links, one summary blockquote and no redundant brand suffixes.');
+  console.log('PASS: '+inventory.inspected+'/'+inventory.expected+' repository URLs exist and have title, meta description and matching canonical URL.');
+  console.log('PASS: llms.txt contains exactly 78 unique links, one summary blockquote and no redundant brand suffixes.');
   console.log('PASS: EN, ES and FR fee pages visibly disclose US domestic pricing and USD.');
   console.log('PASS: EN, ES and FR privacy pages qualify local processing and disclose external-service exceptions.');
   console.log('PASS: metadata entity decoding is single-pass and hostile HTML/Markdown metadata is neutralized.');
