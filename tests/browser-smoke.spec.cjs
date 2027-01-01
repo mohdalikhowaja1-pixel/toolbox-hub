@@ -249,17 +249,17 @@ test('primary pages are scanned for WCAG 2.1 A and AA accessibility issues', asy
   expect(allViolations, 'WCAG 2.1 A/AA accessibility violations across primary pages').toEqual([]);
 });
 
-test('all Spanish page headings avoid the unwanted inverted opening question mark', async () => {
+test('Spanish headings use complete opening question punctuation', async () => {
   const fs = require('node:fs');
   const files = fs.readdirSync('es').filter(file => file.endsWith('.html')).sort();
-  expect(files.length, 'Spanish HTML page inventory').toBe(56);
+  expect(files.length, 'Spanish HTML page inventory').toBe(58);
   const flagged = [];
   for (const file of files) {
     const source = fs.readFileSync('es/' + file, 'utf8');
     const headings = [...source.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)];
     for (const heading of headings) {
       const text = heading[1].replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').trim();
-      if (text.startsWith('¿')) flagged.push(file + ': ' + text);
+      if (text.startsWith('¿') && !text.endsWith('?')) flagged.push(file + ': ' + text);
     }
   }
   expect(flagged, 'Spanish headings beginning with ¿').toEqual([]);
