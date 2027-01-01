@@ -310,7 +310,7 @@ for (const row of pageRows) {
 }
 const blogPages = fs.readdirSync(ROOT).filter(x => /^blog-[^/]+\.html$/.test(x)).sort();
 stats.blogArticles = blogPages.length;
-if (blogPages.length !== 25) fail('Expected 25 blog article pages');
+if (blogPages.length !== 26) fail('Expected 26 blog article pages');
 for (const relative of blogPages) {
   for (const lang of ['en', 'es', 'fr']) {
     const file = lang === 'en' ? relative : lang + '/' + relative, source = read(file);
