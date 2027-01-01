@@ -33,7 +33,7 @@
 - [Strong Random Password Generator](https://mytoolx.org/password-generator.html): Generate long, unique random passwords with customizable length and character sets using your browser’s Web Crypto API. Free online password generator.
 - [Free Online Unit & Measurement Converter](https://mytoolx.org/unit-converter.html): Convert common units of length, distance, weight, mass and temperature with this free online measurement converter. Get quick, accurate conversions.
 - [Free Text Summarizer & Article Summarizer](https://mytoolx.org/text-summarizer.html): Summarize long text and articles into shorter notes with this free online text summarizer. It uses local extractive text analysis, not a generative AI model.
-- [Free Invoice Generator – Create & Download PDF Invoices Online](https://mytoolx.org/invoice-generator.html): Create professional invoices in your browser. Add items, tax, logo, and download as PDF. Free, no sign-up, no data sent to servers. Perfect for freelancers and small businesses.
+- [Free Invoice Generator | Create PDF Invoices Online](https://mytoolx.org/invoice-generator.html): Create professional invoices in your browser. Add items, tax and a logo, then download a PDF. Free, no sign-up and no server upload.
 
 ## Herramientas en español
 
@@ -60,7 +60,7 @@
 - [Generador de contraseñas aleatorias seguras](https://mytoolx.org/es/password-generator.html): Genera contraseñas aleatorias seguras con longitud y caracteres personalizables. Crea claves robustas al instante y gratis.
 - [Conversor de unidades online gratuito](https://mytoolx.org/es/unit-converter.html): Convierte unidades de longitud, distancia, peso, masa y temperatura con este conversor gratuito y preciso.
 - [Resumidor de texto y artículos gratis online](https://mytoolx.org/es/text-summarizer.html): Resume textos y artículos largos en notas breves con análisis extractivo local. Funciona en tu navegador sin IA generativa.
-- [Generador de facturas gratis: crea y descarga facturas en PDF](https://mytoolx.org/es/invoice-generator.html): Crea facturas profesionales desde tu navegador. Añade conceptos, impuestos y tu logotipo, y descarga la factura en PDF. Gratis, sin registro y sin enviar tus datos a servidores. Ideal para profesionales independientes y pequeños negocios.
+- [Generador de facturas gratis en PDF](https://mytoolx.org/es/invoice-generator.html): Crea facturas profesionales desde tu navegador. Añade conceptos, impuestos y tu logotipo y descarga el PDF. Gratis, sin registro ni envío de datos.
 
 ## Outils en français
 
@@ -87,18 +87,18 @@
 - [Générateur de mots de passe aléatoires sécurisés](https://mytoolx.org/fr/password-generator.html): Générez des mots de passe aléatoires robustes avec longueur et caractères personnalisables. Gratuit et instantané.
 - [Convertisseur d’unités en ligne gratuit](https://mytoolx.org/fr/unit-converter.html): Convertissez les unités de longueur, distance, poids, masse et température avec ce convertisseur gratuit et précis.
 - [Résumé de texte et d’articles gratuit en ligne](https://mytoolx.org/fr/text-summarizer.html): Résumez de longs textes et articles avec une analyse extractive locale. Fonctionne dans le navigateur sans IA générative.
-- [Créateur de factures gratuit : créez et téléchargez vos factures PDF](https://mytoolx.org/fr/invoice-generator.html): Créez des factures professionnelles directement dans votre navigateur. Ajoutez des articles, des taxes et votre logo, puis téléchargez votre facture au format PDF. Gratuit, sans inscription et sans envoi de données à un serveur. Idéal pour les indépendants et les petites entreprises.
+- [Créateur de factures PDF gratuit](https://mytoolx.org/fr/invoice-generator.html): Créez des factures professionnelles dans votre navigateur. Ajoutez des articles, des taxes et votre logo, puis téléchargez le PDF. Gratuit, sans inscription ni transfert de données.
 
 ## Guides
 
 ### English tools
 
-- [How to Create Modern Invoices Free as a Freelancer](https://mytoolx.org/blog-invoice-generator.html): Learn how to create professional invoices as a freelancer without paid software. What to include, how to get paid faster, and how to use a free browser based invoice generator.
+- [Create Modern Invoices for Freelancers](https://mytoolx.org/blog-invoice-generator.html): Learn what to include on a freelance invoice, how to clarify payment terms and how to create a professional PDF with a free browser based generator.
 
 ### Herramientas en español
 
-- [Cómo crear facturas modernas gratis si trabajas por cuenta propia](https://mytoolx.org/es/blog-invoice-generator.html): Aprende a crear facturas profesionales sin pagar por un programa de facturación. Descubre qué datos incluir, cómo facilitar el cobro y cómo utilizar un generador de facturas gratuito desde tu navegador.
+- [Cómo crear facturas profesionales](https://mytoolx.org/es/blog-invoice-generator.html): Aprende qué debe incluir una factura, cómo aclarar las condiciones de pago y cómo crear un PDF profesional con un generador gratuito en tu navegador.
 
 ### Outils en français
 
-- [Créer gratuitement des factures modernes en tant qu’indépendant](https://mytoolx.org/fr/blog-invoice-generator.html): Découvrez comment créer des factures professionnelles sans logiciel payant. Les informations à inclure, les moyens de faciliter le paiement et l’utilisation d’un créateur de factures gratuit dans votre navigateur.
+- [Créer des factures modernes pour indépendants](https://mytoolx.org/fr/blog-invoice-generator.html): Découvrez les éléments d’une facture, comment préciser les modalités de paiement et créer un PDF professionnel avec un outil gratuit dans votre navigateur.
