@@ -101,4 +101,4 @@
 
 ### Outils en français
 
-- [Créer des factures modernes pour indépendants](https://mytoolx.org/fr/blog-invoice-generator.html): Découvrez les éléments d’une facture, les modalités de paiement et comment créer un PDF professionnel avec un générateur de factures gratuit dans votre navigateur.
+- [Créer des factures modernes pour indépendants](https://mytoolx.org/fr/blog-invoice-generator.html): Découvrez les éléments d’une facture, les conditions de paiement et la création d’un PDF avec un générateur de factures gratuit dans votre navigateur.
