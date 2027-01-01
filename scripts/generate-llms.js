@@ -20,11 +20,12 @@ const TOOL_PAGES = [
   'article-outline.html','text-suite.html','love-calculator.html','math-sprint.html',
   'wordstorm.html','fee-calculator.html','sip-calculator.html','loan-emi.html',
   'json-formatter.html','base64-tool.html','color-converter.html','qr-code-generator.html',
-  'password-generator.html','unit-converter.html','text-summarizer.html'
+  'password-generator.html','unit-converter.html','text-summarizer.html','invoice-generator.html'
 ];
 // Reserve for lower-priority tools as the catalogue grows. These are validated
 // exactly like primary tools and rendered under an optional section.
 const OPTIONAL_TOOL_PAGES = [];
+const GUIDE_PAGES = ['blog-invoice-generator.html'];
 
 // Decode each HTML character reference once. A single-pass matcher prevents
 // nested input such as &amp;lt; from becoming a literal angle bracket.
@@ -101,7 +102,7 @@ function readAndValidate(relativePath,errors,seen) {
 function buildInventory(errors) {
   const seen=new Map();
   const site=SITE_PAGES.map(p=>Object.assign({},p,readAndValidate(p.path,errors,seen)));
-  const primary=[],optional=[];
+  const primary=[],optional=[],guides=[];
   for (const locale of LOCALES) {
     for (const page of TOOL_PAGES) {
       const rel=locale.prefix+page, data=readAndValidate(rel,errors,seen);
@@ -111,11 +112,15 @@ function buildInventory(errors) {
       const rel=locale.prefix+page, data=readAndValidate(rel,errors,seen);
       if (data) optional.push(Object.assign({},data,{locale:locale.code}));
     }
+    for (const page of GUIDE_PAGES) {
+      const rel=locale.prefix+page, data=readAndValidate(rel,errors,seen);
+      if (data) guides.push(Object.assign({},data,{locale:locale.code}));
+    }
   }
-  const expected=SITE_PAGES.length+LOCALES.length*(TOOL_PAGES.length+OPTIONAL_TOOL_PAGES.length);
-  const inspected=site.filter(Boolean).length+primary.length+optional.length;
+  const expected=SITE_PAGES.length+LOCALES.length*(TOOL_PAGES.length+OPTIONAL_TOOL_PAGES.length+GUIDE_PAGES.length);
+  const inspected=site.filter(Boolean).length+primary.length+optional.length+guides.length;
   if (inspected!==expected) errors.push('[INVENTORY MISMATCH] Expected '+expected+' pages, inspected '+inspected);
-  return {site,primary,optional,expected,inspected};
+  return {site,primary,optional,guides,expected,inspected};
 }
 function render(inv) {
   const out=[
@@ -131,6 +136,16 @@ function render(inv) {
       out.push('- ['+escapeMarkdownLabel(p.title)+']('+p.canonical+'): '+escapeMetadata(p.description));
     }
     out.push('');
+  }
+  if (inv.guides.length) {
+    out.push('## Guides','');
+    for (const locale of LOCALES) {
+      out.push('### '+locale.label,'');
+      for (const p of inv.guides.filter(x=>x.locale===locale.code)) {
+        out.push('- ['+escapeMarkdownLabel(p.title)+']('+p.canonical+'): '+escapeMetadata(p.description));
+      }
+      out.push('');
+    }
   }
   if (inv.optional.length) {
     out.push('## Optional','');
@@ -153,4 +168,4 @@ function main() {
   console.log('Generated llms.txt: '+inv.inspected+'/'+inv.expected+' URLs validated (3 website pages, '+inv.primary.length+' primary tool pages'+(inv.optional.length?', '+inv.optional.length+' optional tool pages':'')+').');
 }
 if (require.main===module) main();
-module.exports={ROOT,SITE_ORIGIN,LOCALES,SITE_PAGES,TOOL_PAGES,OPTIONAL_TOOL_PAGES,decodeEntities,escapeMetadata,escapeMarkdownLabel,extractPage,buildInventory,render};
+module.exports={ROOT,SITE_ORIGIN,LOCALES,SITE_PAGES,TOOL_PAGES,OPTIONAL_TOOL_PAGES,GUIDE_PAGES,decodeEntities,escapeMetadata,escapeMarkdownLabel,extractPage,buildInventory,render};
