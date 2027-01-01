@@ -47,9 +47,9 @@
 
     <!-- TWITTER / X CARD -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://mytoolx.org/invoice-generator.html">
+    <meta name="twitter:url" content="https://mytoolx.org/es/invoice-generator.html">
     <meta name="twitter:title" content="Generador de facturas gratis: facturas PDF profesionales 🧾 | MyToolX">
-    <meta name="twitter:description" content="Create modern invoices in your browser. Add items, tax, logo, and download PDF. No sign-up, no upload.">
+    <meta name="twitter:description" content="Crea facturas modernas desde tu navegador. Añade conceptos, impuestos y tu logotipo, y descarga el PDF. Sin registro ni envío de datos.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
     <meta name="twitter:image:alt" content="Generador de facturas gratis de MyToolX">
 
@@ -642,8 +642,8 @@
                         <div class="inv-pv-parties">
                             <div>
                                 <div class="inv-pv-parties-label">De</div>
-                                <div class="inv-pv-parties-name" id="pvDeName">—</div>
-                                <div class="inv-pv-parties-meta" id="pvDeMeta"></div>
+                                <div class="inv-pv-parties-name" id="pvFromName">—</div>
+                                <div class="inv-pv-parties-meta" id="pvFromMeta"></div>
                             </div>
                             <div>
                                 <div class="inv-pv-parties-label">Facturar a</div>
@@ -652,7 +652,7 @@
                             </div>
                         </div>
 
-                        <table class="inv-pv-items" aria-label="Invoice line items">
+                        <table class="inv-pv-items" aria-label="Conceptos de la factura">
                             <thead>
                                 <tr>
                                     <th>Descripción</th>
@@ -799,7 +799,7 @@
             </div>
         </section>
 <br>
-        <p class="text-sm muted mb-8 no-print">For practical guidance on creating, sending and getting paid for invoices, read our <a href="blog-invoice-generator.html" class="font-bold" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">invoice generator guide</a>.</p>
+        <p class="text-sm muted mb-8 no-print">Para obtener consejos prácticos sobre cómo crear, enviar y cobrar facturas, consulta nuestra <a href="blog-invoice-generator.html" class="font-bold" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">invoice generator guide</a>.</p>
     </main>
 
     <!-- FOOTER (same as qr-code-generator / password-generator) -->
@@ -1137,13 +1137,13 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
             document.getElementById('pvBizMeta').textContent = bizMetaParts.join(' · ') || 'correo electrónico · teléfono';
 
             // De
-            document.getElementById('pvDeName').textContent = bizName;
+            document.getElementById('pvFromName').textContent = bizName;
             var fromMeta = [];
             var bizAddress = document.getElementById('bizAddress').value.trim();
             var bizTax = document.getElementById('bizTax').value.trim();
             if (bizAddress) fromMeta.push(bizAddress);
             if (bizTax) fromMeta.push('Impuesto ID: ' + bizTax);
-            document.getElementById('pvDeMeta').textContent = fromMeta.join('\n');
+            document.getElementById('pvFromMeta').textContent = fromMeta.join('\n');
 
             // Client
             var cliName = document.getElementById('cliName').value.trim() || 'Nombre del cliente';
