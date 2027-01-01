@@ -47,9 +47,9 @@
 
     <!-- TWITTER / X CARD -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://mytoolx.org/invoice-generator.html">
+    <meta name="twitter:url" content="https://mytoolx.org/fr/invoice-generator.html">
     <meta name="twitter:title" content="Créateur de factures gratuit : factures PDF modernes 🧾 | MyToolX">
-    <meta name="twitter:description" content="Create modern invoices in your browser. Add items, tax, logo, and download PDF. No sign-up, no upload.">
+    <meta name="twitter:description" content="Créez des factures modernes dans votre navigateur. Ajoutez des articles, des taxes et votre logo, puis téléchargez le PDF. Sans inscription ni transfert de données.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
     <meta name="twitter:image:alt" content="Créateur de factures gratuit MyToolX">
 
@@ -513,7 +513,7 @@
                             <input type="text" id="bizName" class="inv-input" placeholder="Nom de l’entreprise ou votre nom" oninput="scheduleSave()">
                             <input type="email" id="bizEmail" class="inv-input" placeholder="Adresse e-mail" oninput="scheduleSave()">
                             <input type="tel" id="bizPhone" class="inv-input" placeholder="Numéro de téléphone" oninput="scheduleSave()">
-                            <input type="text" id="bizTaxe" class="inv-input" placeholder="Identifiant fiscal (facultatif)" oninput="scheduleSave()">
+                            <input type="text" id="bizTax" class="inv-input" placeholder="Identifiant fiscal (facultatif)" oninput="scheduleSave()">
                         </div>
                         <textarea id="bizAddress" class="inv-input" rows="2" placeholder="Adresse de l’entreprise" oninput="scheduleSave()"></textarea>
                     </div>
@@ -597,12 +597,12 @@
                         <div class="inv-section-label">Taxees et remise</div>
                         <div class="grid grid-cols-2 gap-3 mb-3">
                             <div>
-                                <label class="inv-section-label" for="invTaxeRate">Taxee %</label>
-                                <input type="number" id="invTaxeRate" class="inv-input" min="0" step="0.01" placeholder="0" oninput="scheduleSave()">
+                                <label class="inv-section-label" for="invTaxRate">Taxee %</label>
+                                <input type="number" id="invTaxRate" class="inv-input" min="0" step="0.01" placeholder="0" oninput="scheduleSave()">
                             </div>
                             <div>
-                                <label class="inv-section-label" for="invRemise">Remise %</label>
-                                <input type="number" id="invRemise" class="inv-input" min="0" step="0.01" placeholder="0" oninput="scheduleSave()">
+                                <label class="inv-section-label" for="invDiscount">Remise %</label>
+                                <input type="number" id="invDiscount" class="inv-input" min="0" step="0.01" placeholder="0" oninput="scheduleSave()">
                             </div>
                         </div>
                         <textarea id="invNotes" class="inv-input" rows="2" placeholder="Conditions de paiement, coordonnées bancaires ou message de remerciement" oninput="scheduleSave()"></textarea>
@@ -642,8 +642,8 @@
                         <div class="inv-pv-parties">
                             <div>
                                 <div class="inv-pv-parties-label">Émetteur</div>
-                                <div class="inv-pv-parties-name" id="pvÉmetteurName">—</div>
-                                <div class="inv-pv-parties-meta" id="pvÉmetteurMeta"></div>
+                                <div class="inv-pv-parties-name" id="pvFromName">—</div>
+                                <div class="inv-pv-parties-meta" id="pvFromMeta"></div>
                             </div>
                             <div>
                                 <div class="inv-pv-parties-label">Facturer à</div>
@@ -652,7 +652,7 @@
                             </div>
                         </div>
 
-                        <table class="inv-pv-items" aria-label="Invoice line items">
+                        <table class="inv-pv-items" aria-label="Lignes de facture">
                             <thead>
                                 <tr>
                                     <th>Description</th>
@@ -669,9 +669,9 @@
                         </table>
 
                         <div class="inv-pv-totals">
-                            <div class="inv-pv-totals-row"><span>Sous-total</span><strong id="pvSous-total">$0.00</strong></div>
-                            <div class="inv-pv-totals-row" id="pvRemiseRow" style="display:none;"><span id="pvRemiseLabel">Remise</span><strong id="pvRemise">-$0.00</strong></div>
-                            <div class="inv-pv-totals-row" id="pvTaxeRow" style="display:none;"><span id="pvTaxeLabel">Taxe</span><strong id="pvTaxe">$0.00</strong></div>
+                            <div class="inv-pv-totals-row"><span>Sous-total</span><strong id="pvSubtotal">$0.00</strong></div>
+                            <div class="inv-pv-totals-row" id="pvDiscountRow" style="display:none;"><span id="pvDiscountLabel">Remise</span><strong id="pvDiscount">-$0.00</strong></div>
+                            <div class="inv-pv-totals-row" id="pvTaxRow" style="display:none;"><span id="pvTaxLabel">Taxe</span><strong id="pvTax">$0.00</strong></div>
                             <div class="inv-pv-totals-row inv-pv-grand"><span>Total</span><strong id="pvTotal">$0.00</strong></div>
                         </div>
 
@@ -799,7 +799,7 @@
             </div>
         </section>
 <br>
-        <p class="text-sm muted mb-8 no-print">For practical guidance on creating, sending and getting paid for invoices, read our <a href="blog-invoice-generator.html" class="font-bold" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">invoice generator guide</a>.</p>
+        <p class="text-sm muted mb-8 no-print">Pour obtenir des conseils pratiques sur la création, l’envoi et le règlement des factures, consultez notre <a href="blog-invoice-generator.html" class="font-bold" style="color: var(--primary); text-decoration: underline; text-underline-offset: 2px;">invoice generator guide</a>.</p>
     </main>
 
     <!-- FOOTER (same as qr-code-generator / password-generator) -->
@@ -1117,8 +1117,8 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
             var subtotal = 0;
             items.forEach(function (it) { subtotal += it.qty * it.price; });
 
-            var discountPct = parseFloat(document.getElementById('invRemise').value) || 0;
-            var taxPct = parseFloat(document.getElementById('invTaxeRate').value) || 0;
+            var discountPct = parseFloat(document.getElementById('invDiscount').value) || 0;
+            var taxPct = parseFloat(document.getElementById('invTaxRate').value) || 0;
 
             var discountAmt = subtotal * (discountPct / 100);
             var afterRemise = subtotal - discountAmt;
@@ -1137,13 +1137,13 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
             document.getElementById('pvBizMeta').textContent = bizMetaParts.join(' · ') || 'e-mail · téléphone';
 
             // Émetteur
-            document.getElementById('pvÉmetteurName').textContent = bizName;
+            document.getElementById('pvFromName').textContent = bizName;
             var fromMeta = [];
             var bizAddress = document.getElementById('bizAddress').value.trim();
-            var bizTaxe = document.getElementById('bizTaxe').value.trim();
+            var bizTax = document.getElementById('bizTax').value.trim();
             if (bizAddress) fromMeta.push(bizAddress);
-            if (bizTaxe) fromMeta.push('Taxe ID: ' + bizTaxe);
-            document.getElementById('pvÉmetteurMeta').textContent = fromMeta.join('\n');
+            if (bizTax) fromMeta.push('Taxe ID: ' + bizTax);
+            document.getElementById('pvFromMeta').textContent = fromMeta.join('\n');
 
             // Client
             var cliName = document.getElementById('cliName').value.trim() || 'Nom du client';
@@ -1176,20 +1176,20 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
             }
 
             // Totals
-            document.getElementById('pvSous-total').textContent = fmtMoney(subtotal, cur);
+            document.getElementById('pvSubtotal').textContent = fmtMoney(subtotal, cur);
             if (discountPct > 0) {
-                document.getElementById('pvRemiseRow').style.display = '';
-                document.getElementById('pvRemiseLabel').textContent = 'Remise (' + discountPct + '%)';
-                document.getElementById('pvRemise').textContent = '-' + fmtMoney(discountAmt, cur);
+                document.getElementById('pvDiscountRow').style.display = '';
+                document.getElementById('pvDiscountLabel').textContent = 'Remise (' + discountPct + '%)';
+                document.getElementById('pvDiscount').textContent = '-' + fmtMoney(discountAmt, cur);
             } else {
-                document.getElementById('pvRemiseRow').style.display = 'none';
+                document.getElementById('pvDiscountRow').style.display = 'none';
             }
             if (taxPct > 0) {
-                document.getElementById('pvTaxeRow').style.display = '';
-                document.getElementById('pvTaxeLabel').textContent = 'Taxe (' + taxPct + '%)';
-                document.getElementById('pvTaxe').textContent = fmtMoney(taxAmt, cur);
+                document.getElementById('pvTaxRow').style.display = '';
+                document.getElementById('pvTaxLabel').textContent = 'Taxe (' + taxPct + '%)';
+                document.getElementById('pvTax').textContent = fmtMoney(taxAmt, cur);
             } else {
-                document.getElementById('pvTaxeRow').style.display = 'none';
+                document.getElementById('pvTaxRow').style.display = 'none';
             }
             document.getElementById('pvTotal').textContent = fmtMoney(total, cur);
 
@@ -1277,7 +1277,7 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                     bizName: document.getElementById('bizName').value,
                     bizEmail: document.getElementById('bizEmail').value,
                     bizPhone: document.getElementById('bizPhone').value,
-                    bizTaxe: document.getElementById('bizTaxe').value,
+                    bizTax: document.getElementById('bizTax').value,
                     bizAddress: document.getElementById('bizAddress').value,
                     cliName: document.getElementById('cliName').value,
                     cliEmail: document.getElementById('cliEmail').value,
@@ -1286,8 +1286,8 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                     invCurrency: document.getElementById('invCurrency').value,
                     invIssue: document.getElementById('invIssue').value,
                     invÉchéance : document.getElementById('invDue').value,
-                    invTaxeRate: document.getElementById('invTaxeRate').value,
-                    invRemise: document.getElementById('invRemise').value,
+                    invTaxRate: document.getElementById('invTaxRate').value,
+                    invDiscount: document.getElementById('invDiscount').value,
                     invNotes: document.getElementById('invNotes').value,
                     logo: currentLogoDataUrl,
                     items: getItemsRaw()
@@ -1316,9 +1316,9 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
                 var data = JSON.parse(raw);
                 if (!data) return false;
 
-                ['bizName','bizEmail','bizPhone','bizTaxe','bizAddress',
+                ['bizName','bizEmail','bizPhone','bizTax','bizAddress',
                  'cliName','cliEmail','cliAddress','invNumber','invCurrency',
-                 'invIssue','invDue','invTaxeRate','invRemise','invNotes'].forEach(function (id) {
+                 'invIssue','invDue','invTaxRate','invDiscount','invNotes'].forEach(function (id) {
                     var el = document.getElementById(id);
                     if (el && data[id] != null) el.value = data[id];
                 });
@@ -1352,7 +1352,7 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
             document.getElementById('bizName').value = '';
             document.getElementById('bizEmail').value = '';
             document.getElementById('bizPhone').value = '';
-            document.getElementById('bizTaxe').value = '';
+            document.getElementById('bizTax').value = '';
             document.getElementById('bizAddress').value = '';
             document.getElementById('cliName').value = '';
             document.getElementById('cliEmail').value = '';
@@ -1362,8 +1362,8 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
             var today = new Date().toISOString().slice(0, 10);
             document.getElementById('invIssue').value = today;
             document.getElementById('invDue').value = '';
-            document.getElementById('invTaxeRate').value = '';
-            document.getElementById('invRemise').value = '';
+            document.getElementById('invTaxRate').value = '';
+            document.getElementById('invDiscount').value = '';
             document.getElementById('invNotes').value = '';
             currentLogoDataUrl = null;
             document.getElementById('logoInput').value = '';
@@ -1399,9 +1399,9 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
 
         /* ---------- WIRE STATIC FORM INPUTS ---------- */
         function wireStaticInputs() {
-            ['bizName','bizEmail','bizPhone','bizTaxe','bizAddress',
+            ['bizName','bizEmail','bizPhone','bizTax','bizAddress',
              'cliName','cliEmail','cliAddress','invNumber',
-             'invIssue','invDue','invTaxeRate','invRemise','invNotes'].forEach(function (id) {
+             'invIssue','invDue','invTaxRate','invDiscount','invNotes'].forEach(function (id) {
                 var el = document.getElementById(id);
                 if (el) el.addEventListener('input', function () { recalcAll(); scheduleSave(); });
             });
