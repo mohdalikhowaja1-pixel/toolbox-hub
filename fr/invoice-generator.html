@@ -14,8 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <!-- PRIMARY SEO -->
-    <title>Créateur de factures gratuit : créez et téléchargez vos factures PDF | MyToolX</title>
-    <meta name="description" content="Créez des factures professionnelles directement dans votre navigateur. Ajoutez des articles, des taxes et votre logo, puis téléchargez votre facture au format PDF. Gratuit, sans inscription et sans envoi de données à un serveur. Idéal pour les indépendants et les petites entreprises.">
+    <title>Créateur de factures PDF gratuit | MyToolX</title>
+    <meta name="description" content="Créez des factures professionnelles dans votre navigateur. Ajoutez des articles, des taxes et votre logo, puis téléchargez le PDF. Gratuit, sans inscription ni transfert de données.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/fr/invoice-generator.html">
 
@@ -28,16 +28,16 @@
     <!-- FAVICON (inline SVG emoji — zero HTTP request) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
 
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#4F46E5">
-    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="/icon-192.png">
 
     <!-- OPEN GRAPH -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/fr/invoice-generator.html">
-    <meta property="og:title" content="Créateur de factures gratuit : factures PDF modernes 🧾 | MyToolX">
-    <meta property="og:description" content="Créez des factures modernes et professionnelles dans votre navigateur. Ajoutez des articles, des taxes et votre logo, puis téléchargez le PDF. Gratuit, sans inscription et sans transfert de données.">
+    <meta property="og:title" content="Créateur de factures gratuit | Factures PDF | MyToolX">
+    <meta property="og:description" content="Créez des factures modernes dans votre navigateur. Ajoutez des articles, des taxes et votre logo, puis téléchargez le PDF. Gratuit, sans inscription ni transfert de données.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
     <meta property="og:image:alt" content="Créateur de factures gratuit MyToolX">
     <meta property="og:image:width" content="1200">
@@ -48,13 +48,13 @@
     <!-- TWITTER / X CARD -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/fr/invoice-generator.html">
-    <meta name="twitter:title" content="Créateur de factures gratuit : factures PDF modernes 🧾 | MyToolX">
-    <meta name="twitter:description" content="Créez des factures modernes dans votre navigateur. Ajoutez des articles, des taxes et votre logo, puis téléchargez le PDF. Sans inscription ni transfert de données.">
+    <meta name="twitter:title" content="Créateur de factures gratuit | Factures PDF | MyToolX">
+    <meta name="twitter:description" content="Créez des factures modernes dans votre navigateur. Ajoutez des articles, des taxes et votre logo, puis téléchargez le PDF. Gratuit, sans inscription ni transfert de données.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
     <meta name="twitter:image:alt" content="Créateur de factures gratuit MyToolX">
 
     <!-- STYLESHEET -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/styles.css">
 
     <!-- SPEED HINTS -->
     <link rel="dns-prefetch" href="//pagead2.googlesyndication.com">
@@ -906,7 +906,7 @@ MyToolX rassemble des outils gratuits accessibles dans le navigateur pour les r�
                 <button type="button" onclick="closeFeedbackModal()" aria-label="Fermer la fenêtre" title="Close" class="mtx-modal-close">✕</button>
             </div>
 
-            <form id="communityForm" onsubmit="submitCommunautéFeedback(event)" class="space-y-4">
+            <form id="communityForm" onsubmit="submitCommunityFeedback(event)" class="space-y-4">
                 <div>
                     <label for="formType" class="block text-xs font-bold uppercase tracking-wider muted mb-1">1. Que souhaitez-vous partager ? *</label>
                     <select id="formType" name="formType" required onchange="toggleFormFields()" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
@@ -1121,9 +1121,9 @@ MyToolX rassemble des outils gratuits accessibles dans le navigateur pour les r�
             var taxPct = parseFloat(document.getElementById('invTaxRate').value) || 0;
 
             var discountAmt = subtotal * (discountPct / 100);
-            var afterRemise = subtotal - discountAmt;
-            var taxAmt = afterRemise * (taxPct / 100);
-            var total = afterRemise + taxAmt;
+            var afterDiscount = subtotal - discountAmt;
+            var taxAmt = afterDiscount * (taxPct / 100);
+            var total = afterDiscount + taxAmt;
 
             // ---- Update preview ----
             // Business
@@ -1516,7 +1516,7 @@ MyToolX rassemble des outils gratuits accessibles dans le navigateur pour les r�
             updateStars(currentRating);
         });
 
-        async function submitCommunautéFeedback(event) {
+        async function submitCommunityFeedback(event) {
             event.preventDefault();
             const errorBox = document.getElementById("formError");
             const successBox = document.getElementById("formSuccess");
