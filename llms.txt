@@ -87,7 +87,7 @@
 - [Générateur de mots de passe aléatoires sécurisés](https://mytoolx.org/fr/password-generator.html): Générez des mots de passe aléatoires robustes avec longueur et caractères personnalisables. Gratuit et instantané.
 - [Convertisseur d’unités en ligne gratuit](https://mytoolx.org/fr/unit-converter.html): Convertissez les unités de longueur, distance, poids, masse et température avec ce convertisseur gratuit et précis.
 - [Résumé de texte et d’articles gratuit en ligne](https://mytoolx.org/fr/text-summarizer.html): Résumez de longs textes et articles avec une analyse extractive locale. Fonctionne dans le navigateur sans IA générative.
-- [Créateur de factures PDF gratuit](https://mytoolx.org/fr/invoice-generator.html): Créez des factures professionnelles dans votre navigateur. Ajoutez des articles, des taxes et votre logo, puis téléchargez le PDF. Gratuit, sans inscription ni transfert de données.
+- [Créateur de factures PDF gratuit](https://mytoolx.org/fr/invoice-generator.html): Créez des factures dans votre navigateur. Ajoutez des articles, des taxes et votre logo, puis téléchargez le PDF. Gratuit, sans inscription ni transfert de données.
 
 ## Guides
 
