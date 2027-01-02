@@ -194,7 +194,7 @@ for (const m of blocks) {
 }
 stats.urls = locs.length;
 if (new Set(locs).size !== locs.length) fail('Duplicate sitemap loc URL');
-if (stats.urls !== 165 || stats.en !== 55 || stats.es !== 55 || stats.fr !== 55) fail('Sitemap must contain 55 URLs per language (165 total)');
+if (stats.urls !== 171 || stats.en !== 57 || stats.es !== 57 || stats.fr !== 57) fail('Sitemap must contain 57 URLs per language (171 total)');
 
 // Ensure the sitemap covers the complete public English page inventory and its
 // Spanish/French counterparts, rather than merely containing 54 URLs per locale.
@@ -310,7 +310,7 @@ for (const row of pageRows) {
 }
 const blogPages = fs.readdirSync(ROOT).filter(x => /^blog-[^/]+\.html$/.test(x)).sort();
 stats.blogArticles = blogPages.length;
-if (blogPages.length !== 25) fail('Expected 25 blog article pages');
+if (blogPages.length !== 26) fail('Expected 26 blog article pages');
 for (const relative of blogPages) {
   for (const lang of ['en', 'es', 'fr']) {
     const file = lang === 'en' ? relative : lang + '/' + relative, source = read(file);

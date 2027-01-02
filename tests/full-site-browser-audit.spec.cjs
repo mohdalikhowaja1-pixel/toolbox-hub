@@ -17,7 +17,7 @@ function localizedPath(path, language) {
   return relative === '/' ? '/' + language + '/' : '/' + language + relative;
 }
 
-test('complete sitemap browser audit: all 165 pages, responsive layouts, accessibility and safe interactions', async ({ browser }) => {
+test('complete sitemap browser audit: all 171 pages, responsive layouts, accessibility and safe interactions', async ({ browser }) => {
   test.setTimeout(35 * 60 * 1000);
   const counts = { en: 0, es: 0, fr: 0 };
   const pageFailures = [], runtimeErrors = [], localResourceFailures = [];
@@ -25,9 +25,9 @@ test('complete sitemap browser audit: all 165 pages, responsive layouts, accessi
   let actionsTested = 0;
   let feedbackFormsTested = 0;
   const actionsTestedByLanguage = { en: 0, es: 0, fr: 0 };
-  expect(PATHS.length, 'published sitemap URL count').toBe(165);
+  expect(PATHS.length, 'published sitemap URL count').toBe(171);
   for (const path of PATHS) counts[languageOf(path)]++;
-  expect(counts).toEqual({ en: 55, es: 55, fr: 55 });
+  expect(counts).toEqual({ en: 57, es: 57, fr: 57 });
 
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();

@@ -14,8 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <!-- PRIMARY SEO -->
-    <title>Free Invoice Generator – Create &amp; Download PDF Invoices Online | MyToolX</title>
-    <meta name="description" content="Create professional invoices in your browser. Add items, tax, logo, and download as PDF. Free, no sign-up, no data sent to servers. Perfect for freelancers and small businesses.">
+    <title>Free Invoice Generator | Create PDF Invoices | MyToolX</title>
+    <meta name="description" content="Create professional invoices in your browser. Add items, tax and a logo, then download a PDF. Free, no sign-up and no server upload.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://mytoolx.org/invoice-generator.html">
 
@@ -36,8 +36,8 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MyToolX">
     <meta property="og:url" content="https://mytoolx.org/invoice-generator.html">
-    <meta property="og:title" content="Free Invoice Generator – Modern PDF Invoices 🧾 | MyToolX">
-    <meta property="og:description" content="Create modern, professional invoices in your browser. Add items, tax, logo, and download PDF. Free, no sign-up, no data upload.">
+    <meta property="og:title" content="Free Invoice Generator | Modern PDF Invoices | MyToolX">
+    <meta property="og:description" content="Create modern invoices in your browser. Add items, tax and a logo, then download a PDF. Free, no sign-up and no data upload.">
     <meta property="og:image" content="https://mytoolx.org/og-image.png">
     <meta property="og:image:alt" content="MyToolX Free Invoice Generator">
     <meta property="og:image:width" content="1200">
@@ -48,8 +48,8 @@
     <!-- TWITTER / X CARD -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mytoolx.org/invoice-generator.html">
-    <meta name="twitter:title" content="Free Invoice Generator – Modern PDF Invoices 🧾 | MyToolX">
-    <meta name="twitter:description" content="Create modern invoices in your browser. Add items, tax, logo, and download PDF. No sign-up, no upload.">
+    <meta name="twitter:title" content="Free Invoice Generator | Modern PDF Invoices | MyToolX">
+    <meta name="twitter:description" content="Create modern invoices in your browser. Add items, tax and a logo, then download a PDF. Free, no sign-up and no data upload.">
     <meta name="twitter:image" content="https://mytoolx.org/og-image.png">
     <meta name="twitter:image:alt" content="MyToolX Free Invoice Generator">
 
@@ -69,7 +69,7 @@
           "@type": "WebApplication",
           "name": "MyToolX Free Invoice Generator",
           "url": "https://mytoolx.org/invoice-generator.html",
-          "description": "Create modern, professional invoices in your browser. Add line items, tax, discount, logo, and download as PDF. No sign-up, no data upload.",
+          "description": "Create professional invoices in your browser. Add items, tax, discounts and a logo, then download a PDF. No sign-up or data upload.",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Any",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -100,13 +100,13 @@
             --bg: #F8FAFC; --card: #FFFFFF; --card-border: #E2E8F0; --text: #0F172A; --text-muted: #475569;
             --primary: #4F46E5; --primary-hover: #4338CA; --accent: #10B981; --accent-hover: #059669;
             --input-bg: #F8FAFC; --input-border: #E2E8F0; --chip-bg: #F1F5F9; --chip-text: #334155;
-            --footer-bg: #FFFFFF; --footer-border: #E2E8F0; --footer-heading: #0F172A; --footer-link: #475569;
+            --footer-bg: #FFFFFF; --footer-border: #E2E8F0; --footer-heading: #0F172A; --footer-link: #475569; --inv-success-text: #065F46;
         }
         html[data-theme="dark"] {
             --bg: #0B1220; --card: #111827; --card-border: #1F2937; --text: #F1F5F9; --text-muted: #94A3B8;
             --primary: #6366F1; --primary-hover: #818CF8; --accent: #34D399; --accent-hover: #6EE7B7;
             --input-bg: #0F172A; --input-border: #1F2937; --chip-bg: #1F2937; --chip-text: #CBD5E1;
-            --footer-bg: #0B1220; --footer-border: #1F2937; --footer-heading: #F1F5F9; --footer-link: #94A3B8;
+            --footer-bg: #0B1220; --footer-border: #1F2937; --footer-heading: #F1F5F9; --footer-link: #94A3B8; --inv-success-text: #6EE7B7;
         }
         html, body { overflow-x: clip; max-width: 100vw; scroll-behavior: smooth; }
         body { background-color: var(--bg); color: var(--text); transition: background-color 0.25s ease, color 0.25s ease; }
@@ -304,7 +304,7 @@
             overflow: hidden;
             flex-shrink: 0;
             font-weight: 900;
-            color: var(--primary);
+            color: #4338CA;
             font-size: 1rem;
         }
         .inv-pv-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -336,7 +336,7 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: #94A3B8;
+            color: #475569;
             margin-bottom: 6px;
         }
         .inv-pv-parties-name { font-weight: 700; font-size: 0.8125rem; color: #0F172A; line-height: 1.3; }
@@ -354,7 +354,7 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: #94A3B8;
+            color: #475569;
             padding: 0 0 8px 0;
             border-bottom: 2px solid #0F172A;
         }
@@ -411,7 +411,7 @@
             margin-top: 16px;
             font-size: 0.75rem;
             font-weight: 700;
-            color: var(--primary);
+            color: #4338CA;
             text-align: center;
             letter-spacing: 0.02em;
         }
@@ -437,7 +437,7 @@
             }
             .inv-pv-title { color: #4F46E5 !important; }
             .inv-pv-grand strong { color: #4F46E5 !important; }
-            .inv-pv-thanks { color: #4F46E5 !important; }
+            .inv-pv-thanks { color: #4338CA !important; }
             .inv-pv-items th { border-bottom-color: #0F172A !important; }
             .inv-pv-totals-row.inv-pv-grand { border-top-color: #0F172A !important; }
             -webkit-print-color-adjust: exact;
@@ -496,7 +496,7 @@
                 </div>
             </div>
 
-            <div class="mb-5 p-3 rounded-2xl text-xs font-bold flex items-center gap-2 no-print" style="background: rgba(16,185,129,0.08); color: #059669; border: 1px solid rgba(16,185,129,0.25);">
+            <div class="mb-5 p-3 rounded-2xl text-xs font-bold flex items-center gap-2 no-print" style="background: rgba(16,185,129,0.08); color: var(--inv-success-text); border: 1px solid rgba(16,185,129,0.25);">
                 <span aria-hidden="true">🔒</span>
                 <span>Your data never leaves this browser. Saved only on your device clear anytime with Reset.</span>
             </div>
@@ -549,7 +549,7 @@
                         <div class="inv-section-label">Invoice Details</div>
                         <div class="grid grid-cols-2 gap-3 mb-3">
                             <input type="text" id="invNumber" class="inv-input" placeholder="INV-0001" oninput="scheduleSave()">
-                            <select id="invCurrency" class="inv-input" onchange="onCurrencyChange()">
+                            <select id="invCurrency" class="inv-input" aria-label="Currency" onchange="onCurrencyChange()">
                                 <option value="USD">USD ($)</option>
                                 <option value="EUR">EUR (€)</option>
                                 <option value="GBP">GBP (£)</option>
@@ -1045,8 +1045,8 @@ MyToolX is a free collection of browser-based tools for writers, freelancers and
             var tr = document.createElement('tr');
             tr.innerHTML =
                 '<td class="inv-cell-desc"><input type="text" class="inv-item-desc" placeholder="Item or service" value="' + escapeAttr(item.desc) + '"></td>' +
-                '<td class="inv-cell-qty"><input type="number" class="inv-item-qty" min="0" step="0.01" value="' + escapeAttr(item.qty) + '"></td>' +
-                '<td class="inv-cell-price"><input type="number" class="inv-item-price" min="0" step="0.01" value="' + escapeAttr(item.price) + '"></td>' +
+                '<td class="inv-cell-qty"><input type="number" class="inv-item-qty" aria-label="Quantity" min="0" step="0.01" value="' + escapeAttr(item.qty) + '"></td>' +
+                '<td class="inv-cell-price"><input type="number" class="inv-item-price" aria-label="Unit price" min="0" step="0.01" value="' + escapeAttr(item.price) + '"></td>' +
                 '<td class="inv-cell-total">' + fmtMoney(0, getCurrency()) + '</td>' +
                 '<td class="inv-cell-remove"><button type="button" class="inv-remove-btn" aria-label="Remove item" title="Remove">✕</button></td>';
             return tr;

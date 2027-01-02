@@ -87,7 +87,7 @@
       "name": "Outils en ligne gratuits MyToolX",
       "description": "Une sélection d’outils en ligne gratuits pour les rédacteurs, développeurs, freelances et utilisateurs du quotidien. De nombreux outils traitent les données dans le navigateur et certaines fonctionnalités se connectent à des services externes.",
       "url": "https://mytoolx.org/fr/",
-      "numberOfItems": 23,
+      "numberOfItems": 24,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -227,6 +227,12 @@
           "position": 23,
           "name": "Résumeur de texte IA",
           "url": "https://mytoolx.org/fr/text-summarizer.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "Générateur de factures gratuit",
+          "url": "https://mytoolx.org/fr/invoice-generator.html"
         }
       ]
     }
@@ -449,7 +455,7 @@
             <div class="max-w-xl mx-auto relative group">
                 <div class="relative flex items-center">
                     <span class="absolute left-4 text-lg muted group-focus-within:text-primary transition-colors">🔍</span>
-                    <input type="text" id="globalSearchInput" onkeyup="handleGlobalSearch()" placeholder="Rechercher des outils (ex. : frappe, images, SIP, grammaire...)" class="input-field w-full pl-11 pr-10 py-3.5 rounded-2xl text-sm font-semibold transition-all shadow-sm focus:shadow-md" aria-label="Rechercher des outils">
+                    <input type="text" id="globalSearchInput" onkeyup="handleGlobalSearch()" placeholder="Rechercher un outil (ex. : frappe, images, SIP, factures, grammaire...)" class="input-field w-full pl-11 pr-10 py-3.5 rounded-2xl text-sm font-semibold transition-all shadow-sm focus:shadow-md" aria-label="Rechercher des outils">
                     <button onclick="clearGlobalSearch()" id="searchClearBtn" class="absolute right-3 muted hover:text-red-500 font-bold text-sm hidden" aria-label="Effacer la recherche">✕</button>
                 </div>
             </div>
@@ -595,6 +601,11 @@
                 <div><div class="font-bold text-sm" style="color: var(--text);">Calculateur de mensualités de prêt</div><div class="text-xs muted">Mensualités et intérêts</div></div>
             </a>
 
+            <a href="/fr/invoice-generator.html" data-cat="finance" data-keywords="générateur de factures créer facture PDF facturation freelance entreprise client taxes logo devise échéance paiement" class="card-3d-btn p-3.5 rounded-2xl text-left h-32 flex flex-col justify-between">
+                <div class="flex justify-between items-start"><span class="text-2xl">🧾</span><span class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md" style="background: var(--chip-bg); color: #047857;">Finance</span></div>
+                <div><div class="font-bold text-sm" style="color: var(--text);">Générateur de factures gratuit</div><div class="text-xs muted">Créez et téléchargez des factures PDF</div></div>
+            </a>
+
             <!-- Outil -->
             <a href="/fr/qr-code-generator.html" data-cat="everyday" data-keywords="qr code generator download qr share qr link to qr image qr" class="card-3d-btn p-3.5 rounded-2xl text-left h-32 flex flex-col justify-between">
                 <div class="flex justify-between items-start"><span class="text-2xl">📱</span><span class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md" style="background: var(--chip-bg); color: #6D28D9;">Outil</span></div>
@@ -695,6 +706,7 @@ MyToolX rassemble des outils gratuits accessibles dans le navigateur pour les r�
                         
                         <a href="/fr/sip-calculator.html">Calculateur SIP</a>
                         <a href="/fr/fee-calculator.html">Calculateur de frais</a>
+<a href="/fr/invoice-generator.html">Générateur de factures</a>
                         
                         <a href="/fr/json-formatter.html">Formateur JSON</a>
                         <a href="/fr/loan-emi.html">Calculateur de mensualités de prêt</a>

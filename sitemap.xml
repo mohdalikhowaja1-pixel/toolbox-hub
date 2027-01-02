@@ -1650,4 +1650,64 @@
                 <changefreq>monthly</changefreq>
                 <priority>0.7</priority>
     </url>
+    <url>
+        <loc>https://mytoolx.org/invoice-generator.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/invoice-generator.html" />
+        <lastmod>2027-01-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://mytoolx.org/es/invoice-generator.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/invoice-generator.html" />
+        <lastmod>2027-01-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://mytoolx.org/fr/invoice-generator.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/invoice-generator.html" />
+        <lastmod>2027-01-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://mytoolx.org/blog-invoice-generator.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-invoice-generator.html" />
+        <lastmod>2027-01-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://mytoolx.org/es/blog-invoice-generator.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-invoice-generator.html" />
+        <lastmod>2027-01-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://mytoolx.org/fr/blog-invoice-generator.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mytoolx.org/blog-invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="es" href="https://mytoolx.org/es/blog-invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="fr" href="https://mytoolx.org/fr/blog-invoice-generator.html" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mytoolx.org/blog-invoice-generator.html" />
+        <lastmod>2027-01-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
 </urlset>
