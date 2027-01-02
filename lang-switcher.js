@@ -23,6 +23,41 @@
     };
   }
 
+  // Keep the community rating selector in sync with newly released free tools.
+  // This runs on app, blog and community pages that expose the shared selector.
+  function ensureInvoiceRatingOption() {
+    var language = getRoute().language;
+    var labels = {
+      en: 'Invoice Generator (Free Tools)',
+      es: 'Generador de facturas (Herramientas gratuitas)',
+      fr: 'Générateur de factures (Outils gratuits)'
+    };
+
+    Array.prototype.forEach.call(
+      document.querySelectorAll('select#targetPageId[name="targetPageId"]'),
+      function (select) {
+        if (select.querySelector('option[value="invoice-generator"]')) return;
+
+        var option = document.createElement('option');
+        option.value = 'invoice-generator';
+        option.textContent = labels[language] || labels.en;
+
+        var firstPremiumOption = Array.prototype.find.call(
+          select.options,
+          function (existing) {
+            return /premium products|productos premium|produits premium/i.test(existing.textContent || '');
+          }
+        );
+
+        if (firstPremiumOption) {
+          select.insertBefore(option, firstPremiumOption);
+        } else {
+          select.appendChild(option);
+        }
+      }
+    );
+  }
+
   function localPath(language, route) {
     if (language === 'en') {
       return route.isHome ? '/' : '/' + route.pagePath;
@@ -67,7 +102,11 @@
   }
 
   function init() {
-    if (!document.body || document.getElementById('mtx-lang-switcher')) return;
+    if (!document.body) return;
+
+    ensureInvoiceRatingOption();
+
+    if (document.getElementById('mtx-lang-switcher')) return;
 
     // Keep each logo link's accessible name inclusive of its visible brand text.
     Array.prototype.forEach.call(
