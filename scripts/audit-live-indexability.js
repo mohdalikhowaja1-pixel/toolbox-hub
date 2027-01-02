@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+
 const ORIGIN = 'https://mytoolx.org';
 const TIMEOUT_MS = 20000;
 const CONCURRENCY = 5;
@@ -80,6 +82,13 @@ async function get(url) {
     headers: { 'user-agent': 'MyToolX-ReadOnly-QA/1.0 (+https://mytoolx.org)' }
   });
 }
+const repositorySitemap = await readFile(new URL('../sitemap.xml', import.meta.url), 'utf8');
+const expectedUrls = [...repositorySitemap.matchAll(/<loc>(https:\/\/mytoolx\.org[^<]*)<\/loc>/g)].map(m => m[1].trim());
+const expectedUrlSet = new Set(expectedUrls);
+if (!expectedUrls.length || expectedUrlSet.size !== expectedUrls.length) {
+  errors.push('Repository sitemap must contain a non-empty set of unique URLs; found ' + expectedUrls.length + ' entries and ' + expectedUrlSet.size + ' unique URLs');
+}
+
 const sitemapResponse = await get(ORIGIN + '/sitemap.xml');
 if (sitemapResponse.status !== 200) {
   console.error('Live sitemap request failed: HTTP ' + sitemapResponse.status);
@@ -87,8 +96,14 @@ if (sitemapResponse.status !== 200) {
 }
 const liveSitemap = await sitemapResponse.text();
 const liveUrls = [...liveSitemap.matchAll(/<loc>(https:\/\/mytoolx\.org[^<]*)<\/loc>/g)].map(m => m[1].trim());
-if (liveUrls.length !== 165 || new Set(liveUrls).size !== 165) {
-  errors.push('Live sitemap must contain 165 unique URLs; found ' + liveUrls.length);
+const liveUrlSet = new Set(liveUrls);
+const missingLiveUrls = expectedUrls.filter(url => !liveUrlSet.has(url));
+const unexpectedLiveUrls = liveUrls.filter(url => !expectedUrlSet.has(url));
+if (liveUrls.length !== expectedUrls.length || liveUrlSet.size !== expectedUrlSet.size ||
+    missingLiveUrls.length || unexpectedLiveUrls.length) {
+  errors.push('Live sitemap must match the repository sitemap exactly: expected ' +
+    expectedUrlSet.size + ' unique URLs, found ' + liveUrlSet.size +
+    '; missing ' + missingLiveUrls.length + '; unexpected ' + unexpectedLiveUrls.length);
 }
 let robotsStatus = 'not checked';
 try {
@@ -197,8 +212,11 @@ const statusCounts = {};
 for (const result of results) statusCounts[result.status] = (statusCounts[result.status] || 0) + 1;
 console.log('MYTOOLX_LIVE_AUDIT ' + JSON.stringify({
   sitemapHttpStatus: sitemapResponse.status,
+  repositorySitemapUrls: expectedUrls.length,
   liveSitemapUrls: liveUrls.length,
-  uniqueLiveSitemapUrls: new Set(liveUrls).size,
+  uniqueLiveSitemapUrls: liveUrlSet.size,
+  missingLiveSitemapUrls: missingLiveUrls.length,
+  unexpectedLiveSitemapUrls: unexpectedLiveUrls.length,
   pagesChecked: results.length,
   statusCounts,
   robotsHttpStatus: robotsStatus,
