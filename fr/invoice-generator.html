@@ -205,6 +205,12 @@
         }
         .inv-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.15); outline: none; }
 
+        /* Keep native date controls legible in both site themes. */
+        .inv-input[type="date"] { color-scheme: light; }
+        .inv-input[type="date"]::-webkit-calendar-picker-indicator { opacity: 1; cursor: pointer; filter: none; }
+        html[data-theme="dark"] .inv-input[type="date"] { color-scheme: dark; }
+        html[data-theme="dark"] .inv-input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) brightness(1.15); }
+
         .inv-logo-upload {
             display: flex;
             align-items: center;
