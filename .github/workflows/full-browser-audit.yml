@@ -57,16 +57,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          expected_count=$(grep -o '<loc>' sitemap.xml | wc -l | tr -d ' ')
+          if [ -z "$expected_count" ] || [ "$expected_count" = "0" ]; then
+            echo "Could not determine the expected URL count from the repository sitemap."
+            exit 1
+          fi
+          echo "Waiting for the live sitemap to match the repository inventory of $expected_count URLs."
           for attempt in $(seq 1 24); do
             count=$(curl --fail --silent --show-error https://mytoolx.org/sitemap.xml | grep -o '<loc>' | wc -l | tr -d ' ')
-            if [ "$count" = "165" ]; then
-              echo "Live sitemap now contains the expected 165 URLs."
+            if [ "$count" = "$expected_count" ]; then
+              echo "Live sitemap matches the repository inventory: $expected_count URLs."
               exit 0
             fi
-            echo "Waiting for deployment: live sitemap currently has $count URLs."
+            echo "Waiting for deployment: live sitemap currently has $count URLs; expected $expected_count."
             sleep 10
           done
-          echo "Live sitemap did not update to 165 URLs within four minutes."
+          echo "Live sitemap did not match the repository inventory of $expected_count URLs within four minutes."
           exit 1
 
       - name: Verify live sitemap, HTTP status and indexability signals
